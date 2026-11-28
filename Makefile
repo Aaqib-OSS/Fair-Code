@@ -5,7 +5,7 @@
 .DEFAULT_GOAL := help
 PY := python3
 
-.PHONY: help setup test test-fast test-browser setup-browser coverage coverage-fast key-fold key-fold-check build-explainers favicons fix-explainer-count external-links traction-live contributors-commits contributors-pending metrics-row doctor lint audits check
+.PHONY: help setup test test-fast test-browser setup-browser coverage coverage-fast key-fold key-fold-check build-explainers favicons fix-explainer-count external-links external-links-ignores traction-live contributors-commits contributors-pending metrics-row doctor lint audits check
 
 help:  ## Show the available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | \
@@ -62,6 +62,9 @@ fix-explainer-count:  ## Correct stale "N explainers" mentions in README/CONTRIB
 
 external-links:  ## Report dead external links in the docs and explainers (a report, never a gate; the weekly workflow runs the same script)
 	$(PY) scripts/check_external_links.py
+
+external-links-ignores:  ## List ignored and checked links with their expiry information
+	$(PY) scripts/check_external_links.py --list-ignores $(ARGS)
 
 traction-live:  ## Compare the traction figures with GitHub (needs gh; opt-in, the traction-live workflow runs the same check; ARGS=--skip-figure issues_closed reproduces its push run)
 	$(PY) scripts/check_traction.py --live $(ARGS)

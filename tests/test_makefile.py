@@ -102,3 +102,18 @@ def test_traction_live_passes_extra_arguments_on_to_the_script():
     # #1343: the push-triggered workflow runs it with --skip-figure issues_closed; a contributor can now reproduce that locally
     assert dry_run("traction-live").strip().endswith("check_traction.py --live")
     assert dry_run("traction-live", "ARGS=--skip-figure issues_closed").strip().endswith("--live --skip-figure issues_closed")
+
+
+def test_external_links_ignores_lists_entries_and_forwards_extra_arguments():
+    python = "/test/venv/bin/python"
+    command = f"{python} scripts/check_external_links.py --list-ignores"
+    assert dry_run("external-links-ignores", f"PY={python}").strip() == command
+    assert dry_run("external-links-ignores", f"PY={python}", "ARGS=--json").strip() == command + " --json"
+
+
+def test_external_links_ignores_appears_in_help_and_is_phony():
+    target = "external-links-ignores"
+    help_text = subprocess.run(["make", "help"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    assert re.search(rf"^ +{target} +\S", help_text, re.MULTILINE)
+    makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
+    assert any(target in line.split()[1:] for line in makefile.splitlines() if line.startswith(".PHONY:"))
