@@ -14,7 +14,7 @@ keeps one issue up to date, and nothing in `make lint` or a pull request depends
     python3 scripts/check_external_links.py --fix-moved       # rewrite permanently moved links in the files that cite them
     python3 scripts/check_external_links.py --fail-on-broken # exit 1 when something is broken (off by default)
     python3 scripts/check_external_links.py --ignore-file F  # use another ignore list (default: the one below)
-    python3 scripts/check_external_links.py --list-ignores   # every ignore and checked entry with its date and days left; requests nothing (#1360)
+    python3 scripts/check_external_links.py --list-ignores   # every ignore and checked entry with its date, days left and cited-file count; requests no URLs (#1360, #1373)
     python3 scripts/check_external_links.py --renew-ignore URL_OR_host:NAME --until YYYY-MM-DD  # move an until: date forward, keeping the reason (#1361)
     python3 scripts/check_external_links.py --mark-checked URL --reason TEXT [--date YYYY-MM-DD]  # write a valid `checked:` line (today by default), replacing any earlier one for that URL (#1347)
 
@@ -202,34 +202,94 @@ def mark_checked(url: str, reason: str, day: datetime.date | None = None,
     return True, f"{action} checked entry for {url} in {path}"
 
 
+
 def list_ignores(path: Path | None = IGNORE_FILE, today: datetime.date | None = None) -> list[dict]:
-    """Every entry of the ignore file as `{kind, key, reason, date, days_left}` (#1360), soonest first and the entries with no date last.
-    kind is `url`, `host` or `checked`; for a dated entry `date` is its `until:` day or the day it was checked and `days_left` counts
-    to the last day it applies (negative once it has lapsed: an expired ignore, or a checked link back on the unverified list)."""
+    """Every ignore and checked entry as rows, soonest first and undated entries last.
+    Each row has `kind`, `key`, `reason`, `date`, `days_left`, and `cited`.
+    `kind` is `url`, `host` or `checked`. For a dated entry, `date` is its
+    `until:` day or the day it was checked. `days_left` counts to the last
+    day it applies (negative once it has lapsed).
+    `cited` counts distinct documentation files that cite the URL. Host
+    entries count each file once, even if it cites several URLs on that host.
+    Entries with no citing files have `cited` set to `"no"`.
+    """
+    urls = collect_urls(default_paths())
+
+    def cited_count(key: str, kind: str) -> int | str:
+        if kind == "host":
+            host = key[len("host:"):].lower()
+            files = {
+                file
+                for url, cited_files in urls.items()
+                if (urllib.parse.urlsplit(url).hostname or "").lower() == host
+                for file in cited_files
+            }
+        else:
+            files = set(urls.get(key, []))
+
+        return len(files) if files else "no"
+
     today = today or datetime.date.today()
     rows = []
+
     for key, reason, until in _ignore_entries(path):
-        rows.append({"kind": "host" if key.startswith("host:") else "url", "key": key, "reason": reason,
-                     "date": until.isoformat() if until else None, "days_left": (until - today).days if until else None})
+        kind = "host" if key.startswith("host:") else "url"
+        rows.append({
+            "kind": kind,
+            "key": key,
+            "reason": reason,
+            "date": until.isoformat() if until else None,
+            "days_left": (until - today).days if until else None,
+            "cited": cited_count(key, kind),
+        })
+
     for url, (day, reason) in load_checked_list(path).items():
-        rows.append({"kind": "checked", "key": url, "reason": reason, "date": day.isoformat(),
-                     "days_left": (day + datetime.timedelta(days=CHECKED_DAYS) - today).days})
-    return sorted(rows, key=lambda row: (row["days_left"] is None, row["days_left"] if row["days_left"] is not None else 0, row["key"]))
+        rows.append({
+            "kind": "checked",
+            "key": url,
+            "reason": reason,
+            "date": day.isoformat(),
+            "days_left": (day + datetime.timedelta(days=CHECKED_DAYS) - today).days,
+            "cited": cited_count(url, "checked"),
+        })
+
+    return sorted(
+        rows,
+        key=lambda row: (
+            row["days_left"] is None,
+            row["days_left"] if row["days_left"] is not None else 0,
+            row["key"],
+        ),
+    )
 
 
 def render_ignore_list(rows: list[dict]) -> str:
-    """The `--list-ignores` table: kind, what it applies to, its date and days left, and the reason."""
+    """The --list-ignores table, including citation counts."""
     if not rows:
         return "No ignore or checked entries."
+
     def when(row):
         if row["date"] is None:
             return "no date (never expires)"
+
         label = "until" if row["kind"] != "checked" else "checked"
         left = row["days_left"]
         state = "lapsed" if left < 0 else f"{left} day(s) left"
         return f"{label} {row['date']}, {state}"
-    lines = [f"{row['kind']:<8} {row['key']}  [{when(row)}]  {row['reason']}" for row in rows]
-    return "\n".join(lines + ["", f"{len(rows)} entr{'y' if len(rows) == 1 else 'ies'}."])
+
+    lines = [
+        f"{'Kind':<8} {'Entry':<40} {'Cited':>5}  Date / status  Reason"
+    ]
+
+    lines.extend(
+        f"{row['kind']:<8} {row['key']:<40} {str(row['cited']):>5}  "
+        f"[{when(row)}]  {row['reason']}"
+        for row in rows
+    )
+
+    return "\n".join(
+        lines + ["", f"{len(rows)} entr{'y' if len(rows) == 1 else 'ies'}."]
+    )
 
 
 def renew_ignore(key: str, until: datetime.date, ignore_file: Path = IGNORE_FILE,
@@ -612,7 +672,7 @@ def main(argv=None) -> int:
     parser.add_argument("--json", action="store_true", help="print the report as JSON")
     parser.add_argument("--fail-on-broken", action="store_true", help="exit 1 when a link is broken (off by default)")
     parser.add_argument("--mark-checked", metavar="URL", help="write a `checked:` line for a link you opened in a browser; needs --reason")
-    parser.add_argument("--list-ignores", action="store_true", help="print every ignore and checked entry with its date and the days left, then exit (no link is requested)")
+    parser.add_argument("--list-ignores", action="store_true", help="print every ignore and checked entry with its date, days left and cited-file count, then exit (no link is requested)")
     parser.add_argument("--renew-ignore", metavar="KEY", help="move the until: date of this ignore entry (a URL or host:name) to --until")
     parser.add_argument("--until", metavar="YYYY-MM-DD", help="the new last day for --renew-ignore")
     parser.add_argument("--reason", help="reason for --mark-checked")
