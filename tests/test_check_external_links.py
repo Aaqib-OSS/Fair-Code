@@ -846,7 +846,12 @@ def test_list_ignores_covers_all_kinds_sorted_by_days_left_with_undated_entries_
 def test_the_table_says_lapsed_days_left_and_never_expires_and_json_gives_the_rows(tmp_path, capsys):
     path = _ignore_file(tmp_path, IGNORE_TEXT + "https://e.example/old until:2000-01-01 lapsed already\n")
     text = script.render_ignore_list(script.list_ignores(path, today=TODAY))
-    assert "url      https://e.example/old  [until 2000-01-01, lapsed]  lapsed already" in text
+    assert "Cited" in text
+    assert any(
+        line.startswith("url      https://e.example/old")
+        and "[until 2000-01-01, lapsed]  lapsed already" in line
+        for line in text.splitlines()
+    )
     assert "[until 2026-12-31, 42 day(s) left]" in text and "[checked 2026-11-18, 89 day(s) left]" in text
     assert "[no date (never expires)]  never expires" in text and text.endswith("5 entries.")
     assert script.render_ignore_list([]) == "No ignore or checked entries."
@@ -854,5 +859,76 @@ def test_the_table_says_lapsed_days_left_and_never_expires_and_json_gives_the_ro
     assert "5 entries." in capsys.readouterr().out
     assert script.main(["--ignore-file", str(path), "--list-ignores", "--json"]) == 0
     rows = json.loads(capsys.readouterr().out)
-    assert len(rows) == 5 and {"kind", "key", "reason", "date", "days_left"} == set(rows[0])
+    assert len(rows) == 5
+    assert {"kind", "key", "reason", "date", "days_left", "cited"} == set(rows[0])
     assert script.list_ignores(tmp_path / "missing.txt") == []
+
+
+def test_list_ignores_shows_cited_file_counts(tmp_path, monkeypatch, capsys):
+    # Create two sample documentation files.
+    doc_one = tmp_path / "guide.md"
+    doc_one.write_text(
+        "[page](https://a.example/page) "
+        "[other](https://a.example/other)\n",
+        encoding="utf-8",
+    )
+
+    doc_two = tmp_path / "other.md"
+    doc_two.write_text(
+        "[page](https://a.example/page) "
+        "[checked](https://b.example/checked)\n",
+        encoding="utf-8",
+    )
+
+    # Use only our sample files when collecting citations.
+    monkeypatch.setattr(script, "default_paths", lambda: [doc_one, doc_two])
+
+    ignore_text = (
+        "https://a.example/page cited URL\n"
+        "https://missing.example/page uncited URL\n"
+        "host:a.example cited host\n"
+        "host:missing.example uncited host\n"
+        "checked:2026-11-18 https://b.example/checked checked URL\n"
+        "checked:2026-11-18 https://c.example/missing uncited checked URL\n"
+    )
+
+    path = _ignore_file(tmp_path, ignore_text)
+
+    rows = script.list_ignores(path, today=TODAY)
+
+    cited = {
+        (row["kind"], row["key"]): row["cited"]
+        for row in rows
+    }
+
+    assert cited == {
+        ("url", "https://a.example/page"): 2,
+        ("url", "https://missing.example/page"): "no",
+        ("host", "host:a.example"): 2,
+        ("host", "host:missing.example"): "no",
+        ("checked", "https://b.example/checked"): 1,
+        ("checked", "https://c.example/missing"): "no",
+    }
+    # Check that the table displays the same citation counts.
+    table = script.render_ignore_list(rows)
+    assert "Cited" in table
+
+    for (kind, key), count in cited.items():
+        prefix = f"{kind:<8} {key}"
+        line = next(
+            line for line in table.splitlines()
+            if line.startswith(prefix)
+        )
+        assert line.split()[2] == str(count)
+
+    # Check that JSON contains the actual citation counts too.
+    assert script.main([
+        "--ignore-file", str(path), "--list-ignores", "--json"
+    ]) == 0
+
+    json_rows = json.loads(capsys.readouterr().out)
+    json_cited = {
+        (row["kind"], row["key"]): row["cited"]
+        for row in json_rows
+    }
+    assert json_cited == cited
