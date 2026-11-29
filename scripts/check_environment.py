@@ -14,7 +14,7 @@ says which of these a module was found in:
 
 It also warns, without ever changing the exit code, when a package of the `test` extra in pyproject.toml is not installed (#1346, #1357). Without pytest-xdist
 `make test-fast` runs in one process, and without pytest-timeout a hung test is never stopped and pytest warns about the `timeout`
-option in pyproject.toml; any other missing package makes the tests that import it fail. The fix it prints is `python3 -m pip install -e ".[test]"`.
+option in pyproject.toml; any other missing package makes the tests that import it fail. An installed one older than the extra's `>=` minimum is reported too (#1371). The fix it prints is `python3 -m pip install -e ".[test]"`.
 
 Exit code: 0 = nothing shadows the standard library (or --warn-only), 1 = at least one module does.
 """
@@ -104,6 +104,46 @@ def declared_test_extra(pyproject: Path | None = None) -> list[str]:
     return [re.match(r"[A-Za-z0-9][A-Za-z0-9._-]*", item).group(0) for item in re.findall(r'"([^"]+)"', found.group(1))]
 
 
+def declared_test_minimums(pyproject: Path | None = None) -> dict[str, str]:
+    """{distribution: minimum} for the entries of the `test` extra that have a `>=` specifier (#1371), as written (`pytest>=8.0` gives
+    `8.0`). Other operators and entries with no specifier are left out."""
+    text = (pyproject or ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    found = re.search(r"^test\s*=\s*\[(.*?)\]", text, re.MULTILINE | re.DOTALL)
+    minimums = {}
+    for item in re.findall(r'"([^"]+)"', found.group(1)) if found else []:
+        parsed = re.match(r"([A-Za-z0-9][A-Za-z0-9._-]*)\s*>=\s*([0-9][0-9A-Za-z.]*)", item)
+        if parsed:
+            minimums[parsed.group(1)] = parsed.group(2)
+    return minimums
+
+
+def _numeric_parts(version: str) -> tuple[int, ...]:
+    """The leading numeric parts of a version (`8.2.1rc1` gives (8, 2, 1)), enough to compare minimums without `packaging`."""
+    parts = []
+    for piece in version.split("."):
+        digits = re.match(r"\d+", piece)
+        if not digits:
+            break
+        parts.append(int(digits.group(0)))
+    return tuple(parts)
+
+
+def outdated_test_packages(minimums: dict[str, str] | None = None, version=None) -> list[tuple[str, str, str]]:
+    """(distribution, installed, minimum) for each installed package of the `test` extra that is older than its `>=` minimum. A package
+    that is missing is missing_test_packages' to report, and a version that cannot be read is not reported."""
+    version = version or importlib.metadata.version
+    old = []
+    for dist, minimum in (declared_test_minimums() if minimums is None else minimums).items():
+        try:
+            installed = version(dist)
+        except importlib.metadata.PackageNotFoundError:
+            continue
+        have, want = _numeric_parts(installed), _numeric_parts(minimum)
+        if have and want and have < want:
+            old.append((dist, installed, minimum))
+    return old
+
+
 def missing_test_packages(declared: list[str] | None = None, version=None) -> list[tuple[str, str]]:
     """(distribution, consequence) for each package of the `test` extra that is not installed. `version` is
     importlib.metadata.version by default (a PackageNotFoundError means missing); it also handles names like PyYAML and the
@@ -122,7 +162,10 @@ def warn_about_test_plugins() -> None:
     missing = missing_test_packages()
     for dist, effect in missing:
         print(f"warning: {dist} is not installed: {effect}.")
-    if missing:
+    outdated = outdated_test_packages()
+    for dist, installed, minimum in outdated:
+        print(f"warning: {dist} {installed} is installed, pyproject.toml asks for >={minimum}.")
+    if missing or outdated:
         print('  fix: python3 -m pip install -e ".[test]"   (a warning only; it does not change the exit code)')
 
 

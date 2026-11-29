@@ -157,6 +157,53 @@ def test_main_warns_about_missing_packages_with_the_fix_and_keeps_the_exit_code(
 
 def test_main_is_quiet_about_packages_when_all_are_installed(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(script, "search_directories", lambda: [(tmp_path, "site-packages")])
-    monkeypatch.setattr(script.importlib.metadata, "version", lambda dist: "1.0")
+    monkeypatch.setattr(script.importlib.metadata, "version", lambda dist: "99999.0")
     assert script.main() == 0
     assert "warning:" not in capsys.readouterr().out
+
+
+def test_the_minimums_are_the_greater_or_equal_specifiers_of_the_test_extra(tmp_path):
+    # #1371: pytest 7 satisfied the check while pyproject.toml asks for pytest>=8.0
+    pyproject = tmp_path / "pyproject.toml"
+    pyproject.write_text('[project.optional-dependencies]\ntest = ["pytest>=8.0", "pytest-xdist >= 3.5", "pyyaml==6.0", "certifi", '
+                         '"tomli<3"]\n', encoding="utf-8")
+    assert script.declared_test_minimums(pyproject) == {"pytest": "8.0", "pytest-xdist": "3.5"}
+    (tmp_path / "plain.toml").write_text("[project]\nname = 'x'\n", encoding="utf-8")
+    assert script.declared_test_minimums(tmp_path / "plain.toml") == {}
+    assert {"pytest", "pytest-xdist", "pytest-timeout"} <= set(script.declared_test_minimums())             # the real extra
+
+
+def test_numeric_parts_compare_versions_without_packaging():
+    assert script._numeric_parts("8.2.1rc1") == (8, 2, 1) and script._numeric_parts("2023.1.1") == (2023, 1, 1)
+    assert script._numeric_parts("rc1") == () and script._numeric_parts("8.x") == (8,)
+    assert script._numeric_parts("7.4") < script._numeric_parts("8.0") and script._numeric_parts("8.0") == script._numeric_parts("8.0")
+    assert script._numeric_parts("3.10") > script._numeric_parts("3.5")                                        # numbers, not strings
+
+
+def _versions(**installed):
+    def version(dist):
+        if dist not in installed:
+            raise script.importlib.metadata.PackageNotFoundError(dist)
+        return installed[dist]
+    return version
+
+
+def test_outdated_packages_are_older_equal_and_newer_versions_sorted_out():
+    minimums = {"pytest": "8.0", "pytest-xdist": "3.5", "certifi": "2023.1.1", "pyyaml": "6.0", "pytest-timeout": "2.3"}
+    old = script.outdated_test_packages(minimums, _versions(**{"pytest": "7.4.4", "pytest-xdist": "3.5", "certifi": "2024.2.2",
+                                                               "pyyaml": "6.0.1"}))
+    assert old == [("pytest", "7.4.4", "8.0")]                      # equal and newer pass; a missing package is not this check's to report
+    assert script.outdated_test_packages({"pytest": "8.0"}, _versions(pytest="weird")) == []        # an unreadable version is not reported
+    assert script.outdated_test_packages({}, _versions()) == []
+
+
+def test_main_prints_the_outdated_warning_with_the_fix_and_keeps_the_exit_code(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(script, "search_directories", lambda: [(tmp_path, "site-packages")])
+    monkeypatch.setattr(script, "declared_test_extra", lambda: ["pytest"])
+    monkeypatch.setattr(script, "declared_test_minimums", lambda: {"pytest": "8.0"})
+    monkeypatch.setattr(script.importlib.metadata, "version", lambda dist: "7.4")
+    assert script.main() == 0
+    out = capsys.readouterr().out
+    assert "warning: pytest 7.4 is installed, pyproject.toml asks for >=8.0." in out and 'pip install -e ".[test]"' in out
+    monkeypatch.setattr(script.importlib.metadata, "version", lambda dist: "8.1")
+    assert script.main() == 0 and "warning:" not in capsys.readouterr().out
