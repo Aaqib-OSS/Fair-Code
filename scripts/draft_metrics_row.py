@@ -12,7 +12,7 @@ and carries the cells GitHub cannot supply (social views, countries, code audits
     python3 scripts/draft_metrics_row.py --note             # also print a draft sweep note: closed issues, figure changes, new people
     python3 scripts/draft_metrics_row.py --update           # refresh the newest row when it is already this week's (with --apply: in place)
     python3 scripts/draft_metrics_row.py --apply            # also write the row and the figures into METRICS.md, README.md and ROADMAP.md
-    python3 scripts/draft_metrics_row.py --row 2026-W47 --update  # refresh an EARLIER week's row (with --apply: in place, that row only, #1359)
+    python3 scripts/draft_metrics_row.py --row 2026-W47 --update  # refresh an EARLIER week's row (today's figures, issues closed over that week; with --apply: that row only; #1359, #1368)
     python3 scripts/draft_metrics_row.py --pending-closes   # also count the open issues the commits ahead of the base close on merge
 
 A sweep row's Issues Closed is what is already closed this week plus what the sweep's commits close when they merge, so
@@ -290,6 +290,14 @@ def fetch_open_issues(numbers, repo: str) -> list[dict] | None:
 
     return issues
 
+MAX_WEEKS_BACK = 4      # --row refuses an older week unless --force-current-figures is given (#1368)
+
+
+def current_figures_note(week: str) -> str:
+    return (f"note: stars, forks, watching and contributors are today's figures, not {week}'s (GitHub cannot give past values); "
+            "only the issues closed were counted over that week")
+
+
 def refresh_row(args) -> int:
     """`--row WEEK --update [--apply]` (#1359): print or rewrite the row of an earlier week and nothing else."""
     if not args.update or args.note or args.pending_closes:
@@ -297,6 +305,10 @@ def refresh_row(args) -> int:
         return 1
     try:
         monday, sunday = week_range(args.row)
+        weeks_back = (week_start(args.date or datetime.date.today()) - monday).days // 7
+        if weeks_back > MAX_WEEKS_BACK and not args.force_current_figures:
+            raise ValueError(f"{args.row} is {weeks_back} weeks back and today's stars, forks, watching and contributors would be written "
+                             f"into it; pass --force-current-figures if that is what you want")
         if args.live_data:
             live = json.loads(Path(args.live_data).read_text(encoding="utf-8"))
         else:
@@ -314,6 +326,7 @@ def refresh_row(args) -> int:
         print(f"error: {error}", file=sys.stderr)
         return 1
     print(row)
+    print(current_figures_note(args.row), file=sys.stderr)          # stderr, so the row on stdout stays clean to pipe
     if args.apply:
         args.file.write_text(text, encoding="utf-8")
         print(f"updated: {args.file.name}", file=sys.stderr)
@@ -332,8 +345,12 @@ def main(argv=None) -> int:
     parser.add_argument("--update", action="store_true",
                         help="refresh the newest row when it is already for this week (instead of refusing), with --apply in place")
     parser.add_argument("--row", metavar="WEEK",
-                        help="with --update: refresh the row of an earlier ISO week such as 2026-W47 (stars, forks, watching and contributors "
-                             "as GitHub says now, issues closed counted over that week); with --apply only that row is rewritten")
+                        help="with --update: refresh the row of an earlier ISO week such as 2026-W47. CAUTION: stars, forks, watching and contributors "
+                             "are today's figures, not that week's (GitHub cannot give past values); only the issues closed are counted over "
+                             "the week. With --apply only that row is rewritten")
+    parser.add_argument("--force-current-figures", action="store_true",
+                        help=f"with --row: allow a week more than {MAX_WEEKS_BACK} weeks back, whose row then gets today's stars, forks, "
+                             "watching and contributors")
     parser.add_argument("--apply", action="store_true",
                         help="also write the row and the figures into METRICS.md, README.md and ROADMAP.md (next to --file)")
     args = parser.parse_args(argv)
