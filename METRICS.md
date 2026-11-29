@@ -3,8 +3,8 @@
 # Fair Code - Metrics Tracker
 
 ![Stars](https://img.shields.io/badge/Stars-75-brightgreen?style=flat-square&logo=github)
-![Contributors](https://img.shields.io/badge/Contributors-64-blue?style=flat-square)
-![Forks](https://img.shields.io/badge/Forks-80-orange?style=flat-square)
+![Contributors](https://img.shields.io/badge/Contributors-65-blue?style=flat-square)
+![Forks](https://img.shields.io/badge/Forks-81-orange?style=flat-square)
 ![Watching](https://img.shields.io/badge/Watching-8-yellow?style=flat-square)
 ![Explainers](https://img.shields.io/badge/Explainers-114-blueviolet?style=flat-square)
 ![Countries](https://img.shields.io/badge/Countries-20-informational?style=flat-square)
@@ -53,7 +53,7 @@ Weekly snapshot of project health. Updated every Friday.
 | 2026-W45 | 71 | 74 | 8 | 61 | 30K+ total | 20 | 44 | 7 total |
 | 2026-W46 | 73 | 77 | 8 | 64 | 30K+ total | 20 | 8 | 7 total |
 | 2026-W47 | 75 | 82 | 8 | 65 | 30K+ total | 20 | 33 | 7 total |
-| 2026-W48 | 75 | 80 | 8 | 64 | 30K+ total | 20 | 20 | 7 total |
+| 2026-W48 | 75 | 81 | 8 | 65 | 30K+ total | 20 | 30 | 7 total |
 > **2026-W27 - v1.2.0 shipped:** Open Dataset Profiler (CLI + client-side web tool) released; 23 explainers total.
 >
 > **2026-W30 - v1.3.0-v1.3.2 shipped since last snapshot:** Tenant Screening audit (#07) and intersectional bias analysis (v1.3.0), Unsupervised Learning + Model Drift explainers (v1.3.1), Selection Bias explainer (v1.3.2), plus author attribution/schema, `llms.txt`, and a canonical-URL/sitemap fix for AI-crawler and Google Search Console indexing. Watching tracked for the first time this week. **Gap notice:** no snapshot was logged for three weeks (W28-W29) - issues-closed reflects the trailing 7 days, not the full gap.
@@ -161,6 +161,9 @@ Weekly snapshot of project health. Updated every Friday.
 >
 > **2026-W48 (Thursday) - the twenty-fourth sweep: ten tooling issues fixed:** the dependency-bump comment shows the provenance block once (`--no-provenance`, #1362) and `diff_results.py --fail-on-convergence-change` fails when a fit newly stops at `max_iter` (#1363); the link checker lists every ignore and checked entry with its days left (`--list-ignores`, #1360) and renews an `until:` date (`--renew-ignore`, #1361); `draft_metrics_row.py --row WEEK --update` refreshes an earlier week's row (#1359, which is how the W47 row was fixed last time by hand); `make doctor` checks every package of the test extra (#1357) and the CI timeout guard reads step-level limits (#1358); the contributors-drift workflow builds its stub commands from the JSON (#1364); `--explain-area --pr N` explains a pull request's files (#1366). #1365 was a real drift: `check_contributors.py --commits` failed for nitishchauhan002 (a commit email not linked to the account, now a documented exception) and showed that the nivedmahendran account no longer exists, so its entry is marked deleted like TanishGoyal-Dev's. GitHub's figures went down from this week's first row: forks `82 → 80` and contributors `65 → 64`. Ten new issues were opened (#1367 to #1376), with #1367, #1374 and #1376 pinned. #1320 and #1283 stay open for the reasons on the issues. No audit or result file was touched; nobody new merged.
 
+>
+> **2026-W48 (Sunday) - the twenty-fifth sweep: eight tooling issues fixed, two new contributors:** `check_contributors.py` explains a deleted account (#1367) instead of `GitHub shows none` (`bfs2021` joined `nivedmahendran` this week, both marked deleted), the contributors-drift workflow fetches once (#1369), and a test fails for an area rule that matches no tracked file (#1375); `faircode benchmark --expect-nonconvergence` makes `--fail-on-nonconvergence` usable on the real audits through `tests/known-nonconvergence.json` (#1374); `diff_results.py --fail-on-slower` (#1372); `draft_metrics_row.py --row` says its stars and forks are today's (#1368); `make doctor` compares versions (#1371); and `check_traction.py --live` compares the previous weekly row's Issues Closed (#1376), the gap that left W47 wrong. Two issues from this list were solved by contributors: `aashnayadav` (#1378, cited-file counts in `--list-ignores`, closing #1373) and `feliperm17` (#1379, the `external-links-ignores` make target, closing #1370); both have entries now. Eight new issues were opened (#1380 to #1387), with #1380, #1381 and #1385 pinned. #1320 and #1283 stay open for the reasons on the issues. No audit or result file was touched.
+
 ---
 
 ## Targets
@@ -168,12 +171,12 @@ Weekly snapshot of project health. Updated every Friday.
 | Metric | Current | Target | Timeline |
 |--------|--------:|-------:|----------|
 | Stars | 75 | 50+ | End of 2026 |
-| Forks | 80 | 75+ | End of 2026 |
+| Forks | 81 | 75+ | End of 2026 |
 | Watching | 8 | 12+ | End of 2026 |
-| Contributors | 64 | 20+ | End of 2026 |
+| Contributors | 65 | 20+ | End of 2026 |
 | Social reach | 30K+ | 40K+ | End of 2026 |
 | Countries reached | 20 | 20+ | End of 2026 |
-| Issues closed | 20 (this week, since 2026-11-23) | Track weekly | Ongoing |
+| Issues closed | 30 (this week, since 2026-11-23) | Track weekly | Ongoing |
 | Code audits | 7 | 8+ | End of 2026 |
 | Explainers | 114 | 120+ | End of 2026 |
 

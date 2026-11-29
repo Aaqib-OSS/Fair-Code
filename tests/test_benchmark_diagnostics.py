@@ -185,3 +185,64 @@ def test_the_flag_is_in_the_benchmark_help_and_the_readme_section(capsys):
     assert "--fail-on-nonconvergence" in capsys.readouterr().out
     readme = (Path(__file__).resolve().parents[1] / "README.md").read_text(encoding="utf-8")
     assert "--fail-on-nonconvergence" in readme.split("#### Convergence warnings", 1)[1].split("**Layer 3", 1)[0]
+
+
+def _expected_file(tmp_path, combos):
+    path = tmp_path / "expected.json"
+    path.write_text(json.dumps({"combinations": combos}), encoding="utf-8")
+    return str(path)
+
+
+ALL_TOY = [f"toy/{s}/logistic_regression" for s in benchmark.STRATEGIES]
+
+
+def test_expected_stops_do_not_fail_the_run_and_an_unlisted_one_does(tmp_path, monkeypatch, capsys):
+    # #1374: on the real audits four audits stop early, so the flag alone always failed
+    _use(monkeypatch, STOPS_EARLY)
+    flags = ["--fail-on-nonconvergence", "--expect-nonconvergence"]
+    assert main(_benchmark_args(tmp_path, *flags, _expected_file(tmp_path, ALL_TOY))) == 0
+    captured = capsys.readouterr().err
+    assert "warning: toy: 5 of 5 combinations had a fit stop at max_iter" in captured and "error:" not in captured   # still reported
+    assert main(_benchmark_args(tmp_path, *flags, _expected_file(tmp_path, ALL_TOY[:-1]))) == 1
+    err = capsys.readouterr().err
+    assert "1 combination(s) stopped at max_iter that" in err and "toy/post_processing/logistic_regression" in err
+    assert "toy/baseline/logistic_regression" not in err.split("does not list")[1]
+    assert (tmp_path / "results" / "results_fairness.csv").is_file()                      # the results were still written
+
+
+def test_an_expected_combination_that_now_converges_is_a_note_and_not_a_failure(tmp_path, monkeypatch, capsys):
+    _use(monkeypatch, LR_ONLY)
+    assert main(_benchmark_args(tmp_path, "--fail-on-nonconvergence", "--expect-nonconvergence", _expected_file(tmp_path, ALL_TOY[:2]))) == 0
+    err = capsys.readouterr().err
+    assert "note: 2 combination(s) in" in err and "now converge" in err and "toy/baseline/logistic_regression" in err and "error:" not in err
+
+
+def test_an_expected_combination_that_was_not_run_is_in_neither_list():
+    diagnostics = [{"audit": "toy", "strategy": "baseline", "model": "lr", "convergence_warnings": 3},
+                   {"audit": "toy", "strategy": "unawareness", "model": "lr", "convergence_warnings": 0}]
+    assert benchmark.nonconvergence_against(diagnostics, {"toy/unawareness/lr", "other/baseline/lr"}) == (["toy/baseline/lr"], ["toy/unawareness/lr"])
+    assert benchmark.nonconvergence_against(diagnostics, {"toy/baseline/lr"}) == ([], [])
+    assert benchmark.nonconvergence_against([], {"toy/baseline/lr"}) == ([], [])
+
+
+def test_the_expectation_file_is_validated_and_needs_the_fail_flag(tmp_path, monkeypatch, capsys):
+    _use(monkeypatch, LR_ONLY)
+    assert main(_benchmark_args(tmp_path, "--expect-nonconvergence", _expected_file(tmp_path, ALL_TOY))) == 2
+    assert "goes with --fail-on-nonconvergence" in capsys.readouterr().err
+    bad = tmp_path / "bad.json"
+    for text in ("not json", '{"combinations": "x"}', '["only/two"]', "[1]"):
+        bad.write_text(text, encoding="utf-8")
+        assert main(_benchmark_args(tmp_path, "--fail-on-nonconvergence", "--expect-nonconvergence", str(bad))) == 2
+        assert "error: --expect-nonconvergence:" in capsys.readouterr().err
+    assert main(_benchmark_args(tmp_path, "--fail-on-nonconvergence", "--expect-nonconvergence", str(tmp_path / "missing.json"))) == 2
+    bad.write_text('["a/b/c"]', encoding="utf-8")
+    assert benchmark.load_expected_nonconvergence(bad) == {"a/b/c"}                   # a bare list works too
+
+
+def test_the_committed_list_is_the_one_the_convergence_test_uses_and_is_documented():
+    path = Path(__file__).resolve().parent / "known-nonconvergence.json"
+    combos = benchmark.load_expected_nonconvergence(path)
+    assert len(combos) == 12 and "Benefits Denial/baseline/logistic_regression" in combos
+    assert "German Credit Lending/in_processing/logistic_regression" in combos
+    readme = (Path(__file__).resolve().parents[1] / "README.md").read_text(encoding="utf-8")
+    assert "--expect-nonconvergence" in readme.split("#### Convergence warnings", 1)[1].split("**Layer 3", 1)[0]

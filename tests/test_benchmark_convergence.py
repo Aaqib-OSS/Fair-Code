@@ -17,7 +17,7 @@ pytest.importorskip("fairlearn", reason="faircode.benchmark needs the optional b
 
 from sklearn.exceptions import ConvergenceWarning  # noqa: E402
 
-from faircode.benchmark import _run_strategy, load_audit  # noqa: E402
+from faircode.benchmark import _run_strategy, load_audit, load_expected_nonconvergence  # noqa: E402
 from faircode.strategies import STRATEGIES  # noqa: E402
 
 pytestmark = pytest.mark.slow
@@ -26,12 +26,21 @@ AUDITS = ["COMPAS", "AI Fair Recruitment", "German Credit Lending", "Insurance D
           "Healthcare Readmission", "Tenant Screening"]
 ALL = set(STRATEGIES)
 # Audit -> strategies whose logistic regression fit stops at max_iter on the committed code (#1152, closed as not
-# planned for now; Benefits Denial's two unscaled feature sets were found while writing this test).
-KNOWN_NOT_CONVERGING = {
-    "German Credit Lending": ALL,
-    "Healthcare Readmission": ALL,
-    "Benefits Denial": {"baseline", "unawareness"},
-}
+# planned for now; Benefits Denial's two unscaled feature sets were found while writing this test). The list lives in
+# tests/known-nonconvergence.json, which `faircode benchmark --expect-nonconvergence` reads too (#1374).
+KNOWN_FILE = Path(__file__).resolve().parent / "known-nonconvergence.json"
+
+
+def _known():
+    known = {}
+    for name in sorted(load_expected_nonconvergence(KNOWN_FILE)):
+        audit, strategy, model = name.split("/")
+        assert model == "logistic_regression", name          # this test fits the logistic regression only
+        known.setdefault(audit, set()).add(strategy)
+    return known
+
+
+KNOWN_NOT_CONVERGING = _known()
 # Healthcare Readmission's in_processing fit warns too but takes about a minute and a half, so it is not run.
 SKIPPED_FOR_RUNTIME = {("Healthcare Readmission", "in_processing")}
 

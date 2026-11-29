@@ -341,5 +341,6 @@ def test_main_uses_the_json_file_and_falls_back_to_the_text_when_it_is_unusable(
 
 def test_the_contributors_workflow_saves_the_json_it_hands_to_the_script():
     text = (WORKFLOWS / "contributors-drift.yml").read_text(encoding="utf-8")
-    assert 'check_contributors.py --pending --json > "$RUNNER_TEMP/pending.json"' in text
+    assert text.count("check_contributors.py --pending") == 1                         # one run, so gh is asked once (#1369)
+    assert 'check_contributors.py --pending --json-out "$RUNNER_TEMP/pending.json" > "$RUNNER_TEMP/out.txt"' in text
     assert '--pending-json "$RUNNER_TEMP/pending.json"' in text

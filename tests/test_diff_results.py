@@ -463,3 +463,46 @@ def test_the_two_failure_flags_each_fail_alone_and_together(tmp_path, capsys):
     capsys.readouterr()
     assert dr.main([*args, "--json", "--fail-on-convergence-change"]) == 1
     json.loads(capsys.readouterr().out)                                         # stdout stays valid JSON; the error goes to stderr
+
+
+def test_fail_on_slower_exits_1_and_names_every_slower_combination_not_only_the_listed_ones(tmp_path, capsys):
+    # #1372: a bump that made the benchmark twice as slow only showed up if someone read the comment
+    ref = [_timing(f"s{i}", 10.0) for i in range(7)] + [_timing("tiny", 1.0), _timing("fast_to_slow", 5.0)]
+    cur = [_timing(f"s{i}", 10.0 + 40 * (i == 0) + (30 if i == 1 else 0)) for i in range(7)] + [_timing("tiny", 1.4), _timing("fast_to_slow", 12.0)]
+    args = _compared_dirs(tmp_path, cur, ref)
+    assert dr.main([*args]) == 0
+    capsys.readouterr()
+    assert dr.main([*args, "--fail-on-slower"]) == 1
+    err = capsys.readouterr().err
+    assert "a/fast_to_slow/lr" in err and "a/s0/lr" in err and "a/s1/lr" in err and "a/tiny/lr" not in err
+    data = dr.timing_data(dr.read_provenance(tmp_path / "cur"), dr.read_provenance(tmp_path / "ref"))
+    assert data["slower_combinations"] == ["a/fast_to_slow/lr", "a/s0/lr", "a/s1/lr"] and data["total_slower"] is True
+
+
+def test_the_total_getting_slower_fails_even_when_no_single_fit_does(tmp_path, capsys):
+    ref = [_timing(f"s{i}", 10.0) for i in range(10)]
+    cur = [_timing(f"s{i}", 14.9) for i in range(10)]                                # 1.49x each: none marked, total 1.49x too
+    assert dr.main([*_compared_dirs(tmp_path / "a", cur, ref), "--fail-on-slower"]) == 0
+    cur = [_timing(f"s{i}", 15.0) for i in range(10)]
+    assert dr.main([*_compared_dirs(tmp_path / "b", cur, ref), "--fail-on-slower"]) == 1
+    assert "the total" in capsys.readouterr().err
+
+
+def test_fail_on_slower_honours_the_threshold_and_ignores_speedups_and_missing_timings(tmp_path, capsys):
+    ref, cur = [_timing("baseline", 10.0)], [_timing("baseline", 17.0)]
+    assert dr.main([*_compared_dirs(tmp_path / "a", cur, ref), "--fail-on-slower"]) == 1
+    assert dr.main([*_compared_dirs(tmp_path / "b", cur, ref), "--fail-on-slower", "--timing-threshold", "2"]) == 0
+    assert dr.main([*_compared_dirs(tmp_path / "c", ref, cur), "--fail-on-slower"]) == 0               # faster is fine
+    assert dr.main([*_compared_dirs(tmp_path / "d", None, ref), "--fail-on-slower"]) == 0              # not recorded: nothing to flag
+    assert dr.main([*_compared_dirs(tmp_path / "e", [_timing("baseline", 0.4)], [_timing("baseline", 0.1)]), "--fail-on-slower"]) == 0
+    capsys.readouterr()
+
+
+def test_the_three_failure_flags_combine(tmp_path, capsys):
+    ref, cur = [_timing("baseline", 10.0, 0)], [_timing("baseline", 30.0, 2)]
+    args = _compared_dirs(tmp_path, cur, ref)
+    assert dr.main([*args, "--fail-on-slower", "--fail-on-convergence-change", "--fail-on-change"]) == 1
+    err = capsys.readouterr().err
+    assert "got at least 1.5x slower" in err and "newly stop at max_iter" in err
+    assert dr.main([*args, "--json", "--fail-on-slower"]) == 1
+    assert "slower_combinations" in json.loads(capsys.readouterr().out)["provenance"]["timings"]

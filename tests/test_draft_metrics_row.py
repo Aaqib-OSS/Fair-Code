@@ -351,7 +351,7 @@ def test_row_with_apply_rewrites_only_that_row_and_without_it_prints(tmp_path, c
     before = (site / "METRICS.md").read_text(encoding="utf-8")
     live = tmp_path / "earlier.json"
     live.write_text(json.dumps(EARLIER), encoding="utf-8")
-    base = ["--file", str(site / "METRICS.md"), "--live-data", str(live), "--row", "2026-W42", "--update"]
+    base = ["--file", str(site / "METRICS.md"), "--live-data", str(live), "--row", "2026-W42", "--update", "--date", "2026-10-22"]
     assert script.main(base) == 0 and capsys.readouterr().out.strip() == "| 2026-W42 | 54 | 82 | 8 | 65 | 30K+ total | 20 | 33 | 7 total |"
     assert (site / "METRICS.md").read_text(encoding="utf-8") == before            # printing changes nothing
     assert script.main([*base, "--apply"]) == 0
@@ -367,7 +367,41 @@ def test_row_needs_update_and_reports_its_own_errors(tmp_path, capsys):
     site = _site(tmp_path)
     live = tmp_path / "earlier.json"
     live.write_text(json.dumps(EARLIER), encoding="utf-8")
-    common = ["--file", str(site / "METRICS.md"), "--live-data", str(live)]
+    common = ["--file", str(site / "METRICS.md"), "--live-data", str(live), "--date", "2026-10-22"]
     assert script.main([*common, "--row", "2026-W42"]) == 1 and "--row goes with --update" in capsys.readouterr().err
     assert script.main([*common, "--row", "2026-W44", "--update"]) == 1 and "no row for 2026-W44" in capsys.readouterr().err
     assert script.main([*common, "--row", "2026-W99", "--update"]) == 1 and "not a week" in capsys.readouterr().err
+
+
+def _row_args(tmp_path, week, *extra):
+    site = _site(tmp_path)
+    live = tmp_path / "earlier.json"
+    live.write_text(json.dumps(EARLIER), encoding="utf-8")
+    return ["--file", str(site / "METRICS.md"), "--live-data", str(live), "--row", week, "--update", *extra]
+
+
+def test_the_output_says_the_figures_are_todays_and_keeps_the_row_alone_on_stdout(tmp_path, capsys):
+    # #1368: a refreshed W44 row could be taken for the W44 figures
+    assert script.main(_row_args(tmp_path, "2026-W42", "--date", "2026-10-22")) == 0
+    captured = capsys.readouterr()
+    assert captured.out.strip() == "| 2026-W42 | 54 | 82 | 8 | 65 | 30K+ total | 20 | 33 | 7 total |"
+    assert "today's figures, not 2026-W42's" in captured.err and "only the issues closed were counted over that week" in captured.err
+
+
+def test_a_week_more_than_four_weeks_back_is_refused_unless_the_figures_are_forced(tmp_path, capsys):
+    # W42 is five weeks before W47
+    args = _row_args(tmp_path, "2026-W42", "--date", "2026-11-19")
+    assert script.main(args) == 1
+    err = capsys.readouterr().err
+    assert "2026-W42 is 5 weeks back" in err and "--force-current-figures" in err
+    assert script.main([*args, "--force-current-figures"]) == 0 and "today's figures" in capsys.readouterr().err
+    assert script.main(_row_args(tmp_path, "2026-W42", "--date", "2026-11-12")) == 0        # exactly four weeks back is allowed
+
+
+def test_the_help_and_the_docs_carry_the_caveat(capsys):
+    with pytest.raises(SystemExit):
+        script.main(["--help"])
+    text = " ".join(capsys.readouterr().out.split())
+    assert "today's figures, not that week's" in text and "--force-current-figures" in text
+    from pathlib import Path
+    assert "today's figures" in (Path(__file__).resolve().parents[1] / "CONTRIBUTING.md").read_text(encoding="utf-8")

@@ -100,6 +100,25 @@ def check(entries: list[dict], prs: list[dict], through: int | None) -> tuple[li
     return problems, skipped
 
 
+GONE = re.compile(r"^(?P<login>\S+): listed with \d+ merged PRs but GitHub shows none$")
+
+
+def explain_gone_accounts(problems: list[str], exists) -> list[str]:
+    """Replace each `LOGIN: listed with N merged PRs but GitHub shows none` problem by the actual cause when the account no longer
+    exists (#1367): `exists(login)` is True, False or None (unknown, for example gh failed), and only False changes the message.
+    Nothing else is touched, and `exists` is called once per such login."""
+    out = []
+    for problem in problems:
+        found = GONE.match(problem)
+        if found and exists(found.group("login")) is False:
+            login = found.group("login")
+            out.append(f"{login}: no longer exists on GitHub (404), which is why it shows no merged pull requests; mark its entry "
+                       f"and its area rows as (account deleted), as TanishGoyal-Dev's are")
+        else:
+            out.append(problem)
+    return out
+
+
 def area_table_problems(text: str, entries: list[dict]) -> list[str]:
     """Entries whose handle is in no row of the "Contributions by area" table (#1259); empty when the table is absent."""
     start = text.find("## Contributions by area")

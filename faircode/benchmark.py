@@ -276,6 +276,25 @@ def convergence_summary(diagnostics: list[dict]) -> list[str]:
     return lines
 
 
+def load_expected_nonconvergence(path) -> set[str]:
+    """The `audit/strategy/model` combinations a JSON file says are known to stop at max_iter (#1374): either a list of such strings or an
+    object with them under `combinations`. Raises ValueError for anything else, naming the file."""
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    listed = data.get("combinations") if isinstance(data, dict) else data
+    if not isinstance(listed, list) or not all(isinstance(item, str) and item.count("/") == 2 for item in listed):
+        raise ValueError(f"{path}: expected a list of 'audit/strategy/model' strings (or an object with them under 'combinations')")
+    return set(listed)
+
+
+def nonconvergence_against(diagnostics: list[dict], expected: set[str]) -> tuple[list[str], list[str]]:
+    """(unexpected, resolved) from the `diagnostics` of a run (#1374): the combinations that stopped at max_iter and are not in
+    `expected`, and the expected ones that were run and converged. Both sorted; an expected combination that was not run at all
+    (another audit was selected) is in neither."""
+    names = {f"{item['audit']}/{item['strategy']}/{item['model']}": bool(item["convergence_warnings"]) for item in diagnostics}
+    return (sorted(name for name, stopped in names.items() if stopped and name not in expected),
+            sorted(name for name in expected if names.get(name) is False))
+
+
 def run_audit(
     manifest, n_resamples=2000, n_permutations=2000, random_state=None, progress_callback=None, diagnostics=None
 ):

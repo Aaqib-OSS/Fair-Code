@@ -1,0 +1,17 @@
+{
+  "_comment": "The audit/strategy/model combinations whose fit stops at max_iter on the committed code (#1152, closed as not planned for now; #1205). tests/test_benchmark_convergence.py fails when a listed one converges or an unlisted one stops, and `faircode benchmark --fail-on-nonconvergence --expect-nonconvergence tests/known-nonconvergence.json` fails only for an unlisted one (#1374).",
+  "combinations": [
+    "German Credit Lending/baseline/logistic_regression",
+    "German Credit Lending/unawareness/logistic_regression",
+    "German Credit Lending/unawareness_proxy_removal/logistic_regression",
+    "German Credit Lending/in_processing/logistic_regression",
+    "German Credit Lending/post_processing/logistic_regression",
+    "Healthcare Readmission/baseline/logistic_regression",
+    "Healthcare Readmission/unawareness/logistic_regression",
+    "Healthcare Readmission/unawareness_proxy_removal/logistic_regression",
+    "Healthcare Readmission/in_processing/logistic_regression",
+    "Healthcare Readmission/post_processing/logistic_regression",
+    "Benefits Denial/baseline/logistic_regression",
+    "Benefits Denial/unawareness/logistic_regression"
+  ]
+}
