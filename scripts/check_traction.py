@@ -10,6 +10,7 @@ section. It compares the files with each other, never with GitHub, so it works o
 count has its own checker, scripts/check_explainer_count.py.
 
     python3 scripts/check_traction.py
+    python3 scripts/check_traction.py --live-data F       # F may also carry previous_issues_closed, the count for the week before the newest row (#1376)
     python3 scripts/check_traction.py --live              # compare live figures, including Issues Closed for the latest ISO week
     python3 scripts/check_traction.py --live --skip-figure issues_closed   # leave Issues Closed out (the push-triggered run)
     python3 scripts/check_traction.py --live-data FILE    # same, from saved GitHub figures including issues_closed
@@ -143,6 +144,44 @@ def latest_metrics_week(text: str) -> str | None:
     return cells[0] if cells else None
 
 
+def previous_metrics_row(text: str) -> tuple[str, int] | None:
+    """(week, Issues Closed) of the weekly row before the newest one (#1376), or None when there is only one row or its Issues Closed
+    is not a plain number. An earlier week is over, so GitHub's count for it no longer moves, unlike the newest row's."""
+    rows = [line for line in text.splitlines() if re.match(r"\|\s*\d{4}-W\d+", line)]
+    if len(rows) < 2:
+        return None
+    cells = [_clean(cell) for cell in rows[-2].strip().strip("|").split("|")]
+    column = next(idx for idx, figure in METRICS_ROW_COLUMNS.items() if figure == "issues_closed")
+    count = _number(cells[column]) if column < len(cells) else None
+    return (cells[0], count) if count is not None else None
+
+
+def fetch_issues_closed(week_bounds: tuple[str, str], repo: str = REPO) -> int | None:
+    """How many issues were closed in the inclusive date range, or None when gh is missing, the search fails or its results are incomplete."""
+    if shutil.which("gh") is None:
+        return None
+    done = run_gh(["gh", "api", "--method", "GET", "search/issues", "-f",
+                   f"q=repo:{repo} is:issue is:closed closed:{week_bounds[0]}..{week_bounds[1]}"])
+    try:
+        found = json.loads(done.stdout) if done.returncode == 0 and done.stdout.strip() else None
+    except json.JSONDecodeError:
+        return None
+    if not isinstance(found, dict) or found.get("incomplete_results") is not False or type(found.get("total_count")) is not int:
+        return None
+    return found["total_count"]
+
+
+def previous_row_differences(text: str, count: int | None) -> list[str]:
+    """The message for the previous weekly row's Issues Closed when it differs from GitHub's `count` for that week (#1376), with the
+    command that fixes it; empty when they agree, there is no such row, or the count is unknown (a failed call is skipped, not an error)."""
+    previous = previous_metrics_row(text)
+    if previous is None or count is None or previous[1] == count:
+        return []
+    week, written = previous
+    return [f"issues_closed: METRICS.md (previous weekly row, {week}) says {written}, GitHub says {count}; "
+            f"fix it with python3 scripts/draft_metrics_row.py --row {week} --update --apply"]
+
+
 def iso_week_bounds(week: str) -> tuple[str, str]:
     """Inclusive Monday and Sunday dates for an ISO year-week label."""
     match = re.fullmatch(r"(?P<year>\d{4})-W(?P<week>\d{2})", week)
@@ -270,6 +309,13 @@ def main(argv=None) -> int:
             print("error: --live could not fetch GitHub figures; check that gh is installed, signed in and online, and that search results are complete", file=sys.stderr)
             return 2
         problems += live_differences(observations, live)
+        if any(figure == "issues_closed" for figure, _, _ in observations):       # the previous row too, unless issues_closed is skipped (#1376)
+            previous = previous_metrics_row(texts["METRICS.md"])
+            if previous is not None:
+                count = live.get("previous_issues_closed") if args.live_data else fetch_issues_closed(iso_week_bounds(previous[0]))
+                if count is None and not args.live_data:
+                    print(f"note: could not count the issues closed in {previous[0]}; its row was not compared", file=sys.stderr)
+                problems += previous_row_differences(texts["METRICS.md"], count if type(count) is int else None)
     if problems:
         print("Traction figures are out of step:", file=sys.stderr)
         for problem in problems:

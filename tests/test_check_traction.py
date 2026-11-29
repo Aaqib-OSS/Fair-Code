@@ -367,3 +367,82 @@ def test_the_traction_workflow_skips_issues_closed_on_a_push_only():
     text = (Path(check.__file__).resolve().parent.parent / ".github" / "workflows" / "traction-live.yml").read_text(encoding="utf-8")
     assert 'if [ "$GITHUB_EVENT_NAME" = "push" ]; then args="--live --skip-figure issues_closed"; fi' in text
     assert 'args="--live"' in text and "check_traction.py $args" in text
+
+
+def _live_site(tmp_path, monkeypatch):
+    _site(tmp_path)
+    original_check, original_collect = check.check, check.collect
+    monkeypatch.setattr(check, "check", lambda root=tmp_path: original_check(root))
+    monkeypatch.setattr(check, "collect", lambda root=tmp_path: original_collect(root))
+    live = tmp_path / "live.json"
+    return live
+
+
+def test_the_previous_weekly_row_is_found_and_none_without_a_second_row_or_a_plain_number():
+    # #1376: the W47 row stayed at 22 issues closed while GitHub said 33, because only the newest row was read
+    assert check.previous_metrics_row(METRICS) == ("2026-W42", 123)
+    one_row = METRICS.split("| 2026-W42")[0] + "| 2026-W43 | 51 | 63 | 8 | 54 | 30K+ total | 20 | 28 | 7 total |\n"
+    assert check.previous_metrics_row(one_row) is None
+    assert check.previous_metrics_row(METRICS.replace("| 123 |", "| many |")) is None
+    assert check.previous_metrics_row("no table") is None
+
+
+def test_a_differing_previous_row_names_the_week_both_numbers_and_the_fix():
+    assert check.previous_row_differences(METRICS, 123) == []
+    assert check.previous_row_differences(METRICS, None) == []                      # a failed call is skipped, not an error
+    assert check.previous_row_differences("no table", 5) == []
+    message, = check.previous_row_differences(METRICS, 130)
+    assert message == ("issues_closed: METRICS.md (previous weekly row, 2026-W42) says 123, GitHub says 130; "
+                       "fix it with python3 scripts/draft_metrics_row.py --row 2026-W42 --update --apply")
+
+
+def test_main_compares_the_previous_row_from_saved_data_and_skips_it_when_the_data_lacks_it(tmp_path, monkeypatch, capsys):
+    import json
+    live = _live_site(tmp_path, monkeypatch)
+    live.write_text(json.dumps({**LIVE, "previous_issues_closed": 123}), encoding="utf-8")
+    assert check.main(["--live-data", str(live)]) == 0
+    live.write_text(json.dumps({**LIVE, "previous_issues_closed": 130}), encoding="utf-8")
+    assert check.main(["--live-data", str(live)]) == 1
+    assert "previous weekly row, 2026-W42) says 123, GitHub says 130" in capsys.readouterr().err
+    live.write_text(json.dumps(LIVE), encoding="utf-8")
+    assert check.main(["--live-data", str(live)]) == 0 and "could not count" not in capsys.readouterr().err
+    live.write_text(json.dumps({**LIVE, "previous_issues_closed": "x"}), encoding="utf-8")
+    assert check.main(["--live-data", str(live)]) == 0
+
+
+def test_skipping_issues_closed_skips_the_previous_row_too(tmp_path, monkeypatch, capsys):
+    import json
+    live = _live_site(tmp_path, monkeypatch)
+    live.write_text(json.dumps({**LIVE, "issues_closed": 2, "previous_issues_closed": 999}), encoding="utf-8")
+    assert check.main(["--live-data", str(live), "--skip-figure", "issues_closed"]) == 0
+
+
+def test_a_live_run_counts_the_previous_week_with_one_search_and_a_failed_search_is_a_note(tmp_path, monkeypatch, capsys):
+    live = _live_site(tmp_path, monkeypatch)
+    live.write_text("{}", encoding="utf-8")
+    asked = []
+    monkeypatch.setattr(check, "fetch_live", lambda repo=check.REPO, week_bounds=None: dict(LIVE))
+    monkeypatch.setattr(check, "fetch_issues_closed", lambda bounds, repo=check.REPO: asked.append(bounds) or 130)
+    assert check.main(["--live"]) == 1
+    assert asked == [("2026-10-12", "2026-10-18")] and "previous weekly row, 2026-W42) says 123, GitHub says 130" in capsys.readouterr().err
+    monkeypatch.setattr(check, "fetch_issues_closed", lambda bounds, repo=check.REPO: None)
+    assert check.main(["--live"]) == 0
+    assert "could not count the issues closed in 2026-W42; its row was not compared" in capsys.readouterr().err
+
+
+def test_fetch_issues_closed_counts_the_week_and_gives_none_for_any_failure(monkeypatch):
+    import json
+    from types import SimpleNamespace
+    monkeypatch.setattr(check.shutil, "which", lambda command: "/usr/bin/gh")
+    seen = []
+    reply = {"total_count": 33, "incomplete_results": False}
+    monkeypatch.setattr(subprocess, "run", lambda command, **kw: seen.append(command) or SimpleNamespace(returncode=0, stdout=json.dumps(reply)))
+    assert check.fetch_issues_closed(("2026-11-16", "2026-11-22")) == 33
+    assert seen[0][-1] == "q=repo:yakew7/Fair-Code is:issue is:closed closed:2026-11-16..2026-11-22"
+    for bad in ({"total_count": 33, "incomplete_results": True}, {"total_count": "33", "incomplete_results": False}, []):
+        reply = bad
+        assert check.fetch_issues_closed(("2026-11-16", "2026-11-22")) is None
+    monkeypatch.setattr(subprocess, "run", lambda command, **kw: SimpleNamespace(returncode=1, stdout=""))
+    assert check.fetch_issues_closed(("2026-11-16", "2026-11-22")) is None
+    monkeypatch.setattr(check.shutil, "which", lambda command: None)
+    assert check.fetch_issues_closed(("2026-11-16", "2026-11-22")) is None
