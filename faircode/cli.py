@@ -545,6 +545,9 @@ def build_parser() -> argparse.ArgumentParser:
     b.add_argument("--fail-on-nonconvergence", action="store_true",
                    help="exit 1 after writing the results when any fit stopped at max_iter, for a CI job or a results refresh "
                         "that must not rest on a fit that did not converge (default: only warn)")
+    b.add_argument("--expect-nonconvergence", metavar="FILE",
+                   help="with --fail-on-nonconvergence: a JSON list of audit/strategy/model combinations known to stop at max_iter "
+                        "(tests/known-nonconvergence.json); only a combination not in it fails the run, and one that now converges is reported")
 
     return parser
 
@@ -896,10 +899,20 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "benchmark":
         try:
-            from .benchmark import CONVERGENCE_DOC, collect_provenance, convergence_summary, run_benchmark, write_report
+            from .benchmark import (CONVERGENCE_DOC, collect_provenance, convergence_summary, load_expected_nonconvergence,
+                                    nonconvergence_against, run_benchmark, write_report)
         except ImportError as exc:
             print(f"error: the benchmark command needs scikit-learn and pyyaml "
                   f"(pip install faircode[benchmark]): {exc}", file=sys.stderr)
+            return 2
+
+        if args.expect_nonconvergence and not args.fail_on_nonconvergence:
+            print("error: --expect-nonconvergence goes with --fail-on-nonconvergence", file=sys.stderr)
+            return 2
+        try:
+            expected = load_expected_nonconvergence(args.expect_nonconvergence) if args.expect_nonconvergence else None
+        except (OSError, ValueError) as exc:
+            print(f"error: --expect-nonconvergence: {exc}", file=sys.stderr)
             return 2
 
         overridden = []
@@ -955,7 +968,17 @@ def main(argv: list[str] | None = None) -> int:
         n_audits = fairness_df["audit"].nunique()
         print(f"Ran {n_audits} audit(s), wrote {len(fairness_df)} fairness rows and "
               f"{len(performance_df)} performance rows to {args.out}/", file=sys.stderr)
-        if args.fail_on_nonconvergence and stopped_lines:
+        if args.fail_on_nonconvergence and expected is not None:
+            unexpected, resolved = nonconvergence_against(diagnostics, expected)
+            if resolved:
+                print(f"note: {len(resolved)} combination(s) in {args.expect_nonconvergence} now converge and can be removed from it: "
+                      + ", ".join(resolved), file=sys.stderr)
+            if unexpected:
+                print(f"error: --fail-on-nonconvergence: {len(unexpected)} combination(s) stopped at max_iter that "
+                      f"{args.expect_nonconvergence} does not list (the results were still written; see {CONVERGENCE_DOC}): "
+                      + ", ".join(unexpected), file=sys.stderr)
+                return 1
+        elif args.fail_on_nonconvergence and stopped_lines:
             print(f"error: --fail-on-nonconvergence: {len(stopped_lines)} audit(s) had a fit stop at max_iter "
                   f"(the results were still written; see {CONVERGENCE_DOC})", file=sys.stderr)
             return 1
