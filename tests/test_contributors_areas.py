@@ -202,3 +202,64 @@ def test_load_default_ok_validates_its_list(tmp_path):
     path.write_text(json.dumps({"default_ok": "README.md"}))
     with pytest.raises(ValueError, match="default_ok must be a list"):
         script.load_default_ok(path)
+
+
+def test_no_committed_area_rule_is_stale():
+    # #1375: after a rename the rule stayed and --stub quietly stopped suggesting its area
+    from scripts import contributors_area_checks as checks
+    files = _tracked_files()
+    if not files:
+        pytest.skip("no git checkout")
+    problems = checks.stale_area_rules(files, script.load_area_rules(), checks.load_area_keep())
+    assert problems == [], "\n".join(problems)
+
+
+def test_a_rule_that_matches_nothing_is_reported_and_keep_excuses_it_with_a_reason():
+    from scripts import contributors_area_checks as checks
+    files = ["faircode/benchmark.py", "tests/test_a.py", "README.md"]
+    rules = [("faircode/benchmark", "Benchmark"), ("tests/", "Tests"), (".md", "Docs"), ("faircode/models", "Benchmark"), ("assets/new-", "Web")]
+    problems = checks.stale_area_rules(files, rules)
+    assert len(problems) == 2 and "'faircode/models'" in problems[0] and "'assets/new-'" in problems[1]
+    assert "under keep with a reason" in problems[0]
+    assert checks.stale_area_rules(files, rules, {"faircode/models": "renamed in the next release", "assets/new-": "planned"}) == []
+    assert checks.stale_area_rules(files, rules[:3]) == []
+
+
+def test_a_keep_entry_for_a_missing_rule_or_for_a_rule_that_now_matches_is_reported():
+    from scripts import contributors_area_checks as checks
+    files = ["faircode/benchmark.py"]
+    rules = [("faircode/benchmark", "Benchmark")]
+    problems = checks.stale_area_rules(files, rules, {"nope/": "gone", "faircode/benchmark": "was empty once"})
+    assert problems == ["keep lists 'nope/', which is not a rule of contributors-areas.json",
+                        "keep lists 'faircode/benchmark', but it matches a tracked file now: remove it from keep"]
+
+
+def test_a_prefix_a_suffix_and_an_exact_file_all_count_as_matching():
+    from scripts import contributors_area_checks as checks
+    files = ["Makefile", "dir/profiler.html", "assets/profiler-engine.js"]
+    rules = [("Makefile", "Tooling"), ("profiler.html", "Web"), ("assets/profiler-", "Web")]
+    assert checks.stale_area_rules(files, rules) == []
+
+
+def test_load_area_keep_validates_and_tolerates_a_missing_file_or_key(tmp_path):
+    from scripts import contributors_area_checks as checks
+    assert checks.load_area_keep(tmp_path / "missing.json") == {}
+    path = tmp_path / "areas.json"
+    path.write_text(json.dumps({"rules": []}))
+    assert checks.load_area_keep(path) == {}
+    path.write_text(json.dumps({"keep": {"a/": "  planned for next month  "}}))
+    assert checks.load_area_keep(path) == {"a/": "planned for next month"}
+    for bad, message in (({"keep": ["a/"]}, "keep must be an object"), ({"keep": {"a/": ""}}, "needs a reason"), ({"keep": {"a/": 3}}, "needs a reason")):
+        path.write_text(json.dumps(bad))
+        with pytest.raises(ValueError, match=message):
+            checks.load_area_keep(path)
+    assert checks.load_area_keep() == {}                                                         # the committed file has no exceptions
+
+
+def test_the_stale_rule_check_fails_on_a_copy_of_the_committed_rules_with_an_invented_path():
+    from scripts import contributors_area_checks as checks
+    files = _tracked_files()
+    if not files:
+        pytest.skip("no git checkout")
+    rules = [*script.load_area_rules(), ("faircode/no-such-module", "Benchmark harness & paper freeze")]
+    assert len(checks.stale_area_rules(files, rules)) == 1

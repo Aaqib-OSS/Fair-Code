@@ -226,7 +226,7 @@ def test_the_script_is_split_into_modules_that_stay_small_and_the_old_names_stil
     # #1319: parsing/checks, rewriting and the GitHub calls live in their own modules; the names used to live here
     from pathlib import Path
     folder = Path(script.__file__).parent
-    for name in ("check_contributors", "contributors_entries", "contributors_write", "contributors_github"):
+    for name in ("check_contributors", "contributors_entries", "contributors_write", "contributors_github", "contributors_area_checks"):
         lines = len((folder / f"{name}.py").read_text(encoding="utf-8").splitlines())
         assert lines < 350, f"{name}.py has {lines} lines"
     for name in ("parse", "check", "pending", "fix_document", "stub_entry", "add_stub", "summary_line", "move_snapshot",
