@@ -202,3 +202,34 @@ def test_load_default_ok_validates_its_list(tmp_path):
     path.write_text(json.dumps({"default_ok": "README.md"}))
     with pytest.raises(ValueError, match="default_ok must be a list"):
         script.load_default_ok(path)
+
+def _unmatched_rules(rules, files):
+    """Area rules (their `match` strings) that no file in `files` starts or ends with."""
+    return sorted(match for match, _ in rules
+                  if not any(f.startswith(match) or f.endswith(match) for f in files))
+
+
+def test_every_area_rule_matches_at_least_one_tracked_file():
+    files = _tracked_files()
+    if not files:
+        pytest.skip("no git checkout")
+    rules = script.load_area_rules()
+    unmatched = _unmatched_rules(rules, files)
+    assert unmatched == [], f"area rules that match no tracked file: {unmatched}"
+
+
+def test_a_synthetic_impossible_area_rule_is_detected(tmp_path):
+    import json
+    rules_file = tmp_path / "areas.json"
+    rules_file.write_text(json.dumps({
+        "rules": [
+            {"match": "tests/", "area": "Tests"},
+            {"match": ".md", "area": "Docs"},
+            {"match": "zzz/impossible/", "area": "Tests"},
+        ],
+    }), encoding="utf-8")
+    rules = script.load_area_rules(rules_file)
+    files = ["tests/test_x.py", "docs/guide.md"]
+    unmatched = _unmatched_rules(rules, files)
+    assert unmatched == ["zzz/impossible/"]
+    assert "tests/" not in unmatched and ".md" not in unmatched
