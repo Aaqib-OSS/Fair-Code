@@ -29,6 +29,7 @@ counts are listed as skipped, not failed.
     python3 scripts/check_contributors.py --identities   # every git commit author maps to an entry or an identity map row
     python3 scripts/check_contributors.py --pending       # who merged after the snapshot (exit 1 if anyone), for the weekly report
     python3 scripts/check_contributors.py --pending --json  # the same as a JSON list of {login, prs, first_merged, has_entry}, [] when nobody (#1354)
+    python3 scripts/check_contributors.py --pending --json-out F  # the text as usual, and the JSON list written to F from the same run (#1369)
     python3 scripts/check_contributors.py --explain-area PATH [PATH ...]  # which area rule a changed path matches; changes nothing (#1351)
     python3 scripts/check_contributors.py --explain-area --pr 1356  # the same for every file of a pull request, plus the row --stub would pick (#1366)
     python3 scripts/check_contributors.py --stub LOGIN [LOGIN ...]  # start an entry for a new contributor (then --fix --commits)
@@ -287,6 +288,7 @@ def main(argv=None) -> int:
     parser.add_argument("--identities", action="store_true", help="check that every git commit author maps to an entry or an identity map row (needs the git history)")
     parser.add_argument("--pending", action="store_true", help="list authors who merged after the snapshot and exit 1 if there are any")
     parser.add_argument("--json", action="store_true", help="with --pending: print a JSON list of {login, prs, first_merged, has_entry} instead of text")
+    parser.add_argument("--json-out", type=Path, metavar="FILE", help="with --pending: also write the JSON list to FILE from the same data, whatever is printed")
     parser.add_argument("--explain-area", metavar="PATH", nargs="*", help="print the Contributions by area row each changed path maps to, and why; reads only")
     parser.add_argument("--pr", type=int, metavar="N", help="with --explain-area: also explain the files of pull request N and the row --stub would choose for its author (needs gh, or --prs data with files)")
     parser.add_argument("--stub", metavar="LOGIN", nargs="+", help="add a starting entry for a new contributor (moves the snapshot, sorts, lists them in an area row)")
@@ -295,8 +297,8 @@ def main(argv=None) -> int:
                              f"most of the files their PRs changed, else {DEFAULT_AREA!r})")
     parser.add_argument("--fix", action="store_true", help="rewrite known PR counts/dates and sort contributor entries")
     args = parser.parse_args(argv)
-    if args.json and not args.pending:
-        parser.error("--json only goes with --pending")
+    if (args.json or args.json_out) and not args.pending:
+        parser.error("--json and --json-out only go with --pending")
     if args.pr is not None and args.explain_area is None:
         parser.error("--pr only goes with --explain-area")
 
@@ -337,7 +339,7 @@ def main(argv=None) -> int:
     if args.pending:
         # saved data (--prs FILE) is used as it is; only data fetched from GitHub gets the commit authors looked up too
         return run_pending(entries, prs, through, fetch=None if args.prs else fetch_pr_details,
-                           as_json=args.json)
+                           as_json=args.json, json_out=args.json_out)
     return run_check(args, text, entries, prs, through)
 
 

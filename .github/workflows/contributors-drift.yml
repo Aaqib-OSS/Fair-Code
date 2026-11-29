@@ -43,9 +43,8 @@ jobs:
       - name: List who merged after the snapshot
         run: |
           set +e
-          python3 scripts/check_contributors.py --pending > "$RUNNER_TEMP/out.txt"
+          python3 scripts/check_contributors.py --pending --json-out "$RUNNER_TEMP/pending.json" > "$RUNNER_TEMP/out.txt"
           echo "$?" > "$RUNNER_TEMP/status"
-          python3 scripts/check_contributors.py --pending --json > "$RUNNER_TEMP/pending.json"
           cat "$RUNNER_TEMP/out.txt"
           exit 0
 

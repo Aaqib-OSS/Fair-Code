@@ -34,7 +34,7 @@ def test_json_without_pending_is_a_usage_error(tmp_path, capsys):
     (tmp_path / "CONTRIBUTORS.md").write_text(DOC, encoding="utf-8")
     with pytest.raises(SystemExit) as stopped:
         script.main(["--file", str(tmp_path / "CONTRIBUTORS.md"), "--json"])
-    assert stopped.value.code == 2 and "--json only goes with --pending" in capsys.readouterr().err
+    assert stopped.value.code == 2 and "--json and --json-out only go with --pending" in capsys.readouterr().err
 
 
 RULES = [("faircode/benchmark", "Audits"), ("tests/", "Nowhere"), (".md", "Contributor tooling & docs")]
@@ -196,3 +196,34 @@ def test_the_check_looks_accounts_up_only_for_data_fetched_from_github_and_names
     (tmp_path / "CONTRIBUTORS.md").write_text(doc, encoding="utf-8")
     assert script.main(["--file", str(tmp_path / "CONTRIBUTORS.md")]) == 1                    # fetched data, account answers False
     assert "ghost-user: no longer exists on GitHub (404)" in capsys.readouterr().out
+
+
+def test_json_out_writes_the_list_from_the_same_run_whatever_is_printed(tmp_path, capsys):
+    # #1369: the workflow ran --pending twice, so the gh calls were doubled and the two outputs could disagree
+    out = tmp_path / "pending.json"
+    code, text = run(tmp_path, capsys, prs=PRS + LATER, extra=("--pending", "--json-out", str(out)))
+    assert code == 1 and "dave: 2 merged PR(s) after the snapshot" in text and not text.lstrip().startswith("[")     # the text is unchanged
+    saved = json.loads(out.read_text(encoding="utf-8"))
+    code, printed = run(tmp_path, capsys, prs=PRS + LATER, extra=("--pending", "--json"))
+    assert saved == json.loads(printed) and [item["login"] for item in saved] == ["bob", "dave"]
+    out2 = tmp_path / "both.json"
+    code, printed = run(tmp_path, capsys, prs=PRS + LATER, extra=("--pending", "--json", "--json-out", str(out2)))
+    assert json.loads(printed) == json.loads(out2.read_text(encoding="utf-8")) == saved
+
+
+def test_json_out_writes_an_empty_list_when_nobody_is_pending_and_needs_pending(tmp_path, capsys):
+    out = tmp_path / "pending.json"
+    code, _ = run(tmp_path, capsys, extra=("--pending", "--json-out", str(out)))
+    assert code == 0 and json.loads(out.read_text(encoding="utf-8")) == []
+    with pytest.raises(SystemExit) as stopped:
+        script.main(["--file", str(tmp_path / "CONTRIBUTORS.md"), "--json-out", str(out)])
+    assert stopped.value.code == 2 and "only go with --pending" in capsys.readouterr().err
+
+
+def test_run_pending_fetches_once_and_writes_the_file_before_returning(tmp_path):
+    entries, _ = script.parse(DOC)
+    asked = []
+    out = tmp_path / "p.json"
+    prs = [pr(101, "bob", "2026-10-30")]
+    assert script.run_pending(entries, prs, 100, fetch=lambda numbers: asked.append(numbers) or {}, json_out=out) == 1
+    assert asked == [[101]] and json.loads(out.read_text(encoding="utf-8"))[0]["prs"] == [101]

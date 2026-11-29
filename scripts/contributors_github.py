@@ -144,14 +144,19 @@ def git_authors(runner=None) -> list[tuple[str, str, int]]:
     return sorted(((n, e, c) for (n, e), c in counts.items()), key=lambda item: (-item[2], item[0]))
 
 
-def run_pending(entries: list[dict], prs: list[dict], through: int | None, fetch=None, as_json: bool = False) -> int:
+def run_pending(entries: list[dict], prs: list[dict], through: int | None, fetch=None, as_json: bool = False,
+                json_out: Path | None = None) -> int:
+    """`--pending`: the text report (or the JSON list with `as_json`), and with `json_out` also the JSON list written to that file from the
+    same data (#1369), so one run can feed both a human-readable report and a program. Exit 1 when anyone is pending."""
     # the details of the pending PRs, unless the saved data already carries them (--prs FILE with commit_authors)
     wanted = [pr["number"] for pr in prs if through is not None and pr["number"] > through and "commit_authors" not in pr
               and not (pr.get("author") or {}).get("is_bot") and not ((pr.get("author") or {}).get("login") or "app/").startswith("app/")]
     if wanted and fetch is not None:
         add_details(prs, fetch(wanted))
+    listed = pending_json(entries, prs, through)
+    if json_out is not None:
+        Path(json_out).write_text(json.dumps(listed, indent=2) + "\n", encoding="utf-8")
     if as_json:                         # the same exit code as the text form, for a script that reads the list (#1354)
-        listed = pending_json(entries, prs, through)
         print(json.dumps(listed, indent=2))
         return 1 if listed else 0
     later = pending(entries, prs, through)
