@@ -21,6 +21,10 @@ All notable changes to Fair Code are documented here, newest first.
 
 ### Added
 
+- `check_contributors.py` says when an entry shows no merged pull requests because the account was deleted (#1367), builds the weekly stub commands from one run (`--json-out`, #1369) and a test fails for an area rule that matches no tracked file (#1375).
+- `faircode benchmark --expect-nonconvergence FILE` with `tests/known-nonconvergence.json` (#1374); `diff_results.py --fail-on-slower` (#1372).
+- `draft_metrics_row.py --row` prints that the figures are today's and refuses a week more than four back without `--force-current-figures` (#1368); `check_traction.py --live` compares the previous weekly row's Issues Closed (#1376).
+- `make doctor` compares installed versions with the test extra's minimums (#1371); `--list-ignores` shows cited-file counts and `make external-links-ignores` runs it (#1373, #1370, from contributors).
 - `diff_results.py --no-provenance` (#1362) and `--fail-on-convergence-change` (#1363); the bump comment shows the provenance block once.
 - `check_external_links.py --list-ignores` (#1360) and `--renew-ignore KEY --until DATE` (#1361).
 - `draft_metrics_row.py --row WEEK --update` refreshes an earlier week's row (#1359); `check_contributors.py --explain-area --pr N` (#1366).
@@ -47,6 +51,7 @@ All notable changes to Fair Code are documented here, newest first.
 
 ### Changed
 
+- `nivedmahendran` and `bfs2021` are marked as deleted accounts in CONTRIBUTORS.md, which also gained `aashnayadav` and `feliperm17` (PRs #1378, #1379).
 - `nitishchauhan002`'s commit is a documented commit exception and `nivedmahendran`'s entry is marked as a deleted account (#1365).
 - `scripts/check_environment.py` and `scripts/check_contributors.py` moved `run_pending` to `contributors_github.py` to stay under the module size limit; the traction figures follow GitHub again (#1355).
 - The `--stub` area rules are in `scripts/contributors-areas.json` and every top-level path has a rule or an explicit default (#1335, #1336); the saved `--prs` JSON's optional keys are documented (#1339); the convergence message points at the README (#1340); the empty-cell benchmark test uses the shared toy-audit helper (#1338).
