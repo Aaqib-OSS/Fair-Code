@@ -70,11 +70,11 @@ from pathlib import Path
 if __package__:                         # imported as scripts.<name> (tests, python -m) or run as a script (scripts/ is sys.path[0])
     from .contributors_entries import (  # noqa: F401
         ENTRY, HANDLE, IDENTITY_ROW, MAINTAINER, SECTIONS, SNAPSHOT, area_table_problems, check, identity_map,
-        merged_by_author, parse, pending, pending_json, todo_problems)
+        merged_by_author, parse, pending, pending_json, todo_problems, explain_gone_accounts)
     from .contributors_entries import commit_problems as _commit_problems
     from .contributors_entries import unmapped_authors as _unmapped_authors
     from .contributors_github import (  # noqa: F401
-        TRAILER, add_details, fetch_commit_data, fetch_pr_details, fetch_prs, git_authors, run_pending, snapshot_time, fetch_pr_files)
+        TRAILER, add_details, fetch_commit_data, fetch_pr_details, fetch_prs, git_authors, run_pending, snapshot_time, fetch_pr_files, account_exists)
     from .contributors_write import (  # noqa: F401
         AREA_RULES, DEFAULT_AREA, SNAPSHOT_LINE, SUMMARY_HEADING, add_stub, area_names, area_rule_problems,
         choose_areas, exception_suggestions, explain_area, fix_document, run_explain, foreign_commit_authors, load_area_rules, load_default_ok,
@@ -85,11 +85,11 @@ else:
     _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
     from contributors_entries import (  # noqa: F401
         ENTRY, HANDLE, IDENTITY_ROW, MAINTAINER, SECTIONS, SNAPSHOT, area_table_problems, check, identity_map,
-        merged_by_author, parse, pending, pending_json, todo_problems)
+        merged_by_author, parse, pending, pending_json, todo_problems, explain_gone_accounts)
     from contributors_entries import commit_problems as _commit_problems
     from contributors_entries import unmapped_authors as _unmapped_authors
     from contributors_github import (  # noqa: F401
-        TRAILER, add_details, fetch_commit_data, fetch_pr_details, fetch_prs, git_authors, run_pending, snapshot_time, fetch_pr_files)
+        TRAILER, add_details, fetch_commit_data, fetch_pr_details, fetch_prs, git_authors, run_pending, snapshot_time, fetch_pr_files, account_exists)
     from contributors_write import (  # noqa: F401
         AREA_RULES, DEFAULT_AREA, SNAPSHOT_LINE, SUMMARY_HEADING, add_stub, area_names, area_rule_problems,
         choose_areas, exception_suggestions, explain_area, fix_document, run_explain, foreign_commit_authors, load_area_rules, load_default_ok,
@@ -240,6 +240,8 @@ def run_fix(args, text: str, entries: list[dict], through: int | None, prs: list
 
 def run_check(args, text: str, entries: list[dict], prs: list[dict], through: int | None) -> int:
     problems, skipped = check(entries, prs, through)
+    if not args.prs:                    # saved data (--prs FILE) means an offline run: no account lookups (#1367)
+        problems = explain_gone_accounts(problems, account_exists)
     problems += area_table_problems(text, entries)
     problems += todo_problems(text)
     if args.file.resolve() == (ROOT / "CONTRIBUTORS.md").resolve():      # the rules describe this repository's own table (#1335)

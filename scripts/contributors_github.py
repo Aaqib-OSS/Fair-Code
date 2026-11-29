@@ -89,6 +89,17 @@ def fetch_pr_files(number: int, repo: str = "yakew7/Fair-Code") -> dict | None:
         return None
 
 
+def account_exists(login: str) -> bool | None:
+    """True when `gh api users/LOGIN` answers, False on a 404 (the account was deleted or renamed), None when gh is missing or the
+    call failed for another reason (#1367)."""
+    if shutil.which("gh") is None:
+        return None
+    done = run_gh(["gh", "api", f"users/{login}", "--jq", ".login"])
+    if done.returncode == 0:
+        return True
+    return False if "404" in (done.stderr or "") + (done.stdout or "") else None
+
+
 def add_details(prs: list[dict], details: dict | None) -> None:
     """Put the fetched per-PR details (`commit_authors`, `closing_issues`) on the PR dicts, without overwriting what saved data
     already carries."""
