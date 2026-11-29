@@ -11,6 +11,7 @@ and prints the per-row change, so nobody has to diff two CSVs by hand:
     python3 scripts/diff_results.py --limit 100           # list at most 100 rows per kind
     python3 scripts/diff_results.py --json                # machine-readable: one list per kind plus a "provenance" key
     python3 scripts/diff_results.py --fail-on-change      # exit 1 if any row is flagged (for CI)
+    python3 scripts/diff_results.py --fail-on-slower      # exit 1 if a fit or the total got --timing-threshold times slower (for CI, #1372)
     python3 scripts/diff_results.py --fail-on-convergence-change  # exit 1 if a fit newly stops at max_iter (for CI, #1363)
     python3 scripts/diff_results.py --audit COMPAS        # only these audits (repeatable)
     python3 scripts/diff_results.py --summary             # one line per audit and kind
@@ -224,11 +225,19 @@ def timing_data(cur, ref, top: int = 5, ratio: float = DEFAULT_TIMING_RATIO) -> 
     now, before = seconds(cur), seconds(ref)
     if not now or not before:
         return {"recorded": False, "missing": _missing_side(now, before)}
-    changes = sorted(((now[k] - before[k], k) for k in now.keys() & before.keys()), key=lambda item: (-abs(item[0]), item[1]))[:top]
-    return {"recorded": True, "total_reference": sum(before.values()), "total_current": sum(now.values()),
+    def is_slower(k):
+        return bool(before[k]) and now[k] / before[k] >= ratio and now[k] - before[k] >= TIMING_MIN_SECONDS
+
+    both = now.keys() & before.keys()
+    changes = sorted(((now[k] - before[k], k) for k in both), key=lambda item: (-abs(item[0]), item[1]))[:top]
+    total_before, total_now = sum(before.values()), sum(now.values())
+    return {"recorded": True, "total_reference": total_before, "total_current": total_now,
+            # every slower combination, not only the `top` listed (#1372), and whether the total itself grew by the same rule
+            "slower_combinations": sorted(k for k in both if is_slower(k)),
+            "total_slower": bool(total_before) and total_now / total_before >= ratio and total_now - total_before >= TIMING_MIN_SECONDS,
             "changes": [{"combination": k, "reference": before[k], "current": now[k], "delta": delta,
                          "ratio": now[k] / before[k] if before[k] else None,
-                         "slower": bool(before[k]) and now[k] / before[k] >= ratio and delta >= TIMING_MIN_SECONDS}
+                         "slower": is_slower(k)}
                         for delta, k in changes]}
 
 
@@ -402,6 +411,9 @@ def main(argv=None) -> int:
     p.add_argument("--all", action="store_true", help="list unchanged rows too")
     p.add_argument("--json", action="store_true", help="print the diff as JSON")
     p.add_argument("--fail-on-change", action="store_true", help="exit 1 if any row is flagged")
+    p.add_argument("--fail-on-slower", action="store_true",
+                   help="exit 1 if any combination, or the total, took at least --timing-threshold times as long and at least a second "
+                        "longer (nothing is flagged when a side recorded no timings)")
     p.add_argument("--fail-on-convergence-change", action="store_true",
                    help="exit 1 if a strategy/model combination newly stops at max_iter on the current side (one that stops "
                         "stopping does not count, and nothing is flagged when a side recorded no counts)")
@@ -453,6 +465,12 @@ def main(argv=None) -> int:
         newly = convergence_data(read_provenance(args.current), read_provenance(args.reference)).get("newly_stopping", [])
         if newly:
             print(f"error: {len(newly)} combination(s) newly stop at max_iter: {', '.join(newly)}", file=sys.stderr)
+            failed = True
+    if args.fail_on_slower:
+        data = timing_data(read_provenance(args.current), read_provenance(args.reference), ratio=args.timing_threshold)
+        slower = data.get("slower_combinations", []) + (["the total"] if data.get("total_slower") else [])
+        if slower:
+            print(f"error: {len(slower)} timing(s) got at least {args.timing_threshold:g}x slower: {', '.join(slower)}", file=sys.stderr)
             failed = True
     return 1 if failed else 0
 
