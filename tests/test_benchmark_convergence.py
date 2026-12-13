@@ -31,12 +31,18 @@ ALL = set(STRATEGIES)
 KNOWN_FILE = Path(__file__).resolve().parent / "known-nonconvergence.json"
 
 
+def _folders():
+    """{manifest name: audit folder} for every audit: the JSON uses the name a run reports (audit.yaml's `name:`), the test loads by folder."""
+    import yaml
+    return {yaml.safe_load(path.read_text(encoding="utf-8"))["name"]: path.parent.name for path in sorted(ROOT.glob("*/audit.yaml"))}
+
+
 def _known():
-    known = {}
+    folders, known = _folders(), {}
     for name in sorted(load_expected_nonconvergence(KNOWN_FILE)):
         audit, strategy, model = name.split("/")
         assert model == "logistic_regression", name          # this test fits the logistic regression only
-        known.setdefault(audit, set()).add(strategy)
+        known.setdefault(folders[audit], set()).add(strategy)
     return known
 
 

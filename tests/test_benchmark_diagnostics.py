@@ -242,7 +242,7 @@ def test_the_expectation_file_is_validated_and_needs_the_fail_flag(tmp_path, mon
 def test_the_committed_list_is_the_one_the_convergence_test_uses_and_is_documented():
     path = Path(__file__).resolve().parent / "known-nonconvergence.json"
     combos = benchmark.load_expected_nonconvergence(path)
-    assert len(combos) == 12 and "Benefits Denial/baseline/logistic_regression" in combos
-    assert "German Credit Lending/in_processing/logistic_regression" in combos
+    assert len(combos) == 12 and "benefits_denial/baseline/logistic_regression" in combos
+    assert "german_credit_lending/in_processing/logistic_regression" in combos
     readme = (Path(__file__).resolve().parents[1] / "README.md").read_text(encoding="utf-8")
     assert "--expect-nonconvergence" in readme.split("#### Convergence warnings", 1)[1].split("**Layer 3", 1)[0]
