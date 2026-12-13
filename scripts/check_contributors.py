@@ -30,6 +30,7 @@ counts are listed as skipped, not failed.
     python3 scripts/check_contributors.py --pending       # who merged after the snapshot (exit 1 if anyone), for the weekly report
     python3 scripts/check_contributors.py --pending --json  # the same as a JSON list of {login, prs, first_merged, has_entry}, [] when nobody (#1354)
     python3 scripts/check_contributors.py --pending --json-out F  # the text as usual, and the JSON list written to F from the same run (#1369)
+    python3 scripts/check_contributors.py --mark-deleted LOGIN [LOGIN ...]  # mark an entry and its area rows (account deleted) (#1381)
     python3 scripts/check_contributors.py --explain-area PATH [PATH ...]  # which area rule a changed path matches; changes nothing (#1351)
     python3 scripts/check_contributors.py --explain-area --pr 1356  # the same for every file of a pull request, plus the row --stub would pick (#1366)
     python3 scripts/check_contributors.py --stub LOGIN [LOGIN ...]  # start an entry for a new contributor (then --fix --commits)
@@ -76,6 +77,7 @@ if __package__:                         # imported as scripts.<name> (tests, pyt
     from .contributors_entries import unmapped_authors as _unmapped_authors
     from .contributors_github import (  # noqa: F401
         TRAILER, add_details, fetch_commit_data, fetch_pr_details, fetch_prs, git_authors, run_pending, snapshot_time, fetch_pr_files, account_exists)
+    from .contributors_mark import mark_deleted, run_mark_deleted  # noqa: F401
     from .contributors_write import (  # noqa: F401
         AREA_RULES, DEFAULT_AREA, SNAPSHOT_LINE, SUMMARY_HEADING, add_stub, area_names, area_rule_problems,
         choose_areas, exception_suggestions, explain_area, fix_document, run_explain, foreign_commit_authors, load_area_rules, load_default_ok,
@@ -91,6 +93,7 @@ else:
     from contributors_entries import unmapped_authors as _unmapped_authors
     from contributors_github import (  # noqa: F401
         TRAILER, add_details, fetch_commit_data, fetch_pr_details, fetch_prs, git_authors, run_pending, snapshot_time, fetch_pr_files, account_exists)
+    from contributors_mark import mark_deleted, run_mark_deleted  # noqa: F401
     from contributors_write import (  # noqa: F401
         AREA_RULES, DEFAULT_AREA, SNAPSHOT_LINE, SUMMARY_HEADING, add_stub, area_names, area_rule_problems,
         choose_areas, exception_suggestions, explain_area, fix_document, run_explain, foreign_commit_authors, load_area_rules, load_default_ok,
@@ -289,6 +292,8 @@ def main(argv=None) -> int:
     parser.add_argument("--pending", action="store_true", help="list authors who merged after the snapshot and exit 1 if there are any")
     parser.add_argument("--json", action="store_true", help="with --pending: print a JSON list of {login, prs, first_merged, has_entry} instead of text")
     parser.add_argument("--json-out", type=Path, metavar="FILE", help="with --pending: also write the JSON list to FILE from the same data, whatever is printed")
+    parser.add_argument("--mark-deleted", metavar="LOGIN", nargs="+", help="mark these contributors' entries and area rows as (account deleted); refuses an account that still exists unless --force")
+    parser.add_argument("--force", action="store_true", help="with --mark-deleted: mark an account that still answers on GitHub")
     parser.add_argument("--explain-area", metavar="PATH", nargs="*", help="print the Contributions by area row each changed path maps to, and why; reads only")
     parser.add_argument("--pr", type=int, metavar="N", help="with --explain-area: also explain the files of pull request N and the row --stub would choose for its author (needs gh, or --prs data with files)")
     parser.add_argument("--stub", metavar="LOGIN", nargs="+", help="add a starting entry for a new contributor (moves the snapshot, sorts, lists them in an area row)")
@@ -312,6 +317,8 @@ def main(argv=None) -> int:
     if not entries:
         print(f"error: no contributor entries found in {args.file}")
         return 1
+    if args.mark_deleted:
+        return run_mark_deleted(args, text, account_exists)
     if args.explain_area is not None:
         saved = json.loads(Path(args.prs).read_text(encoding="utf-8")) if args.prs else None
         return run_explain(args.explain_area, args.pr, text, saved, fetch_pr_files)
