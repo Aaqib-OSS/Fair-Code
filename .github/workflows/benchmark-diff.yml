@@ -97,7 +97,15 @@ jobs:
           pip install -e ".[benchmark]" --no-deps
 
       - name: Rerun the full benchmark
-        run: faircode benchmark --no-plots --out "$RUNNER_TEMP/bump-results"
+        # A fit that stops at max_iter and is not in tests/known-nonconvergence.json makes the command exit 1 AFTER it wrote the results (#1380).
+        # That is remembered and fails the job in the last step, so the diff comment is still posted; any other failure (exit 2 or more) fails here.
+        run: |
+          set +e
+          faircode benchmark --no-plots --fail-on-nonconvergence --expect-nonconvergence tests/known-nonconvergence.json --out "$RUNNER_TEMP/bump-results"
+          status=$?
+          echo "$status" > "$RUNNER_TEMP/benchmark-status"
+          if [ "$status" -gt 1 ]; then exit "$status"; fi
+          exit 0
 
       - name: Diff against the committed results
         run: |
@@ -123,3 +131,16 @@ jobs:
 
       - name: Post the diff on the pull request
         run: gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/comment.md"
+
+      - name: Fail when a new fit stops at max_iter
+        # After the comment: the committed results are compared for convergence too, which stays quiet until they carry the counts. Timing
+        # is not a failure here (runner speed varies; the comment shows SLOWER) (#1380).
+        run: |
+          set -u
+          failed=0
+          if [ "$(cat "$RUNNER_TEMP/benchmark-status")" = "1" ]; then
+            echo "::error title=New non-converging fit::the rerun has a fit that stopped at max_iter and is not listed in tests/known-nonconvergence.json (see the benchmark step)"
+            failed=1
+          fi
+          python3 scripts/diff_results.py --current "$RUNNER_TEMP/bump-results" --reference results --fail-on-convergence-change --no-provenance --summary > /dev/null || failed=1
+          exit "$failed"

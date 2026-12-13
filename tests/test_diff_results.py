@@ -423,7 +423,7 @@ def test_no_provenance_does_not_change_the_json(tmp_path, capsys):
 def test_the_bump_workflow_shows_the_provenance_block_once():
     from pathlib import Path
     workflow = (Path(__file__).resolve().parents[1] / ".github" / "workflows" / "benchmark-diff.yml").read_text(encoding="utf-8")
-    calls = [line for line in workflow.splitlines() if "scripts/diff_results.py" in line and "bump-results" in line]
+    calls = [line for line in workflow.splitlines() if "scripts/diff_results.py" in line and "--threshold" in line]       # the two comment calls
     assert len(calls) == 2 and sum("--no-provenance" in line for line in calls) == 1
 
 
@@ -506,3 +506,15 @@ def test_the_three_failure_flags_combine(tmp_path, capsys):
     assert "got at least 1.5x slower" in err and "newly stop at max_iter" in err
     assert dr.main([*args, "--json", "--fail-on-slower"]) == 1
     assert "slower_combinations" in json.loads(capsys.readouterr().out)["provenance"]["timings"]
+
+
+def test_the_bump_workflow_fails_on_a_new_nonconverging_fit_only_after_posting_the_comment():
+    # #1380: the flags existed but no workflow used them, so a bump that made a fit stop still showed a green check
+    from pathlib import Path
+    workflow = (Path(__file__).resolve().parents[1] / ".github" / "workflows" / "benchmark-diff.yml").read_text(encoding="utf-8")
+    bump = workflow.split("Rerun the full benchmark", 1)[1]
+    assert "--fail-on-nonconvergence --expect-nonconvergence tests/known-nonconvergence.json" in bump
+    assert bump.index("gh pr comment") < bump.index("Fail when a new fit stops at max_iter")                  # the comment comes first
+    last = bump.split("Fail when a new fit stops at max_iter", 1)[1]
+    assert "--fail-on-convergence-change" in last and "--fail-on-slower" not in workflow                       # timing stays informational
+    assert '"$status" -gt 1' in bump and "benchmark-status" in last                                          # other failures stop at once
