@@ -21,6 +21,10 @@ All notable changes to Fair Code are documented here, newest first.
 
 ### Added
 
+- `check_contributors.py --mark-deleted` (#1381) and an explanation of a deleted account in both the PR-count and the `--commits` problems (#1383); the weekly workflow runs the full check with its own issue (#1387).
+- `scripts/known_nonconvergence.py` derives `tests/known-nonconvergence.json` from PROVENANCE.json (#1386), and a fast test checks the file against the real audits, strategies and models (#1384, which also corrected it to manifest names).
+- `draft_metrics_row.py --row WEEK --only-issues-closed` (#1385); the weekly traction issue names the commands that fix the figures (#1382).
+- The dependency-bump workflow fails on a fit that is not in the known list, after posting its comment (#1380).
 - `check_contributors.py` says when an entry shows no merged pull requests because the account was deleted (#1367), builds the weekly stub commands from one run (`--json-out`, #1369) and a test fails for an area rule that matches no tracked file (#1375).
 - `faircode benchmark --expect-nonconvergence FILE` with `tests/known-nonconvergence.json` (#1374); `diff_results.py --fail-on-slower` (#1372).
 - `draft_metrics_row.py --row` prints that the figures are today's and refuses a week more than four back without `--force-current-figures` (#1368); `check_traction.py --live` compares the previous weekly row's Issues Closed (#1376).
@@ -51,6 +55,7 @@ All notable changes to Fair Code are documented here, newest first.
 
 ### Changed
 
+- `StudentSuite3` is marked as a deleted account and its pull request, like those of `bfs2021` and `nivedmahendran`, is no longer linked (#1390); `RawssemMoussaoui-rtx` joined CONTRIBUTORS.md (PR #1388); the traction figures follow GitHub again (#1389).
 - `nivedmahendran` and `bfs2021` are marked as deleted accounts in CONTRIBUTORS.md, which also gained `aashnayadav` and `feliperm17` (PRs #1378, #1379).
 - `nitishchauhan002`'s commit is a documented commit exception and `nivedmahendran`'s entry is marked as a deleted account (#1365).
 - `scripts/check_environment.py` and `scripts/check_contributors.py` moved `run_pending` to `contributors_github.py` to stay under the module size limit; the traction figures follow GitHub again (#1355).
