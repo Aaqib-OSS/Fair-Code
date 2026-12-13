@@ -305,7 +305,7 @@ Documented the `get_benchmark_results` MCP tool's parameters in [README.md](READ
 
 **2 merged PRs · 2 commits · first merged 2026-10-25**
 
-Two manifest and benchmark error-message fixes: the manifest is now named once in validation errors ([#1181](https://github.com/yakew7/Fair-Code/pull/1181)) and a manifest that is not a mapping is rejected with a clear message ([#1185](https://github.com/yakew7/Fair-Code/pull/1185)).
+Two manifest and benchmark error-message fixes: the manifest is now named once in validation errors (#1181) and a manifest that is not a mapping is rejected with a clear message (#1185). Both pull request pages were removed from GitHub together with the account, so they are not linked.
 
 ### [@isaaclimmy](https://github.com/isaaclimmy)
 
@@ -326,7 +326,7 @@ PR [#1](https://github.com/yakew7/Fair-Code/pull/1) - the [German Credit Lending
 Added a guard against `faircode profile --cross COLA,COLA` (the same column crossed with itself),
 matching the check the web profiler already had for this exact case: every off-diagonal cell in a
 same-column crosstab is a tautological 0 that reads as a real representation gap but isn't one
-([#337](https://github.com/yakew7/Fair-Code/pull/337), closing issue #320).
+(#337, closing issue #320; the pull request page was removed from GitHub together with the account, so it is not linked).
 
 ### Rajveer Vadnal - [@Rajveerx11](https://github.com/Rajveerx11)
 
