@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import importlib
 import json
+import re
 import os
 import subprocess
 import sys
@@ -55,11 +56,13 @@ def traction_issue_body(stderr: str) -> str:
     ]
     for line in stderr.splitlines()[1:]:
         lines.append(f"- {line[4:]}" if line.startswith("  - ") else line)
-    lines += [
-        "",
-        "Update the figures in README.md, ROADMAP.md and METRICS.md together, then run `python3 scripts/check_traction.py --live`. "
-        "This issue closes itself on the next weekly run once they match.",
-    ]
+    lines += ["", "Update the figures in README.md, ROADMAP.md and METRICS.md together, then run `python3 scripts/check_traction.py --live`. "
+                  "The commands that do it (#1382):", ""]
+    lines.append("- the newest row, the badges and the tables: `python3 scripts/draft_metrics_row.py --update --apply` "
+                 "(`--pending-closes` adds the issues local commits close on merge)")
+    weeks = list(dict.fromkeys(re.findall(r"previous weekly row, (\d{4}-W\d{2})\)", stderr)))
+    lines += [f"- only the Issues Closed of {week}: `python3 scripts/draft_metrics_row.py --row {week} --only-issues-closed --apply`" for week in weeks]
+    lines += ["", "This issue closes itself on the next weekly run once they match."]
     return "\n".join(lines) + "\n"
 
 

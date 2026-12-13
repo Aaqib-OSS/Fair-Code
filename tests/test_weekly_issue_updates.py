@@ -344,3 +344,21 @@ def test_the_contributors_workflow_saves_the_json_it_hands_to_the_script():
     assert text.count("check_contributors.py --pending") == 1                         # one run, so gh is asked once (#1369)
     assert 'check_contributors.py --pending --json-out "$RUNNER_TEMP/pending.json" > "$RUNNER_TEMP/out.txt"' in text
     assert '--pending-json "$RUNNER_TEMP/pending.json"' in text
+
+
+def test_the_traction_issue_names_the_commands_that_fix_the_figures():
+    # #1382: the body used to say only "update the figures together"
+    body = script.traction_issue_body("Traction figures are out of step:\n  - forks: README.md (Forks) says 81, GitHub says 82\n")
+    assert "`python3 scripts/draft_metrics_row.py --update --apply`" in body and "--pending-closes" in body
+    assert "--row" not in body                                              # no previous-row line, so no --row command
+    assert body.rstrip().endswith("This issue closes itself on the next weekly run once they match.")
+
+
+def test_a_previous_row_line_adds_the_issues_closed_only_command_for_that_week_once():
+    stderr = ("Traction figures are out of step:\n"
+              "  - issues_closed: METRICS.md (previous weekly row, 2026-W47) says 22, GitHub says 33; fix it with python3 scripts/draft_metrics_row.py "
+              "--row 2026-W47 --only-issues-closed --apply\n"
+              "  - issues_closed: METRICS.md (previous weekly row, 2026-W47) says 22, GitHub says 33\n")
+    body = script.traction_issue_body(stderr)
+    assert body.count("- only the Issues Closed of 2026-W47: `python3 scripts/draft_metrics_row.py --row 2026-W47 --only-issues-closed --apply`") == 1
+    assert "`python3 scripts/draft_metrics_row.py --update --apply`" in body
