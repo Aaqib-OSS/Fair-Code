@@ -179,7 +179,7 @@ def previous_row_differences(text: str, count: int | None) -> list[str]:
         return []
     week, written = previous
     return [f"issues_closed: METRICS.md (previous weekly row, {week}) says {written}, GitHub says {count}; "
-            f"fix it with python3 scripts/draft_metrics_row.py --row {week} --update --apply"]
+            f"fix it with python3 scripts/draft_metrics_row.py --row {week} --only-issues-closed --apply"]
 
 
 def iso_week_bounds(week: str) -> tuple[str, str]:

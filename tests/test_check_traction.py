@@ -393,7 +393,7 @@ def test_a_differing_previous_row_names_the_week_both_numbers_and_the_fix():
     assert check.previous_row_differences("no table", 5) == []
     message, = check.previous_row_differences(METRICS, 130)
     assert message == ("issues_closed: METRICS.md (previous weekly row, 2026-W42) says 123, GitHub says 130; "
-                       "fix it with python3 scripts/draft_metrics_row.py --row 2026-W42 --update --apply")
+                       "fix it with python3 scripts/draft_metrics_row.py --row 2026-W42 --only-issues-closed --apply")
 
 
 def test_main_compares_the_previous_row_from_saved_data_and_skips_it_when_the_data_lacks_it(tmp_path, monkeypatch, capsys):

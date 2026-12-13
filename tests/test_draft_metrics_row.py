@@ -405,3 +405,44 @@ def test_the_help_and_the_docs_carry_the_caveat(capsys):
     assert "today's figures, not that week's" in text and "--force-current-figures" in text
     from pathlib import Path
     assert "today's figures" in (Path(__file__).resolve().parents[1] / "CONTRIBUTING.md").read_text(encoding="utf-8")
+
+
+def test_only_the_issues_closed_cell_changes_and_no_live_figures_are_needed():
+    # #1385: --row WEEK --update also wrote today's stars and forks into a week whose only wrong cell was the issue count
+    text, row = script.refresh_issues_closed_only(METRICS, "2026-W42", 130)
+    assert row == "| 2026-W42 | 51 | 58 | 8 | 53 | 30K+ total | 20 | 130 | 7 total |"
+    assert text == METRICS.replace("| 123 |", "| 130 |")
+    with pytest.raises(ValueError, match="newest row: use --update without --row"):
+        script.refresh_issues_closed_only(METRICS, "2026-W43", 1)
+    with pytest.raises(ValueError, match="no row for 2026-W30"):
+        script.refresh_issues_closed_only(METRICS, "2026-W30", 1)
+    with pytest.raises(ValueError):
+        script.refresh_issues_closed_only(METRICS, "W42", 1)
+
+
+def test_the_command_prints_the_row_and_with_apply_rewrites_only_that_cell_whatever_the_age(tmp_path, capsys):
+    site = _site(tmp_path)
+    before = (site / "METRICS.md").read_text(encoding="utf-8")
+    live = tmp_path / "count.json"
+    live.write_text(json.dumps({"issues_closed": 40}), encoding="utf-8")                 # no stars, forks or contributors in it
+    base = ["--file", str(site / "METRICS.md"), "--live-data", str(live), "--row", "2026-W42", "--only-issues-closed", "--date", "2026-12-13"]
+    assert script.main(base) == 0
+    captured = capsys.readouterr()
+    assert captured.out.strip() == "| 2026-W42 | 51 | 58 | 8 | 53 | 30K+ total | 20 | 40 | 7 total |"        # W42 is ten weeks back: allowed
+    assert "only the Issues Closed cell of 2026-W42 was changed" in captured.err and (site / "METRICS.md").read_text(encoding="utf-8") == before
+    assert script.main([*base, "--apply"]) == 0
+    after = (site / "METRICS.md").read_text(encoding="utf-8")
+    assert {l for l in before.splitlines()} - {l for l in after.splitlines()} == {l for l in before.splitlines() if "2026-W42" in l}
+    assert (site / "README.md").read_text(encoding="utf-8") == README_FIXTURE and (site / "ROADMAP.md").read_text(encoding="utf-8") == ROADMAP_FIXTURE
+
+
+def test_the_flag_needs_a_count_and_cannot_be_combined_with_update(tmp_path, capsys):
+    site = _site(tmp_path)
+    live = tmp_path / "nocount.json"
+    live.write_text(json.dumps({"stars": 5}), encoding="utf-8")
+    common = ["--file", str(site / "METRICS.md"), "--row", "2026-W42"]
+    assert script.main([*common, "--only-issues-closed", "--live-data", str(live)]) == 2
+    assert "integer issues_closed" in capsys.readouterr().err
+    assert script.main([*common, "--only-issues-closed", "--update", "--live-data", str(live)]) == 1
+    assert "alternatives" in capsys.readouterr().err
+    assert script.main([*common, "--live-data", str(live)]) == 1 and "--update or --only-issues-closed" in capsys.readouterr().err

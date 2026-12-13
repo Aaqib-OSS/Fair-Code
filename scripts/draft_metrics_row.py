@@ -13,6 +13,7 @@ and carries the cells GitHub cannot supply (social views, countries, code audits
     python3 scripts/draft_metrics_row.py --update           # refresh the newest row when it is already this week's (with --apply: in place)
     python3 scripts/draft_metrics_row.py --apply            # also write the row and the figures into METRICS.md, README.md and ROADMAP.md
     python3 scripts/draft_metrics_row.py --row 2026-W47 --update  # refresh an EARLIER week's row (today's figures, issues closed over that week; with --apply: that row only; #1359, #1368)
+    python3 scripts/draft_metrics_row.py --row 2026-W47 --only-issues-closed --apply  # fix only that week's Issues Closed cell (#1385)
     python3 scripts/draft_metrics_row.py --pending-closes   # also count the open issues the commits ahead of the base close on merge
 
 A sweep row's Issues Closed is what is already closed this week plus what the sweep's commits close when they merge, so
@@ -108,6 +109,18 @@ def refresh_earlier_row(text: str, week: str, live: dict) -> tuple[str, str]:
         raise ValueError(f"{week} is the newest row: use --update without --row to refresh it")
     row = "| " + " | ".join([week, str(live["stars"]), str(live["forks"]), str(live["watching"]), str(live["contributors"]),
                             cells[5], cells[6], str(live["issues_closed"]), cells[8]]) + " |"
+    old = next(m for m in ROW.finditer(text) if m.group(0).strip().strip("|").split("|")[0].strip() == week)
+    return text[:old.start()] + row + text[old.end():], row
+
+
+def refresh_issues_closed_only(text: str, week: str, count: int) -> tuple[str, str]:
+    """(new METRICS text, the new row) with only the Issues Closed cell of the earlier week `week` set to `count` (#1385); every other cell,
+    row, badge and table stays exactly as it is. The newest week and an unknown or malformed week are refused, as in refresh_earlier_row."""
+    week_range(week)
+    cells = find_row(text, week)
+    if latest_row(text)[0] == week:
+        raise ValueError(f"{week} is the newest row: use --update without --row to refresh it")
+    row = "| " + " | ".join([*cells[:7], str(count), cells[8]]) + " |"
     old = next(m for m in ROW.finditer(text) if m.group(0).strip().strip("|").split("|")[0].strip() == week)
     return text[:old.start()] + row + text[old.end():], row
 
@@ -298,11 +311,43 @@ def current_figures_note(week: str) -> str:
             "only the issues closed were counted over that week")
 
 
+def refresh_issues_closed(args) -> int:
+    """`--row WEEK --only-issues-closed [--apply]` (#1385): print or rewrite only that week's Issues Closed cell, counted over the week."""
+    try:
+        monday, sunday = week_range(args.row)
+        if args.live_data:
+            count = json.loads(Path(args.live_data).read_text(encoding="utf-8")).get("issues_closed")
+        else:
+            if str(ROOT) not in sys.path:
+                sys.path.insert(0, str(ROOT))
+            traction = importlib.import_module("scripts.check_traction")
+            count = fetch_issues_closed(monday, traction.REPO, sunday) if shutil.which("gh") else None
+        if type(count) is not int:
+            print("error: needs the GitHub CLI (gh) signed in and online, or --live-data FILE with an integer issues_closed", file=sys.stderr)
+            return 2
+        text, row = refresh_issues_closed_only(args.file.read_text(encoding="utf-8"), args.row, count)
+    except ValueError as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 1
+    print(row)
+    print(f"note: only the Issues Closed cell of {args.row} was changed (counted over that week); stars, forks, watching and contributors are as they were",
+          file=sys.stderr)
+    if args.apply:
+        args.file.write_text(text, encoding="utf-8")
+        print(f"updated: {args.file.name}", file=sys.stderr)
+    return 0
+
+
 def refresh_row(args) -> int:
     """`--row WEEK --update [--apply]` (#1359): print or rewrite the row of an earlier week and nothing else."""
-    if not args.update or args.note or args.pending_closes:
-        print("error: --row goes with --update (and --apply) only", file=sys.stderr)
+    if args.note or args.pending_closes or not (args.update or args.only_issues_closed):
+        print("error: --row goes with --update or --only-issues-closed (and --apply) only", file=sys.stderr)
         return 1
+    if args.only_issues_closed and args.update:
+        print("error: --only-issues-closed and --update are alternatives: the first changes one cell, the second the whole row", file=sys.stderr)
+        return 1
+    if args.only_issues_closed:
+        return refresh_issues_closed(args)
     try:
         monday, sunday = week_range(args.row)
         weeks_back = (week_start(args.date or datetime.date.today()) - monday).days // 7
@@ -348,6 +393,9 @@ def main(argv=None) -> int:
                         help="with --update: refresh the row of an earlier ISO week such as 2026-W47. CAUTION: stars, forks, watching and contributors "
                              "are today's figures, not that week's (GitHub cannot give past values); only the issues closed are counted over "
                              "the week. With --apply only that row is rewritten")
+    parser.add_argument("--only-issues-closed", action="store_true",
+                        help="with --row (instead of --update): rewrite only that week's Issues Closed cell, counted over the week; "
+                             "needs no live figures and any week back is allowed")
     parser.add_argument("--force-current-figures", action="store_true",
                         help=f"with --row: allow a week more than {MAX_WEEKS_BACK} weeks back, whose row then gets today's stars, forks, "
                              "watching and contributors")
