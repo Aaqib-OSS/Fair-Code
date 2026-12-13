@@ -36,6 +36,11 @@ REPORTS = {
         "close_comment": "The weekly check found nobody who merged since the CONTRIBUTORS.md snapshot.",
         "label": "community",
     },
+    "contributors-check": {
+        "title": "CONTRIBUTORS.md disagrees with GitHub (weekly check)",
+        "close_comment": "The weekly full check found every CONTRIBUTORS.md entry matching GitHub.",
+        "label": "community",
+    },
 }
 
 
@@ -97,6 +102,20 @@ def read_pending_json(path: Path | None) -> list[dict] | None:
     except (OSError, ValueError):
         return None
     return data if isinstance(data, list) and all(isinstance(item, dict) and "login" in item for item in data) else None
+
+
+def contributors_check_issue_body(stdout: str) -> str:
+    """Build the full-check report body from `check_contributors.py --require` output (#1387): its `  - problem` lines as bullets, with the
+    `skipped:` notes and the summary line left out, and the commands that fix the usual causes."""
+    problems = [line.strip()[2:] for line in stdout.splitlines() if line.startswith("  - ")]
+    body = ["The weekly full `check_contributors.py --require` run found entries that disagree with GitHub "
+            "(counts, dates, order, the area table, accounts that no longer exist):", ""]
+    body += [f"- {problem}" for problem in problems] or [stdout.strip() or "(no output)"]
+    body += ["", "Fix them in CONTRIBUTORS.md: `python3 scripts/check_contributors.py --fix` rewrites counts and dates, "
+                 "`--mark-deleted LOGIN` marks an account that no longer exists, and `--explain-area PATH` shows where a path belongs. "
+                 "Run `python3 scripts/check_contributors.py --commits` as well for the commit counts. "
+                 "This issue closes itself on the next weekly run once the check passes."]
+    return "\n".join(body) + "\n"
 
 
 def external_links_issue_body(report: dict) -> str:
@@ -241,6 +260,8 @@ def main(argv: list[str] | None = None) -> int:
             body = ""
         elif args.kind == "traction":
             body = traction_issue_body(details)
+        elif args.kind == "contributors-check":
+            body = contributors_check_issue_body(details)
         else:
             body = contributors_issue_body(details, read_pending_json(args.pending_json))
 

@@ -4,7 +4,8 @@ name: Contributors vs merged pull requests
 # scripts/check_contributors.py (run by `make lint`) only counts up to the snapshot PR, so a missed contributor is
 # otherwise found at the next manual sweep. `--pending` lists the authors since. This is a report, never a gate:
 # nothing here is a required check. When anyone is pending it opens (or edits) ONE issue, "CONTRIBUTORS.md is behind
-# the merged pull requests (weekly check)"; when nobody is it closes that issue.
+# the merged pull requests (weekly check)"; when nobody is it closes that issue. A second step runs the full check and keeps its own issue,
+# "CONTRIBUTORS.md disagrees with GitHub (weekly check)" (#1387).
 
 on:
   schedule:
@@ -50,3 +51,19 @@ jobs:
 
       - name: Open, update or close the tracking issue
         run: python3 scripts/update_weekly_issue.py contributors "$RUNNER_TEMP/status" "$RUNNER_TEMP/out.txt" --pending-json "$RUNNER_TEMP/pending.json"
+
+      # The full check (counts, dates, order, area table, deleted accounts) used to run only in `make lint`, which needs gh and is skipped
+      # offline, so a deleted account or a wrong count waited for a local run (#1387). Its own issue, never a gate. An exit caused by
+      # GitHub being unreachable is not a disagreement: it is reported as an unusable status (2) with an annotation.
+      - name: Run the full contributors check
+        run: |
+          set +e
+          python3 scripts/check_contributors.py --require > "$RUNNER_TEMP/check-out.txt"
+          code=$?
+          if grep -q "could not fetch merged pull requests" "$RUNNER_TEMP/check-out.txt"; then code=2; fi
+          echo "$code" > "$RUNNER_TEMP/check-status"
+          cat "$RUNNER_TEMP/check-out.txt"
+          exit 0
+
+      - name: Open, update or close the full-check issue
+        run: python3 scripts/update_weekly_issue.py contributors-check "$RUNNER_TEMP/check-status" "$RUNNER_TEMP/check-out.txt"

@@ -362,3 +362,49 @@ def test_a_previous_row_line_adds_the_issues_closed_only_command_for_that_week_o
     body = script.traction_issue_body(stderr)
     assert body.count("- only the Issues Closed of 2026-W47: `python3 scripts/draft_metrics_row.py --row 2026-W47 --only-issues-closed --apply`") == 1
     assert "`python3 scripts/draft_metrics_row.py --update --apply`" in body
+
+
+CHECK_OUTPUT = ("skipped: TanishGoyal-Dev: account deleted, counts not comparable\n"
+                "CONTRIBUTORS.md disagrees with GitHub (2 problem(s)):\n"
+                "  - StudentSuite3: no longer exists on GitHub (404), which is why it has no merged pull requests\n"
+                "  - bob: file says 3 merged PRs, GitHub says 2\n")
+
+
+def test_the_full_check_issue_lists_the_problems_and_the_commands_that_fix_them():
+    # #1387: the full check ran only in `make lint`, so a deleted account waited for a local run
+    body = script.contributors_check_issue_body(CHECK_OUTPUT)
+    assert "- StudentSuite3: no longer exists on GitHub (404), which is why it has no merged pull requests" in body
+    assert "- bob: file says 3 merged PRs, GitHub says 2" in body
+    assert "skipped:" not in body and "disagrees with GitHub (2" not in body
+    assert "--fix" in body and "--mark-deleted LOGIN" in body and "closes itself on the next weekly run" in body
+    assert "(no output)" in script.contributors_check_issue_body("")
+
+
+def test_the_full_check_is_its_own_report_with_its_own_title_and_the_community_label():
+    config = script.REPORTS["contributors-check"]
+    assert config["title"] == "CONTRIBUTORS.md disagrees with GitHub (weekly check)" and config["label"] == "community"
+    assert config["title"] != script.REPORTS["contributors"]["title"]                  # a separate issue, so the two cannot overwrite each other
+
+
+def test_main_opens_the_full_check_issue_only_on_status_1_and_reports_status_2_as_unusable(tmp_path, monkeypatch, capsys):
+    calls = []
+    monkeypatch.setenv("GITHUB_REPOSITORY", "owner/repo")
+    monkeypatch.setattr(script, "update_issue", lambda repo, kind, state, body="": calls.append((kind, state, body)) or "x")
+    status, out = tmp_path / "status", tmp_path / "out.txt"
+    out.write_text(CHECK_OUTPUT, encoding="utf-8")
+    for value in ("1", "0"):
+        status.write_text(value + "\n")
+        assert script.main(["contributors-check", str(status), str(out)]) == 0
+    assert calls[0][:2] == ("contributors-check", True) and "bob: file says 3 merged PRs" in calls[0][2]
+    assert calls[1] == ("contributors-check", False, "")
+    status.write_text("2\n")                                                           # GitHub unreachable: not a disagreement
+    assert script.main(["contributors-check", str(status), str(out)]) == 1
+    assert "::error" in capsys.readouterr().out and len(calls) == 2
+
+
+def test_the_drift_workflow_runs_the_full_check_after_the_pending_report_and_marks_an_unreachable_github_as_unusable():
+    text = (WORKFLOWS / "contributors-drift.yml").read_text(encoding="utf-8")
+    assert text.index("update_weekly_issue.py contributors ") < text.index("check_contributors.py --require")
+    assert 'update_weekly_issue.py contributors-check "$RUNNER_TEMP/check-status" "$RUNNER_TEMP/check-out.txt"' in text
+    assert 'grep -q "could not fetch merged pull requests"' in text and 'code=2' in text
+    assert "exit 0" in text.split("Run the full contributors check", 1)[1].split("Open, update or close the full-check issue")[0]     # the step never fails the job
