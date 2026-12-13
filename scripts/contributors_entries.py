@@ -100,21 +100,27 @@ def check(entries: list[dict], prs: list[dict], through: int | None) -> tuple[li
     return problems, skipped
 
 
-GONE = re.compile(r"^(?P<login>\S+): listed with \d+ merged PRs but GitHub shows none$")
+GONE = re.compile(r"^(?P<login>\S+): (?:listed with \d+ merged PRs but GitHub shows none"
+                  r"|not in the contributors API and not in COMMIT_EXCEPTIONS, so its \d+ commit\(s\) cannot be checked)$")
 
 
 def explain_gone_accounts(problems: list[str], exists) -> list[str]:
-    """Replace each `LOGIN: listed with N merged PRs but GitHub shows none` problem by the actual cause when the account no longer
-    exists (#1367): `exists(login)` is True, False or None (unknown, for example gh failed), and only False changes the message.
-    Nothing else is touched, and `exists` is called once per such login."""
-    out = []
+    """Replace the problems a deleted account causes by the actual cause (#1367, #1383): `LOGIN: listed with N merged PRs but GitHub
+    shows none` and, under --commits, `LOGIN: not in the contributors API and not in COMMIT_EXCEPTIONS ...` (which would suggest a
+    commit exception, the wrong fix). `exists(login)` is True, False or None (unknown, for example gh failed) and only False
+    changes a message. It is asked once per login, and the one message a login gets is not repeated."""
+    asked: dict[str, bool | None] = {}
+    out: list[str] = []
     for problem in problems:
         found = GONE.match(problem)
-        if found and exists(found.group("login")) is False:
-            login = found.group("login")
-            out.append(f"{login}: no longer exists on GitHub (404), which is why it shows no merged pull requests; mark its entry "
-                       f"and its area rows as (account deleted), as TanishGoyal-Dev's are")
-        else:
+        login = found.group("login") if found else None
+        if login is not None and login not in asked:
+            asked[login] = exists(login)
+        if login is not None and asked[login] is False:
+            problem = (f"{login}: no longer exists on GitHub (404), which is why it has no merged pull requests or commits in the "
+                       f"contributors graph; mark its entry and its area rows as (account deleted), as TanishGoyal-Dev's are "
+                       f"(check_contributors.py --mark-deleted {login})")
+        if problem not in out:
             out.append(problem)
     return out
 

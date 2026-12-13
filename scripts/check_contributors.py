@@ -244,8 +244,6 @@ def run_fix(args, text: str, entries: list[dict], through: int | None, prs: list
 
 def run_check(args, text: str, entries: list[dict], prs: list[dict], through: int | None) -> int:
     problems, skipped = check(entries, prs, through)
-    if not args.prs:                    # saved data (--prs FILE) means an offline run: no account lookups (#1367)
-        problems = explain_gone_accounts(problems, account_exists)
     problems += area_table_problems(text, entries)
     problems += todo_problems(text)
     if args.file.resolve() == (ROOT / "CONTRIBUTORS.md").resolve():      # the rules describe this repository's own table (#1335)
@@ -266,6 +264,8 @@ def run_check(args, text: str, entries: list[dict], prs: list[dict], through: in
         more_problems, more_skipped = commit_problems(entries, data["live"], data.get("after_snapshot", {}))
         problems += more_problems
         skipped += more_skipped
+    if not args.prs:                    # saved data (--prs FILE) means an offline run: no account lookups (#1367, #1383)
+        problems = explain_gone_accounts(problems, account_exists)
     for note in skipped:
         print(f"skipped: {note}")
     if problems:

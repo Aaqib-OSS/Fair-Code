@@ -227,3 +227,38 @@ def test_run_pending_fetches_once_and_writes_the_file_before_returning(tmp_path)
     prs = [pr(101, "bob", "2026-10-30")]
     assert script.run_pending(entries, prs, 100, fetch=lambda numbers: asked.append(numbers) or {}, json_out=out) == 1
     assert asked == [[101]] and json.loads(out.read_text(encoding="utf-8"))[0]["prs"] == [101]
+
+
+GONE_COMMITS = "ghost-user: not in the contributors API and not in COMMIT_EXCEPTIONS, so its 2 commit(s) cannot be checked"
+
+
+def test_both_deleted_account_problems_become_one_message_with_one_lookup():
+    # #1383: bfs2021 produced both, and the second suggested a commit exception, the wrong fix for a deleted account
+    asked = []
+    out = script.explain_gone_accounts([GONE, GONE_COMMITS, "bob: file says 3 merged PRs, GitHub says 2"], lambda login: asked.append(login) or False)
+    assert asked == ["ghost-user"] and len(out) == 2
+    assert out[0].startswith("ghost-user: no longer exists on GitHub (404)") and "--mark-deleted ghost-user" in out[0]
+    assert "COMMIT_EXCEPTIONS" not in out[0] and out[1].startswith("bob:")
+
+
+def test_the_commits_message_alone_is_explained_and_an_existing_account_keeps_it():
+    assert script.explain_gone_accounts([GONE_COMMITS], lambda login: False)[0].startswith("ghost-user: no longer exists")
+    assert script.explain_gone_accounts([GONE_COMMITS], lambda login: True) == [GONE_COMMITS]       # a real unlinked email: exception advice stays
+    assert script.explain_gone_accounts([GONE_COMMITS, GONE], lambda login: None) == [GONE_COMMITS, GONE]
+
+
+def test_the_commits_check_names_the_deleted_account_end_to_end(tmp_path, capsys, monkeypatch):
+    prs = [pr(1, "alice", "2026-05-01"), pr(2, "alice", "2026-05-02"), pr(3, "alice", "2026-05-03"), pr(4, "bob", "2026-06-01"),
+           pr(5, "bob", "2026-06-05"), pr(6, "carol", "2026-06-02"), pr(7, "carol", "2026-06-09")]
+    doc = DOC.replace("### Old Timer - `ghost-user` (account deleted)", "### Old Timer - [@ghost-user](https://github.com/ghost-user)")
+    (tmp_path / "CONTRIBUTORS.md").write_text(doc, encoding="utf-8")
+    commits = {"live": {"alice": 6, "Bob": 5, "carol": 3}, "after_snapshot": {"alice": 1, "Bob": 1}}
+    (tmp_path / "commits.json").write_text(json.dumps(commits), encoding="utf-8")
+    lookups = []
+    monkeypatch.setattr(script, "fetch_prs", lambda: prs)
+    monkeypatch.setattr(script, "account_exists", lambda login: lookups.append(login) or False)
+    monkeypatch.setattr(script, "snapshot_time", lambda prs, through: "2026-10-24T00:00:00Z")
+    code = script.main(["--file", str(tmp_path / "CONTRIBUTORS.md"), "--commits-data", str(tmp_path / "commits.json")])
+    out = capsys.readouterr().out
+    assert code == 1 and lookups == ["ghost-user"] and out.count("ghost-user: no longer exists") == 1
+    assert "COMMIT_EXCEPTIONS" not in out
