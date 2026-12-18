@@ -500,9 +500,41 @@ def run(urls: dict[str, list[str]], limit: int | None = None, workers: int = 8, 
                                                    "back_on": returns.isoformat(), "days_left": (returns - today).days})
                 continue                    # opened by hand recently: not listed as unverified (#1337)
             results[kind].append(item)
+    host_wide = separate_host_wide_failures(results)
     stale_ignored += [{"url": "checked:" + url, "reason": reason} for url, (_, reason) in sorted(checked.items()) if url not in urls_all]
     return {"checked": len(items), **{kind: results[kind] for kind in results},
-            "ignored": ignored, "stale_ignored": stale_ignored, "expired_ignored": expired_ignored}
+            "ignored": ignored, "stale_ignored": stale_ignored, "expired_ignored": expired_ignored,
+            "host_wide": host_wide}
+
+
+HOST_WIDE_MIN_LINKS = 10      # a host needs this many checked links before a failure of most of them is called host-wide (#1396)
+HOST_WIDE_SHARE = 0.5         # ... and more than this share of its links must have failed with the same answer
+
+
+def separate_host_wide_failures(results: dict) -> list[dict]:
+    """Move the broken links of a host whose links mostly fail alike from `broken` to `unknown` (#1396). A rate limit or a network problem on one
+    host answers 404 for links that are fine in a browser (a run reported 278 of 598 links broken, among them the repository itself). When a
+    host has at least HOST_WIDE_MIN_LINKS checked links and more than HOST_WIDE_SHARE of them are broken with the same detail, those links get
+    the detail `host-wide failure (N of M links), likely rate limiting (404)`. Returns one record per such host; `results` is changed in place."""
+    by_host: dict[str, int] = {}
+    for kind in ("ok", "moved", "broken", "unknown", "checked_by_hand"):
+        for item in results[kind]:
+            host = urllib.parse.urlsplit(item["url"]).netloc.lower()
+            by_host[host] = by_host.get(host, 0) + 1
+    found = []
+    for host, total in sorted(by_host.items()):
+        broken = [item for item in results["broken"] if urllib.parse.urlsplit(item["url"]).netloc.lower() == host]
+        if total < HOST_WIDE_MIN_LINKS or not broken:
+            continue
+        detail, count = max(((d, sum(1 for i in broken if i["detail"] == d)) for d in {i["detail"] for i in broken}), key=lambda pair: (pair[1], pair[0]))
+        if count / total <= HOST_WIDE_SHARE:
+            continue
+        label = f"host-wide failure ({count} of {total} links), likely rate limiting ({detail})"
+        for item in [i for i in broken if i["detail"] == detail]:
+            results["broken"].remove(item)
+            results["unknown"].append({**item, "detail": label})
+        found.append({"host": host, "failed": count, "total": total, "detail": detail})
+    return found
 
 
 def expiring_soon(report: dict) -> list[dict]:
@@ -540,6 +572,9 @@ def render(report: dict) -> str:
     if report.get("ignored"):
         lines += ["", "Ignored (listed in scripts/external-links-ignore.txt, not requested):"]
         lines += [f"  {item['url']}  ({item['reason']})" for item in report["ignored"]]
+    if report.get("host_wide"):
+        lines += ["", "Host-wide failures (most links to the host failed alike, so they are listed as unknown, not broken; check the network or rate limit and rerun):"]
+        lines += [f"  {item['host']}: {item['failed']} of {item['total']} links answered {item['detail']}" for item in report["host_wide"]]
     if report.get("expired_ignored"):
         lines += ["", "Expired ignore entries (their until: date has passed, so the link was requested again; renew or remove the line):"]
         lines += [f"  {item['until']}  {item['url']}  ({item['reason']})" for item in report["expired_ignored"]]
@@ -572,6 +607,9 @@ def render_issue_body(report: dict) -> str:
     if unverified:        # never counted as broken and never keeps the issue open, but listed so nobody has to rerun the script (#1330)
         lines += ["", "Unverified by hand (they answer scripts with 403 and the Internet Archive has no copy; not counted as broken):", ""]
         lines += [f"- {item['url']} (in {', '.join('`' + path + '`' for path in item['files'][:5])})" for item in unverified]
+    if report.get("host_wide"):
+        lines += ["", "Host-wide failures, listed as unknown and not as broken (most links to the host failed alike, likely rate limiting; rerun before trusting them): "
+                  + "; ".join(f"{item['host']} ({item['failed']} of {item['total']} answered {item['detail']})" for item in report["host_wide"])]
     if report.get("expired_ignored"):
         lines += ["", f"{len(report['expired_ignored'])} ignore-list entr{'y has' if len(report['expired_ignored']) == 1 else 'ies have'} "
                       "expired (the `until:` date has passed, so the link was checked again this week; renew the date or remove the line):", ""]

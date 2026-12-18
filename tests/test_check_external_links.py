@@ -171,7 +171,7 @@ def test_main_reports_without_failing_unless_asked(server, tmp_path, capsys):
     assert script.main([str(doc), "--timeout", "5", "--json", "--limit", "2", "--check-local"]) == 0
     report = json.loads(capsys.readouterr().out)
     assert report["checked"] == 2 and set(report) == {
-        "checked", "ok", "moved", "broken", "unknown", "ignored", "stale_ignored", "checked_by_hand", "expired_ignored"
+        "checked", "ok", "moved", "broken", "unknown", "ignored", "stale_ignored", "checked_by_hand", "expired_ignored", "host_wide"
     }
 
 
@@ -932,3 +932,47 @@ def test_list_ignores_shows_cited_file_counts(tmp_path, monkeypatch, capsys):
         for row in json_rows
     }
     assert json_cited == cited
+
+
+def _host_run(monkeypatch, answers):
+    monkeypatch.setattr(script, "check_url", lambda url, timeout, **kw: answers[url])
+    return script.run({url: ["a.md"] for url in answers}, today=TODAY)
+
+
+def test_a_host_where_most_links_fail_the_same_way_is_unknown_not_hundreds_of_broken_links(monkeypatch):
+    # #1396: a run reported 278 of 598 links broken, among them the repository itself, all as 404
+    answers = {f"https://github.com/yakew7/page{i}": ("broken", "404") if i < 9 else ("ok", "200") for i in range(12)}
+    answers["https://other.example/dead"] = ("broken", "404")
+    report = _host_run(monkeypatch, answers)
+    assert [i["url"] for i in report["broken"]] == ["https://other.example/dead"]                 # a one-link host stays a real finding
+    assert len(report["unknown"]) == 9 and all(i["detail"] == "host-wide failure (9 of 12 links), likely rate limiting (404)" for i in report["unknown"])
+    assert report["host_wide"] == [{"host": "github.com", "failed": 9, "total": 12, "detail": "404"}]
+    assert script.report_needs_issue(report) is True                                              # only because of the real dead link
+
+
+def test_one_failing_link_in_ten_and_a_host_with_few_links_stay_broken(monkeypatch):
+    nine_ok = {f"https://big.example/p{i}": ("ok", "200") for i in range(9)} | {"https://big.example/dead": ("broken", "404")}
+    few = {f"https://few.example/p{i}": ("broken", "404") for i in range(5)}                       # all fail, but only five links
+    report = _host_run(monkeypatch, nine_ok | few)
+    assert len(report["broken"]) == 6 and report["host_wide"] == [] and report["unknown"] == []
+    just_half = {f"https://half.example/p{i}": ("broken", "404") if i < 5 else ("ok", "200") for i in range(10)}
+    assert _host_run(monkeypatch, just_half)["host_wide"] == []                                    # exactly half is not "most"
+
+
+def test_only_the_dominant_answer_counts_and_other_failures_of_that_host_stay_broken(monkeypatch):
+    answers = {f"https://mix.example/p{i}": ("broken", "404") for i in range(8)}
+    answers |= {"https://mix.example/gone": ("broken", "DNS"), "https://mix.example/a": ("ok", "200"), "https://mix.example/b": ("ok", "200")}
+    report = _host_run(monkeypatch, answers)
+    assert [i["url"] for i in report["broken"]] == ["https://mix.example/gone"] and len(report["unknown"]) == 8
+    assert report["host_wide"][0]["detail"] == "404" and report["host_wide"][0]["failed"] == 8
+
+
+def test_the_text_report_and_the_issue_body_name_the_host_wide_failures(monkeypatch):
+    answers = {f"https://github.com/x/p{i}": ("broken", "404") for i in range(10)}
+    report = _host_run(monkeypatch, answers)
+    text = script.render(report)
+    assert "Host-wide failures" in text and "github.com: 10 of 10 links answered 404" in text and "0 broken" in text
+    body = script.render_issue_body(report)
+    assert "github.com (10 of 10 answered 404)" in body and "rerun before trusting them" in body
+    assert script.report_needs_issue(report) is False                                              # nothing broken is left to open an issue for
+    assert "Host-wide" not in script.render(_host_run(monkeypatch, {"https://ok.example/a": ("ok", "200")}))
