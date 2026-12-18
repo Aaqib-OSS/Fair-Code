@@ -21,6 +21,10 @@ All notable changes to Fair Code are documented here, newest first.
 
 ### Added
 
+- `check_contributors.py --stub` lists a person in an area row whose name has a suffix (#1393), breaks area ties against Tests and names the runners-up (#1400), adds the Git identity map row (#1399); `--mark-deleted` also unlinks the entry's pull request links and lists the lines elsewhere that still link the account (#1395).
+- A week's closed issues are counted from the issue list with the search as fallback (`ghcall.closed_issue_count`, #1394); `draft_metrics_row.py` notes a skipped week and `--fill-gap` adds its row (#1401).
+- The weekly full contributors check compares commit counts (#1402); `make lint` runs the known-nonconvergence check, skipped while the results have no counts (#1397); the README convergence example shows the manifest name (#1403).
+- The link report moves a host-wide failure from broken to unknown (#1396); the default test timeout is 120 s (#1398).
 - `check_contributors.py --mark-deleted` (#1381) and an explanation of a deleted account in both the PR-count and the `--commits` problems (#1383); the weekly workflow runs the full check with its own issue (#1387).
 - `scripts/known_nonconvergence.py` derives `tests/known-nonconvergence.json` from PROVENANCE.json (#1386), and a fast test checks the file against the real audits, strategies and models (#1384, which also corrected it to manifest names).
 - `draft_metrics_row.py --row WEEK --only-issues-closed` (#1385); the weekly traction issue names the commands that fix the figures (#1382).

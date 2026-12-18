@@ -2,7 +2,7 @@
 
 # Fair Code - Metrics Tracker
 
-![Stars](https://img.shields.io/badge/Stars-70-brightgreen?style=flat-square&logo=github)
+![Stars](https://img.shields.io/badge/Stars-69-brightgreen?style=flat-square&logo=github)
 ![Contributors](https://img.shields.io/badge/Contributors-64-blue?style=flat-square)
 ![Forks](https://img.shields.io/badge/Forks-80-orange?style=flat-square)
 ![Watching](https://img.shields.io/badge/Watching-6-yellow?style=flat-square)
@@ -55,6 +55,7 @@ Weekly snapshot of project health. Updated every Friday.
 | 2026-W47 | 75 | 82 | 8 | 65 | 30K+ total | 20 | 33 | 7 total |
 | 2026-W48 | 75 | 81 | 8 | 65 | 30K+ total | 20 | 30 | 7 total |
 | 2026-W50 | 70 | 80 | 6 | 64 | 30K+ total | 20 | 11 | 7 total |
+| 2026-W51 | 69 | 80 | 6 | 64 | 30K+ total | 20 | 11 | 7 total |
 > **2026-W27 - v1.2.0 shipped:** Open Dataset Profiler (CLI + client-side web tool) released; 23 explainers total.
 >
 > **2026-W30 - v1.3.0-v1.3.2 shipped since last snapshot:** Tenant Screening audit (#07) and intersectional bias analysis (v1.3.0), Unsupervised Learning + Model Drift explainers (v1.3.1), Selection Bias explainer (v1.3.2), plus author attribution/schema, `llms.txt`, and a canonical-URL/sitemap fix for AI-crawler and Google Search Console indexing. Watching tracked for the first time this week. **Gap notice:** no snapshot was logged for three weeks (W28-W29) - issues-closed reflects the trailing 7 days, not the full gap.
@@ -168,19 +169,22 @@ Weekly snapshot of project health. Updated every Friday.
 >
 > **2026-W50 (Sunday) - the twenty-sixth sweep: eleven issues fixed, one new contributor:** the dependency-bump workflow fails on a fit that stops and is not in `tests/known-nonconvergence.json` (#1380), after posting its comment; `--mark-deleted` (#1381) was used at once on `StudentSuite3`, the third deleted account in three weeks, and the PR-count and `--commits` problems now say when an account is gone (#1383); the traction issue names its fix commands (#1382) and `--row --only-issues-closed` fixes one week's count (#1385); the known-nonconvergence file is checked against the real audits (#1384), which found it used folder names that no run reports, and can be derived from PROVENANCE.json (#1386); the weekly workflow runs the full contributors check (#1387). The weekly issues were closed by the same work: the dead links were the deleted accounts' pull request pages (#1390), the contributors list lacked `RawssemMoussaoui-rtx` (#1388, #1391) and the traction figures followed GitHub down (70 stars, 80 forks, 6 watching, 64 contributors; #1389). There is no W49 row: no sweep ran that week. Eleven new issues were opened (#1393 to #1403), with #1393, #1394 and #1396 pinned; #1394 is a real finding, the search API now counts 2 issues closed in a week the issue list counts as 33. #1320 and #1283 stay open for the reasons on the issues. No audit or result file was touched.
 
+>
+> **2026-W51 (Friday) - the twenty-seventh sweep: eleven tooling issues fixed:** `--stub` finds an area row whose name has a suffix (#1393), no longer suggests Tests for a change that comes with its test (#1400) and adds the Git identity map row (#1399); `--mark-deleted` unlinks the pull request pages a deleted account takes with it (#1395); the weekly Issues Closed figures are counted from the issue list instead of the search API, which had answered 2 for a week of 33 (#1394); `draft_metrics_row.py` names a skipped week and `--fill-gap` fills it (#1401); the weekly full contributors check compares commit counts (#1402); the known-nonconvergence check runs in `make lint` (#1397); the README convergence example shows the name a run prints (#1403); a host-wide link failure is unknown instead of hundreds of broken links (#1396); and the default test timeout is 120 s (#1398). `RawssemMoussaoui-rtx` was added to the contributors last time (PR #1388); nobody new has merged. GitHub's figures: 69 stars, 80 forks, 6 watching, 64 contributors. There is still no row for W49: no sweep ran that week. Eleven new issues were opened (#1404 to #1414), with #1404, #1409 and #1413 pinned. #1320 and #1283 stay open for the reasons on the issues. No audit or result file was touched.
+
 ---
 
 ## Targets
 
 | Metric | Current | Target | Timeline |
 |--------|--------:|-------:|----------|
-| Stars | 70 | 50+ | End of 2026 |
+| Stars | 69 | 50+ | End of 2026 |
 | Forks | 80 | 75+ | End of 2026 |
 | Watching | 6 | 12+ | End of 2026 |
 | Contributors | 64 | 20+ | End of 2026 |
 | Social reach | 30K+ | 40K+ | End of 2026 |
 | Countries reached | 20 | 20+ | End of 2026 |
-| Issues closed | 11 (this week, since 2026-12-07) | Track weekly | Ongoing |
+| Issues closed | 11 (this week, since 2026-12-14) | Track weekly | Ongoing |
 | Code audits | 7 | 8+ | End of 2026 |
 | Explainers | 114 | 120+ | End of 2026 |
 

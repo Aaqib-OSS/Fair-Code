@@ -27,7 +27,7 @@ Fair Code is an open-source responsible AI platform explaining algorithmic bias,
 
 | Stars | Contributors | Forks | Watching | Social Reach | Countries | Audits | Explainers | CI |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| 70 | 64 | 80 | 6 | 30K+ | 20 | 7 | 114 | ✅ every push/PR |
+| 69 | 64 | 80 | 6 | 30K+ | 20 | 7 | 114 | ✅ every push/PR |
 
 > The earlier paper freeze has lifted - the real paper, with fresh results, is now planned for next
 > year. `paper/results-frozen/` (tag `v1.0-paper`, commit `bbef2ba`) is kept as a reference snapshot.
@@ -270,7 +270,8 @@ Go deeper on measurement - fairness dashboards, interactive notebooks, and stati
 - [x] Tooling follow-ups, round eleven, fixed in this sweep: `make doctor` reading the test extra, step-level limits in the CI timeout guard, refreshing an earlier METRICS row, `--list-ignores` and `--renew-ignore` for the link checker, one provenance block in the bump comment, `--fail-on-convergence-change`, JSON in the weekly contributors issue, the `--commits` gap for one contributor and `--explain-area --pr` (#1357, #1358, #1359, #1360, #1361, #1362, #1363, #1364, #1365, #1366)
 - [x] Tooling follow-ups, round twelve, fixed by this sweep and two pull requests from contributors (#1370 and #1373): detecting a deleted contributor account, a caveat on `--row` figures, one fetch in the contributors-drift workflow, a make target for the ignore tooling, version minimums in `make doctor`, `--fail-on-slower`, a cited column in `--list-ignores`, `--expect-nonconvergence`, stale area rules and earlier rows in the traction check (#1367, #1368, #1369, #1370, #1371, #1372, #1373, #1374, #1375, #1376)
 - [x] Tooling follow-ups, round thirteen, fixed in this sweep: the failure flags in the dependency-bump workflow, `--mark-deleted`, the fix command in the traction issue, the deleted-account explanation for `--commits`, a fast check of `known-nonconvergence.json`, `--row --only-issues-closed`, generating the known list from `PROVENANCE.json` and a full contributors check in the weekly workflow (#1380, #1381, #1382, #1383, #1384, #1385, #1386, #1387)
-- [ ] Tooling follow-ups, round fourteen: `--stub --area` for rows with a suffix, issue counts from the issue list instead of the search API, unlinking a deleted account's pull requests, a host-wide failure in the link report, the known-nonconvergence check in `make lint`, a tighter test timeout, the identity row in `--stub`, the Tests tie-break, a skipped METRICS week, commit counts in the weekly check and the README convergence example (#1393, #1394, #1395, #1396, #1397, #1398, #1399, #1400, #1401, #1402, #1403)
+- [x] Tooling follow-ups, round fourteen, fixed in this sweep: `--stub --area` for rows with a suffix, issue counts from the issue list instead of the search API, unlinking a deleted account's pull requests, a host-wide failure in the link report, the known-nonconvergence check in `make lint`, a tighter test timeout, the identity row in `--stub`, the Tests tie-break, a skipped METRICS week, commit counts in the weekly check and the README convergence example (#1393, #1394, #1395, #1396, #1397, #1398, #1399, #1400, #1401, #1402, #1403)
+- [ ] Tooling follow-ups, round fifteen: closed issues for the sweep note from the issue list, one GraphQL call for the pending closes, retrying host-wide link failures, `--dry-run` for `--mark-deleted` and `--stub`, the tie-break rows in the JSON, a mocked name-resolution test, one query for two weeks, consecutive METRICS rows, `gh` in `make doctor`, the week-boundary timezone and marking carried-over rows (#1404, #1405, #1406, #1407, #1408, #1409, #1410, #1411, #1412, #1413, #1414)
 
 ---
 
