@@ -221,3 +221,48 @@ def test_an_area_row_the_table_cannot_match_is_an_error_not_a_silent_skip(tmp_pa
     assert script.main(["--file", str(tmp_path / "CONTRIBUTORS.md"), "--prs", str(tmp_path / "prs.json"), "--stub", "dave", "--area", "Tests"]) == 1
     assert "could not find the 'Tests' row" in capsys.readouterr().out
     assert (tmp_path / "CONTRIBUTORS.md").read_text(encoding="utf-8") == broken               # nothing was written
+
+
+IDENTITY_STUB_DOC = STUB_DOC + """
+## Git identity map
+
+| GitHub handle | Git author name(s) recorded in history |
+|---------------|----------------------------------------|
+| [@alice](https://github.com/alice) | `Alice A.` |
+
+If your name is wrong, say so.
+"""
+
+
+def test_stub_adds_an_identity_row_with_the_git_names_of_the_pull_request_author(tmp_path, capsys):
+    # #1399: --identities failed for RawssemMoussaoui-rtx until the row was added by hand
+    prs = PRS + [dict(pr(110, "dave", "2026-10-30"), title="fix: a", git_names=["Dave Dev", "dave"], closing_issues=[], commit_authors=["dave"])]
+    (tmp_path / "CONTRIBUTORS.md").write_text(IDENTITY_STUB_DOC, encoding="utf-8")
+    (tmp_path / "prs.json").write_text(json.dumps(prs), encoding="utf-8")
+    assert script.main(["--file", str(tmp_path / "CONTRIBUTORS.md"), "--prs", str(tmp_path / "prs.json"), "--stub", "dave"]) == 0
+    out, text = capsys.readouterr().out, (tmp_path / "CONTRIBUTORS.md").read_text(encoding="utf-8")
+    assert "| [@alice](https://github.com/alice) | `Alice A.` |\n| [@dave](https://github.com/dave) | `Dave Dev` |\n\nIf your name" in text
+    assert "added to the Git identity map: dave: Dave Dev" in out                             # `dave` equals the login: not worth a row
+
+
+def test_a_name_already_mapped_a_login_only_name_and_a_missing_table_add_nothing():
+    text, written = script.add_identity_rows(IDENTITY_STUB_DOC, "dave", ["Alice A.", "alice a.", "DAVE"])
+    assert written == [] and text == IDENTITY_STUB_DOC                                        # already mapped to alice; the login itself
+    text, written = script.add_identity_rows(STUB_DOC, "dave", ["Dave Dev"])
+    assert written == [] and text == STUB_DOC                                                  # no identity table in the document
+    text, written = script.add_identity_rows(IDENTITY_STUB_DOC, "dave", ["Dave Dev", "Dave Dev", "D. Dev"])
+    assert written == ["Dave Dev", "D. Dev"] and "`Dave Dev`, `D. Dev` |" in text            # duplicates collapse, several names share a row
+
+
+def test_the_run_without_git_names_in_the_data_leaves_the_table_alone(tmp_path, capsys):
+    (tmp_path / "CONTRIBUTORS.md").write_text(IDENTITY_STUB_DOC, encoding="utf-8")
+    prs = PRS + [dict(pr(110, "dave", "2026-10-30"), title="fix: a")]
+    (tmp_path / "prs.json").write_text(json.dumps(prs), encoding="utf-8")
+    assert script.main(["--file", str(tmp_path / "CONTRIBUTORS.md"), "--prs", str(tmp_path / "prs.json"), "--stub", "dave"]) == 0
+    assert "identity map" not in capsys.readouterr().out
+    assert "[@dave](https://github.com/dave) |" not in (tmp_path / "CONTRIBUTORS.md").read_text(encoding="utf-8").split("## Git identity map")[1]
+
+
+def test_the_detail_query_asks_for_the_author_and_keeps_only_that_authors_git_names():
+    from scripts import contributors_github as github
+    assert ".author.login as $me" in github.PR_DETAIL_JQ and "select(.login == $me) | .name" in github.PR_DETAIL_JQ and "git_names" in github.PR_DETAIL_JQ

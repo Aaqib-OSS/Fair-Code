@@ -79,7 +79,7 @@ if __package__:                         # imported as scripts.<name> (tests, pyt
         TRAILER, add_details, fetch_commit_data, fetch_pr_details, fetch_prs, git_authors, run_pending, snapshot_time, fetch_pr_files, account_exists)
     from .contributors_mark import mark_deleted, run_mark_deleted  # noqa: F401
     from .contributors_write import (  # noqa: F401
-        AREA_RULES, DEFAULT_AREA, area_candidates, SNAPSHOT_LINE, SUMMARY_HEADING, add_stub, area_names, area_rule_problems,
+        AREA_RULES, DEFAULT_AREA, add_identity_rows, area_candidates, SNAPSHOT_LINE, SUMMARY_HEADING, add_stub, area_names, area_rule_problems,
         choose_areas, exception_suggestions, explain_area, fix_document, run_explain, foreign_commit_authors, load_area_rules, load_default_ok,
         move_snapshot, stub_entry, suggest_area, summary_line)
 else:
@@ -95,7 +95,7 @@ else:
         TRAILER, add_details, fetch_commit_data, fetch_pr_details, fetch_prs, git_authors, run_pending, snapshot_time, fetch_pr_files, account_exists)
     from contributors_mark import mark_deleted, run_mark_deleted  # noqa: F401
     from contributors_write import (  # noqa: F401
-        AREA_RULES, DEFAULT_AREA, area_candidates, SNAPSHOT_LINE, SUMMARY_HEADING, add_stub, area_names, area_rule_problems,
+        AREA_RULES, DEFAULT_AREA, add_identity_rows, area_candidates, SNAPSHOT_LINE, SUMMARY_HEADING, add_stub, area_names, area_rule_problems,
         choose_areas, exception_suggestions, explain_area, fix_document, run_explain, foreign_commit_authors, load_area_rules, load_default_ok,
         move_snapshot, stub_entry, suggest_area, summary_line)
 
@@ -168,11 +168,15 @@ def run_stub(args, text: str, prs: list[dict], fetch_details=None) -> int:
               and "closing_issues" not in pr]
     if wanted and fetch_details is not None:
         add_details(prs, fetch_details(wanted))
-    stubbed = text
+    stubbed, identity_notes = text, []
     areas, areas_chosen = choose_areas(logins, prs, text, args.area)
     try:
         for login in logins:
             stubbed = add_stub(stubbed, login, prs, area=areas[login])
+            mine = [n for pr in prs if ((pr.get("author") or {}).get("login") or "").lower() == login.lower() for n in pr.get("git_names") or []]
+            stubbed, written = add_identity_rows(stubbed, login, mine)       # so --identities passes for the new person (#1399)
+            if written:
+                identity_notes.append(f"{login}: {', '.join(written)}")
     except ValueError as error:
         print(f"error: {error}")
         return 1
@@ -198,6 +202,8 @@ def run_stub(args, text: str, prs: list[dict], fetch_details=None) -> int:
     args.file.write_text(fix_document(stubbed, prs, newest, commit_counts), encoding="utf-8")
     print(f"added {'a stub entry' if len(logins) == 1 else 'stub entries'} for {', '.join(logins)} and moved the snapshot to "
           f"PR #{newest}; replace the TODO sentence{'s' if len(logins) > 1 else ''}; {note}")
+    if identity_notes:
+        print("added to the Git identity map: " + "; ".join(identity_notes))
     if areas_chosen:
         print("area chosen from the changed files (use --area NAME to override): " + "; ".join(areas_chosen))
     suggestions = exception_suggestions(parse(stubbed)[0], prs, logins)

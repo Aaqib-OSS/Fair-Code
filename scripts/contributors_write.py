@@ -199,6 +199,24 @@ def explain_area(path: str, names: list[str], rules: list[tuple[str, str]] | Non
     return f"{path}: {DEFAULT_AREA} (default; {why})"
 
 
+def add_identity_rows(text: str, login: str, names: list[str]) -> tuple[str, list[str]]:
+    """Add `| [@login](...) | `name` |` to the Git identity map table for the git author `names` of `login` (#1399), skipping a name that
+    is the login itself or is already mapped to someone, and a table that does not exist. Returns (text, the names written)."""
+    start = text.find("## Git identity map")
+    if start == -1:
+        return text, []
+    stop = text.find("\n## ", start + 5)
+    section = text[start:stop if stop != -1 else len(text)]
+    mapped = {n.lower() for n in re.findall(r"`([^`]+)`", section)}
+    fresh = [n for n in dict.fromkeys(names) if n.lower() != login.lower() and n.lower() not in mapped]
+    rows = list(re.finditer(r"^\|.*\|$", section, re.MULTILINE))
+    if not fresh or not rows:
+        return text, []
+    end = start + rows[-1].end()
+    row = f"\n| [@{login}](https://github.com/{login}) | " + ", ".join(f"`{n}`" for n in fresh) + " |"
+    return text[:end] + row + text[end:], fresh
+
+
 def run_explain(paths: list[str], pr: int | None, text: str, prs: list[dict] | None, fetch_pr=None) -> int:
     """`--explain-area [PATH ...] [--pr N]` (#1351, #1366): print the row of each path and, for a pull request, the row `--stub` would
     choose for its author. The pull request's files come from the saved data `prs` when it has them, else from `fetch_pr(N)` (gh).

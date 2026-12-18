@@ -210,7 +210,7 @@ def test_fetch_pr_details_makes_one_gh_call_per_pr_with_both_fields_and_gives_up
         7: {"commit_authors": ["bob", "user7"], "closing_issues": [70], "files": ["tests/t7.py"]},
         8: {"commit_authors": ["bob", "user8"], "closing_issues": [80], "files": ["tests/t8.py"]}}
     assert len(calls) == 2 and all(c[:3] == ["gh", "pr", "view"] for c in calls)
-    assert all("commits,closingIssuesReferences,files" in c for c in calls)
+    assert all("commits,closingIssuesReferences,files,author" in c for c in calls)
     assert script.fetch_pr_details([7, 9]) is None
     monkeypatch.setattr(script.shutil, "which", lambda name: None)
     assert script.fetch_pr_details([7]) is None
