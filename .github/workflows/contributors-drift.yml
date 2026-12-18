@@ -56,10 +56,17 @@ jobs:
       # offline, so a deleted account or a wrong count waited for a local run (#1387). Its own issue, never a gate. An exit caused by
       # GitHub being unreachable is not a disagreement: it is reported as an unusable status (2) with an annotation.
       - name: Run the full contributors check
+        # With --commits (about sixty gh requests) so a missing commit exception is found within a week (#1402). If the contributors graph
+        # cannot be read the run is repeated without it and a note says the counts were not compared; that is not a disagreement.
         run: |
           set +e
-          python3 scripts/check_contributors.py --require > "$RUNNER_TEMP/check-out.txt"
+          python3 scripts/check_contributors.py --require --commits > "$RUNNER_TEMP/check-out.txt"
           code=$?
+          if grep -q "error: --commits needs" "$RUNNER_TEMP/check-out.txt"; then
+            python3 scripts/check_contributors.py --require > "$RUNNER_TEMP/check-out.txt"
+            code=$?
+            echo "note: commit counts were not compared (the contributors graph could not be read)" >> "$RUNNER_TEMP/check-out.txt"
+          fi
           if grep -q "could not fetch merged pull requests" "$RUNNER_TEMP/check-out.txt"; then code=2; fi
           echo "$code" > "$RUNNER_TEMP/check-status"
           cat "$RUNNER_TEMP/check-out.txt"

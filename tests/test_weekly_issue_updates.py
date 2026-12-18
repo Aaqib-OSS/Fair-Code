@@ -408,3 +408,37 @@ def test_the_drift_workflow_runs_the_full_check_after_the_pending_report_and_mar
     assert 'update_weekly_issue.py contributors-check "$RUNNER_TEMP/check-status" "$RUNNER_TEMP/check-out.txt"' in text
     assert 'grep -q "could not fetch merged pull requests"' in text and 'code=2' in text
     assert "exit 0" in text.split("Run the full contributors check", 1)[1].split("Open, update or close the full-check issue")[0]     # the step never fails the job
+
+
+COMMIT_OUTPUT = ("skipped: ranjanasri6: commit count not compared (the one commit of PR #1311 is authored by someone else)\n"
+                 "CONTRIBUTORS.md disagrees with GitHub (3 problem(s)):\n"
+                 "  - bob: file says 3 merged PRs, GitHub says 2\n"
+                 "  - nitishchauhan002: not in the contributors API and not in COMMIT_EXCEPTIONS, so its 1 commit(s) cannot be checked\n"
+                 "  - carol: file says 5 commits, GitHub says 6 at the snapshot (7 now, 1 since)\n")
+
+
+def test_commit_count_problems_get_their_own_heading_and_the_others_stay_above_it():
+    # #1402: a missing commit exception was only found by a local --commits run, two weeks late
+    body = script.contributors_check_issue_body(COMMIT_OUTPUT)
+    before, after = body.split("Commit counts:")
+    assert "- bob: file says 3 merged PRs, GitHub says 2" in before and "nitishchauhan002" not in before
+    assert "- nitishchauhan002: not in the contributors API" in after and "- carol: file says 5 commits, GitHub says 6 at the snapshot" in after
+    assert "`--fix --commits`" in body and "contributors-exceptions.json" in body and "skipped:" not in body
+
+
+def test_only_commit_problems_leave_no_stray_empty_section_and_a_note_line_is_kept():
+    only = "CONTRIBUTORS.md disagrees with GitHub (1 problem(s)):\n  - carol: file says 5 commits, GitHub says 6 at the snapshot (7 now, 1 since)\n"
+    body = script.contributors_check_issue_body(only + "note: commit counts were not compared (the contributors graph could not be read)\n")
+    assert body.count("- carol") == 1 and "Commit counts:" in body and "\n\n\n" not in body
+    assert "note: commit counts were not compared (the contributors graph could not be read)" in body
+    no_commits = script.contributors_check_issue_body("CONTRIBUTORS.md disagrees with GitHub (1 problem(s)):\n  - bob: x\n")
+    assert "Commit counts:" not in no_commits and "- bob: x" in no_commits
+
+
+def test_the_workflow_compares_commits_and_falls_back_without_them_with_a_note_when_the_graph_is_unreadable():
+    text = (WORKFLOWS / "contributors-drift.yml").read_text(encoding="utf-8")
+    step = text.split("Run the full contributors check", 1)[1].split("Open, update or close the full-check issue")[0]
+    assert 'check_contributors.py --require --commits > "$RUNNER_TEMP/check-out.txt"' in step
+    assert 'grep -q "error: --commits needs"' in step and 'check_contributors.py --require > "$RUNNER_TEMP/check-out.txt"' in step
+    assert "commit counts were not compared" in step and "exit 0" in step
+    assert step.index("--require --commits") < step.index("error: --commits needs") < step.index("could not fetch merged pull requests")
