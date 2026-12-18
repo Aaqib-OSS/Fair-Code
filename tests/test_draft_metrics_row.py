@@ -445,3 +445,61 @@ def test_the_flag_needs_a_count_and_cannot_be_combined_with_update(tmp_path, cap
     assert script.main([*common, "--only-issues-closed", "--update", "--live-data", str(live)]) == 1
     assert "alternatives" in capsys.readouterr().err
     assert script.main([*common, "--live-data", str(live)]) == 1 and "--update or --only-issues-closed" in capsys.readouterr().err
+
+
+def test_skipped_weeks_lists_the_weeks_between_two_rows_including_across_a_year():
+    # #1401: the rows went from 2026-W48 to 2026-W50 and nothing said W49 was missing
+    assert script.skipped_weeks("2026-W48", "2026-W50") == ["2026-W49"]
+    assert script.skipped_weeks("2026-W48", "2026-W49") == [] and script.skipped_weeks("2026-W48", "2026-W48") == []
+    assert script.skipped_weeks("2026-W50", "2026-W48") == []
+    assert script.skipped_weeks("2026-W52", "2027-W02") == ["2026-W53", "2027-W01"]               # 2026 has 53 ISO weeks
+    assert script.skipped_weeks("2026-W42", "2026-W46") == ["2026-W43", "2026-W44", "2026-W45"]
+
+
+def test_gap_rows_carry_the_newest_rows_cells_and_use_the_count_for_each_week():
+    previous = script.latest_row(METRICS)
+    rows = script.gap_rows(previous, ["2026-W44", "2026-W45"], {"2026-W44": 7, "2026-W45": 9}.get)
+    assert rows == ["| 2026-W44 | 53 | 64 | 8 | 55 | 30K+ total | 20 | 7 | 7 total |", "| 2026-W45 | 53 | 64 | 8 | 55 | 30K+ total | 20 | 9 | 7 total |"]
+
+
+def _gap_args(tmp_path, *extra, issues=None):
+    site = _site(tmp_path)
+    live = tmp_path / "live.json"
+    live.write_text(json.dumps({**LIVE, "gap_issues_closed": issues or {}}), encoding="utf-8")
+    return site, ["--file", str(site / "METRICS.md"), "--live-data", str(live), "--date", "2026-11-12", *extra]      # W46, two weeks after W43
+
+
+def test_a_gap_is_noted_on_stderr_and_filled_only_with_the_flag(tmp_path, capsys):
+    site, args = _gap_args(tmp_path)
+    assert script.main(args) == 0
+    captured = capsys.readouterr()
+    assert captured.out.strip() == "| 2026-W46 | 54 | 67 | 8 | 58 | 30K+ total | 20 | 12 | 7 total |"           # the new row alone
+    assert "note: no row for 2026-W44, 2026-W45 (the newest row is 2026-W43); --fill-gap adds them" in captured.err
+    (tmp_path / "b").mkdir()
+    site, args = _gap_args(tmp_path / "b", "--fill-gap", issues={"2026-W44": 4, "2026-W45": 6})
+    assert script.main(args) == 0
+    out = capsys.readouterr().out.strip().splitlines()
+    assert out == ["| 2026-W44 | 53 | 64 | 8 | 55 | 30K+ total | 20 | 4 | 7 total |", "| 2026-W45 | 53 | 64 | 8 | 55 | 30K+ total | 20 | 6 | 7 total |",
+                   "| 2026-W46 | 54 | 67 | 8 | 58 | 30K+ total | 20 | 12 | 7 total |"]
+
+
+def test_apply_with_fill_gap_inserts_the_skipped_rows_before_the_new_one_in_order(tmp_path, capsys):
+    (tmp_path / "w").mkdir()
+    site, args = _gap_args(tmp_path / "w", "--fill-gap", "--apply", issues={"2026-W44": 4, "2026-W45": 6})
+    assert script.main(args) == 0
+    rows = [line.split("|")[1].strip() for line in (site / "METRICS.md").read_text(encoding="utf-8").splitlines() if line.startswith("| 2026-W")]
+    assert rows[-4:] == ["2026-W43", "2026-W44", "2026-W45", "2026-W46"]
+    assert rows.count("2026-W44") == 1 and rows.index("2026-W44") < rows.index("2026-W45") < rows.index("2026-W46")
+
+
+def test_no_note_without_a_gap_and_none_with_update_and_a_missing_count_is_an_error(tmp_path, capsys, monkeypatch):
+    site = _site(tmp_path)
+    live = tmp_path / "live.json"
+    live.write_text(json.dumps(LIVE), encoding="utf-8")
+    assert script.main(["--file", str(site / "METRICS.md"), "--live-data", str(live), "--date", "2026-11-03"]) == 0         # W45 after W43: W44 is skipped, so a note is printed
+    capsys.readouterr()
+    assert script.main(["--file", str(site / "METRICS.md"), "--live-data", str(live), "--date", "2026-10-22", "--update"]) == 0
+    assert "no row for" not in capsys.readouterr().err
+    monkeypatch.setattr(script, "fetch_issues_closed", lambda since, repo, until=None: None)
+    assert script.main(["--file", str(site / "METRICS.md"), "--live-data", str(live), "--date", "2026-11-12", "--fill-gap"]) == 1
+    assert "could not count the issues closed in 2026-W44" in capsys.readouterr().err

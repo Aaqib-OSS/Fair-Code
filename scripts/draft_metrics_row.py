@@ -14,6 +14,7 @@ and carries the cells GitHub cannot supply (social views, countries, code audits
     python3 scripts/draft_metrics_row.py --apply            # also write the row and the figures into METRICS.md, README.md and ROADMAP.md
     python3 scripts/draft_metrics_row.py --row 2026-W47 --update  # refresh an EARLIER week's row (today's figures, issues closed over that week; with --apply: that row only; #1359, #1368)
     python3 scripts/draft_metrics_row.py --row 2026-W47 --only-issues-closed --apply  # fix only that week's Issues Closed cell (#1385)
+    python3 scripts/draft_metrics_row.py --fill-gap       # also add the rows of weeks skipped since the newest row (a note says which, #1401)
     python3 scripts/draft_metrics_row.py --pending-closes   # also count the open issues the commits ahead of the base close on merge
 
 A sweep row's Issues Closed is what is already closed this week plus what the sweep's commits close when they merge, so
@@ -76,6 +77,19 @@ def build_row(previous: list[str], live: dict, day: datetime.date, update: bool 
     cells = [week, str(live["stars"]), str(live["forks"]), str(live["watching"]), str(live["contributors"]),
              previous[5], previous[6], str(closed), previous[8]]
     return "| " + " | ".join(cells) + " |"
+
+
+def skipped_weeks(newest: str, week: str) -> list[str]:
+    """The ISO weeks strictly between the newest row's week and `week` (#1401), oldest first; empty when `week` follows it directly, is the
+    same week or is earlier. Works across a year boundary (2026-W53 is followed by 2027-W01)."""
+    first, last = week_range(newest)[0], week_range(week)[0]
+    return [iso_week(first + datetime.timedelta(weeks=n)) for n in range(1, (last - first).days // 7)]
+
+
+def gap_rows(previous: list[str], weeks: list[str], count_for) -> list[str]:
+    """One row per skipped week: the newest row's cells carried over (GitHub cannot give past stars, forks, watching or contributors) and
+    `count_for(week)` as that week's Issues Closed (#1401)."""
+    return ["| " + " | ".join([week, *previous[1:7], str(count_for(week)), previous[8]]) + " |" for week in weeks]
 
 
 def find_row(text: str, week: str) -> list[str]:
@@ -146,7 +160,7 @@ def _sub_once(text: str, pattern: str, replacement: str, what: str) -> str:
     return text
 
 
-def apply_figures(root: Path, live: dict, row: str, replace: bool = False) -> list[Path]:
+def apply_figures(root: Path, live: dict, row: str, replace: bool = False, before: list[str] | None = None) -> list[Path]:
     """Write the new weekly `row` and the live stars, forks, watching and contributors into every place they are typed:
     the README traction table (External Contributors is one below the total), the ROADMAP Current traction row, the
     METRICS badges, its targets table and the weekly table (#1252). The cells check_traction.py reads are the ones
@@ -189,7 +203,7 @@ def apply_figures(root: Path, live: dict, row: str, replace: bool = False) -> li
     if replace:                         # refresh the newest row in place (--update) instead of appending a new week
         metrics = metrics[:rows[-1].start()] + row + metrics[rows[-1].end():]
     else:
-        metrics = metrics[:rows[-1].end()] + "\n" + row + metrics[rows[-1].end():]
+        metrics = metrics[:rows[-1].end()] + "".join("\n" + extra for extra in before or []) + "\n" + row + metrics[rows[-1].end():]
     texts["METRICS.md"] = metrics
 
     changed = []
@@ -380,6 +394,19 @@ def refresh_row(args) -> int:
     return 0
 
 
+def gap_count(args, live: dict, week: str) -> int:
+    """Issues closed in the skipped `week`: from `gap_issues_closed` of a --live-data file, else counted from GitHub (#1401)."""
+    saved = live.get("gap_issues_closed")
+    if isinstance(saved, dict) and type(saved.get(week)) is int:
+        return saved[week]
+    monday, sunday = week_range(week)
+    traction = importlib.import_module("scripts.check_traction")
+    count = fetch_issues_closed(monday, traction.REPO, sunday)
+    if count is None:
+        raise ValueError(f"could not count the issues closed in {week}; pass gap_issues_closed in --live-data")
+    return count
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--file", type=Path, default=ROOT / "METRICS.md")
@@ -401,6 +428,9 @@ def main(argv=None) -> int:
     parser.add_argument("--force-current-figures", action="store_true",
                         help=f"with --row: allow a week more than {MAX_WEEKS_BACK} weeks back, whose row then gets today's stars, forks, "
                              "watching and contributors")
+    parser.add_argument("--fill-gap", action="store_true",
+                        help="when the new row is more than one week after the newest, also add a row for each skipped week "
+                             "(the newest row's cells carried over, the issues closed counted over that week)")
     parser.add_argument("--apply", action="store_true",
                         help="also write the row and the figures into METRICS.md, README.md and ROADMAP.md (next to --file)")
     args = parser.parse_args(argv)
@@ -447,8 +477,16 @@ def main(argv=None) -> int:
         metrics_text = args.file.read_text(encoding="utf-8")
         previous = latest_row(metrics_text)
         row = build_row(previous, live, day, update=args.update)
+        skipped = [] if args.update else skipped_weeks(previous[0], iso_week(day))
+        extra_rows = []
+        if skipped and args.fill_gap:
+            extra_rows = gap_rows(previous, skipped, lambda week: gap_count(args, live, week))
+        elif skipped:
+            print(f"note: no row for {', '.join(skipped)} (the newest row is {previous[0]}); --fill-gap adds them", file=sys.stderr)
         if args.update:                 # the note compares with the week before the one being refreshed
             previous = latest_row(metrics_text, back=1)
+        for extra in extra_rows:
+            print(extra)
         print(row)
         if args.note:
             if not args.live_data:
@@ -471,7 +509,7 @@ def main(argv=None) -> int:
                 )
             )
         if args.apply:
-            changed = apply_figures(args.file.parent, live, row, replace=args.update)
+            changed = apply_figures(args.file.parent, live, row, replace=args.update, before=extra_rows)
             print("updated: " + ", ".join(path.name for path in changed), file=sys.stderr)
     except ValueError as error:
         print(f"error: {error}", file=sys.stderr)
