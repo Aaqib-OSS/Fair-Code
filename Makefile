@@ -83,7 +83,7 @@ DOCTOR ?= fail
 doctor:  ## Warn when an installed package shadows a standard library module (an old pathlib.py backport once broke imports); DOCTOR=warn never fails
 	$(PY) scripts/check_environment.py $(if $(filter warn,$(DOCTOR)),--warn-only,)
 
-lint:  ## Enforce the em-dash-free rule + check for broken doc links + issue numbers in docs (needs gh, skipped offline) + explainer counts and listings + explainer structure + traction figures agreeing across README/ROADMAP/METRICS + dataset source links agreeing between the README and the audit scripts + CONTRIBUTORS.md matching the merged PRs (needs gh, skipped offline) + ruff (mirrors the lint workflow)
+lint:  ## Enforce the em-dash-free rule + check for broken doc links + issue numbers in docs (needs gh, skipped offline) + explainer counts and listings + explainer structure + traction figures agreeing across README/ROADMAP/METRICS + dataset source links agreeing between the README and the audit scripts + CONTRIBUTORS.md matching the merged PRs (needs gh, skipped offline) + tests/known-nonconvergence.json matching the committed results (skipped while they carry no convergence counts) + ruff (mirrors the lint workflow)
 	$(PY) scripts/check_em_dash.py
 	$(PY) scripts/check_broken_links.py
 	$(PY) scripts/check_issue_refs.py
@@ -92,6 +92,7 @@ lint:  ## Enforce the em-dash-free rule + check for broken doc links + issue num
 	$(PY) scripts/check_traction.py
 	$(PY) scripts/check_dataset_sources.py
 	$(PY) scripts/check_contributors.py
+	$(PY) scripts/known_nonconvergence.py results --check --skip-if-unrecorded
 	ruff check faircode scripts tests
 
 audits:  ## Run every audit's unfair.py/fair.py + the CLI smoke tests (mirrors audits.yml's required run-audits job, plus profiler/benchmark-harness's CLI steps)

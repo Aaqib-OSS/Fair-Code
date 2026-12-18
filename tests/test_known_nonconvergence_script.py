@@ -85,3 +85,34 @@ def test_the_committed_file_survives_a_render_unchanged():
     assert "_comment" in known and len(known["combinations"]) == 12
     rendered = json.loads(script.render(known, known["combinations"]))
     assert rendered == known
+
+
+def test_skip_if_unrecorded_exits_0_with_a_note_while_no_run_has_counts_and_still_checks_once_it_has_them(tmp_path, capsys):
+    # #1397: `make lint` can run the check today although the committed results carry no counts yet
+    (tmp_path / "r").mkdir()
+    data = results(tmp_path / "r", [t("a", "baseline")])
+    known = tmp_path / "known.json"
+    known.write_text(json.dumps({"combinations": []}), encoding="utf-8")
+    assert script.main([str(data), "--check", str(known), "--skip-if-unrecorded"]) == 0
+    out = capsys.readouterr()
+    assert out.out.startswith("skipped: no run in") and out.err == ""
+    assert script.main([str(data), "--check", str(known)]) == 1                         # without the flag it is still an error
+    results(data, [t("a", "baseline", 2)])
+    assert script.main([str(data), "--check", str(known), "--skip-if-unrecorded"]) == 1       # counts exist and the file differs: fails
+    assert "missing from known.json: a/baseline/logistic_regression" in capsys.readouterr().out
+    known.write_text(json.dumps({"combinations": ["a/baseline/logistic_regression"]}), encoding="utf-8")
+    assert script.main([str(data), "--check", str(known), "--skip-if-unrecorded"]) == 0
+
+
+def test_the_flag_does_not_hide_other_errors_such_as_a_missing_results_directory(tmp_path, capsys):
+    assert script.main([str(tmp_path / "nowhere"), "--check", "--skip-if-unrecorded"]) == 1
+    assert "not found" in capsys.readouterr().err
+
+
+def test_make_lint_and_a_pre_commit_hook_run_the_check_with_the_flag():
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    recipe = (root / "Makefile").read_text(encoding="utf-8").split("\nlint:", 1)[1].split("\naudits:", 1)[0]
+    assert "$(PY) scripts/known_nonconvergence.py results --check --skip-if-unrecorded" in recipe
+    hooks = (root / ".pre-commit-config.yaml").read_text(encoding="utf-8")
+    assert "entry: python3 scripts/known_nonconvergence.py results --check --skip-if-unrecorded" in hooks

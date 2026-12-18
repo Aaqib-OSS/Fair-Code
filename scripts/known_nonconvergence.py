@@ -8,6 +8,7 @@ each run's `timings` of PROVENANCE.json, so the list can be derived:
     python3 scripts/known_nonconvergence.py results/                                     # print the combinations as JSON
     python3 scripts/known_nonconvergence.py results/ --write tests/known-nonconvergence.json   # rewrite its `combinations`, keep the rest
     python3 scripts/known_nonconvergence.py results/ --check tests/known-nonconvergence.json   # exit 1 when the file differs
+    python3 scripts/known_nonconvergence.py results --check --skip-if-unrecorded   # what `make lint` runs: exit 0 with a note while no run has counts (#1397)
 
 Each audit takes its newest run that recorded counts, so a result set built with `--merge` is read as a whole. A directory whose runs
 recorded no counts (they predate #1329 and #1341) is an error that says so: nothing is rerun here. Exit code: 0 = printed, written or
@@ -65,11 +66,16 @@ def main(argv=None) -> int:
                         help="rewrite FILE's combinations (default tests/known-nonconvergence.json), keeping its other keys")
     parser.add_argument("--check", type=Path, metavar="FILE", nargs="?", const=DEFAULT_FILE,
                         help="exit 1 when FILE's combinations differ from the results (default tests/known-nonconvergence.json)")
+    parser.add_argument("--skip-if-unrecorded", action="store_true",
+                        help="exit 0 with a note instead of an error when no run of the results recorded convergence counts yet (make lint)")
     args = parser.parse_args(argv)
     try:
         derived = stopped_combinations(args.results_dir)
         known = read_known(args.write or args.check or DEFAULT_FILE)
     except (ValueError, OSError, json.JSONDecodeError) as error:
+        if args.skip_if_unrecorded and "recorded convergence counts" in str(error):
+            print(f"skipped: {error}")
+            return 0
         print(f"error: {error}", file=sys.stderr)
         return 1
     if args.check:
