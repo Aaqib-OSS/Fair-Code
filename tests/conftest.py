@@ -1,6 +1,7 @@
 """Shared pytest hooks.
 
-The default per-test timeout (300 s, `timeout` in pyproject.toml, from pytest-timeout) suits the fast tests. The `slow` model-training
+The default per-test timeout (120 s, `timeout` in pyproject.toml, from pytest-timeout) suits the fast tests: the slowest takes about 8 s on an idle
+laptop, so 120 s is about fifteen times that and a hung test costs two minutes, not five (#1398). The `slow` model-training
 tests and the `browser` tests legitimately run for minutes on a busy CI runner, so they get a longer one unless they set their own
 with @pytest.mark.timeout (#1342).
 """

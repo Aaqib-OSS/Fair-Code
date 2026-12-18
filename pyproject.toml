@@ -48,10 +48,10 @@ faircode = [
 # The repo root (for `import scripts.*`) and tests/ (for the shared js_helpers module) work in every
 # import mode, including --import-mode=importlib (#945).
 pythonpath = [".", "tests"]
-# A hung test (a socket that never answers, a subprocess that never exits) fails after 300 s instead of holding the job until the
+# A hung test (a socket that never answers, a subprocess that never exits) fails after 120 s instead of holding the job until the
 # runner's own limit; tests/conftest.py gives the `slow` and `browser` tests 900 s, and a test can set its own with
 # @pytest.mark.timeout(seconds) (#1342). Needs pytest-timeout from the `test` extra; without it pytest warns about the unknown option.
-timeout = 300
+timeout = 120
 markers = [
     "slow: trains models (tests/test_benchmark.py); skip locally with -m \"not slow\", CI runs everything",
     "browser: opens the real pages in Chromium through Playwright (tests/browser); skipped when Playwright is missing",

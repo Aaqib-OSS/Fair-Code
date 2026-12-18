@@ -56,3 +56,22 @@ def test_a_test_that_hangs_fails_at_the_timeout_instead_of_stalling(tmp_path):
     result = subprocess.run([sys.executable, "-m", "pytest", str(test), "-q", "-p", "no:cacheprovider", "--timeout=2", "--rootdir", str(tmp_path)],
                             capture_output=True, text=True, timeout=45, cwd=tmp_path)
     assert result.returncode == 1 and "Timeout (>2.0s)" in result.stdout and "1 failed" in result.stdout
+
+
+def test_the_default_is_about_ten_times_the_slowest_fast_test_and_below_the_long_running_limit():
+    # #1398: a flat 300 s cost five minutes per hung test while the slowest fast test takes about 8 s
+    default = int(re.search(r"^timeout = (\d+)$", PYPROJECT, re.MULTILINE).group(1))
+    conftest = (ROOT / "tests" / "conftest.py").read_text(encoding="utf-8")
+    long_running = int(re.search(r"^LONG_RUNNING_TIMEOUT = (\d+)$", conftest, re.MULTILINE).group(1))
+    assert default == 120 and default < long_running == 900
+    assert f"{default} s" in conftest.split('"""')[1]               # the docstring says the same number
+    assert f"fails after {default} s" in (ROOT / "CONTRIBUTING.md").read_text(encoding="utf-8")
+
+
+def test_a_test_with_its_own_marker_keeps_it_over_the_default(tmp_path):
+    pytest.importorskip("pytest_timeout")
+    (tmp_path / "pytest.ini").write_text("[pytest]\ntimeout = 1\n", encoding="utf-8")
+    (tmp_path / "test_own.py").write_text("import time, pytest\n\n@pytest.mark.timeout(10)\ndef test_slowish():\n    time.sleep(2)\n\n"
+                                          "def test_default():\n    time.sleep(2)\n", encoding="utf-8")
+    result = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider"], capture_output=True, text=True, timeout=60, cwd=tmp_path)
+    assert "1 failed, 1 passed" in result.stdout and "FAILED test_own.py::test_default" in result.stdout
