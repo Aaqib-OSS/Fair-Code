@@ -339,7 +339,10 @@ def add_stub(text: str, login: str, prs: list[dict], area: str = DEFAULT_AREA) -
     rule = text.rfind("\n---\n", 0, at)
     cut = rule + 1 if rule != -1 else at
     text = text[:cut] + stub + text[cut:]
-    row = re.search(r"^\| \*\*" + re.escape(area) + r"\*\* \|.*\|$", text, re.MULTILINE)
+    # the row name may carry a suffix such as `(`tests/`)`, as area_names allows (#1393)
+    row = re.search(r"^\| \*\*" + re.escape(area) + r"\*\*(?: \([^|]*\))? \|.*\|$", text, re.MULTILINE)
+    if row is None and names:
+        raise ValueError(f"could not find the {area!r} row of the Contributions by area table to list {login} in; nothing was written")
     if row:
         text = text.replace(row.group(0), row.group(0)[:-1].rstrip() + f", [@{login}](https://github.com/{login}) |", 1)
     return text

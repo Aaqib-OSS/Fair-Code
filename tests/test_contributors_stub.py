@@ -186,3 +186,38 @@ def test_the_exception_lines_to_add_are_suggested_for_an_unlisted_author_and_a_f
 def test_a_stub_without_foreign_commit_authors_prints_no_exception_lines(tmp_path, capsys):
     assert script.main(_two_newcomers(tmp_path) + ["--stub", "dave"]) == 0
     assert "contributors-exceptions.json" not in capsys.readouterr().out
+
+
+SUFFIX_DOC = STUB_DOC.replace("| **Audits** |", "| **Tests** (`tests/`) | [@alice](https://github.com/alice) |\n| **Profiler - CLI & loaders** (`faircode/`) | [@bob](https://github.com/bob) |\n| **Audits** |")
+
+
+def _stubbed(doc, area):
+    prs = PRS + [dict(pr(110, "dave", "2026-10-30"), title="fix: a")]
+    return script.add_stub(doc, "dave", prs, area=area)
+
+
+def test_stub_lists_the_person_in_a_row_whose_name_has_a_suffix():
+    # #1393: --area Tests found no row because the real row is `| **Tests** (`tests/`) |`, and nothing said so
+    text = _stubbed(SUFFIX_DOC, "Tests")
+    assert "| **Tests** (`tests/`) | [@alice](https://github.com/alice), [@dave](https://github.com/dave) |" in text
+    text = _stubbed(SUFFIX_DOC, "Profiler - CLI & loaders")
+    assert "| **Profiler - CLI & loaders** (`faircode/`) | [@bob](https://github.com/bob), [@dave](https://github.com/dave) |" in text
+    assert text.count("[@dave](https://github.com/dave)") == 2                                # the header and that one row
+
+
+def test_a_row_without_a_suffix_still_works_and_the_table_is_otherwise_unchanged():
+    text = _stubbed(SUFFIX_DOC, "Audits")
+    assert "| **Audits** | [@alice](https://github.com/alice), [@Bob](https://github.com/bob), [@carol](https://github.com/carol), [@dave](https://github.com/dave) |" in text
+    assert "| **Tests** (`tests/`) | [@alice](https://github.com/alice) |" in text
+
+
+def test_an_area_row_the_table_cannot_match_is_an_error_not_a_silent_skip(tmp_path, capsys):
+    # the name passes area_names but the row line is malformed (no closing bar), so it cannot be extended
+    broken = SUFFIX_DOC.replace("| **Tests** (`tests/`) | [@alice](https://github.com/alice) |", "| **Tests** (`tests/`) | [@alice](https://github.com/alice)")
+    with pytest.raises(ValueError, match="could not find the 'Tests' row"):
+        _stubbed(broken, "Tests")
+    (tmp_path / "CONTRIBUTORS.md").write_text(broken, encoding="utf-8")
+    (tmp_path / "prs.json").write_text(json.dumps(PRS + [dict(pr(110, "dave", "2026-10-30"), title="fix: a")]), encoding="utf-8")
+    assert script.main(["--file", str(tmp_path / "CONTRIBUTORS.md"), "--prs", str(tmp_path / "prs.json"), "--stub", "dave", "--area", "Tests"]) == 1
+    assert "could not find the 'Tests' row" in capsys.readouterr().out
+    assert (tmp_path / "CONTRIBUTORS.md").read_text(encoding="utf-8") == broken               # nothing was written
