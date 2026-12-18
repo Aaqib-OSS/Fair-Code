@@ -153,10 +153,13 @@ def area_rule_problems(text: str, rules: list[tuple[str, str]] | None = None) ->
             for match, area in (AREA_RULES if rules is None else rules) if area.lower() not in names]
 
 
-def suggest_area(login: str, prs: list[dict], names: list[str], rules: list[tuple[str, str]] | None = None) -> tuple[str, int] | None:
-    """The Contributions by area row that holds most of the files `login`'s PRs changed, and how many files matched it, from the
-    `files` the PR data carries (#1333); None when the data has no files or nothing matches a row of the table. Ties go to the
-    row that comes first in the rules (contributors-areas.json; `rules` overrides them)."""
+AREA_TIE_LAST = ("Tests",)       # a test file goes with almost every change, so on a tie these rows lose to the row of the change itself (#1400)
+
+
+def area_candidates(login: str, prs: list[dict], names: list[str], rules: list[tuple[str, str]] | None = None) -> list[tuple[str, int]]:
+    """Every Contributions by area row that holds files `login`'s PRs changed, as (row, file count), best first: most files, then rows not in
+    AREA_TIE_LAST, then the row that comes first in the rules (contributors-areas.json; `rules` overrides them). Empty when the data has
+    no files or nothing matches a row of the table (#1333, #1400)."""
     rules = AREA_RULES if rules is None else rules
     counts: dict[str, int] = {}
     for pr in prs:
@@ -166,13 +169,18 @@ def suggest_area(login: str, prs: list[dict], names: list[str], rules: list[tupl
             area = next((area for pattern, area in rules if path.startswith(pattern) or path.endswith(pattern)), None)
             if area and area in names:
                 counts[area] = counts.get(area, 0) + 1
-    if not counts:
-        return None
-    first_rule = {}
+    first_rule: dict[str, int] = {}
     for index, (_, area) in enumerate(rules):
         first_rule.setdefault(area, index)
-    best = min(counts, key=lambda area: (-counts[area], first_rule[area]))
-    return best, counts[best]
+    return sorted(counts.items(), key=lambda item: (-item[1], item[0] in AREA_TIE_LAST, first_rule[item[0]]))
+
+
+def suggest_area(login: str, prs: list[dict], names: list[str], rules: list[tuple[str, str]] | None = None) -> tuple[str, int] | None:
+    """The Contributions by area row that holds most of the files `login`'s PRs changed, and how many files matched it, from the
+    `files` the PR data carries (#1333); None when the data has no files or nothing matches a row of the table. A tie goes to a row that
+    is not in AREA_TIE_LAST, then to the row that comes first in the rules (#1400)."""
+    found = area_candidates(login, prs, names, rules)
+    return found[0] if found else None
 
 
 def explain_area(path: str, names: list[str], rules: list[tuple[str, str]] | None = None, default_ok: list[str] | None = None) -> str:
@@ -223,10 +231,12 @@ def choose_areas(logins: list[str], prs: list[dict], text: str, explicit: str | 
     everyone, else the row holding most of each person's changed files, else DEFAULT_AREA."""
     areas, notes = {}, []
     for login in logins:
-        found = None if explicit is not None else suggest_area(login, prs, area_names(text))
+        candidates = [] if explicit is not None else area_candidates(login, prs, area_names(text))
+        found = candidates[0] if candidates else None
         areas[login] = explicit if explicit is not None else (found[0] if found else DEFAULT_AREA)
         if found:
-            notes.append(f"{login}: {found[0]} ({found[1]} changed file(s))")
+            also = "".join(f"; also matched: {name} ({count} changed file(s))" for name, count in candidates[1:])
+            notes.append(f"{login}: {found[0]} ({found[1]} changed file(s)){also}")
     return areas, notes
 
 
