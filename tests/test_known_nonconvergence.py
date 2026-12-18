@@ -69,3 +69,30 @@ def test_the_real_list_matches_what_a_run_reports_for_the_toy_shape(tmp_path):
     diagnostics = [{"audit": "german_credit_lending", "strategy": "baseline", "model": "logistic_regression", "convergence_warnings": 4},
                    {"audit": "compas", "strategy": "baseline", "model": "logistic_regression", "convergence_warnings": 0}]
     assert nonconvergence_against(diagnostics, load_expected_nonconvergence(KNOWN)) == ([], [])
+
+
+def _convergence_section():
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    return readme.split("#### Convergence warnings", 1)[1].split("**Layer 3", 1)[0]
+
+
+def test_the_readme_example_line_names_the_audit_the_way_a_run_prints_it():
+    # #1403: the example showed the folder name; convergence_summary prints the manifest name
+    import re
+    example = re.search(r"for example `([^`:]+): \d+ of \d+ combinations had a fit stop at max_iter", _convergence_section())
+    assert example is not None, "the Convergence warnings section lost its example line"
+    assert example.group(1) in manifest_names(), f"{example.group(1)!r} is not the name: of any audit.yaml"
+    assert example.group(1) not in {path.parent.name for path in ROOT.glob("*/audit.yaml")}          # not a folder name
+
+
+def test_the_readme_says_which_name_it_uses_and_the_summary_really_prints_it():
+    from faircode.benchmark import convergence_summary
+    section = _convergence_section()
+    assert "named by the `name:` of its `audit.yaml`" in section and "known-nonconvergence.json" in section and "PROVENANCE.json" in section
+    line, = convergence_summary([{"audit": "german_credit_lending", "strategy": "baseline", "model": "logistic_regression", "convergence_warnings": 2}])
+    assert line.startswith("german_credit_lending: 1 of 1 combinations had a fit stop at max_iter")
+
+
+def test_the_old_wording_would_fail_the_example_check():
+    audits = manifest_names()
+    assert "German Credit Lending" not in audits and "german_credit_lending" in audits
