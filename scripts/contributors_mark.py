@@ -7,6 +7,7 @@ needed (#1367); `--mark-deleted LOGIN [LOGIN ...]` makes the edits.
 from __future__ import annotations
 
 import re
+from pathlib import Path
 
 if __package__:
     from .contributors_entries import parse
@@ -39,6 +40,43 @@ def mark_deleted(text: str, login: str) -> tuple[str, int]:
     return text, rows
 
 
+def unlink_pull_requests(text: str, login: str) -> tuple[str, list[int]]:
+    """Rewrite `[#N](https://github.com/.../pull/N)` to plain `#N` inside the entry of the already marked `login` and add one sentence saying why
+    (#1395): a deleted account takes its pull request pages with it, so they 404. Returns (text, the PR numbers unlinked), unchanged when the entry
+    has no such links."""
+    header = re.search(r"^### [^\n]*`" + re.escape(login) + r"` \(account deleted\)[^\n]*$", text, re.MULTILINE | re.IGNORECASE)
+    if header is None:
+        return text, []
+    nxt = re.search(r"\n(?:### |## |---\n)", text[header.end():])
+    end = header.end() + (nxt.start() if nxt else len(text) - header.end())
+    body = text[header.end():end]
+    numbers: list[int] = []
+
+    def plain(match):
+        numbers.append(int(match.group(1)))
+        return f"#{match.group(1)}"
+
+    body = re.sub(r"\[#(\d+)\]\(https://github\.com/[^/)]+/[^/)]+/pull/\1\)", plain, body)
+    if not numbers:
+        return text, []
+    body = body.rstrip("\n") + (f" The pull request page{'s' if len(numbers) > 1 else ''} {', '.join(f'#{n}' for n in numbers)} "
+                                f"{'were' if len(numbers) > 1 else 'was'} removed from GitHub together with the account, so "
+                                f"{'they are' if len(numbers) > 1 else 'it is'} not linked.") + "\n"
+    return text[:header.end()] + body + text[end:], numbers
+
+
+def remaining_links(root, login: str, numbers: list[int], names=("CHANGELOG.md", "METRICS.md", "README.md", "ROADMAP.md")) -> list[str]:
+    """`file:line` of every line of the other record files that still links the deleted `login` or one of `numbers` as a pull request, so the
+    next weekly link check does not find them first (#1395). Only reported, never edited: those lines are prose."""
+    found = []
+    pattern = re.compile(r"github\.com/" + re.escape(login) + r"(?![\w-])|/pull/(?:" + "|".join(str(n) for n in numbers or [0]) + r")(?!\d)", re.IGNORECASE)
+    for name in names:
+        path = Path(root) / name
+        if path.is_file():
+            found += [f"{name}:{number}" for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1) if pattern.search(line)]
+    return found
+
+
 def run_mark_deleted(args, text: str, exists) -> int:
     """`--mark-deleted LOGIN ...`: validate every login first (an unknown or already marked one, or an account that still answers
     unless `--force`) so nothing is written when one is refused, then write the file once. `exists(login)` is
@@ -48,14 +86,20 @@ def run_mark_deleted(args, text: str, exists) -> int:
         if exists(login) is True and not args.force:
             print(f"error: {login} still exists on GitHub (gh api users/{login} answers); nothing marked (--force to mark it anyway)")
             return 1
-    done = []
+    done, unlinked = [], {}
     try:
         for login in logins:
             text, rows = mark_deleted(text, login)
-            done.append(f"{login} (header and {rows} area row{'s' if rows != 1 else ''})")
+            text, unlinked[login] = unlink_pull_requests(text, login)
+            extra = f", {len(unlinked[login])} pull request link{'s' if len(unlinked[login]) != 1 else ''} unlinked" if unlinked[login] else ""
+            done.append(f"{login} (header and {rows} area row{'s' if rows != 1 else ''}{extra})")
     except ValueError as error:
         print(f"error: {error}; nothing marked")
         return 1
     args.file.write_text(text, encoding="utf-8")
     print("marked as deleted accounts: " + ", ".join(done))
+    for login in logins:
+        left = remaining_links(args.file.parent, login, unlinked[login])
+        if left:
+            print(f"still linking {login} or its pull requests (edit by hand): " + ", ".join(left))
     return 0

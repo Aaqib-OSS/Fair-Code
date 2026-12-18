@@ -77,7 +77,7 @@ if __package__:                         # imported as scripts.<name> (tests, pyt
     from .contributors_entries import unmapped_authors as _unmapped_authors
     from .contributors_github import (  # noqa: F401
         TRAILER, add_details, fetch_commit_data, fetch_pr_details, fetch_prs, git_authors, run_pending, snapshot_time, fetch_pr_files, account_exists)
-    from .contributors_mark import mark_deleted, run_mark_deleted  # noqa: F401
+    from .contributors_mark import mark_deleted, remaining_links, run_mark_deleted, unlink_pull_requests  # noqa: F401
     from .contributors_write import (  # noqa: F401
         AREA_RULES, DEFAULT_AREA, add_identity_rows, area_candidates, SNAPSHOT_LINE, SUMMARY_HEADING, add_stub, area_names, area_rule_problems,
         choose_areas, exception_suggestions, explain_area, fix_document, run_explain, foreign_commit_authors, load_area_rules, load_default_ok,
@@ -93,7 +93,7 @@ else:
     from contributors_entries import unmapped_authors as _unmapped_authors
     from contributors_github import (  # noqa: F401
         TRAILER, add_details, fetch_commit_data, fetch_pr_details, fetch_prs, git_authors, run_pending, snapshot_time, fetch_pr_files, account_exists)
-    from contributors_mark import mark_deleted, run_mark_deleted  # noqa: F401
+    from contributors_mark import mark_deleted, remaining_links, run_mark_deleted, unlink_pull_requests  # noqa: F401
     from contributors_write import (  # noqa: F401
         AREA_RULES, DEFAULT_AREA, add_identity_rows, area_candidates, SNAPSHOT_LINE, SUMMARY_HEADING, add_stub, area_names, area_rule_problems,
         choose_areas, exception_suggestions, explain_area, fix_document, run_explain, foreign_commit_authors, load_area_rules, load_default_ok,

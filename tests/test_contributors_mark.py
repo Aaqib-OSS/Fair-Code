@@ -92,3 +92,47 @@ def test_the_marked_document_passes_the_area_table_check():
     text, _ = script.mark_deleted(MARK_DOC, "carol")
     entries = script.parse(text)[0]
     assert script.area_table_problems(text, entries) == []
+
+
+PR_DOC = MARK_DOC.replace("Built things with [@bob](https://github.com/bob)'s own words kept.",
+                          "Two fixes ([#11](https://github.com/yakew7/Fair-Code/pull/11)) and ([#12](https://github.com/yakew7/Fair-Code/pull/12)).")
+
+
+def test_the_marked_entrys_pull_request_links_become_plain_numbers_with_one_sentence():
+    # #1395: a deleted account takes its pull request pages with it, so the weekly link check found them next
+    marked, _ = script.mark_deleted(PR_DOC, "bob")
+    text, numbers = script.unlink_pull_requests(marked, "bob")
+    assert numbers == [11, 12]
+    assert "Two fixes (#11) and (#12). The pull request pages #11, #12 were removed from GitHub together with the account, so they are not linked." in text
+    assert text.count("pull/11") == 0 and "[@carol]" in text                                  # the next entry is untouched
+
+
+def test_one_link_gets_the_singular_sentence_and_an_entry_without_links_is_unchanged():
+    one = PR_DOC.replace(" and ([#12](https://github.com/yakew7/Fair-Code/pull/12))", "")
+    marked, _ = script.mark_deleted(one, "bob")
+    text, numbers = script.unlink_pull_requests(marked, "bob")
+    assert numbers == [11] and "The pull request page #11 was removed from GitHub together with the account, so it is not linked." in text
+    marked, _ = script.mark_deleted(MARK_DOC, "bob")
+    assert script.unlink_pull_requests(marked, "bob") == (marked, [])
+    assert script.unlink_pull_requests(MARK_DOC, "bob") == (MARK_DOC, [])                      # not marked yet: no header to find
+    other = script.mark_deleted(PR_DOC.replace("[@carol](https://github.com/carol)\n", "[@carol](https://github.com/carol)\n"), "carol")[0]
+    assert script.unlink_pull_requests(other, "carol")[1] == []                                # carol has no links: bob's are not touched
+
+
+def test_the_command_unlinks_and_lists_the_lines_of_the_other_records_that_still_link(tmp_path, capsys, monkeypatch):
+    (tmp_path / "CONTRIBUTORS.md").write_text(PR_DOC, encoding="utf-8")
+    (tmp_path / "CHANGELOG.md").write_text("ok line\nby [@bob](https://github.com/bob) in [#11](https://github.com/yakew7/Fair-Code/pull/11)\nunrelated\n", encoding="utf-8")
+    (tmp_path / "METRICS.md").write_text("a note with https://github.com/bobby-other and pull/110 only\n", encoding="utf-8")
+    monkeypatch.setattr(script, "account_exists", lambda login: False)
+    assert script.main(["--file", str(tmp_path / "CONTRIBUTORS.md"), "--mark-deleted", "bob"]) == 0
+    out = capsys.readouterr().out
+    assert "bob (header and 1 area row, 2 pull request links unlinked)" in out
+    assert "still linking bob or its pull requests (edit by hand): CHANGELOG.md:2" in out and "METRICS.md" not in out     # bobby-other and pull/110 differ
+    assert (tmp_path / "CHANGELOG.md").read_text(encoding="utf-8").count("github.com/bob") == 1                         # reported, never edited
+    assert "pull/11)" not in (tmp_path / "CONTRIBUTORS.md").read_text(encoding="utf-8")
+
+
+def test_remaining_links_matches_whole_names_and_numbers_only(tmp_path):
+    (tmp_path / "README.md").write_text("https://github.com/bob\nhttps://github.com/bobby\nhttps://github.com/bob-x\n/pull/11\n/pull/111\n", encoding="utf-8")
+    assert script.remaining_links(tmp_path, "bob", [11], names=("README.md", "missing.md")) == ["README.md:1", "README.md:4"]
+    assert script.remaining_links(tmp_path, "nobody", []) == []
