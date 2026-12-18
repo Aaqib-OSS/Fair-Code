@@ -38,12 +38,12 @@ from datetime import date, timedelta
 from pathlib import Path
 
 if __package__:                         # imported as scripts.<name> (tests, python -m) or run as a script (scripts/ is sys.path[0])
-    from .ghcall import run_gh
+    from .ghcall import closed_issue_count, run_gh
 else:
     import os as _os
     import sys as _sys
     _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
-    from ghcall import run_gh
+    from ghcall import closed_issue_count, run_gh
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO = "yakew7/Fair-Code"
@@ -157,18 +157,14 @@ def previous_metrics_row(text: str) -> tuple[str, int] | None:
 
 
 def fetch_issues_closed(week_bounds: tuple[str, str], repo: str = REPO) -> int | None:
-    """How many issues were closed in the inclusive date range, or None when gh is missing, the search fails or its results are incomplete."""
+    """How many issues were closed in the inclusive date range, or None when gh is missing or neither the issue list nor the search can be
+    read (#1394: the list is counted first, the search is only a fallback, and a disagreement is noted on stderr)."""
     if shutil.which("gh") is None:
         return None
-    done = run_gh(["gh", "api", "--method", "GET", "search/issues", "-f",
-                   f"q=repo:{repo} is:issue is:closed closed:{week_bounds[0]}..{week_bounds[1]}"])
-    try:
-        found = json.loads(done.stdout) if done.returncode == 0 and done.stdout.strip() else None
-    except json.JSONDecodeError:
-        return None
-    if not isinstance(found, dict) or found.get("incomplete_results") is not False or type(found.get("total_count")) is not int:
-        return None
-    return found["total_count"]
+    count, note = closed_issue_count(week_bounds[0], week_bounds[1], repo)
+    if note:
+        print(note, file=sys.stderr)
+    return count
 
 
 def previous_row_differences(text: str, count: int | None) -> list[str]:
@@ -259,13 +255,10 @@ def fetch_live(repo: str = REPO, week_bounds: tuple[str, str] | None = None) -> 
             "watching": info["subscribers_count"],
             "contributors": sum(1 for p in people if p.get("type") != "Bot" and not p.get("login", "").endswith("[bot]"))}
     if week_bounds is not None:
-        start, end = week_bounds
-        query = f"repo:{repo} is:issue is:closed closed:{start}..{end}"
-        closed = api("--method", "GET", "search/issues", "-f", f"q={query}")
-        if (not isinstance(closed, dict) or closed.get("incomplete_results") is not False
-                or not isinstance(closed.get("total_count"), int)):
+        closed = fetch_issues_closed(week_bounds, repo)
+        if closed is None:
             return None
-        live["issues_closed"] = closed["total_count"]
+        live["issues_closed"] = closed
     return live
 
 

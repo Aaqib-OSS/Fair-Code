@@ -42,3 +42,67 @@ def run_gh(command: list[str], timeout: float | None = None, **kwargs) -> subpro
     except subprocess.TimeoutExpired:
         print(f"note: `{' '.join(command[:4])} ...` did not answer within {limit:g} s", file=sys.stderr)
         return subprocess.CompletedProcess(command, TIMED_OUT, stdout="", stderr=f"timed out after {limit:g} s")
+
+
+SEARCH_DISAGREEMENT = 3      # the search and the issue list may differ by this many before a note says so (#1394)
+
+
+ISSUES_QUERY = ("query($owner:String!,$name:String!,$after:String){repository(owner:$owner,name:$name){"
+                "issues(states:CLOSED,first:100,after:$after,orderBy:{field:UPDATED_AT,direction:DESC}){"
+                "nodes{closedAt updatedAt} pageInfo{hasNextPage endCursor}}}}")
+MAX_ISSUE_PAGES = 60         # 6,000 issues updated since the start: far more than any week
+
+
+def _count_from_list(start: str, end: str | None, repo: str, runner) -> int | None:
+    """Issues (not pull requests) whose `closedAt` day is in [start, end] (no upper bound with end None), counted from the closed issues
+    ordered by update time through GraphQL, which is complete and immediate (the REST issue list answered nothing and the search is
+    stale). It stops at the first page that ends before `start`: an issue is never updated before it is closed. None when a call fails."""
+    import json
+    owner, _, name = repo.partition("/")
+    days: list[str] = []
+    after = None
+    for _ in range(MAX_ISSUE_PAGES):
+        command = ["gh", "api", "graphql", "-f", f"query={ISSUES_QUERY}", "-F", f"owner={owner}", "-F", f"name={name}"]
+        if after:
+            command += ["-F", f"after={after}"]
+        done = runner(command)
+        try:
+            page = json.loads(done.stdout)["data"]["repository"]["issues"] if done.returncode == 0 else None
+        except (ValueError, KeyError, TypeError):
+            page = None
+        if page is None:
+            return None
+        nodes = page["nodes"]
+        days += [(node["closedAt"] or "")[:10] for node in nodes]
+        if not page["pageInfo"]["hasNextPage"] or not nodes or (nodes[-1]["updatedAt"] or "")[:10] < start:
+            break
+        after = page["pageInfo"]["endCursor"]
+    return sum(1 for day in days if day >= start and (end is None or day <= end))
+
+
+def _count_from_search(start: str, end: str | None, repo: str, runner) -> int | None:
+    """The same count from the search API, which is eventually consistent: it answered 2 for a week the list counts as 33 (#1394)."""
+    import json
+    window = f"closed:{start}..{end}" if end else f"closed:>={start}"
+    done = runner(["gh", "api", "--method", "GET", "search/issues", "-f", f"q=repo:{repo} is:issue is:closed {window}"])
+    try:
+        found = json.loads(done.stdout) if done.returncode == 0 and done.stdout.strip() else None
+    except ValueError:
+        return None
+    if not isinstance(found, dict) or found.get("incomplete_results") is not False or type(found.get("total_count")) is not int:
+        return None
+    return found["total_count"]
+
+
+def closed_issue_count(start: str, end: str | None, repo: str, runner=None) -> tuple[int | None, str | None]:
+    """(issues closed from `start` to `end` as ISO dates, note) for the weekly figures (#1394): counted from the issue list, with the search
+    API as the fallback when the list cannot be read. When both answer and differ by more than SEARCH_DISAGREEMENT the note says so and the
+    list's number is used. The count is None, with no note, when neither could be read."""
+    runner = runner or run_gh
+    listed = _count_from_list(start, end, repo, runner)
+    searched = _count_from_search(start, end, repo, runner)
+    if listed is None:
+        return searched, None
+    if searched is not None and abs(searched - listed) > SEARCH_DISAGREEMENT:
+        return listed, f"note: the search API counts {searched} issues closed from {start}" + (f" to {end}" if end else "") + f", the issue list {listed}; using the list"
+    return listed, None

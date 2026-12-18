@@ -337,13 +337,12 @@ def test_week_range_is_monday_to_sunday():
     assert script.week_range("2026-W53")[0] == datetime.date(2026, 12, 28)
 
 
-def test_the_issues_closed_query_for_an_earlier_week_is_bounded_on_both_sides(monkeypatch):
+def test_the_issues_closed_count_for_an_earlier_week_is_bounded_on_both_sides(monkeypatch):
     seen = []
-    monkeypatch.setattr(script, "run_gh", lambda cmd: seen.append(cmd) or subprocess.CompletedProcess(cmd, 0, "33\n", ""))
+    monkeypatch.setattr(script, "closed_issue_count", lambda start, end, repo: seen.append((start, end)) or (33, None))
     assert script.fetch_issues_closed(datetime.date(2026, 11, 16), "o/r", datetime.date(2026, 11, 22)) == 33
-    assert "closed:2026-11-16..2026-11-22" in " ".join(seen[0])
     script.fetch_issues_closed(datetime.date(2026, 11, 16), "o/r")
-    assert "closed:>=2026-11-16" in " ".join(seen[1])
+    assert seen == [("2026-11-16", "2026-11-22"), ("2026-11-16", None)]
 
 
 def test_row_with_apply_rewrites_only_that_row_and_without_it_prints(tmp_path, capsys):

@@ -1,0 +1,82 @@
+"""Counting the issues closed in a week from the issue list, with the search as the fallback (#1394)."""
+import importlib
+import json
+import subprocess
+
+
+ghcall = importlib.import_module("scripts.ghcall")
+
+
+def page(*closed_days, has_next=False, cursor="c1", updated=None):
+    nodes = [{"closedAt": f"{day}T10:00:00Z", "updatedAt": f"{(updated or day)}T10:00:00Z"} for day in closed_days]
+    return json.dumps({"data": {"repository": {"issues": {"nodes": nodes, "pageInfo": {"hasNextPage": has_next, "endCursor": cursor}}}}})
+
+
+def search(total, incomplete=False):
+    return json.dumps({"total_count": total, "incomplete_results": incomplete, "items": []})
+
+
+class Runner:
+    """A fake gh: GraphQL pages in order, then one search answer."""
+
+    def __init__(self, pages, searched=None):
+        self.pages, self.searched, self.commands = list(pages), searched, []
+
+    def __call__(self, command):
+        self.commands.append(command)
+        if "graphql" in command:
+            reply = self.pages.pop(0)
+            return subprocess.CompletedProcess(command, 0 if reply is not None else 1, reply or "", "")
+        return subprocess.CompletedProcess(command, 0 if self.searched is not None else 1, self.searched or "", "")
+
+
+def test_the_list_counts_the_days_in_the_range_and_ignores_the_rest():
+    runner = Runner([page("2026-11-23", "2026-11-22", "2026-11-17", "2026-11-16", "2026-11-15")], searched=search(4))
+    assert ghcall.closed_issue_count("2026-11-16", "2026-11-22", "o/r", runner) == (3, None)        # both ends inclusive
+
+
+def test_an_open_ended_range_counts_everything_from_the_start():
+    runner = Runner([page("2026-12-13", "2026-11-17", "2026-11-01")], searched=search(2))
+    assert ghcall.closed_issue_count("2026-11-16", None, "o/r", runner)[0] == 2
+
+
+def test_a_search_that_disagrees_by_more_than_three_is_named_and_the_list_wins():
+    # the search answered 2 for a week the list counts as 33
+    days = ["2026-11-17"] * 33
+    count, note = ghcall.closed_issue_count("2026-11-16", "2026-11-22", "o/r", Runner([page(*days)], searched=search(2)))
+    assert count == 33 and note == "note: the search API counts 2 issues closed from 2026-11-16 to 2026-11-22, the issue list 33; using the list"
+    count, note = ghcall.closed_issue_count("2026-11-16", "2026-11-22", "o/r", Runner([page(*days)], searched=search(30)))
+    assert (count, note) == (33, None)                                                              # within three: no note
+    assert ghcall.closed_issue_count("2026-11-16", None, "o/r", Runner([page(*days)], searched=search(2)))[1].endswith("2026-11-16, the issue list 33; using the list")
+
+
+def test_the_pages_are_followed_until_one_ends_before_the_start():
+    first = page("2026-11-20", "2026-11-19", has_next=True, cursor="A", updated="2026-11-20")
+    second = page("2026-11-18", "2026-11-10", has_next=True, cursor="B", updated="2026-11-10")      # updated before the start: stop here
+    third = page("2026-11-17")                                                                      # never requested
+    runner = Runner([first, second, third], searched=search(3))
+    assert ghcall.closed_issue_count("2026-11-16", "2026-11-22", "o/r", runner)[0] == 3
+    graphql = [c for c in runner.commands if "graphql" in c]
+    assert len(graphql) == 2 and "after=A" in graphql[1] and "after=A" not in graphql[0]
+    assert "owner=o" in graphql[0] and "name=r" in graphql[0] and "orderBy:{field:UPDATED_AT" in " ".join(graphql[0])
+
+
+def test_a_failed_list_falls_back_to_the_search_and_both_failing_is_none():
+    assert ghcall.closed_issue_count("2026-11-16", "2026-11-22", "o/r", Runner([None], searched=search(7))) == (7, None)
+    assert ghcall.closed_issue_count("2026-11-16", "2026-11-22", "o/r", Runner(["not json"], searched=search(7, incomplete=True))) == (None, None)
+    assert ghcall.closed_issue_count("2026-11-16", "2026-11-22", "o/r", Runner([None], searched=None)) == (None, None)
+    assert ghcall.closed_issue_count("2026-11-16", "2026-11-22", "o/r", Runner([json.dumps({"data": None})], searched=None)) == (None, None)
+
+
+def test_a_failed_search_does_not_stop_the_list_and_the_page_limit_is_bounded(monkeypatch):
+    assert ghcall.closed_issue_count("2026-11-16", "2026-11-22", "o/r", Runner([page("2026-11-17")], searched=None)) == (1, None)
+    monkeypatch.setattr(ghcall, "MAX_ISSUE_PAGES", 2)
+    endless = Runner([page("2026-11-17", has_next=True, cursor=str(i), updated="2026-11-17") for i in range(5)], searched=search(2))
+    assert ghcall.closed_issue_count("2026-11-16", "2026-11-22", "o/r", endless)[0] == 2
+    assert len([c for c in endless.commands if "graphql" in c]) == 2
+
+
+def test_the_default_runner_is_run_gh_so_every_call_has_a_timeout(monkeypatch):
+    seen = []
+    monkeypatch.setattr(ghcall, "run_gh", lambda command: seen.append(command) or subprocess.CompletedProcess(command, 1, "", ""))
+    assert ghcall.closed_issue_count("2026-11-16", "2026-11-22", "o/r") == (None, None) and len(seen) == 2

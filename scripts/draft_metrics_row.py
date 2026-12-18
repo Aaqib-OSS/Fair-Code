@@ -35,12 +35,12 @@ import sys
 from pathlib import Path
 
 if __package__:                         # imported as scripts.<name> (tests, python -m) or run as a script (scripts/ is sys.path[0])
-    from .ghcall import run_gh
+    from .ghcall import closed_issue_count, run_gh
 else:
     import os as _os
     import sys as _sys
     _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
-    from ghcall import run_gh
+    from ghcall import closed_issue_count, run_gh
 
 ROOT = Path(__file__).resolve().parent.parent
 HEADER = "| Week | Stars | Forks | Watching | Contributors | Social Views | Countries | Issues Closed | Code Audits |"
@@ -126,10 +126,12 @@ def refresh_issues_closed_only(text: str, week: str, count: int) -> tuple[str, s
 
 
 def fetch_issues_closed(since: datetime.date, repo: str, until: datetime.date | None = None) -> int | None:
-    window = f"closed:{since.isoformat()}..{until.isoformat()}" if until else f"closed:>={since.isoformat()}"
-    done = run_gh(["gh", "api", "-X", "GET", "search/issues", "-f",
-                   f"q=repo:{repo} is:issue is:closed {window}", "--jq", ".total_count"])
-    return int(done.stdout.strip()) if done.returncode == 0 and done.stdout.strip().isdigit() else None
+    """Issues closed from `since` (to `until` inclusive when given), counted from the issue list with the search as the fallback (#1394);
+    a disagreement between the two is noted on stderr."""
+    count, note = closed_issue_count(since.isoformat(), until.isoformat() if until else None, repo)
+    if note:
+        print(note, file=sys.stderr)
+    return count
 
 
 FIGURE_ROWS = {"stars": "GitHub Stars", "forks": "Forks", "watching": "Watching"}

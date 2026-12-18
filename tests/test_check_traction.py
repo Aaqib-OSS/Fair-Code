@@ -270,38 +270,28 @@ def test_iso_week_bounds_rejects_malformed_or_nonexistent_weeks():
             check.iso_week_bounds(week)
 
 
-def test_fetch_live_queries_issue_only_count_for_the_week_and_fails_on_incomplete_results(monkeypatch):
+def test_fetch_live_counts_the_weeks_issues_through_fetch_issues_closed_and_fails_when_it_cannot(monkeypatch):
     import json
     from types import SimpleNamespace
 
     monkeypatch.setattr(check.shutil, "which", lambda command: "/usr/bin/gh")
+    replies = [{"stargazers_count": 51, "forks_count": 63, "subscribers_count": 8},
+               [[{"login": "person"}, {"login": "helper[bot]", "type": "Bot"}]]]
     calls = []
-    replies = [
-        {"stargazers_count": 51, "forks_count": 63, "subscribers_count": 8},
-        [[{"login": "person"}, {"login": "helper[bot]", "type": "Bot"}]],
-        {"total_count": 28, "incomplete_results": False, "items": []},
-    ]
 
     def run(command, **kwargs):
         calls.append(command)
         return SimpleNamespace(returncode=0, stdout=json.dumps(replies[len(calls) - 1]))
 
     monkeypatch.setattr(subprocess, "run", run)
+    seen = []
+    monkeypatch.setattr(check, "fetch_issues_closed", lambda bounds, repo=check.REPO: seen.append(bounds) or 28)
     live = check.fetch_live(week_bounds=("2026-10-19", "2026-10-25"))
-
     assert live == {"stars": 51, "forks": 63, "watching": 8, "contributors": 1, "issues_closed": 28}
-    assert calls[2] == [
-        "gh", "api", "--method", "GET", "search/issues", "-f",
-        "q=repo:yakew7/Fair-Code is:issue is:closed closed:2026-10-19..2026-10-25",
-    ]
-
-    replies[2] = {"total_count": 28, "incomplete_results": True, "items": []}
+    assert seen == [("2026-10-19", "2026-10-25")]
     calls.clear()
-    assert check.fetch_live(week_bounds=("2026-10-19", "2026-10-25")) is None
-
-    replies[2] = []
-    calls.clear()
-    assert check.fetch_live(week_bounds=("2026-10-19", "2026-10-25")) is None
+    monkeypatch.setattr(check, "fetch_issues_closed", lambda bounds, repo=check.REPO: None)
+    assert check.fetch_live(week_bounds=("2026-10-19", "2026-10-25")) is None                  # no count: no figures
 
 
 def test_main_live_data_fails_on_a_stale_figure_and_passes_when_current(tmp_path, monkeypatch, capsys):
@@ -430,19 +420,13 @@ def test_a_live_run_counts_the_previous_week_with_one_search_and_a_failed_search
     assert "could not count the issues closed in 2026-W42; its row was not compared" in capsys.readouterr().err
 
 
-def test_fetch_issues_closed_counts_the_week_and_gives_none_for_any_failure(monkeypatch):
-    import json
-    from types import SimpleNamespace
+def test_fetch_issues_closed_uses_the_shared_count_prints_its_note_and_needs_gh(monkeypatch, capsys):
     monkeypatch.setattr(check.shutil, "which", lambda command: "/usr/bin/gh")
     seen = []
-    reply = {"total_count": 33, "incomplete_results": False}
-    monkeypatch.setattr(subprocess, "run", lambda command, **kw: seen.append(command) or SimpleNamespace(returncode=0, stdout=json.dumps(reply)))
+    monkeypatch.setattr(check, "closed_issue_count", lambda start, end, repo: seen.append((start, end, repo)) or (33, "note: search says 2"))
     assert check.fetch_issues_closed(("2026-11-16", "2026-11-22")) == 33
-    assert seen[0][-1] == "q=repo:yakew7/Fair-Code is:issue is:closed closed:2026-11-16..2026-11-22"
-    for bad in ({"total_count": 33, "incomplete_results": True}, {"total_count": "33", "incomplete_results": False}, []):
-        reply = bad
-        assert check.fetch_issues_closed(("2026-11-16", "2026-11-22")) is None
-    monkeypatch.setattr(subprocess, "run", lambda command, **kw: SimpleNamespace(returncode=1, stdout=""))
+    assert seen == [("2026-11-16", "2026-11-22", "yakew7/Fair-Code")] and "note: search says 2" in capsys.readouterr().err
+    monkeypatch.setattr(check, "closed_issue_count", lambda start, end, repo: (None, None))
     assert check.fetch_issues_closed(("2026-11-16", "2026-11-22")) is None
     monkeypatch.setattr(check.shutil, "which", lambda command: None)
     assert check.fetch_issues_closed(("2026-11-16", "2026-11-22")) is None

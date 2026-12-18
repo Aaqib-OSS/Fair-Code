@@ -104,15 +104,14 @@ def test_fetch_live_is_none_when_either_call_fails_or_gh_is_missing(monkeypatch)
     assert traction.fetch_live() is None
 
 
-def test_fetch_issues_closed_builds_the_search_and_parses_the_count(monkeypatch):
+def test_fetch_issues_closed_counts_through_the_shared_helper_and_prints_its_note(monkeypatch, capsys):
+    # #1394: the count comes from the issue list (ghcall.closed_issue_count), not from the search API alone
     import datetime
-    fake = install(monkeypatch, metrics, {"search/issues": (0, "34\n")})
+    seen = []
+    monkeypatch.setattr(metrics, "closed_issue_count", lambda start, end, repo: seen.append((start, end, repo)) or (34, "note: the lists disagree"))
     assert metrics.fetch_issues_closed(datetime.date(2026, 10, 26), "o/r") == 34
-    command = " ".join(fake.commands[0])
-    assert "q=repo:o/r is:issue is:closed closed:>=2026-10-26" in command and ".total_count" in command
-    install(monkeypatch, metrics, {"search/issues": (0, "not a number")})
-    assert metrics.fetch_issues_closed(datetime.date(2026, 10, 26), "o/r") is None
-    install(monkeypatch, metrics, {"search/issues": (1, "")})
+    assert seen == [("2026-10-26", None, "o/r")] and "note: the lists disagree" in capsys.readouterr().err
+    monkeypatch.setattr(metrics, "closed_issue_count", lambda start, end, repo: (None, None))
     assert metrics.fetch_issues_closed(datetime.date(2026, 10, 26), "o/r") is None
 
 
