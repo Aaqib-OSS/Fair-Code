@@ -28,70 +28,6 @@
 <meta name="twitter:title" content="Algorithmic Recourse · Fair Code">
 <meta name="twitter:description" content="How counterfactual explanations can suggest impossible changes, and how actionable recourse limits advice to changes people can make, with group effort gaps.">
 <meta name="twitter:image" content="https://www.thefaircode.xyz/assets/og/algorithmic-recourse.png">
-
-<link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
-
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='32' y='18' width='13' height='64' fill='%2314171A'/><rect x='32' y='18' width='42' height='13' fill='%2314171A'/><rect x='32' y='44' width='36' height='13' fill='%234F7A5B'/></svg>">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<script>
-  (function () {
-    const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    const saved = localStorage.getItem('fc-theme') || systemPref;
-    document.documentElement.setAttribute('data-theme', saved);
-  })();
-</script>
-<link rel="stylesheet" href="../assets/explainers.css">
-<style>
-  :root {
-    --bg: #f4f1e8;
-    --surface: #ebe7d9;
-    --border: #d9d3c0;
-    --border2: #bdb59c;
-    --accent: #a63a22;
-    --accent3: #2f6b4f;
-    --text: #36321f;
-    --muted: #7d7459;
-    --white: #1d1910;
-    --bias-track-bg: #e2dcc9;
-
-    --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
-    --sans: 'Archivo', 'Helvetica Neue', sans-serif;
-    --mono: 'IBM Plex Mono', 'SF Mono', monospace;
-  }
-
-  html[data-theme="dark"] {
-    --bg: #15130d;
-    --surface: #1c1912;
-    --border: #2e2a1f;
-    --border2: #443e2d;
-    --accent: #cf6f49;
-    --accent3: #79b294;
-    --text: #cfc7b0;
-    --muted: #8d8367;
-    --white: #f1e9d4;
-    --bias-track-bg: #242013;
-  }
-
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: var(--sans);
-    background: var(--bg);
-    color: var(--text);
-    -webkit-font-smoothing: antialiased;
-    transition: background 0.3s, color 0.3s;
-  }
-  a { color: inherit; }
-  ::selection { background: var(--accent); color: var(--bg); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -109,7 +45,7 @@
       "inDefinedTermSet": {
         "@type": "DefinedTermSet",
         "name": "Fair Code Explainers",
-        "url": "https://www.thefaircode.xyz/index.html#explainers"
+        "url": "https://www.thefaircode.xyz/explainers.html"
       },
       "datePublished": "2026-09-28",
       "dateModified": "2026-09-28"
@@ -149,7 +85,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Explainers",
-          "item": "https://www.thefaircode.xyz/index.html#explainers"
+          "item": "https://www.thefaircode.xyz/explainers.html"
         },
         {
           "@type": "ListItem",
@@ -162,46 +98,87 @@
   ]
 }
 </script>
+<link rel="icon" href="../assets/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+<link rel="preload" href="../assets/fonts/BricolageGrotesque-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    var pref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var saved = null;
+    try { saved = localStorage.getItem('fc-theme'); } catch (e) {}
+    d.setAttribute('data-theme', saved || pref);
+  })();
+</script>
+<link rel="stylesheet" href="../assets/site.css">
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
   window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
 </script>
+<script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="84e0aebf-44e1-466e-b2c6-62f75e1c36c7"></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/explainers.css">
 </head>
 <body class="explainer-page">
-  <a class="skip-link" href="#explainer-start">Skip to content</a>
-  <main class="explainer-shell is-ready" data-explainer-shell>
-    <div class="explainer-topbar">
-      <a class="explainer-back" href="../index.html#explainers">← Back to explainers</a>
-      <div class="explainer-topbar-actions">
-        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/algorithmic-recourse.md" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
-        <button class="explainer-theme-toggle" id="explainerThemeToggle" aria-label="Toggle theme" aria-pressed="false">☀</button>
-      </div>
+<a class="skip-link" href="#explainer-start">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol><symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.65-.2.65-.46v-1.7c-2.65.58-3.2-1.14-3.2-1.14-.43-1.1-1.06-1.4-1.06-1.4-.87-.6.07-.58.07-.58.96.07 1.47.99 1.47.99.85 1.46 2.24 1.04 2.78.8.09-.62.33-1.04.6-1.28-2.11-.24-4.33-1.06-4.33-4.7 0-1.04.37-1.88.98-2.55-.1-.24-.43-1.21.09-2.52 0 0 .8-.26 2.62.97a9 9 0 0 1 4.76 0c1.82-1.23 2.62-.97 2.62-.97.52 1.31.19 2.28.1 2.52.61.67.98 1.51.98 2.55 0 3.65-2.22 4.46-4.34 4.7.34.3.65.88.65 1.78v2.64c0 .26.16.56.66.46A9.5 9.5 0 0 0 12 2.5Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"/><path d="M15.5 8.5v-2a1.5 1.5 0 0 0-1.5-1.5H6.5A1.5 1.5 0 0 0 5 6.5V14a1.5 1.5 0 0 0 1.5 1.5h2"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></symbol><symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol></svg>
+<header class="site-nav" data-nav>
+  <div class="nav-bar wrap">
+    <a class="brand" href="../index.html" aria-label="Fair Code, home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="26" y="14" width="16" height="72" fill="currentColor"/><rect x="26" y="14" width="52" height="16" fill="currentColor"/><rect x="26" y="44" width="42" height="16" class="mark-bar"/></svg><span class="brand-name">Fair Code</span></a>
+    <nav class="nav-links" aria-label="Primary" id="primaryNav">
+      <ul>
+        <li><a href="../audits.html">Audits</a></li>
+        <li><a href="../explainers.html" aria-current="page">Explainers</a></li>
+        <li><a href="../profiler.html">Profiler</a></li>
+        <li><a href="../benchmark.html">Benchmark</a></li>
+        <li><a href="../method.html">Method</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <a class="nav-gh" href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-github"/></svg><span>GitHub</span></a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="ico ico-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><svg class="ico ico-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
+      <button class="icon-btn nav-burger" type="button" data-nav-toggle aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu"><svg class="ico ico-open" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><svg class="ico ico-close" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
     </div>
+  </div>
+</header>
+<div class="read-progress" aria-hidden="true"><i data-progress></i></div>
 
-    <section class="explainer-hero" id="explainer-start" tabindex="-1">
-      <div class="explainer-kicker">Explainer</div>
+<main>
+  <section class="explainer-hero" id="explainer-start" tabindex="-1">
+    <div class="wrap">
+      <a class="crumb" href="../explainers.html"><svg class="ico ico-back" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg> All explainers</a>
       <h1 class="explainer-headline">Algorithmic Recourse</h1>
       <p class="explainer-lede">What you can actually change to flip a model&#x27;s decision.</p>
-      <p class="explainer-lede">Learn how counterfactual explanations often suggest impossible changes (like reducing age) and how actionable recourse restricts recommendations to only features people can realistically change (income, employment). See why disadvantaged groups may need more effort to achieve the same outcome.</p>
-    </section>
+      <p class="explainer-summary">Learn how counterfactual explanations often suggest impossible changes (like reducing age) and how actionable recourse restricts recommendations to only features people can realistically change (income, employment). See why disadvantaged groups may need more effort to achieve the same outcome.</p>
+      <div class="explainer-meta">
+        <span class="explainer-tags"><a class="tag" href="../explainers.html?tag=explainability">Explainability</a><a class="tag" href="../explainers.html?tag=metrics">Metrics</a><a class="tag" href="../explainers.html?tag=detection">Detection</a><a class="tag" href="../explainers.html?tag=healthcare">Healthcare</a></span>
+        <span class="explainer-facts">4 min read · No. 062 of 114</span>
+        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/algorithmic-recourse.md" target="_blank" rel="noopener noreferrer">Edit on GitHub</a>
+      </div>
+    </div>
+  </section>
 
+  <div class="wrap explainer-layout">
+    <aside class="explainer-toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#the-one-sentence-definition">The One-Sentence Definition</a></li><li><a href="#not-to-be-confused-with-counterfactual-explanation">Not to Be Confused With Counterfactual Explanation</a></li><li><a href="#why-it-matters">Why It Matters</a></li><li><a href="#core-concept-constrained-minimal-change">Core Concept: Constrained Minimal Change</a></li><li><a href="#concrete-example-benefits-denial-audit-05">Concrete Example: Benefits Denial - Audit 05</a></li><li><a href="#detection-implementation-code">Detection/Implementation Code</a></li><li><a href="#real-implementation-comparing-groups">Real Implementation: Comparing Groups</a></li><li><a href="#limitations">Limitations</a></li><li><a href="#related-concepts">Related Concepts</a></li><li><a href="#related-projects-in-this-repo">Related Projects in This Repo</a></li><li><a href="#further-reading">Further Reading</a></li></ol></aside>
     <article class="explainer-content"><blockquote><p><strong>Note:</strong> This explainer is part of the ongoing Fair Code work. Please review and update any references to reflect your specific implementation details.</p></blockquote>
-<h3 id="the-one-sentence-definition">The One-Sentence Definition</h3>
+<h2 id="the-one-sentence-definition">The One-Sentence Definition</h2>
 <p>An <strong>actionable recourse</strong> is the smallest, most realistic change to a person&#x27;s features that would flip the model&#x27;s prediction, restricted to only the features that can actually be changed (e.g., income, employment) and only in feasible directions (e.g., increasing income but not decreasing age).</p>
-<h3 id="not-to-be-confused-with-counterfactual-explanation">Not to Be Confused With Counterfactual Explanation</h3>
+<h2 id="not-to-be-confused-with-counterfactual-explanation">Not to Be Confused With Counterfactual Explanation</h2>
 <p>A <a href="counterfactual-explanation.html">counterfactual explanation</a> answers &quot;what would need to change&quot; without considering feasibility - &quot;your age would need to decrease by 10 years&quot; is a valid mathematical answer. Actionable recourse adds a practical constraint: &quot;you could realistically increase your income by $5,000.&quot; One is purely descriptive (counterfactual), the other is prescriptive (actionable recourse).</p>
-<h3 id="why-it-matters">Why It Matters</h3>
+<h2 id="why-it-matters">Why It Matters</h2>
 <p>Counterfactual explanations often suggest changes that people cannot make - reducing age, changing race, or erasing criminal history. Actionable recourse is what actually makes an AI decision contestable: it tells an applicant what they could realistically do to get a different outcome, turning abstract model outputs into concrete next steps. This is especially important for fairness - if disadvantaged groups only receive infeasible recourse while advantaged groups get realistic options, that reveals a structural bias beyond standard parity metrics.</p>
-<h3 id="core-concept-constrained-minimal-change">Core Concept: Constrained Minimal Change</h3>
+<h2 id="core-concept-constrained-minimal-change">Core Concept: Constrained Minimal Change</h2>
 <p>Formally, actionable recourse finds the smallest change to input <code>x</code> (predicted class <code>y</code>) such that:</p>
 <ol><li>The new input <code>x&#x27;</code> has the model predict class <code>y&#x27;</code> (different from <code>y</code>)</li><li>Only <strong>mutable features</strong> can change (income, employment status, credit score, etc.)</li><li>Only <strong>feasible directions</strong> are allowed (increases for things that help approval, decreases for things that hurt)</li><li>Immutable features stay fixed (age, race, protected attributes, history)</li></ol>
 <p>This creates a realistic suggestion someone could actually act on, unlike mathematical nearest-neighbors that might suggest impossible changes.</p>
-<h3 id="concrete-example-benefits-denial-audit-05">Concrete Example: Benefits Denial - Audit 05</h3>
+<h2 id="concrete-example-benefits-denial-audit-05">Concrete Example: Benefits Denial - Audit 05</h2>
 <p>For an applicant denied benefits under the baseline model, here&#x27;s what each group needs to flip their decision:</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code>--- DENIED APPLICANT (predicted: ineligible) ---
 income: $28,000 annual
@@ -225,7 +202,7 @@ DISADVANTAGED GROUP (Women):
   Realistic timeframe: 6-12 months
 
 CONCLUSION: White applicants need 40% less income increase to flip their decision, revealing a structural bias in the model&#x27;s treatment of demographic groups with different economic opportunities.</code></pre>
-<h3 id="detection-implementation-code">Detection/Implementation Code</h3>
+<h2 id="detection-implementation-code">Detection/Implementation Code</h2>
 <p>A minimal actionable-recourse search that only considers realistic, feasible changes:</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python">import numpy as np
 import pandas as pd
@@ -321,7 +298,7 @@ if actionable_recourse is not None:
     print(&quot;Actionable recourse found:&quot;, actionable_recourse[[
         &quot;income&quot;, &quot;employment_hours&quot;, &quot;credit_score&quot;
     ]])</code></pre>
-<h3 id="real-implementation-comparing-groups">Real Implementation: Comparing Groups</h3>
+<h2 id="real-implementation-comparing-groups">Real Implementation: Comparing Groups</h2>
 <p>Here&#x27;s how the actionable-recourse search compares different demographic groups:</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python"># Define which groups to compare
 comparison_groups = [
@@ -358,48 +335,72 @@ for group, outcome in results.items():
         print(f&quot;  Effort level: {outcome[&#x27;effort_level&#x27;]}&quot;)
     else:
         print(f&quot;  Cannot flip decision with current feature constraints&quot;)</code></pre>
-<h3 id="limitations">Limitations</h3>
-<h4 id="1-actionability-constraints-are-value-judgments">1. Actionability Constraints Are Value Judgments</h4>
+<h2 id="limitations">Limitations</h2>
+<h3 id="1-actionability-constraints-are-value-judgments">1. Actionability Constraints Are Value Judgments</h3>
 <p>Defining what is &quot;actionable&quot; and &quot;feasible&quot; requires making judgments about what socioeconomic changes are realistic. A suggestion like &quot;move to a different city&quot; is technically actionable but may not be realistic without considering housing costs, job markets, or family obligations.</p>
-<h4 id="2-the-nearest-actionable-recourse-may-not-be-the-most-useful">2. The Nearest Actionable Recourse May Not Be the Most Useful</h4>
+<h3 id="2-the-nearest-actionable-recourse-may-not-be-the-most-useful">2. The Nearest Actionable Recourse May Not Be the Most Useful</h3>
 <p>Different search algorithms can return different valid actionable recourses. One might suggest &quot;increase income by $5,000&quot; while another suggests &quot;reduce debt by $3,000&quot; - both achieve the goal but have different practical implications for the applicant.</p>
-<h4 id="3-it-explains-one-decision-not-systemic-fairness">3. It Explains One Decision, Not Systemic Fairness</h4>
+<h3 id="3-it-explains-one-decision-not-systemic-fairness">3. It Explains One Decision, Not Systemic Fairness</h3>
 <p>Like counterfactual explanations, actionable recourse is local to a single prediction. It doesn&#x27;t tell you whether the model&#x27;s overall behavior is fair across demographic groups, only what would happen if a specific individual took certain actions.</p>
-<h4 id="4-the-suggested-change-can-still-indirectly-discriminate">4. The Suggested Change Can Still Indirectly Discriminate</h4>
+<h3 id="4-the-suggested-change-can-still-indirectly-discriminate">4. The Suggested Change Can Still Indirectly Discriminate</h3>
 <p>If all suggested actionable recourses for one group are consistently more difficult or expensive than those for another group, that reveals a deeper structural bias beyond standard parity metrics.</p>
-<h3 id="related-concepts">Related Concepts</h3>
+<h2 id="related-concepts">Related Concepts</h2>
 <ul><li><a href="counterfactual-explanation.html">Counterfactual Explanation</a> - the unconstrained version that includes unrealistic changes</li><li><a href="protected-attribute.html">Protected Attribute</a> - why these must be excluded from actionable features</li><li><a href="proxy-variables.html">Proxy Variables</a> - how proxies can make immutable constraints seem like they shouldn&#x27;t be</li><li><a href="ml-bias.html">What Is Machine Learning Bias?</a> - how actionability constraints reveal real-world inequities</li></ul>
-<h3 id="related-projects-in-this-repo">Related Projects in This Repo</h3>
+<h2 id="related-projects-in-this-repo">Related Projects in This Repo</h2>
 <ul><li><a href="#"><code>Benefits Denial/</code></a> - the audit used for the actionable recourse example above</li><li><a href="#"><code>Open Dataset Profiler</code></a> - validation tool for the actionable-recourse detection code</li><li><a href="#"><code>Cross-Domain Benchmark Harness</code></a> - shows how recourse costs compare across different audits</li></ul>
-<h3 id="further-reading">Further Reading</h3>
+<h2 id="further-reading">Further Reading</h2>
 <ul><li><a href="https://arxiv.org/abs/1907.11742" target="_blank" rel="noreferrer noopener">Ustun, B., Spangher, A., Liu, Y. (2019): Actionable Recourse in Linear Classification</a> - the foundational paper on actionable recourse, showing how constraint-based counterfactuals reveal fairness issues</li><li><a href="https://arxiv.org/abs/1905.12873" target="_blank" rel="noreferrer noopener">Molnar, C., Bischl, B., &amp; Boulesteix, J.-F. (2020): Surrogates for Model Interpretation</a> - discusses the trade-offs between explainability methods including counterfactual approaches</li><li><a href="https://arxiv.org/abs/1711.00399" target="_blank" rel="noreferrer noopener">Wachter, S., Mittelstadt, B., &amp; Russell, C. (2017): Counterfactual Explanations Without Opening the Black Box</a> - the paper that introduced counterfactual explanations, the basis for actionable recourse</li><li><a href="https://arxiv.org/abs/2203.12574" target="_blank" rel="noreferrer noopener">Peiró, C., Pellizzoni, C., and Cerri, R. (2022): A Survey on Counterfactual Explanations for Explainable AI</a> - comprehensive review of counterfactual methods and their actionability constraints</li></ul>
 <hr>
 <p><em>Part of <a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noreferrer noopener">The Fair Code Project</a> - exposing and fixing algorithmic bias with real data and open code.</em></p></article>
-  </main>
+  </div>
 
-  <script>
-    (function () {
-      const toggle = document.getElementById('explainerThemeToggle');
-      const html = document.documentElement;
-      const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  <section class="wrap explainer-after" aria-label="Keep reading">
+    <nav class="pager" aria-label="Neighbouring explainers"><a href="reject-option-classification.html"><span>Previous explainer</span><strong>What Is Reject Option Classification?</strong></a><a href="maxmin-fairness.html" class="pager-next"><span>Next explainer</span><strong>Max-Min (Rawlsian) Fairness</strong></a></nav>
+    <div class="explainer-related"><h2>Related explainers</h2><ol class="ex-list"><li><a class="ex-item" href="base-rate-fallacy.html"><span class="n">044</span><h3>What Is the Base Rate Fallacy?</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>Why ignoring background prevalence makes screening tools mostly wrong - and drives fairness metric conflicts.</p></a></li><li><a class="ex-item" href="race-correction-clinical-algorithms.html"><span class="n">042</span><h3>Race Correction in Clinical Algorithms</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>Why race-adjusted clinical formulas bake bias directly into the math.</p></a></li><li><a class="ex-item" href="underdiagnosis-bias.html"><span class="n">041</span><h3>Underdiagnosis Bias in Healthcare AI</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>When the label itself is sicker for one group.</p></a></li></ol></div>
+  </section>
+</main>
 
-      function syncTheme() {
-        const current = html.getAttribute('data-theme') || systemPref;
-        toggle.textContent = current === 'light' ? '☾' : '☀';
-        toggle.setAttribute('aria-label', current === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
-        toggle.setAttribute('aria-pressed', current === 'dark' ? 'true' : 'false');
-      }
-
-      syncTheme();
-
-      toggle.addEventListener('click', () => {
-        const current = html.getAttribute('data-theme') || systemPref;
-        const next = current === 'dark' ? 'light' : 'dark';
-        html.setAttribute('data-theme', next);
-        localStorage.setItem('fc-theme', next);
-        syncTheme();
-      });
-    })();
-  </script>
+<footer class="site-footer theme-dark" role="contentinfo">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="foot-claim">Measure the gap.<br>Redact the cause.<br><span class="foot-hl">Measure again.</span></p>
+      <div class="foot-cols">
+        <div>
+          <h2 class="foot-h">Explore</h2>
+          <ul>
+            <li><a href="../audits.html">Audits</a></li>
+            <li><a href="../explainers.html">Explainers</a></li>
+            <li><a href="../profiler.html">Profiler</a></li>
+            <li><a href="../benchmark.html">Benchmark</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Project</h2>
+          <ul>
+            <li><a href="../method.html">Method</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../about.html#roadmap">Roadmap</a></li>
+            <li><a href="../about.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Elsewhere</h2>
+          <ul>
+            <li><a href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer">GitHub <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">Instagram <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/yash-kewlani-7ab090357" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://github.com/yakew7/Fair-Code/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>&copy; 2026 Yash Kewlani. Fair Code is research and educational content, not legal, medical or compliance advice.</p>
+      <p><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">@thefaircodeproject</a></p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/explainer.js" defer></script>
 </body>
 </html>

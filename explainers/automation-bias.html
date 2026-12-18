@@ -28,70 +28,6 @@
 <meta name="twitter:title" content="What Is Automation Bias? · Fair Code">
 <meta name="twitter:description" content="Why judges, recruiters and clinicians follow AI scores they know are biased, and how automation bias amplifies disparities. Includes the COMPAS courtroom case.">
 <meta name="twitter:image" content="https://www.thefaircode.xyz/assets/og/automation-bias.png">
-
-<link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
-
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='32' y='18' width='13' height='64' fill='%2314171A'/><rect x='32' y='18' width='42' height='13' fill='%2314171A'/><rect x='32' y='44' width='36' height='13' fill='%234F7A5B'/></svg>">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<script>
-  (function () {
-    const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    const saved = localStorage.getItem('fc-theme') || systemPref;
-    document.documentElement.setAttribute('data-theme', saved);
-  })();
-</script>
-<link rel="stylesheet" href="../assets/explainers.css">
-<style>
-  :root {
-    --bg: #f4f1e8;
-    --surface: #ebe7d9;
-    --border: #d9d3c0;
-    --border2: #bdb59c;
-    --accent: #a63a22;
-    --accent3: #2f6b4f;
-    --text: #36321f;
-    --muted: #7d7459;
-    --white: #1d1910;
-    --bias-track-bg: #e2dcc9;
-
-    --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
-    --sans: 'Archivo', 'Helvetica Neue', sans-serif;
-    --mono: 'IBM Plex Mono', 'SF Mono', monospace;
-  }
-
-  html[data-theme="dark"] {
-    --bg: #15130d;
-    --surface: #1c1912;
-    --border: #2e2a1f;
-    --border2: #443e2d;
-    --accent: #cf6f49;
-    --accent3: #79b294;
-    --text: #cfc7b0;
-    --muted: #8d8367;
-    --white: #f1e9d4;
-    --bias-track-bg: #242013;
-  }
-
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: var(--sans);
-    background: var(--bg);
-    color: var(--text);
-    -webkit-font-smoothing: antialiased;
-    transition: background 0.3s, color 0.3s;
-  }
-  a { color: inherit; }
-  ::selection { background: var(--accent); color: var(--bg); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -109,7 +45,7 @@
       "inDefinedTermSet": {
         "@type": "DefinedTermSet",
         "name": "Fair Code Explainers",
-        "url": "https://www.thefaircode.xyz/index.html#explainers"
+        "url": "https://www.thefaircode.xyz/explainers.html"
       },
       "datePublished": "2026-07-21",
       "dateModified": "2026-10-23"
@@ -149,7 +85,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Explainers",
-          "item": "https://www.thefaircode.xyz/index.html#explainers"
+          "item": "https://www.thefaircode.xyz/explainers.html"
         },
         {
           "@type": "ListItem",
@@ -162,66 +98,106 @@
   ]
 }
 </script>
+<link rel="icon" href="../assets/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+<link rel="preload" href="../assets/fonts/BricolageGrotesque-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    var pref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var saved = null;
+    try { saved = localStorage.getItem('fc-theme'); } catch (e) {}
+    d.setAttribute('data-theme', saved || pref);
+  })();
+</script>
+<link rel="stylesheet" href="../assets/site.css">
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
   window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
 </script>
+<script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="84e0aebf-44e1-466e-b2c6-62f75e1c36c7"></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/explainers.css">
 </head>
 <body class="explainer-page">
-  <a class="skip-link" href="#explainer-start">Skip to content</a>
-  <main class="explainer-shell is-ready" data-explainer-shell>
-    <div class="explainer-topbar">
-      <a class="explainer-back" href="../index.html#explainers">← Back to explainers</a>
-      <div class="explainer-topbar-actions">
-        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/automation-bias.md" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
-        <button class="explainer-theme-toggle" id="explainerThemeToggle" aria-label="Toggle theme" aria-pressed="false">☀</button>
-      </div>
+<a class="skip-link" href="#explainer-start">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol><symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.65-.2.65-.46v-1.7c-2.65.58-3.2-1.14-3.2-1.14-.43-1.1-1.06-1.4-1.06-1.4-.87-.6.07-.58.07-.58.96.07 1.47.99 1.47.99.85 1.46 2.24 1.04 2.78.8.09-.62.33-1.04.6-1.28-2.11-.24-4.33-1.06-4.33-4.7 0-1.04.37-1.88.98-2.55-.1-.24-.43-1.21.09-2.52 0 0 .8-.26 2.62.97a9 9 0 0 1 4.76 0c1.82-1.23 2.62-.97 2.62-.97.52 1.31.19 2.28.1 2.52.61.67.98 1.51.98 2.55 0 3.65-2.22 4.46-4.34 4.7.34.3.65.88.65 1.78v2.64c0 .26.16.56.66.46A9.5 9.5 0 0 0 12 2.5Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"/><path d="M15.5 8.5v-2a1.5 1.5 0 0 0-1.5-1.5H6.5A1.5 1.5 0 0 0 5 6.5V14a1.5 1.5 0 0 0 1.5 1.5h2"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></symbol><symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol></svg>
+<header class="site-nav" data-nav>
+  <div class="nav-bar wrap">
+    <a class="brand" href="../index.html" aria-label="Fair Code, home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="26" y="14" width="16" height="72" fill="currentColor"/><rect x="26" y="14" width="52" height="16" fill="currentColor"/><rect x="26" y="44" width="42" height="16" class="mark-bar"/></svg><span class="brand-name">Fair Code</span></a>
+    <nav class="nav-links" aria-label="Primary" id="primaryNav">
+      <ul>
+        <li><a href="../audits.html">Audits</a></li>
+        <li><a href="../explainers.html" aria-current="page">Explainers</a></li>
+        <li><a href="../profiler.html">Profiler</a></li>
+        <li><a href="../benchmark.html">Benchmark</a></li>
+        <li><a href="../method.html">Method</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <a class="nav-gh" href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-github"/></svg><span>GitHub</span></a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="ico ico-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><svg class="ico ico-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
+      <button class="icon-btn nav-burger" type="button" data-nav-toggle aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu"><svg class="ico ico-open" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><svg class="ico ico-close" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
     </div>
+  </div>
+</header>
+<div class="read-progress" aria-hidden="true"><i data-progress></i></div>
 
-    <section class="explainer-hero" id="explainer-start" tabindex="-1">
-      <div class="explainer-kicker">Explainer</div>
+<main>
+  <section class="explainer-hero" id="explainer-start" tabindex="-1">
+    <div class="wrap">
+      <a class="crumb" href="../explainers.html"><svg class="ico ico-back" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg> All explainers</a>
       <h1 class="explainer-headline">What Is Automation Bias?</h1>
       <p class="explainer-lede">When humans defer to algorithms, bias gets automated too.</p>
-      <p class="explainer-lede">Understand why judges, recruiters, and clinicians follow AI scores even when they know the scores are biased - and how automation bias amplifies disparities beyond what the model alone produces. Includes detection code measuring disparity amplification in human-in-the-loop decisions, mitigation strategies, and the COMPAS courtroom case study.</p>
-    </section>
+      <p class="explainer-summary">Understand why judges, recruiters, and clinicians follow AI scores even when they know the scores are biased - and how automation bias amplifies disparities beyond what the model alone produces. Includes detection code measuring disparity amplification in human-in-the-loop decisions, mitigation strategies, and the COMPAS courtroom case study.</p>
+      <div class="explainer-meta">
+        <span class="explainer-tags"><a class="tag" href="../explainers.html?tag=detection">Detection</a><a class="tag" href="../explainers.html?tag=metrics">Metrics</a><a class="tag" href="../explainers.html?tag=explainability">Explainability</a></span>
+        <span class="explainer-facts">6 min read · No. 030 of 114</span>
+        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/automation-bias.md" target="_blank" rel="noopener noreferrer">Edit on GitHub</a>
+      </div>
+    </div>
+  </section>
 
-    <article class="explainer-content"><h2 id="explainer-what-is-automation-bias">Explainer: What Is Automation Bias?</h2>
-<blockquote><p><em>The tendency to trust an AI recommendation more than human judgment - even when the AI is wrong.</em></p></blockquote>
+  <div class="wrap explainer-layout">
+    <aside class="explainer-toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#the-one-sentence-definition">The One-Sentence Definition</a></li><li><a href="#why-this-matters">Why This Matters</a></li><li><a href="#common-manifestations">Common Manifestations</a></li><li><a href="#real-world-proof-compas-in-the-courtroom">Real-World Proof: COMPAS in the Courtroom</a></li><li><a href="#why-humans-defer-to-machines">Why Humans Defer to Machines</a></li><li><a href="#detection-code-measuring-automation-bias-in-practice">Detection Code: Measuring Automation Bias in Practice</a></li><li><a href="#mitigation-strategies">Mitigation Strategies</a></li><li><a href="#the-deeper-problem-automation-bias-as-a-design-choice">The Deeper Problem: Automation Bias as a Design Choice</a></li><li><a href="#limitations">Limitations</a></li><li><a href="#related-concepts">Related Concepts</a></li><li><a href="#further-reading">Further Reading</a></li></ol></aside>
+    <article class="explainer-content"><blockquote><p><em>The tendency to trust an AI recommendation more than human judgment - even when the AI is wrong.</em></p></blockquote>
 <hr>
-<h3 id="the-one-sentence-definition">The One-Sentence Definition</h3>
+<h2 id="the-one-sentence-definition">The One-Sentence Definition</h2>
 <p><strong>Automation bias</strong> is the cognitive tendency to defer to automated systems, treating their outputs as more objective, accurate, or authoritative than human judgment - even when the automation is known to be fallible, biased, or trained on flawed data.</p>
 <hr>
-<h3 id="why-this-matters">Why This Matters</h3>
+<h2 id="why-this-matters">Why This Matters</h2>
 <p>Automation bias is the bridge between a model&#x27;s statistical unfairness and its real-world harm. A model can have a documented 15% fairness gap, but if every decision-maker treats its output as a verdict rather than a signal, that gap becomes a discriminatory outcome at scale.</p>
 <p>This is not a theoretical risk. It has been documented in:</p>
 <ul><li><strong>Clinical decision support</strong>: Physicians override correct clinical judgment to follow AI alerts that are wrong 30-50% of the time</li><li><strong>Criminal sentencing</strong>: Judges follow algorithmic risk scores even when they privately disagree, because &quot;the computer says so&quot;</li><li><strong>Hiring</strong>: Recruiters filter resumes by AI rank without reviewing the underlying profiles</li><li><strong>Loan underwriting</strong>: Officers approve or deny based on score thresholds they cannot explain or contest</li></ul>
 <p>The bias in the model is a <em>statistical</em> problem. Automation bias is the <em>human</em> problem that lets it leave the lab.</p>
 <hr>
-<h3 id="common-manifestations">Common Manifestations</h3>
+<h2 id="common-manifestations">Common Manifestations</h2>
 <div class="explainer-table-wrap"><table class="explainer-table"><thead><tr><th scope="col">Pattern</th><th scope="col">Description</th><th scope="col">Real-World Consequence</th></tr></thead><tbody><tr><td><strong>Omission error</strong></td><td>Failing to act because the system didn&#x27;t flag it</td><td>High-risk patient discharged because no alert fired</td></tr><tr><td><strong>Commission error</strong></td><td>Acting on a system recommendation that contradicts evidence</td><td>Denying a qualified applicant because the score said &quot;high risk&quot;</td></tr><tr><td><strong>Default acceptance</strong></td><td>Treating the default output as the decision</td><td>Auto-approving or auto-denying based on threshold without review</td></tr><tr><td><strong>Authority transfer</strong></td><td>&quot;The algorithm is objective&quot; becomes a shield against accountability</td><td>No appeal path because &quot;the math decided&quot;</td></tr></tbody></table></div>
 <hr>
-<h3 id="real-world-proof-compas-in-the-courtroom">Real-World Proof: COMPAS in the Courtroom</h3>
+<h2 id="real-world-proof-compas-in-the-courtroom">Real-World Proof: COMPAS in the Courtroom</h2>
 <p>The COMPAS risk assessment is the canonical example. ProPublica&#x27;s 2016 analysis showed:</p>
 <ul><li>Black defendants were flagged high-risk at <strong>87%</strong> vs <strong>0.4%</strong> for white defendants</li><li>The fairness gap was <strong>86.77%</strong> before mitigation</li></ul>
 <p>But the deeper problem was not just the score - it was how the score was used. Judges in multiple states treated COMPAS as a sentencing guideline rather than a risk indicator. The Wisconsin Supreme Court (<em>State v. Loomis</em>, 2016) ruled that COMPAS could be used at sentencing <em>if</em> the court was informed of its limitations. In practice, the score was often treated as dispositive.</p>
 <blockquote><p><strong>Key insight</strong>: A biased model with no automation bias is a research artifact. A biased model with automation bias is a civil rights violation.</p></blockquote>
 <hr>
-<h3 id="why-humans-defer-to-machines">Why Humans Defer to Machines</h3>
-<h4 id="1-perceived-objectivity">1. Perceived Objectivity</h4>
+<h2 id="why-humans-defer-to-machines">Why Humans Defer to Machines</h2>
+<h3 id="1-perceived-objectivity">1. Perceived Objectivity</h3>
 <p>&quot;The algorithm doesn&#x27;t have prejudices.&quot; This confuses <em>lack of intent</em> with <em>lack of bias</em>. A model trained on biased data encodes that bias mathematically - it does not &quot;remove&quot; it.</p>
-<h4 id="2-cognitive-offloading">2. Cognitive Offloading</h4>
+<h3 id="2-cognitive-offloading">2. Cognitive Offloading</h3>
 <p>High-stakes decisions are mentally taxing. An AI score offers a cognitive shortcut: a single number that feels like a conclusion.</p>
-<h4 id="3-accountability-diffusion">3. Accountability Diffusion</h4>
+<h3 id="3-accountability-diffusion">3. Accountability Diffusion</h3>
 <p>&quot;If the algorithm recommended it, it&#x27;s not my fault.&quot; This is the moral hazard of automated decision support - it creates a responsibility gap.</p>
-<h4 id="4-complexity-theater">4. Complexity Theater</h4>
+<h3 id="4-complexity-theater">4. Complexity Theater</h3>
 <p>Black-box models (neural nets, gradient boosting) are presented as too complex to question. The opacity becomes a feature, not a bug - it discourages challenge.</p>
 <hr>
-<h3 id="detection-code-measuring-automation-bias-in-practice">Detection Code: Measuring Automation Bias in Practice</h3>
+<h2 id="detection-code-measuring-automation-bias-in-practice">Detection Code: Measuring Automation Bias in Practice</h2>
 <p>Automation bias is a human-factor phenomenon, but its <em>consequences</em> are measurable in model outputs when paired with human decisions.</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python">import pandas as pd
 import numpy as np
@@ -313,50 +289,74 @@ print(result)
 # }</code></pre>
 <p><strong>Interpretation</strong>: In this run, the final human-decision gap (6.8 points) is actually <em>smaller</em> than the model&#x27;s own gap (9.0 points) - not larger. That is not a counterexample to automation bias; it is a property of this specific simulation: the 20% of decisions that don&#x27;t follow the AI score fall back to <code>true_skill</code>, which has no gender bias baked into it at all, so that fallback partially cancels the model&#x27;s bias rather than compounding it. Automation bias amplifies a gap specifically when the human deviates from the model in ways that are <em>not</em> an unbiased correction - a recruiter&#x27;s &quot;gut feeling&quot; override in the real world is not guaranteed to be unbiased the way <code>true_skill</code> is by construction here. Treat this block as a worked example of how to <em>measure</em> <code>model_fairness_gap</code> vs. <code>human_fairness_gap</code> with real data, not as proof that amplification is the only possible direction - the direction depends entirely on whether the human&#x27;s departures from the model are themselves biased or not.</p>
 <hr>
-<h3 id="mitigation-strategies">Mitigation Strategies</h3>
+<h2 id="mitigation-strategies">Mitigation Strategies</h2>
 <div class="explainer-table-wrap"><table class="explainer-table"><thead><tr><th scope="col">Strategy</th><th scope="col">Mechanism</th><th scope="col">Limitation</th></tr></thead><tbody><tr><td><strong>Friction by design</strong></td><td>Require explicit override justification; show confidence intervals, not just scores</td><td>Adds workflow time; may be bypassed under pressure</td></tr><tr><td><strong>Counterfactual display</strong></td><td>&quot;If this applicant were male, the score would be X&quot;</td><td>Requires causal model; contested in court</td></tr><tr><td><strong>Blind review first</strong></td><td>Human evaluates case <em>before</em> seeing AI score</td><td>Not always feasible (e.g., triage)</td></tr><tr><td><strong>Disagreement logging</strong></td><td>Track every human-vs-model divergence for audit</td><td>Passive; does not prevent harm in real time</td></tr><tr><td><strong>Calibrated thresholds per group</strong></td><td>Different decision thresholds to equalize outcomes</td><td>Legal risk (disparate treatment); hard to justify</td></tr><tr><td><strong>Human-in-the-loop training</strong></td><td>Simulate edge cases where model is wrong; train reviewers to catch them</td><td>Resource-intensive; decay over time</td></tr></tbody></table></div>
 <hr>
-<h3 id="the-deeper-problem-automation-bias-as-a-design-choice">The Deeper Problem: Automation Bias as a Design Choice</h3>
+<h2 id="the-deeper-problem-automation-bias-as-a-design-choice">The Deeper Problem: Automation Bias as a Design Choice</h2>
 <p>Automation bias is not a bug in human cognition - it is a predictable response to how AI systems are <em>designed and presented</em>.</p>
 <ul><li>A score displayed as &quot;Risk: HIGH (92%)&quot; invites deference.</li><li>A score displayed as &quot;Model estimate: 0.62 [CI: 0.41-0.83], trained on data with known racial disparity of 15%, not validated for this population&quot; invites scrutiny.</li></ul>
 <p>The same model, two different interfaces. One produces automation bias. The other produces informed human judgment.</p>
 <p><strong>Fixing the model is necessary. Fixing the interface is equally necessary.</strong></p>
 <hr>
-<h3 id="limitations">Limitations</h3>
+<h2 id="limitations">Limitations</h2>
 <ol><li><strong>Measuring amplification needs paired data.</strong> The audit above compares human decisions with the model&#x27;s score for the same cases. Most deployments do not log the decision a person would have made without the score, so the baseline for &quot;deference&quot; is missing.</li><li><strong>Agreement is not automation bias.</strong> A reviewer who agrees with a score may simply agree with it. The signal is agreement on the cases where the model is wrong, which needs ground truth that is often delayed or absent.</li><li><strong>Override rates depend on who reviews and how.</strong> Workload, time pressure and interface design change them, so a rate measured in one setting does not transfer. See the interface point above.</li><li><strong>The mitigations are mostly untested at scale.</strong> Friction, blind review and counterfactual display each have costs listed in the table, and the table does not say which works best for a given decision.</li><li><strong>Fixing the human side does not fix the model.</strong> A well-designed review step on a biased score still sits on a biased score, see <a href="label-bias.html">Label Bias</a>.</li></ol>
 <hr>
-<h3 id="related-concepts">Related Concepts</h3>
+<h2 id="related-concepts">Related Concepts</h2>
 <ul><li><a href="ml-bias.html">What Is Machine Learning Bias?</a> - the four entry points through which bias enters a model</li><li><a href="proxy-variables.html">What Is a Proxy Variable?</a> - why removing protected attributes is not enough</li><li><a href="label-bias.html">What Is Label Bias?</a> - how historical decisions corrupt training labels</li><li><a href="confounding-variable.html">What Is a Confounding Variable?</a> - hidden causes that create spurious correlations</li><li><a href="ai-objectivity-myth.html">The Biggest Myth About AI Objectivity</a> - why &quot;it&#x27;s just math&quot; is not a defense</li></ul>
 <hr>
-<h3 id="further-reading">Further Reading</h3>
+<h2 id="further-reading">Further Reading</h2>
 <ul><li><a href="https://doi.org/10.1136/amiajnl-2011-000089" target="_blank" rel="noreferrer noopener">Goddard, K., Roudsari, A., &amp; Wyatt, J.C. (2012): Automation Bias: A Systematic Review of Frequency, Effect Mediators, and Mitigators, Journal of the American Medical Informatics Association 19(1), 121-127</a> - the definitive literature review on automation bias in clinical settings</li><li><a href="https://doi.org/10.1006/ijhc.1999.0252" target="_blank" rel="noreferrer noopener">Skitka, L.J., Mosier, K.L., &amp; Burdick, M. (1999): Does Automation Bias Decision-Making?, International Journal of Human-Computer Studies 51(5), 991-1006</a> - the foundational experimental paper defining automation bias</li><li><a href="https://doi.org/10.1126/science.aax2342" target="_blank" rel="noreferrer noopener">Obermeyer, Z., Powers, B., Vogeli, C., &amp; Mullainathan, S. (2019): Dissecting Racial Bias in an Algorithm Used to Manage the Health of Populations, Science 366(6464), 447-453</a> - shows how an algorithm&#x27;s cost-prediction label created racial bias that clinicians then automated</li><li><a href="https://www.wicourts.gov/sc/opinion/DisplayDocument.pdf?content=pdf&amp;seqNo=188417" target="_blank" rel="noreferrer noopener">State v. Loomis, 881 N.W.2d 749 (Wis. 2016)</a> - Wisconsin Supreme Court ruling on COMPAS use at sentencing</li></ul>
 <hr>
 <p><em>Part of <a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noreferrer noopener">The Fair Code Project</a> - exposing and fixing algorithmic bias with real data and open code.</em></p></article>
-  </main>
+  </div>
 
-  <script>
-    (function () {
-      const toggle = document.getElementById('explainerThemeToggle');
-      const html = document.documentElement;
-      const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  <section class="wrap explainer-after" aria-label="Keep reading">
+    <nav class="pager" aria-label="Neighbouring explainers"><a href="selection-bias.html"><span>Previous explainer</span><strong>What Is Selection Bias?</strong></a><a href="roc-curve-auc.html" class="pager-next"><span>Next explainer</span><strong>What Is a ROC Curve and AUC?</strong></a></nav>
+    <div class="explainer-related"><h2>Related explainers</h2><ol class="ex-list"><li><a class="ex-item" href="base-rate-fallacy.html"><span class="n">044</span><h3>What Is the Base Rate Fallacy?</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>Why ignoring background prevalence makes screening tools mostly wrong - and drives fairness metric conflicts.</p></a></li><li><a class="ex-item" href="algorithmic-recourse.html"><span class="n">062</span><h3>Algorithmic Recourse</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>What you can actually change to flip a model&#x27;s decision.</p></a></li><li><a class="ex-item" href="roc-curve-auc.html"><span class="n">031</span><h3>What Is a ROC Curve and AUC?</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>Why one threshold-free score can look great and still be unfair.</p></a></li></ol></div>
+  </section>
+</main>
 
-      function syncTheme() {
-        const current = html.getAttribute('data-theme') || systemPref;
-        toggle.textContent = current === 'light' ? '☾' : '☀';
-        toggle.setAttribute('aria-label', current === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
-        toggle.setAttribute('aria-pressed', current === 'dark' ? 'true' : 'false');
-      }
-
-      syncTheme();
-
-      toggle.addEventListener('click', () => {
-        const current = html.getAttribute('data-theme') || systemPref;
-        const next = current === 'dark' ? 'light' : 'dark';
-        html.setAttribute('data-theme', next);
-        localStorage.setItem('fc-theme', next);
-        syncTheme();
-      });
-    })();
-  </script>
+<footer class="site-footer theme-dark" role="contentinfo">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="foot-claim">Measure the gap.<br>Redact the cause.<br><span class="foot-hl">Measure again.</span></p>
+      <div class="foot-cols">
+        <div>
+          <h2 class="foot-h">Explore</h2>
+          <ul>
+            <li><a href="../audits.html">Audits</a></li>
+            <li><a href="../explainers.html">Explainers</a></li>
+            <li><a href="../profiler.html">Profiler</a></li>
+            <li><a href="../benchmark.html">Benchmark</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Project</h2>
+          <ul>
+            <li><a href="../method.html">Method</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../about.html#roadmap">Roadmap</a></li>
+            <li><a href="../about.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Elsewhere</h2>
+          <ul>
+            <li><a href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer">GitHub <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">Instagram <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/yash-kewlani-7ab090357" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://github.com/yakew7/Fair-Code/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>&copy; 2026 Yash Kewlani. Fair Code is research and educational content, not legal, medical or compliance advice.</p>
+      <p><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">@thefaircodeproject</a></p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/explainer.js" defer></script>
 </body>
 </html>

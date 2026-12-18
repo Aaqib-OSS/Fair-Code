@@ -28,70 +28,6 @@
 <meta name="twitter:title" content="False Positives vs. False Negatives in Medical AI · Fair Code">
 <meta name="twitter:description" content="Why one accuracy or AUC number hides two different mistakes, and how a single decision threshold leaves very different false negative rates by group.">
 <meta name="twitter:image" content="https://www.thefaircode.xyz/assets/og/false-positives-vs-false-negatives.png">
-
-<link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
-
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='32' y='18' width='13' height='64' fill='%2314171A'/><rect x='32' y='18' width='42' height='13' fill='%2314171A'/><rect x='32' y='44' width='36' height='13' fill='%234F7A5B'/></svg>">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<script>
-  (function () {
-    const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    const saved = localStorage.getItem('fc-theme') || systemPref;
-    document.documentElement.setAttribute('data-theme', saved);
-  })();
-</script>
-<link rel="stylesheet" href="../assets/explainers.css">
-<style>
-  :root {
-    --bg: #f4f1e8;
-    --surface: #ebe7d9;
-    --border: #d9d3c0;
-    --border2: #bdb59c;
-    --accent: #a63a22;
-    --accent3: #2f6b4f;
-    --text: #36321f;
-    --muted: #7d7459;
-    --white: #1d1910;
-    --bias-track-bg: #e2dcc9;
-
-    --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
-    --sans: 'Archivo', 'Helvetica Neue', sans-serif;
-    --mono: 'IBM Plex Mono', 'SF Mono', monospace;
-  }
-
-  html[data-theme="dark"] {
-    --bg: #15130d;
-    --surface: #1c1912;
-    --border: #2e2a1f;
-    --border2: #443e2d;
-    --accent: #cf6f49;
-    --accent3: #79b294;
-    --text: #cfc7b0;
-    --muted: #8d8367;
-    --white: #f1e9d4;
-    --bias-track-bg: #242013;
-  }
-
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: var(--sans);
-    background: var(--bg);
-    color: var(--text);
-    -webkit-font-smoothing: antialiased;
-    transition: background 0.3s, color 0.3s;
-  }
-  a { color: inherit; }
-  ::selection { background: var(--accent); color: var(--bg); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -109,7 +45,7 @@
       "inDefinedTermSet": {
         "@type": "DefinedTermSet",
         "name": "Fair Code Explainers",
-        "url": "https://www.thefaircode.xyz/index.html#explainers"
+        "url": "https://www.thefaircode.xyz/explainers.html"
       },
       "datePublished": "2026-07-10",
       "dateModified": "2026-10-24"
@@ -149,7 +85,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Explainers",
-          "item": "https://www.thefaircode.xyz/index.html#explainers"
+          "item": "https://www.thefaircode.xyz/explainers.html"
         },
         {
           "@type": "ListItem",
@@ -162,45 +98,86 @@
   ]
 }
 </script>
+<link rel="icon" href="../assets/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+<link rel="preload" href="../assets/fonts/BricolageGrotesque-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    var pref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var saved = null;
+    try { saved = localStorage.getItem('fc-theme'); } catch (e) {}
+    d.setAttribute('data-theme', saved || pref);
+  })();
+</script>
+<link rel="stylesheet" href="../assets/site.css">
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
   window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
 </script>
+<script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="84e0aebf-44e1-466e-b2c6-62f75e1c36c7"></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/explainers.css">
 </head>
 <body class="explainer-page">
-  <a class="skip-link" href="#explainer-start">Skip to content</a>
-  <main class="explainer-shell is-ready" data-explainer-shell>
-    <div class="explainer-topbar">
-      <a class="explainer-back" href="../index.html#explainers">← Back to explainers</a>
-      <div class="explainer-topbar-actions">
-        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/false-positives-vs-false-negatives.md" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
-        <button class="explainer-theme-toggle" id="explainerThemeToggle" aria-label="Toggle theme" aria-pressed="false">☀</button>
-      </div>
+<a class="skip-link" href="#explainer-start">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol><symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.65-.2.65-.46v-1.7c-2.65.58-3.2-1.14-3.2-1.14-.43-1.1-1.06-1.4-1.06-1.4-.87-.6.07-.58.07-.58.96.07 1.47.99 1.47.99.85 1.46 2.24 1.04 2.78.8.09-.62.33-1.04.6-1.28-2.11-.24-4.33-1.06-4.33-4.7 0-1.04.37-1.88.98-2.55-.1-.24-.43-1.21.09-2.52 0 0 .8-.26 2.62.97a9 9 0 0 1 4.76 0c1.82-1.23 2.62-.97 2.62-.97.52 1.31.19 2.28.1 2.52.61.67.98 1.51.98 2.55 0 3.65-2.22 4.46-4.34 4.7.34.3.65.88.65 1.78v2.64c0 .26.16.56.66.46A9.5 9.5 0 0 0 12 2.5Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"/><path d="M15.5 8.5v-2a1.5 1.5 0 0 0-1.5-1.5H6.5A1.5 1.5 0 0 0 5 6.5V14a1.5 1.5 0 0 0 1.5 1.5h2"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></symbol><symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol></svg>
+<header class="site-nav" data-nav>
+  <div class="nav-bar wrap">
+    <a class="brand" href="../index.html" aria-label="Fair Code, home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="26" y="14" width="16" height="72" fill="currentColor"/><rect x="26" y="14" width="52" height="16" fill="currentColor"/><rect x="26" y="44" width="42" height="16" class="mark-bar"/></svg><span class="brand-name">Fair Code</span></a>
+    <nav class="nav-links" aria-label="Primary" id="primaryNav">
+      <ul>
+        <li><a href="../audits.html">Audits</a></li>
+        <li><a href="../explainers.html" aria-current="page">Explainers</a></li>
+        <li><a href="../profiler.html">Profiler</a></li>
+        <li><a href="../benchmark.html">Benchmark</a></li>
+        <li><a href="../method.html">Method</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <a class="nav-gh" href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-github"/></svg><span>GitHub</span></a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="ico ico-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><svg class="ico ico-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
+      <button class="icon-btn nav-burger" type="button" data-nav-toggle aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu"><svg class="ico ico-open" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><svg class="ico ico-close" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
     </div>
+  </div>
+</header>
+<div class="read-progress" aria-hidden="true"><i data-progress></i></div>
 
-    <section class="explainer-hero" id="explainer-start" tabindex="-1">
-      <div class="explainer-kicker">Explainer</div>
+<main>
+  <section class="explainer-hero" id="explainer-start" tabindex="-1">
+    <div class="wrap">
+      <a class="crumb" href="../explainers.html"><svg class="ico ico-back" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg> All explainers</a>
       <h1 class="explainer-headline">False Positives vs. False Negatives in Medical AI</h1>
       <p class="explainer-lede">When a missed high-risk flag costs more than a false alarm</p>
-      <p class="explainer-lede">Learn why a single accuracy or AUC number can hide two very different kinds of mistakes, and why a missed diagnosis and a false alarm are almost never equally costly. See how one global decision threshold can produce equal overall accuracy while still leaving very different false negative rates across demographic groups.</p>
-    </section>
+      <p class="explainer-summary">Learn why a single accuracy or AUC number can hide two very different kinds of mistakes, and why a missed diagnosis and a false alarm are almost never equally costly. See how one global decision threshold can produce equal overall accuracy while still leaving very different false negative rates across demographic groups.</p>
+      <div class="explainer-meta">
+        <span class="explainer-tags"><a class="tag" href="../explainers.html?tag=metrics">Metrics</a><a class="tag" href="../explainers.html?tag=detection">Detection</a></span>
+        <span class="explainer-facts">7 min read · No. 025 of 114</span>
+        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/false-positives-vs-false-negatives.md" target="_blank" rel="noopener noreferrer">Edit on GitHub</a>
+      </div>
+    </div>
+  </section>
 
+  <div class="wrap explainer-layout">
+    <aside class="explainer-toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#the-one-sentence-definition">The One-Sentence Definition</a></li><li><a href="#why-it-matters">Why It Matters</a></li><li><a href="#false-positives-vs-false-negatives">False Positives vs. False Negatives</a></li><li><a href="#concrete-example-healthcare-readmission-audit-06">Concrete Example: Healthcare Readmission - Audit 06</a></li><li><a href="#detection-code">Detection Code</a></li><li><a href="#limitations">Limitations</a></li><li><a href="#related-concepts">Related Concepts</a></li><li><a href="#related-projects-in-this-repo">Related Projects in This Repo</a></li><li><a href="#further-reading">Further Reading</a></li></ol></aside>
     <article class="explainer-content"><blockquote><p><em>A model that misses a sick patient and a model that misses a healthy one have both made an error - but only one of those errors can kill someone, and a single accuracy number cannot tell you which model made which mistake, or to whom.</em></p></blockquote>
-<h3 id="the-one-sentence-definition">The One-Sentence Definition</h3>
+<h2 id="the-one-sentence-definition">The One-Sentence Definition</h2>
 <p><strong>A false positive vs. false negative trade-off</strong> is the unavoidable choice a risk model makes at its decision threshold between flagging people who will not actually experience the outcome (false positives) and missing people who will (false negatives) - and in medical risk models, that choice is rarely paid for equally across demographic groups.</p>
-<h3 id="why-it-matters">Why It Matters</h3>
+<h2 id="why-it-matters">Why It Matters</h2>
 <p>In medicine, the two error types are not interchangeable. A false positive on a sepsis alert means an unnecessary blood draw and a false alarm. A false negative means a patient who needed early antibiotics does not get them. A false positive on a hospital readmission model means a wasted phone call from a care manager. A false negative means a preventable readmission, a penalty for the hospital, and a patient who relapses without support. The same asymmetry shows up in cancer screening, suicide-risk scoring, and insurance triage: missing a true case is almost always more expensive, in health and in dollars, than a false alarm.</p>
 <p>This is why a model&#x27;s overall accuracy or AUC can look excellent while quietly failing one group. Two models can hit the same 90% accuracy on the same population and still make completely different trades: one spreads its false negatives evenly, the other concentrates them in a single demographic group. Demographic parity, the metric most audits start with, only checks how often each group gets a positive prediction. It says nothing about which predictions were wrong, or in which direction. A model can pass a demographic parity check and still be silently under-flagging sicker patients in one group - which is exactly what happened in the most consequential case of this kind on record.</p>
-<h3 id="false-positives-vs-false-negatives">False Positives vs. False Negatives</h3>
+<h2 id="false-positives-vs-false-negatives">False Positives vs. False Negatives</h2>
 <div class="explainer-table-wrap"><table class="explainer-table"><thead><tr><th scope="col"></th><th scope="col">False Positive</th><th scope="col">False Negative</th></tr></thead><tbody><tr><td>What happens</td><td>Model flags high risk; the event does not occur</td><td>Model says low risk; the event occurs anyway</td></tr><tr><td>Immediate cost</td><td>Extra test, outreach call, or short-term treatment</td><td>Missed intervention, delayed treatment, missed enrollment</td></tr><tr><td>Downstream cost</td><td>Alert fatigue, wasted clinical capacity, patient anxiety</td><td>Disease progression, preventable readmission, malpractice exposure</td></tr><tr><td>Who absorbs it</td><td>Health system budget, clinician time</td><td>Patient&#x27;s health, sometimes the patient&#x27;s life</td></tr></tbody></table></div>
 <p>A model&#x27;s decision threshold controls the trade-off directly. Lower the threshold and the model catches more true cases (fewer false negatives) at the cost of more false alarms (more false positives). Raise it and the reverse happens. Because a missed diagnosis is usually costlier than a false alarm, clinical risk models are often tuned deliberately toward higher sensitivity, accepting a worse false positive rate on purpose.</p>
 <p>The fairness problem sits one layer beneath this. A single global threshold, chosen once for the whole population using an aggregate cost function, assumes the model&#x27;s risk scores mean the same thing for every group. If the training data under-represents one group&#x27;s true risk (through label bias, unequal access to care, or a proxy that behaves differently by group), the same threshold can produce a low false negative rate for one group and a high one for another - even while the overall accuracy number stays flat.</p>
-<h3 id="concrete-example-healthcare-readmission-audit-06">Concrete Example: Healthcare Readmission - Audit 06</h3>
+<h2 id="concrete-example-healthcare-readmission-audit-06">Concrete Example: Healthcare Readmission - Audit 06</h2>
 <p>Audit 06 in this repo predicts 30-day hospital readmission risk from the Diabetes 130-US Hospitals dataset (101,766 records), with race and age as protected attributes and <code>payer_code</code>, <code>discharge_disposition_id</code>, and <code>number_inpatient</code> as identified proxies.</p>
 <p>Dropping the protected attributes and their proxies moved the audit&#x27;s demographic parity gaps in different directions per attribute: race actually widened from 0.01% to 0.06%, while age fell from 0.31% to 0.06% (an ~80% reduction). Those numbers describe how often each group was flagged as high risk overall. They say nothing about whether the model&#x27;s mistakes, when it made them, fell more heavily on one group&#x27;s missed cases than the other&#x27;s. That second question needs a group-by-group breakdown of false positive and false negative rates, not just the flag rate:</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python">gaps = error_rate_gaps(
@@ -217,7 +194,7 @@ print(gaps)
 <p>This is illustrative output, not a published result of Audit 06, but it shows the pattern demographic parity alone would miss: a near-identical false positive rate across groups (a 1-point gap) sitting next to a 15-point false negative rate gap. The model would look fair on flag rate and badly unfair on who gets missed.</p>
 <p>This exact pattern is not hypothetical. Obermeyer et al. (2019) found that a commercial risk-prediction algorithm used on millions of patients assigned Black and White patients the same risk score at the same level of predicted cost, but at that shared score Black patients were considerably sicker - the algorithm was systematically under-flagging them. Correcting the label the algorithm predicted (cost, a proxy, instead of illness) would have raised the share of Black patients identified for extra care from 17.7% to 46.5%.</p>
 <p>The fix in both cases is the same: check false positive and false negative rates by group directly, using a metric like Equalized Odds, instead of stopping at the aggregate flag rate.</p>
-<h3 id="detection-code">Detection Code</h3>
+<h2 id="detection-code">Detection Code</h2>
 <p>Computes false positive and false negative rates per group, and sweeps candidate thresholds to find the one that minimizes a cost-weighted total error, letting the analyst encode that a missed case is worse than a false alarm.</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python">import numpy as np
 import pandas as pd
@@ -280,47 +257,71 @@ def cost_weighted_threshold(y_true, y_prob, fn_cost=5, fp_cost=1, thresholds=Non
 # threshold, cost = cost_weighted_threshold(
 #     readmission_df[&quot;readmitted&quot;], readmission_df[&quot;risk_score&quot;], fn_cost=5, fp_cost=1
 # )</code></pre>
-<h3 id="limitations">Limitations</h3>
-<h4 id="1-the-cost-ratio-is-a-value-judgment-not-a-technical-output">1. The cost ratio is a value judgment, not a technical output</h4>
+<h2 id="limitations">Limitations</h2>
+<h3 id="1-the-cost-ratio-is-a-value-judgment-not-a-technical-output">1. The cost ratio is a value judgment, not a technical output</h3>
 <p>Choosing <code>fn_cost</code> versus <code>fp_cost</code> requires clinical and ethical input, not something the model or a data scientist can decide alone. A cost ratio picked without that input bakes an implicit values judgment into every threshold decision downstream.</p>
-<h4 id="2-equalizing-error-rates-can-mean-different-thresholds-per-group">2. Equalizing error rates can mean different thresholds per group</h4>
+<h3 id="2-equalizing-error-rates-can-mean-different-thresholds-per-group">2. Equalizing error rates can mean different thresholds per group</h3>
 <p>If a model&#x27;s risk scores are systematically shifted for one group, equalizing false positive and false negative rates may require setting a different threshold for that group. That runs directly into the difference between disparate treatment and disparate impact - see <a href="disparate-treatment.html">disparate-treatment.md</a> - and raises legal questions in domains where using a protected attribute in the decision rule, even to fix an existing bias, is restricted.</p>
-<h4 id="3-small-subgroups-make-fpr-and-fnr-noisy">3. Small subgroups make FPR and FNR noisy</h4>
+<h3 id="3-small-subgroups-make-fpr-and-fnr-noisy">3. Small subgroups make FPR and FNR noisy</h3>
 <p>A false negative rate computed on a subgroup of a few hundred patients has a wide confidence interval. An apparent 10-point gap in a small subgroup may not be statistically distinguishable from zero. Always report subgroup sizes alongside the rates, and treat gaps in small groups as a signal to investigate, not a confirmed finding.</p>
-<h4 id="4-equal-error-rates-do-not-guarantee-equal-outcomes">4. Equal error rates do not guarantee equal outcomes</h4>
+<h3 id="4-equal-error-rates-do-not-guarantee-equal-outcomes">4. Equal error rates do not guarantee equal outcomes</h3>
 <p>Even a model with perfectly equalized false positive and false negative rates only controls what the model predicts, not what happens next. If flagged patients from one group are less likely to actually receive the follow-up care the flag was supposed to trigger, the on-paper fairness of the model does not translate into equal real-world benefit.</p>
-<h3 id="related-concepts">Related Concepts</h3>
+<h2 id="related-concepts">Related Concepts</h2>
 <ul><li><a href="equalized-odds.html">Equalized Odds</a> - the fairness metric that formalizes &quot;equal false positive rate and equal false negative rate across groups&quot; as a single testable condition.</li><li><a href="calibration.html">Calibration</a> - why a model can assign the same risk score to equally-scored patients across groups and still be wrong in different directions for each group.</li><li><a href="predictive-parity.html">What Is Predictive Parity?</a> - the ProPublica vs. Northpointe COMPAS dispute, a real case where equalizing one error-based metric made another one worse.</li><li><a href="disparate-treatment.html">What is Disparate Treatment?</a> - relevant to the per-group threshold question raised in Limitation 2.</li><li><a href="cost-sensitive-evaluation.html">How Does Unequal Cost Change a Fairness Evaluation?</a> - expected cost per group when errors are not equally costly</li></ul>
-<h3 id="related-projects-in-this-repo">Related Projects in This Repo</h3>
-<ul><li><a href="../index.html#project-readmission"><code>Healthcare Readmission/</code></a> - the primary audit behind the concrete example above: readmission risk prediction with race and age as protected attributes.</li><li><a href="../index.html#project-insurance"><code>Insurance Denial/</code></a> - a second health-adjacent audit where the cost of a false negative (an undetected high-risk claim) and a false positive (a wrongly denied low-risk claim) are similarly asymmetric.</li></ul>
-<h3 id="further-reading">Further Reading</h3>
+<h2 id="related-projects-in-this-repo">Related Projects in This Repo</h2>
+<ul><li><a href="../audits/healthcare-readmission.html"><code>Healthcare Readmission/</code></a> - the primary audit behind the concrete example above: readmission risk prediction with race and age as protected attributes.</li><li><a href="../audits/insurance-denial.html"><code>Insurance Denial/</code></a> - a second health-adjacent audit where the cost of a false negative (an undetected high-risk claim) and a false positive (a wrongly denied low-risk claim) are similarly asymmetric.</li></ul>
+<h2 id="further-reading">Further Reading</h2>
 <ul><li><a href="https://www.science.org/doi/10.1126/science.aax2342" target="_blank" rel="noreferrer noopener">Obermeyer, Z., Powers, B., Vogeli, C., Mullainathan, S. (2019): Dissecting racial bias in an algorithm used to manage the health of populations</a> - the study behind the concrete example above; shows how a false-negative-heavy error pattern hid behind an apparently race-neutral risk score.</li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6594166/" target="_blank" rel="noreferrer noopener">Rajkomar, A., Hardt, M., Howell, M.D., Corrado, G., Chin, M.H. (2018): Ensuring Fairness in Machine Learning to Advance Health Equity</a> - lays out how model design, data, and clinician interaction each shape which patients absorb a clinical model&#x27;s errors.</li><li><a href="https://arxiv.org/pdf/1703.0056" target="_blank" rel="noreferrer noopener">Chouldechova, A. (2017): Fair Prediction with Disparate Impact</a> - the proof that equalized false positive and false negative rates and equal predictive value cannot all hold at once when groups have different base rates, the statistical root of the threshold trade-off described above.</li></ul>
 <p><em>Part of <a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noreferrer noopener">The Fair Code Project</a> - exposing and fixing algorithmic bias with real data and open code.</em></p></article>
-  </main>
+  </div>
 
-  <script>
-    (function () {
-      const toggle = document.getElementById('explainerThemeToggle');
-      const html = document.documentElement;
-      const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  <section class="wrap explainer-after" aria-label="Keep reading">
+    <nav class="pager" aria-label="Neighbouring explainers"><a href="predictive-parity.html"><span>Previous explainer</span><strong>Predictive Parity</strong></a><a href="supervised-learning.html" class="pager-next"><span>Next explainer</span><strong>What Is Supervised Learning?</strong></a></nav>
+    <div class="explainer-related"><h2>Related explainers</h2><ol class="ex-list"><li><a class="ex-item" href="predictive-parity.html"><span class="n">024</span><h3>Predictive Parity</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>Equally trustworthy is not the same as equally fair</p></a></li><li><a class="ex-item" href="automation-bias.html"><span class="n">030</span><h3>What Is Automation Bias?</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>When humans defer to algorithms, bias gets automated too.</p></a></li><li><a class="ex-item" href="roc-curve-auc.html"><span class="n">031</span><h3>What Is a ROC Curve and AUC?</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>Why one threshold-free score can look great and still be unfair.</p></a></li></ol></div>
+  </section>
+</main>
 
-      function syncTheme() {
-        const current = html.getAttribute('data-theme') || systemPref;
-        toggle.textContent = current === 'light' ? '☾' : '☀';
-        toggle.setAttribute('aria-label', current === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
-        toggle.setAttribute('aria-pressed', current === 'dark' ? 'true' : 'false');
-      }
-
-      syncTheme();
-
-      toggle.addEventListener('click', () => {
-        const current = html.getAttribute('data-theme') || systemPref;
-        const next = current === 'dark' ? 'light' : 'dark';
-        html.setAttribute('data-theme', next);
-        localStorage.setItem('fc-theme', next);
-        syncTheme();
-      });
-    })();
-  </script>
+<footer class="site-footer theme-dark" role="contentinfo">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="foot-claim">Measure the gap.<br>Redact the cause.<br><span class="foot-hl">Measure again.</span></p>
+      <div class="foot-cols">
+        <div>
+          <h2 class="foot-h">Explore</h2>
+          <ul>
+            <li><a href="../audits.html">Audits</a></li>
+            <li><a href="../explainers.html">Explainers</a></li>
+            <li><a href="../profiler.html">Profiler</a></li>
+            <li><a href="../benchmark.html">Benchmark</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Project</h2>
+          <ul>
+            <li><a href="../method.html">Method</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../about.html#roadmap">Roadmap</a></li>
+            <li><a href="../about.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Elsewhere</h2>
+          <ul>
+            <li><a href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer">GitHub <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">Instagram <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/yash-kewlani-7ab090357" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://github.com/yakew7/Fair-Code/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>&copy; 2026 Yash Kewlani. Fair Code is research and educational content, not legal, medical or compliance advice.</p>
+      <p><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">@thefaircodeproject</a></p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/explainer.js" defer></script>
 </body>
 </html>

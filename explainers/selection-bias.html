@@ -28,70 +28,6 @@
 <meta name="twitter:title" content="What Is Selection Bias? · Fair Code">
 <meta name="twitter:description" content="Learn why the process that decides whether someone enters a dataset at all can bias a model before any protected attribute or proxy is even considered.">
 <meta name="twitter:image" content="https://www.thefaircode.xyz/assets/og/selection-bias.png">
-
-<link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
-
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='32' y='18' width='13' height='64' fill='%2314171A'/><rect x='32' y='18' width='42' height='13' fill='%2314171A'/><rect x='32' y='44' width='36' height='13' fill='%234F7A5B'/></svg>">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<script>
-  (function () {
-    const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    const saved = localStorage.getItem('fc-theme') || systemPref;
-    document.documentElement.setAttribute('data-theme', saved);
-  })();
-</script>
-<link rel="stylesheet" href="../assets/explainers.css">
-<style>
-  :root {
-    --bg: #f4f1e8;
-    --surface: #ebe7d9;
-    --border: #d9d3c0;
-    --border2: #bdb59c;
-    --accent: #a63a22;
-    --accent3: #2f6b4f;
-    --text: #36321f;
-    --muted: #7d7459;
-    --white: #1d1910;
-    --bias-track-bg: #e2dcc9;
-
-    --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
-    --sans: 'Archivo', 'Helvetica Neue', sans-serif;
-    --mono: 'IBM Plex Mono', 'SF Mono', monospace;
-  }
-
-  html[data-theme="dark"] {
-    --bg: #15130d;
-    --surface: #1c1912;
-    --border: #2e2a1f;
-    --border2: #443e2d;
-    --accent: #cf6f49;
-    --accent3: #79b294;
-    --text: #cfc7b0;
-    --muted: #8d8367;
-    --white: #f1e9d4;
-    --bias-track-bg: #242013;
-  }
-
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: var(--sans);
-    background: var(--bg);
-    color: var(--text);
-    -webkit-font-smoothing: antialiased;
-    transition: background 0.3s, color 0.3s;
-  }
-  a { color: inherit; }
-  ::selection { background: var(--accent); color: var(--bg); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -109,7 +45,7 @@
       "inDefinedTermSet": {
         "@type": "DefinedTermSet",
         "name": "Fair Code Explainers",
-        "url": "https://www.thefaircode.xyz/index.html#explainers"
+        "url": "https://www.thefaircode.xyz/explainers.html"
       },
       "datePublished": "2026-07-20",
       "dateModified": "2026-10-23"
@@ -149,7 +85,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Explainers",
-          "item": "https://www.thefaircode.xyz/index.html#explainers"
+          "item": "https://www.thefaircode.xyz/explainers.html"
         },
         {
           "@type": "ListItem",
@@ -162,61 +98,101 @@
   ]
 }
 </script>
+<link rel="icon" href="../assets/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+<link rel="preload" href="../assets/fonts/BricolageGrotesque-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    var pref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var saved = null;
+    try { saved = localStorage.getItem('fc-theme'); } catch (e) {}
+    d.setAttribute('data-theme', saved || pref);
+  })();
+</script>
+<link rel="stylesheet" href="../assets/site.css">
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
   window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
 </script>
+<script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="84e0aebf-44e1-466e-b2c6-62f75e1c36c7"></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/explainers.css">
 </head>
 <body class="explainer-page">
-  <a class="skip-link" href="#explainer-start">Skip to content</a>
-  <main class="explainer-shell is-ready" data-explainer-shell>
-    <div class="explainer-topbar">
-      <a class="explainer-back" href="../index.html#explainers">← Back to explainers</a>
-      <div class="explainer-topbar-actions">
-        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/selection-bias.md" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
-        <button class="explainer-theme-toggle" id="explainerThemeToggle" aria-label="Toggle theme" aria-pressed="false">☀</button>
-      </div>
+<a class="skip-link" href="#explainer-start">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol><symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.65-.2.65-.46v-1.7c-2.65.58-3.2-1.14-3.2-1.14-.43-1.1-1.06-1.4-1.06-1.4-.87-.6.07-.58.07-.58.96.07 1.47.99 1.47.99.85 1.46 2.24 1.04 2.78.8.09-.62.33-1.04.6-1.28-2.11-.24-4.33-1.06-4.33-4.7 0-1.04.37-1.88.98-2.55-.1-.24-.43-1.21.09-2.52 0 0 .8-.26 2.62.97a9 9 0 0 1 4.76 0c1.82-1.23 2.62-.97 2.62-.97.52 1.31.19 2.28.1 2.52.61.67.98 1.51.98 2.55 0 3.65-2.22 4.46-4.34 4.7.34.3.65.88.65 1.78v2.64c0 .26.16.56.66.46A9.5 9.5 0 0 0 12 2.5Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"/><path d="M15.5 8.5v-2a1.5 1.5 0 0 0-1.5-1.5H6.5A1.5 1.5 0 0 0 5 6.5V14a1.5 1.5 0 0 0 1.5 1.5h2"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></symbol><symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol></svg>
+<header class="site-nav" data-nav>
+  <div class="nav-bar wrap">
+    <a class="brand" href="../index.html" aria-label="Fair Code, home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="26" y="14" width="16" height="72" fill="currentColor"/><rect x="26" y="14" width="52" height="16" fill="currentColor"/><rect x="26" y="44" width="42" height="16" class="mark-bar"/></svg><span class="brand-name">Fair Code</span></a>
+    <nav class="nav-links" aria-label="Primary" id="primaryNav">
+      <ul>
+        <li><a href="../audits.html">Audits</a></li>
+        <li><a href="../explainers.html" aria-current="page">Explainers</a></li>
+        <li><a href="../profiler.html">Profiler</a></li>
+        <li><a href="../benchmark.html">Benchmark</a></li>
+        <li><a href="../method.html">Method</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <a class="nav-gh" href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-github"/></svg><span>GitHub</span></a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="ico ico-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><svg class="ico ico-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
+      <button class="icon-btn nav-burger" type="button" data-nav-toggle aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu"><svg class="ico ico-open" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><svg class="ico ico-close" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
     </div>
+  </div>
+</header>
+<div class="read-progress" aria-hidden="true"><i data-progress></i></div>
 
-    <section class="explainer-hero" id="explainer-start" tabindex="-1">
-      <div class="explainer-kicker">Explainer</div>
+<main>
+  <section class="explainer-hero" id="explainer-start" tabindex="-1">
+    <div class="wrap">
+      <a class="crumb" href="../explainers.html"><svg class="ico ico-back" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg> All explainers</a>
       <h1 class="explainer-headline">What Is Selection Bias?</h1>
       <p class="explainer-lede">A dataset does not remember the people who were turned away before it was collected.</p>
-      <p class="explainer-lede">Learn why the process that decides whether someone enters a dataset at all can bias a model before any protected attribute or proxy is even considered. See why the German Credit Lending dataset&#x27;s 700/300 good/bad split contains zero rejected applicants, and why that reject-inference gap survives Audit 03&#x27;s proxy-variable fix untouched. Includes a Berkson&#x27;s-paradox simulation as detection code.</p>
-    </section>
+      <p class="explainer-summary">Learn why the process that decides whether someone enters a dataset at all can bias a model before any protected attribute or proxy is even considered. See why the German Credit Lending dataset&#x27;s 700/300 good/bad split contains zero rejected applicants, and why that reject-inference gap survives Audit 03&#x27;s proxy-variable fix untouched. Includes a Berkson&#x27;s-paradox simulation as detection code.</p>
+      <div class="explainer-meta">
+        <span class="explainer-tags"><a class="tag" href="../explainers.html?tag=data">Data bias</a><a class="tag" href="../explainers.html?tag=detection">Detection</a></span>
+        <span class="explainer-facts">8 min read · No. 029 of 114</span>
+        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/selection-bias.md" target="_blank" rel="noopener noreferrer">Edit on GitHub</a>
+      </div>
+    </div>
+  </section>
 
-    <article class="explainer-content"><h2 id="what-is-selection-bias">What Is Selection Bias?</h2>
-<blockquote><p><em>A dataset does not remember the people who were turned away before it was collected.</em></p></blockquote>
+  <div class="wrap explainer-layout">
+    <aside class="explainer-toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#the-one-sentence-definition">The One-Sentence Definition</a></li><li><a href="#why-it-matters">Why It Matters</a></li><li><a href="#how-it-works">How It Works</a></li><li><a href="#concrete-example-german-credit-lending-audit-03">Concrete Example: German Credit Lending - Audit 03</a></li><li><a href="#detection-code">Detection Code</a></li><li><a href="#limitations-and-trade-offs">Limitations and Trade-offs</a></li><li><a href="#related-concepts">Related Concepts</a></li><li><a href="#further-reading">Further Reading</a></li></ol></aside>
+    <article class="explainer-content"><blockquote><p><em>A dataset does not remember the people who were turned away before it was collected.</em></p></blockquote>
 <hr>
-<h3 id="the-one-sentence-definition">The One-Sentence Definition</h3>
+<h2 id="the-one-sentence-definition">The One-Sentence Definition</h2>
 <p><strong>Selection bias</strong> occurs when the process that decides whether a unit ends up in a dataset at all is correlated with the outcome being studied, so the sample a model is trained and audited on is not a fair stand-in for the full population, even before any protected attribute or proxy variable is considered.</p>
 <hr>
-<h3 id="why-it-matters">Why It Matters</h3>
+<h2 id="why-it-matters">Why It Matters</h2>
 <p>Every audit in this repo starts from a CSV file. <code>unfair.py</code> loads it, <code>fair.py</code> drops a few columns, and both report a fairness gap on the rows in front of them. That workflow, and almost every fairness technique built on top of it, quietly assumes the rows in front of you are the population you care about, minus some random noise.</p>
 <p>Selection bias breaks that assumption before the first line of code runs. If getting into the dataset at all - getting hospitalized, getting arrested, getting approved for a loan, surviving to follow-up - depends on the same outcome the model is later trained to predict, then the sample is shaped by that outcome from the start. No amount of dropping protected attributes or proxy features fixes this, because the distortion is not in a column. It is in which rows exist.</p>
 <p>This repo&#x27;s <a href="sampling-bias.html"><code>sampling-bias.md</code></a> explainer already lists &quot;selection bias&quot; as one row in its table of representation problems, alongside underrepresentation and survivorship bias, framed as data collected from a non-random subset of the population. That framing is correct as far as it goes. This explainer goes one level deeper: it treats selection bias as a specific causal mechanism - conditioning on a downstream gate that itself depends on the outcome - and shows why that mechanism can produce a biased model even when the sample looks perfectly balanced by every demographic check you can run on the data you have, because the bias lives in the applicants, patients, or defendants who never made it into any row at all.</p>
 <hr>
-<h3 id="how-it-works">How It Works</h3>
-<h4 id="conditioning-on-a-gate">Conditioning on a Gate</h4>
+<h2 id="how-it-works">How It Works</h2>
+<h3 id="conditioning-on-a-gate">Conditioning on a Gate</h3>
 <p>Call the full population <code>U</code>. Some selection indicator <code>S</code> determines whether a unit becomes a visible row: <code>S = 1</code> if it is observed, <code>S = 0</code> if it is not. Every dataset in existence is really <code>U</code> filtered down to <code>{S = 1}</code>. That filtering is harmless for a model as long as <code>S</code> is independent of the outcome <code>Y</code> and the features <code>X</code>. It stops being harmless the moment <code>S</code> depends on <code>Y</code>, directly or through some factor correlated with <code>Y</code>, because then:</p>
 <p><code>P(Y | X, S = 1) ≠ P(Y | X)</code></p>
 <p>The relationship the model learns from the observed rows is no longer the relationship that holds in the full population. Nothing about the features themselves needs to be wrong for this to happen. The distortion survives even a perfectly clean feature set, because it was never a feature problem.</p>
-<h4 id="berkson-s-paradox">Berkson&#x27;s Paradox</h4>
+<h3 id="berkson-s-paradox">Berkson&#x27;s Paradox</h3>
 <p>The classic illustration is a hospital admissions study. Two diseases are truly independent in the general population. But if either disease alone can be severe enough to trigger hospital admission, then among <em>hospitalized</em> patients the two diseases become negatively correlated: a patient sick enough to be admitted for one disease needed less help from the second one to clear the admission bar. The correlation is not in the population. It is manufactured entirely by conditioning on who got admitted. This is Berkson&#x27;s paradox, first described in exactly this hospital-data context, and it is the same mechanism at work any time a dataset is built from &quot;people who cleared some gate&quot; rather than &quot;people, period.&quot;</p>
-<h4 id="reject-inference-in-credit-scoring">Reject Inference in Credit Scoring</h4>
+<h3 id="reject-inference-in-credit-scoring">Reject Inference in Credit Scoring</h3>
 <p>Credit scoring has its own long-documented name for this: <strong>reject inference</strong>. A bank&#x27;s historical loan file only contains people the bank already chose to fund. Applicants who were turned down never get a repayment outcome recorded, because they were never given a loan to repay or default on. A scorecard trained on that file learns what &quot;good credit&quot; looks like exclusively among people someone already trusted enough to approve - and has no information whatsoever about how the rejected applicants would have performed, because that population was excluded by construction, not by chance.</p>
 <hr>
-<h3 id="concrete-example-german-credit-lending-audit-03">Concrete Example: German Credit Lending - Audit 03</h3>
-<p><a href="../index.html#project-credit"><code>German Credit Lending/credit_customers.csv</code></a> is the dataset behind Audit 03 in this repo. Its <code>class</code> column takes exactly two values across all 1,000 rows: <code>good</code> (700 rows) and <code>bad</code> (300 rows). There is no third value for &quot;denied,&quot; &quot;never funded,&quot; or &quot;rejected before underwriting,&quot; because an applicant who was turned away before receiving a loan generates no repayment history and so was never entered as a row in the first place. The dataset is, by construction, a reject-inference sample: everyone in it already cleared the original approval gate.</p>
+<h2 id="concrete-example-german-credit-lending-audit-03">Concrete Example: German Credit Lending - Audit 03</h2>
+<p><a href="../audits/german-credit.html"><code>German Credit Lending/credit_customers.csv</code></a> is the dataset behind Audit 03 in this repo. Its <code>class</code> column takes exactly two values across all 1,000 rows: <code>good</code> (700 rows) and <code>bad</code> (300 rows). There is no third value for &quot;denied,&quot; &quot;never funded,&quot; or &quot;rejected before underwriting,&quot; because an applicant who was turned away before receiving a loan generates no repayment history and so was never entered as a row in the first place. The dataset is, by construction, a reject-inference sample: everyone in it already cleared the original approval gate.</p>
 <p><code>unfair.py</code> reports a 7.16 percentage point good-credit gap between older and younger applicants, traced in that audit to <code>employment</code> (tenure) acting as an age proxy, closing to 1.89 points (a 73.6% reduction) once <code>age</code> and <code>employment</code> are dropped in <code>fair.py</code>. That result is real and it is exactly what a proxy-variable audit is supposed to find. But it describes bias <strong>among the 1,000 people who were already approved for credit at some point in the past</strong>. It says nothing about whether the original human loan officers who decided who got into this dataset at all applied a different approval bar to younger applicants before Audit 03&#x27;s data collection ever began. If they did, that gate is invisible to both <code>unfair.py</code> and <code>fair.py</code> - it is not a column either script can drop, because it operated on the applicants that never became rows.</p>
 <p>Even the base rate is a clue worth naming honestly rather than a proof: 70% of this dataset is labeled <code>good</code> credit, and 37.1% of applicants are under 30. A pool built by re-surveying the same people who applied for credit, rather than the people a bank already chose to fund, would not necessarily reproduce either number. Neither figure by itself proves an upstream gate distorted this sample - that is genuinely unknowable from these 1,000 rows alone - but both are exactly the pattern reject-inference researchers have flagged as a standing limitation of scorecards trained purely on booked-loan data.</p>
 <hr>
-<h3 id="detection-code">Detection Code</h3>
+<h2 id="detection-code">Detection Code</h2>
 <p>Selection bias cannot be detected by inspecting the rows you have more closely - that is the entire problem. The two things you <em>can</em> do are (1) prove the mechanism is real with a controlled simulation, and (2) build a habit of checking your sample&#x27;s outcome rate against an independent external reference whenever one exists.</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python">import numpy as np
 import pandas as pd
@@ -304,50 +280,74 @@ def check_outcome_rate_against_reference(df, outcome_col, positive_value, refere
 # print(result)</code></pre>
 <p>Running <code>simulate_selection_bias()</code> with the defaults produces a population correlation near 0.00 and a selected-sample correlation in the range of -0.5 to -0.6: two features built to be fully independent become strongly, artificially anti-correlated purely because both were inputs to the same selection gate. That is Berkson&#x27;s paradox reproduced on demand, and it is the mechanism, not a coincidence of this particular random seed.</p>
 <hr>
-<h3 id="limitations-and-trade-offs">Limitations and Trade-offs</h3>
-<h4 id="1-selection-bias-is-invisible-from-inside-the-sample">1. Selection Bias Is Invisible From Inside the Sample</h4>
+<h2 id="limitations-and-trade-offs">Limitations and Trade-offs</h2>
+<h3 id="1-selection-bias-is-invisible-from-inside-the-sample">1. Selection Bias Is Invisible From Inside the Sample</h3>
 <p>By definition, the excluded units leave no row to inspect. Every check above either simulates the mechanism on synthetic data or compares the sample against an external reference - there is no query you can run against the 1,000 rows in <code>credit_customers.csv</code> alone that proves or disproves whether an upstream gate distorted them, because the evidence would have to come from the applicants who are not there.</p>
-<h4 id="2-the-line-between-selection-bias-and-sampling-bias-is-blurry-in-practice">2. The Line Between Selection Bias and Sampling Bias Is Blurry in Practice</h4>
+<h3 id="2-the-line-between-selection-bias-and-sampling-bias-is-blurry-in-practice">2. The Line Between Selection Bias and Sampling Bias Is Blurry in Practice</h3>
 <p>Both failure modes can look identical from inside a single dataset: a group is underrepresented, or a base rate looks too clean. Treat this explainer&#x27;s collider/gate framing and <a href="sampling-bias.html"><code>sampling-bias.md</code></a>&#x27;s representation framing as two complementary lenses on the same family of problems, not as competing diagnoses that need to be resolved before an audit can proceed.</p>
-<h4 id="3-statistical-corrections-lean-on-unverifiable-assumptions">3. Statistical Corrections Lean on Unverifiable Assumptions</h4>
+<h3 id="3-statistical-corrections-lean-on-unverifiable-assumptions">3. Statistical Corrections Lean on Unverifiable Assumptions</h3>
 <p>Reject inference and Heckman-style two-step corrections exist precisely because the missing population cannot simply be collected after the fact. Both approaches work by assuming a specific statistical relationship between the selection gate and the outcome for the excluded units - an assumption that is inherently untestable with the data on hand, because it is a claim about the very rows that were never observed.</p>
-<h4 id="4-a-skewed-base-rate-is-a-hint-not-a-verdict">4. A Skewed Base Rate Is a Hint, Not a Verdict</h4>
+<h3 id="4-a-skewed-base-rate-is-a-hint-not-a-verdict">4. A Skewed Base Rate Is a Hint, Not a Verdict</h3>
 <p>A 70/30 good/bad split, or any other base rate that looks unusually clean, can come from selection bias, from a genuinely careful original screening process, or from ordinary chance in a 1,000-row sample. <code>check_outcome_rate_against_reference()</code> above is a prompt to go find an independent reference population, not a standalone proof that a gate exists.</p>
-<h4 id="5-fixing-the-upstream-gate-is-usually-outside-the-model-builder-s-control">5. Fixing the Upstream Gate Is Usually Outside the Model Builder&#x27;s Control</h4>
+<h3 id="5-fixing-the-upstream-gate-is-usually-outside-the-model-builder-s-control">5. Fixing the Upstream Gate Is Usually Outside the Model Builder&#x27;s Control</h3>
 <p>A model trained on <code>credit_customers.csv</code> cannot retroactively learn how a rejected applicant would have repaid. The realistic response is rarely &quot;fix the data&quot; - it is disclosing the limitation explicitly, seeking an external reference population where one exists, and treating any fairness gap measured on a selection-biased sample as a floor on the true gap, not the whole of it.</p>
 <hr>
-<h3 id="related-concepts">Related Concepts</h3>
+<h2 id="related-concepts">Related Concepts</h2>
 <ul><li><a href="sampling-bias.html">What Is Sampling Bias?</a> - the representation-focused sibling of this concept: who is over- or under-represented in a dataset you already have, versus who was excluded from it entirely before collection began.</li><li><a href="label-bias.html">What Is Label Bias?</a> - covers what happens when the labels themselves are distorted by biased human decisions. Selection bias is the earlier-stage version of the same problem: the row is missing before any label could even be attached.</li><li><a href="confounding-variable.html">What Is a Confounding Variable?</a> - a hidden variable that causes two observed features to correlate. Selection bias is the special case where the hidden cause is the act of being included in the dataset itself.</li><li><a href="distribution-shift.html">What Is Distribution Shift?</a> - covers a population that changes between training and deployment. Selection bias is a distortion that can exist on day one, before any drift has had a chance to occur.</li><li><a href="survivorship-bias.html">Survivorship Bias</a> - the earlier-stage filter as a special case</li></ul>
 <hr>
-<h3 id="further-reading">Further Reading</h3>
+<h2 id="further-reading">Further Reading</h2>
 <ul><li><a href="https://doi.org/10.2307/3002000" target="_blank" rel="noreferrer noopener">Berkson, J. (1946): Limitations of the Application of Fourfold Table Analysis to Hospital Data, Biometrics 2(3), 47-53</a> - the original paper describing how conditioning on hospital admission manufactures a spurious correlation between independent conditions.</li><li><a href="https://doi.org/10.1111/j.1467-985X.1997.00078.x" target="_blank" rel="noreferrer noopener">Hand, D.J. &amp; Henley, W.E. (1997): Statistical Classification Methods in Consumer Credit Scoring: A Review, Journal of the Royal Statistical Society Series A 160(3), 523-541</a> - the standard review covering reject inference and the reject-approval selection problem in credit scoring datasets.</li><li><a href="https://doi.org/10.2307/1912352" target="_blank" rel="noreferrer noopener">Heckman, J.J. (1979): Sample Selection Bias as a Specification Error, Econometrica 47(1), 153-161</a> - the foundational econometric treatment of correcting for a non-randomly selected sample.</li></ul>
 <hr>
 <p><em>Part of <a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noreferrer noopener">The Fair Code Project</a> - exposing and fixing algorithmic bias with real data and open code.</em></p></article>
-  </main>
+  </div>
 
-  <script>
-    (function () {
-      const toggle = document.getElementById('explainerThemeToggle');
-      const html = document.documentElement;
-      const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  <section class="wrap explainer-after" aria-label="Keep reading">
+    <nav class="pager" aria-label="Neighbouring explainers"><a href="model-drift.html"><span>Previous explainer</span><strong>What Is Model Drift?</strong></a><a href="automation-bias.html" class="pager-next"><span>Next explainer</span><strong>What Is Automation Bias?</strong></a></nav>
+    <div class="explainer-related"><h2>Related explainers</h2><ol class="ex-list"><li><a class="ex-item" href="model-drift.html"><span class="n">028</span><h3>What Is Model Drift?</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>A fairness audit is a photograph of a moving room</p></a></li><li><a class="ex-item" href="class-imbalance.html"><span class="n">032</span><h3>What Is Class Imbalance?</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>When a 99% accuracy score just means the model ignored the 1% that mattered.</p></a></li><li><a class="ex-item" href="bias-variance-tradeoff.html"><span class="n">033</span><h3>What Is the Bias-Variance Trade-off?</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>Why an overfit model can memorize the majority and fail the minority.</p></a></li></ol></div>
+  </section>
+</main>
 
-      function syncTheme() {
-        const current = html.getAttribute('data-theme') || systemPref;
-        toggle.textContent = current === 'light' ? '☾' : '☀';
-        toggle.setAttribute('aria-label', current === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
-        toggle.setAttribute('aria-pressed', current === 'dark' ? 'true' : 'false');
-      }
-
-      syncTheme();
-
-      toggle.addEventListener('click', () => {
-        const current = html.getAttribute('data-theme') || systemPref;
-        const next = current === 'dark' ? 'light' : 'dark';
-        html.setAttribute('data-theme', next);
-        localStorage.setItem('fc-theme', next);
-        syncTheme();
-      });
-    })();
-  </script>
+<footer class="site-footer theme-dark" role="contentinfo">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="foot-claim">Measure the gap.<br>Redact the cause.<br><span class="foot-hl">Measure again.</span></p>
+      <div class="foot-cols">
+        <div>
+          <h2 class="foot-h">Explore</h2>
+          <ul>
+            <li><a href="../audits.html">Audits</a></li>
+            <li><a href="../explainers.html">Explainers</a></li>
+            <li><a href="../profiler.html">Profiler</a></li>
+            <li><a href="../benchmark.html">Benchmark</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Project</h2>
+          <ul>
+            <li><a href="../method.html">Method</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../about.html#roadmap">Roadmap</a></li>
+            <li><a href="../about.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Elsewhere</h2>
+          <ul>
+            <li><a href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer">GitHub <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">Instagram <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/yash-kewlani-7ab090357" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://github.com/yakew7/Fair-Code/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>&copy; 2026 Yash Kewlani. Fair Code is research and educational content, not legal, medical or compliance advice.</p>
+      <p><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">@thefaircodeproject</a></p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/explainer.js" defer></script>
 </body>
 </html>

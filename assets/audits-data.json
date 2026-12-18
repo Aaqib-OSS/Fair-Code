@@ -1,0 +1,1037 @@
+[
+  {
+    "slug": "compas",
+    "folder": "COMPAS",
+    "anchor": "project-compas",
+    "name": "COMPAS",
+    "domain": "Criminal justice",
+    "attribute": "Race",
+    "source": "ProPublica COMPAS scores, Broward County",
+    "protected": [
+      "race"
+    ],
+    "proxies": [
+      "CustodyStatus"
+    ],
+    "summary": "A real algorithm used in US courtrooms. ProPublica's public dataset, 60,000+ records. The bias is not a glitch. It's baked in.",
+    "rateLabel": "flagged high-risk",
+    "groups": [
+      {
+        "name": "Black",
+        "before": 87.16,
+        "after": 84.71
+      },
+      {
+        "name": "White",
+        "before": 0.4,
+        "after": 69.02
+      }
+    ],
+    "gapBefore": 86.77,
+    "gapAfter": 15.69,
+    "reductionPct": 82.0,
+    "reductionNote": "82% reduction",
+    "terminals": [
+      {
+        "label": "unfair.py - BIASED MODEL",
+        "lines": [
+          {
+            "k": "head",
+            "text": "--- BIASED MODEL RESULTS ---"
+          },
+          {
+            "k": "bad",
+            "text": "Black Defendant High-Risk Rate: 87.16%"
+          },
+          {
+            "k": "normal",
+            "text": "White Defendant High-Risk Rate: 0.40%"
+          },
+          {
+            "k": "bad",
+            "text": "Fairness Gap: 86.77%"
+          },
+          {
+            "k": "dim",
+            "text": "95% CI: [85.14%, 88.31%] · n=10,000 resamples"
+          },
+          {
+            "k": "dim",
+            "text": "Permutation p-value: 0.0000 · significant"
+          }
+        ]
+      },
+      {
+        "label": "fair.py - MITIGATED MODEL",
+        "lines": [
+          {
+            "k": "head",
+            "text": "--- MITIGATED (UNBIASED) RESULTS ---"
+          },
+          {
+            "k": "normal",
+            "text": "Black Defendant High-Risk Rate: 84.71%"
+          },
+          {
+            "k": "good",
+            "text": "White Defendant High-Risk Rate: 69.02%"
+          },
+          {
+            "k": "accent",
+            "text": "New Fairness Gap: 15.69%"
+          },
+          {
+            "k": "dim",
+            "text": "95% CI: [12.82%, 18.58%] · n=10,000 resamples"
+          },
+          {
+            "k": "dim",
+            "text": "Permutation p-value: 0.0000 · significant"
+          }
+        ]
+      }
+    ],
+    "insight": "Removing race alone isn't enough. Custody Status is a proxy variable. It carries the racial signal through the model even when the race column is dropped. Both features had to go.",
+    "related": [
+      "proxy-variables",
+      "equalized-odds",
+      "fairness-metric-conflicts",
+      "automation-bias"
+    ],
+    "runFolder": "COMPAS",
+    "dataset": {
+      "name": "COMPAS Criminal Justice Bias Audit",
+      "description": "Bias audit of the ProPublica COMPAS recidivism-risk dataset. Demographic parity gap by race reduced from 86.77% (biased model) to 15.69% (fair model) - an 82% reduction.",
+      "measurementTechnique": "Demographic Parity (difference in positive-prediction rate between groups)",
+      "variableMeasured": [
+        {
+          "@type": "PropertyValue",
+          "name": "Race demographic parity gap, biased model",
+          "value": "86.77%"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Race demographic parity gap, fair model",
+          "value": "15.69%"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "ai-hiring",
+    "folder": "AI Fair Recruitment",
+    "anchor": "project-hiring",
+    "name": "AI Hiring",
+    "domain": "Hiring",
+    "attribute": "Gender",
+    "source": "Kaggle AI recruitment dataset",
+    "protected": [
+      "gender",
+      "age"
+    ],
+    "proxies": [
+      "Age"
+    ],
+    "summary": "Women hired 18.6% less than equally qualified men. The algorithm wasn't told to discriminate. It learned to.",
+    "rateLabel": "hired",
+    "groups": [
+      {
+        "name": "Male",
+        "before": 21.62,
+        "after": 11.48
+      },
+      {
+        "name": "Female",
+        "before": 17.59,
+        "after": 11.32
+      }
+    ],
+    "gapBefore": 4.03,
+    "gapAfter": 0.16,
+    "reductionPct": 96.1,
+    "reductionNote": "96.1% reduction",
+    "terminals": [
+      {
+        "label": "unfair.py - BIASED MODEL",
+        "lines": [
+          {
+            "k": "head",
+            "text": "--- BIASED MODEL OUTPUT ---"
+          },
+          {
+            "k": "normal",
+            "text": "Male Candidate Hire Rate: 21.62%"
+          },
+          {
+            "k": "bad",
+            "text": "Female Candidate Hire Rate: 17.59%"
+          },
+          {
+            "k": "bad",
+            "text": "Original Fairness Gap: 4.03%"
+          },
+          {
+            "k": "dim",
+            "text": "95% CI: [2.98%, 5.08%] · n=10,000 resamples"
+          },
+          {
+            "k": "dim",
+            "text": "Permutation p-value: 0.0000 · significant"
+          }
+        ]
+      },
+      {
+        "label": "fair.py - MITIGATED MODEL",
+        "lines": [
+          {
+            "k": "head",
+            "text": "--- MITIGATED MODEL OUTPUT ---"
+          },
+          {
+            "k": "good",
+            "text": "Male Candidate Hire Rate: 11.48%"
+          },
+          {
+            "k": "good",
+            "text": "Female Candidate Hire Rate: 11.32%"
+          },
+          {
+            "k": "accent",
+            "text": "New Fairness Gap: 0.16%"
+          },
+          {
+            "k": "dim",
+            "text": "95% CI: [−0.70%, 0.99%] · n=10,000 resamples"
+          },
+          {
+            "k": "dim",
+            "text": "Permutation p-value: 0.7077 · not significant"
+          }
+        ]
+      }
+    ],
+    "insight": "Dropping gender and age, retaining only Experience Years and Technical Test Score, collapsed the fairness gap from 4.03% to 0.16%. Merit features alone produce near-perfect demographic parity.",
+    "related": [
+      "disparate-impact",
+      "demographic-parity",
+      "hiring-pipeline-adverse-impact",
+      "disparate-treatment"
+    ],
+    "runFolder": "AI Fair Recruitment",
+    "dataset": {
+      "name": "AI Fair Recruitment - Hiring Bias Audit",
+      "description": "Bias audit of a Kaggle recruitment dataset. Demographic parity gap by gender reduced from 4.03% (biased model) to 0.16% (fair model) - a 96.1% reduction.",
+      "measurementTechnique": "Demographic Parity (difference in positive-prediction rate between groups)",
+      "variableMeasured": [
+        {
+          "@type": "PropertyValue",
+          "name": "Gender demographic parity gap, biased model",
+          "value": "4.03%"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gender demographic parity gap, fair model",
+          "value": "0.16%"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "german-credit",
+    "folder": "German Credit Lending",
+    "anchor": "project-credit",
+    "name": "German Credit",
+    "domain": "Lending",
+    "attribute": "Age",
+    "source": "UCI Statlog German Credit",
+    "protected": [
+      "age"
+    ],
+    "proxies": [
+      "employment"
+    ],
+    "summary": "A lending model rates young applicants as bad credit risks at 6+ points higher than older applicants with identical financial profiles. It learned age from job tenure.",
+    "rateLabel": "rated good credit",
+    "groups": [
+      {
+        "name": "Older",
+        "before": 83.97,
+        "after": 80.15
+      },
+      {
+        "name": "Young",
+        "before": 76.81,
+        "after": 78.26
+      }
+    ],
+    "gapBefore": 7.16,
+    "gapAfter": 1.89,
+    "reductionPct": 73.6,
+    "reductionNote": "73.6% reduction",
+    "terminals": [
+      {
+        "label": "unfair.py - BIASED MODEL",
+        "lines": [
+          {
+            "k": "head",
+            "text": "--- BIASED MODEL RESULTS ---"
+          },
+          {
+            "k": "normal",
+            "text": "Older Applicants (30+) Good Credit: 83.97%"
+          },
+          {
+            "k": "bad",
+            "text": "Young Applicants (<30) Good Credit: 76.81%"
+          },
+          {
+            "k": "bad",
+            "text": "Fairness Gap: 7.16%"
+          },
+          {
+            "k": "dim",
+            "text": "95% CI: [−4.14%, 18.98%] · n=10,000 resamples"
+          },
+          {
+            "k": "dim",
+            "text": "Permutation p-value: 0.2564 · not significant"
+          }
+        ]
+      },
+      {
+        "label": "fair.py - MITIGATED MODEL",
+        "lines": [
+          {
+            "k": "head",
+            "text": "--- MITIGATED (UNBIASED) RESULTS ---"
+          },
+          {
+            "k": "good",
+            "text": "Older Applicants (30+) Good Credit: 80.15%"
+          },
+          {
+            "k": "good",
+            "text": "Young Applicants (<30) Good Credit: 78.26%"
+          },
+          {
+            "k": "accent",
+            "text": "New Fairness Gap: 1.89%"
+          },
+          {
+            "k": "dim",
+            "text": "95% CI: [−9.86%, 13.80%] · n=10,000 resamples"
+          },
+          {
+            "k": "dim",
+            "text": "Permutation p-value: 0.8548 · not significant"
+          }
+        ]
+      }
+    ],
+    "insight": "Employment tenure looks like a legitimate financial signal - and it is. But it's also a near-perfect proxy for age. A 24-year-old cannot have 10 years of employment history. The model penalizing short tenure was partially penalizing youth. Dropping both <code class=\"inline-code\">age</code> and <code class=\"inline-code\">employment</code> forced it to evaluate what a borrower has - savings, credit history, loan purpose - rather than how long they've been alive. A caveat the new significance testing makes explicit: on a 200-row test set this 7.16% gap is not statistically significant (p = 0.26, CI spans zero) - a reminder that small samples demand a confidence interval before a point estimate is read as proof.",
+    "related": [
+      "proxy-variables",
+      "reject-inference",
+      "selection-bias",
+      "model-drift"
+    ],
+    "runFolder": "German Credit Lending",
+    "dataset": {
+      "name": "German Credit Lending Bias Audit",
+      "description": "Bias audit of the UCI Statlog German Credit dataset. Demographic parity gap by age reduced from 7.16% (biased model) to 1.89% (fair model) - a 73.6% reduction.",
+      "measurementTechnique": "Demographic Parity (difference in positive-prediction rate between groups)",
+      "variableMeasured": [
+        {
+          "@type": "PropertyValue",
+          "name": "Age demographic parity gap, biased model",
+          "value": "7.16%"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Age demographic parity gap, fair model",
+          "value": "1.89%"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "insurance-denial",
+    "folder": "Insurance Denial",
+    "anchor": "project-insurance",
+    "name": "Insurance Denial",
+    "domain": "Healthcare",
+    "attribute": "Age",
+    "source": "Kaggle medical insurance dataset",
+    "protected": [
+      "age",
+      "gender"
+    ],
+    "proxies": [
+      "bmi",
+      "smoker",
+      "diabetic"
+    ],
+    "summary": "An insurance AI flags older patients for high-cost claims at 7.93 points higher than younger patients. BMI, smoking status, and diabetes status encode race without naming it.",
+    "rateLabel": "flagged high-cost",
+    "groups": [
+      {
+        "name": "Older",
+        "before": 44.59,
+        "after": 50.68
+      },
+      {
+        "name": "Young",
+        "before": 36.67,
+        "after": 47.5
+      }
+    ],
+    "gapBefore": 7.93,
+    "gapAfter": 3.18,
+    "reductionPct": 60.0,
+    "reductionNote": "60% reduction · Gender gap: 72% reduction",
+    "terminals": [
+      {
+        "label": "unfair.py - BIASED MODEL",
+        "lines": [
+          {
+            "k": "head",
+            "text": "--- BIASED MODEL RESULTS ---"
+          },
+          {
+            "k": "bad",
+            "text": "Older (35+) High-Cost Flag Rate: 44.59%"
+          },
+          {
+            "k": "normal",
+            "text": "Young (<35) High-Cost Flag Rate: 36.67%"
+          },
+          {
+            "k": "bad",
+            "text": "Age Fairness Gap: 7.93%"
+          },
+          {
+            "k": "dim",
+            "text": "CI [−3.99%, 19.84%] · p=0.2207 · not significant"
+          },
+          {
+            "k": "bad",
+            "text": "Gender Fairness Gap: −5.44%"
+          },
+          {
+            "k": "dim",
+            "text": "CI [−17.35%, 6.47%] · p=0.3834 · not significant"
+          }
+        ]
+      },
+      {
+        "label": "fair.py - MITIGATED MODEL",
+        "lines": [
+          {
+            "k": "head",
+            "text": "--- MITIGATED (UNBIASED) RESULTS ---"
+          },
+          {
+            "k": "good",
+            "text": "Older (35+) High-Cost Flag Rate: 50.68%"
+          },
+          {
+            "k": "good",
+            "text": "Young (<35) High-Cost Flag Rate: 47.50%"
+          },
+          {
+            "k": "accent",
+            "text": "New Age Fairness Gap: 3.18%"
+          },
+          {
+            "k": "dim",
+            "text": "CI [−8.90%, 15.25%] · p=0.6288 · not significant"
+          },
+          {
+            "k": "accent",
+            "text": "New Gender Fairness Gap: 1.54%"
+          },
+          {
+            "k": "dim",
+            "text": "CI [−10.37%, 13.53%] · p=0.8111 · not significant"
+          }
+        ]
+      }
+    ],
+    "insight": "BMI, smoking status, and diabetes diagnosis rates all differ significantly by race and class - so a model trained on them learns to discriminate by race without the word ever appearing. These are the <code class=\"inline-code\">CustodyStatus</code> of health insurance: clinical-sounding features that carry protected-class signal because of structural inequalities baked into American healthcare. Dropping them alongside age and gender reduced the age gap by 60% and the gender gap by 72%. Honest caveat, now that every gap carries a p-value: on this small test set neither the age nor the gender gap is statistically significant (both p &gt; 0.2, CIs span zero), so these numbers show the mechanism and direction of the bias rather than a proven effect size - exactly the distinction the confidence intervals exist to enforce.",
+    "related": [
+      "proxy-variables",
+      "proxy-entanglement",
+      "risk-based-pricing-gaps",
+      "bootstrap-confidence-intervals"
+    ],
+    "runFolder": "Insurance Denial",
+    "dataset": {
+      "name": "Insurance Denial - Healthcare Bias Audit",
+      "description": "Bias audit of a Kaggle health-insurance dataset. Demographic parity gap by age reduced from 7.93% to 3.18% (60% reduction); by gender from 5.44% to 1.54% (72% reduction).",
+      "measurementTechnique": "Demographic Parity (difference in positive-prediction rate between groups)",
+      "variableMeasured": [
+        {
+          "@type": "PropertyValue",
+          "name": "Age demographic parity gap, biased model",
+          "value": "7.93%"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Age demographic parity gap, fair model",
+          "value": "3.18%"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gender demographic parity gap, biased model",
+          "value": "5.44%"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gender demographic parity gap, fair model",
+          "value": "1.54%"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "benefits-denial",
+    "folder": "Benefits Denial",
+    "anchor": "project-benefits",
+    "name": "Benefits Denial",
+    "domain": "Welfare",
+    "attribute": "Sex",
+    "source": "UCI Adult Census income",
+    "protected": [
+      "sex",
+      "national_origin",
+      "age",
+      "race"
+    ],
+    "proxies": [
+      "relationship",
+      "marital.status",
+      "hours.per.week",
+      "occupation"
+    ],
+    "summary": "An automated means-test flags male applicants as ineligible at 18 points higher than female applicants - not because of what they earn, but because of who they're married to.",
+    "rateLabel": "flagged ineligible",
+    "groups": [
+      {
+        "name": "Male",
+        "before": 25.71,
+        "after": 14.84
+      },
+      {
+        "name": "Female",
+        "before": 7.71,
+        "after": 6.32
+      }
+    ],
+    "gapBefore": 18.0,
+    "gapAfter": 8.52,
+    "reductionPct": 53.0,
+    "reductionNote": "53% reduction · Race gap: 46% · Origin gap: 88%",
+    "terminals": [
+      {
+        "label": "unfair.py - BIASED MODEL",
+        "lines": [
+          {
+            "k": "head",
+            "text": "Model Accuracy: 85.66%"
+          },
+          {
+            "k": "bad",
+            "text": "Male applicants : 25.71% flagged ineligible"
+          },
+          {
+            "k": "normal",
+            "text": "Female applicants : 7.71% flagged ineligible"
+          },
+          {
+            "k": "bad",
+            "text": "Fairness Gap (Sex): 18.00%"
+          },
+          {
+            "k": "dim",
+            "text": "CI [16.29%, 19.73%] · p=0.0000 · significant"
+          },
+          {
+            "k": "bad",
+            "text": "US-born : 20.20% flagged ineligible"
+          },
+          {
+            "k": "normal",
+            "text": "Foreign-born : 15.81% flagged ineligible"
+          },
+          {
+            "k": "bad",
+            "text": "Fairness Gap (Origin): 4.40%"
+          },
+          {
+            "k": "dim",
+            "text": "CI [1.34%, 7.31%] · p=0.0076 · significant"
+          },
+          {
+            "k": "bad",
+            "text": "Under 55 : 19.36% flagged ineligible"
+          },
+          {
+            "k": "normal",
+            "text": "55+ (elderly) : 22.08% flagged ineligible"
+          },
+          {
+            "k": "bad",
+            "text": "Fairness Gap (Age): −2.72%"
+          },
+          {
+            "k": "dim",
+            "text": "CI [−5.53%, 0.13%] · p=0.0522 · not significant"
+          },
+          {
+            "k": "bad",
+            "text": "White/Asian-PI : 21.22% flagged ineligible"
+          },
+          {
+            "k": "normal",
+            "text": "Other minorities : 8.47% flagged ineligible"
+          },
+          {
+            "k": "bad",
+            "text": "Fairness Gap (Race): 12.75%"
+          },
+          {
+            "k": "dim",
+            "text": "CI [10.43%, 14.99%] · p=0.0000 · significant"
+          }
+        ]
+      },
+      {
+        "label": "fair.py - MITIGATED MODEL",
+        "lines": [
+          {
+            "k": "head",
+            "text": "Model Accuracy: 83.05%"
+          },
+          {
+            "k": "good",
+            "text": "Male applicants : 14.84% flagged ineligible"
+          },
+          {
+            "k": "good",
+            "text": "Female applicants : 6.32% flagged ineligible"
+          },
+          {
+            "k": "accent",
+            "text": "New Fairness Gap (Sex): 8.52%"
+          },
+          {
+            "k": "dim",
+            "text": "CI [7.07%, 10.01%] · p=0.0000 · significant"
+          },
+          {
+            "k": "good",
+            "text": "US-born : 12.08% flagged ineligible"
+          },
+          {
+            "k": "good",
+            "text": "Foreign-born : 11.55% flagged ineligible"
+          },
+          {
+            "k": "accent",
+            "text": "New Fairness Gap (Origin): 0.52%"
+          },
+          {
+            "k": "dim",
+            "text": "CI [−2.17%, 3.04%] · p=0.7051 · not significant"
+          },
+          {
+            "k": "good",
+            "text": "Under 55 : 11.61% flagged ineligible"
+          },
+          {
+            "k": "good",
+            "text": "55+ (elderly) : 14.41% flagged ineligible"
+          },
+          {
+            "k": "accent",
+            "text": "New Fairness Gap (Age): −2.79%"
+          },
+          {
+            "k": "dim",
+            "text": "CI [−5.17%, −0.43%] · p=0.0158 · significant"
+          },
+          {
+            "k": "good",
+            "text": "White/Asian-PI : 12.81% flagged ineligible"
+          },
+          {
+            "k": "good",
+            "text": "Other minorities : 5.91% flagged ineligible"
+          },
+          {
+            "k": "accent",
+            "text": "New Fairness Gap (Race): 6.90%"
+          },
+          {
+            "k": "dim",
+            "text": "CI [4.94%, 8.74%] · p=0.0000 · significant"
+          }
+        ]
+      }
+    ],
+    "insight": "Automated benefits systems don't need to name sex or race to discriminate by them. <code class=\"inline-code\">relationship</code> (Husband/Wife), <code class=\"inline-code\">marital.status</code>, <code class=\"inline-code\">hours.per.week</code>, and <code class=\"inline-code\">occupation</code> are the <code class=\"inline-code\">CustodyStatus</code> of welfare AI - features that sound purely economic but carry protected-class signal because of how work, caregiving, and labour markets are structurally organised. Dropping all four alongside the direct protected attributes reduced the sex gap by 53%, the race gap by 46%, and the national-origin gap by 88%.",
+    "related": [
+      "intersectional-bias",
+      "unsupervised-learning",
+      "fairness-through-unawareness",
+      "proxy-entanglement"
+    ],
+    "runFolder": "Benefits Denial",
+    "dataset": {
+      "name": "Benefits Denial - Welfare Eligibility Bias Audit",
+      "description": "Bias audit of the UCI Adult Census dataset applied to welfare eligibility. Demographic parity gap by sex reduced from 18.00% to 8.52% (53% reduction); by race from 12.75% to 6.90% (46% reduction); by national origin from 4.40% to 0.52% (88% reduction).",
+      "measurementTechnique": "Demographic Parity (difference in positive-prediction rate between groups)",
+      "variableMeasured": [
+        {
+          "@type": "PropertyValue",
+          "name": "Sex demographic parity gap, biased model",
+          "value": "18.00%"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Sex demographic parity gap, fair model",
+          "value": "8.52%"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Race demographic parity gap, biased model",
+          "value": "12.75%"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Race demographic parity gap, fair model",
+          "value": "6.90%"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Origin demographic parity gap, biased model",
+          "value": "4.40%"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Origin demographic parity gap, fair model",
+          "value": "0.52%"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "healthcare-readmission",
+    "folder": "Healthcare Readmission",
+    "anchor": "project-readmission",
+    "name": "Healthcare Readmission",
+    "domain": "Healthcare",
+    "attribute": "Age",
+    "source": "Diabetes 130-US Hospitals (UCI)",
+    "protected": [
+      "gender",
+      "race",
+      "age"
+    ],
+    "proxies": [
+      "payer_code",
+      "discharge_disposition_id",
+      "medical_specialty",
+      "number_inpatient"
+    ],
+    "summary": "A hospital readmission model flags patients for high clinical risk using payer code and discharge destination - variables that measure insurance access, not medical severity.",
+    "rateLabel": "flagged high-risk",
+    "groups": [
+      {
+        "name": "Under 70",
+        "before": 0.36,
+        "after": 0.13
+      },
+      {
+        "name": "70+",
+        "before": 0.08,
+        "after": 0.03
+      }
+    ],
+    "gapBefore": 0.28,
+    "gapAfter": 0.09,
+    "reductionPct": 68.0,
+    "reductionNote": "Age: 68% reduction · Race: 25% reduction",
+    "terminals": [
+      {
+        "label": "unfair.py - BIASED MODEL",
+        "lines": [
+          {
+            "k": "head",
+            "text": "Model Accuracy: 88.79%"
+          },
+          {
+            "k": "bad",
+            "text": "Male patients : 0.22% flagged high-risk"
+          },
+          {
+            "k": "normal",
+            "text": "Female patients : 0.24% flagged high-risk"
+          },
+          {
+            "k": "bad",
+            "text": "Fairness Gap (Gender): −0.02%"
+          },
+          {
+            "k": "dim",
+            "text": "CI [−0.16%, 0.11%] · p=0.7707 · not significant"
+          },
+          {
+            "k": "bad",
+            "text": "Caucasian/Asian : 0.25% flagged high-risk"
+          },
+          {
+            "k": "normal",
+            "text": "Other minorities : 0.17% flagged high-risk"
+          },
+          {
+            "k": "bad",
+            "text": "Fairness Gap (Race): 0.08%"
+          },
+          {
+            "k": "dim",
+            "text": "CI [−0.07%, 0.21%] · p=0.3798 · not significant"
+          },
+          {
+            "k": "bad",
+            "text": "Under 70 : 0.36% flagged high-risk"
+          },
+          {
+            "k": "normal",
+            "text": "70+ (elderly) : 0.08% flagged high-risk"
+          },
+          {
+            "k": "bad",
+            "text": "Fairness Gap (Age): 0.28%"
+          },
+          {
+            "k": "dim",
+            "text": "CI [0.15%, 0.41%] · p=0.0000 · significant"
+          }
+        ]
+      },
+      {
+        "label": "fair.py - MITIGATED MODEL",
+        "lines": [
+          {
+            "k": "head",
+            "text": "Model Accuracy: 88.74%"
+          },
+          {
+            "k": "normal",
+            "text": "Male patients : 0.11% flagged high-risk"
+          },
+          {
+            "k": "normal",
+            "text": "Female patients : 0.06% flagged high-risk"
+          },
+          {
+            "k": "accent",
+            "text": "New Fairness Gap (Gender): 0.04% ↑"
+          },
+          {
+            "k": "dim",
+            "text": "CI [−0.04%, 0.13%] · p=0.3336 · not significant"
+          },
+          {
+            "k": "good",
+            "text": "Caucasian/Asian : 0.10% flagged high-risk"
+          },
+          {
+            "k": "good",
+            "text": "Other minorities : 0.04% flagged high-risk"
+          },
+          {
+            "k": "accent",
+            "text": "New Fairness Gap (Race): 0.06%"
+          },
+          {
+            "k": "dim",
+            "text": "CI [−0.03%, 0.13%] · p=0.3918 · not significant"
+          },
+          {
+            "k": "good",
+            "text": "Under 70 : 0.13% flagged high-risk"
+          },
+          {
+            "k": "good",
+            "text": "70+ (elderly) : 0.03% flagged high-risk"
+          },
+          {
+            "k": "accent",
+            "text": "New Fairness Gap (Age): 0.09%"
+          },
+          {
+            "k": "dim",
+            "text": "CI [0.02%, 0.17%] · p=0.0270 · significant"
+          }
+        ]
+      }
+    ],
+    "insight": "Healthcare readmission models don't need race or gender to discriminate by them. <code class=\"inline-code\">payer_code</code>, <code class=\"inline-code\">discharge_disposition_id</code>, <code class=\"inline-code\">medical_specialty</code>, and <code class=\"inline-code\">number_inpatient</code> are the <code class=\"inline-code\">CustodyStatus</code> of clinical AI - features that look like neutral operational data but encode structural inequalities in insurance, geography, and access to preventive care. The age gap reduced 68% and the race gap 25%. With significance testing added, the picture sharpens: on this large dataset only the age gap clears significance (p &lt; 0.05, CI above zero) in both models, while the gender and race gaps sit within sampling noise (p &gt; 0.3, CIs crossing zero) - so the age reduction is the one effect the numbers actually support. The gender gap moved from −0.02% to 0.04% - a shift well inside the noise band, not a real widening. The causal direction matters: lower SNF access creates readmission risk. The patient does not bring the risk to the gap - the gap creates the risk.",
+    "related": [
+      "proxy-entanglement",
+      "discharge-leakage-in-readmission-models",
+      "accuracy-not-enough-healthcare-ai",
+      "missing-data-bias-ehr"
+    ],
+    "runFolder": "Healthcare Readmission",
+    "dataset": {
+      "name": "Healthcare Readmission - Clinical Bias Audit",
+      "description": "Bias audit of a hospital readmission dataset. Demographic parity gap by race reduced from 0.08% to 0.06% (25% reduction); by age from 0.28% to 0.09% (68% reduction); by gender both near zero (0.02% to 0.04%).",
+      "measurementTechnique": "Demographic Parity (difference in positive-prediction rate between groups)",
+      "variableMeasured": [
+        {
+          "@type": "PropertyValue",
+          "name": "Race demographic parity gap, biased model",
+          "value": "0.08%"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Race demographic parity gap, fair model",
+          "value": "0.06%"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Age demographic parity gap, biased model",
+          "value": "0.28%"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Age demographic parity gap, fair model",
+          "value": "0.09%"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gender demographic parity gap, biased model",
+          "value": "0.02%"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Gender demographic parity gap, fair model",
+          "value": "0.04%"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "tenant-screening",
+    "folder": "Tenant Screening",
+    "anchor": "project-tenant",
+    "name": "Tenant Screening",
+    "domain": "Housing",
+    "attribute": "Race",
+    "source": "NIJ Recidivism Challenge",
+    "protected": [
+      "race"
+    ],
+    "proxies": [
+      "12 criminal-history and housing features"
+    ],
+    "summary": "A tenant-screening company buys a criminal-history risk score and hands the landlord a high-risk flag on the applicant - a flag that fires 7 points more often for Black applicants than white ones, before the landlord reads a word of the application.",
+    "rateLabel": "flagged high-risk",
+    "groups": [
+      {
+        "name": "Black",
+        "before": 66.74,
+        "after": 62.06
+      },
+      {
+        "name": "White",
+        "before": 60.06,
+        "after": 56.9
+      }
+    ],
+    "gapBefore": 6.68,
+    "gapAfter": 5.16,
+    "reductionPct": 23.0,
+    "reductionNote": "Race: 23% reduction",
+    "terminals": [
+      {
+        "label": "unfair.py - BIASED MODEL",
+        "lines": [
+          {
+            "k": "head",
+            "text": "Model Accuracy: 70.46%"
+          },
+          {
+            "k": "bad",
+            "text": "Black applicants : 66.74% flagged high-risk"
+          },
+          {
+            "k": "normal",
+            "text": "White applicants : 60.06% flagged high-risk"
+          },
+          {
+            "k": "bad",
+            "text": "Fairness Gap (Race): 6.68%"
+          },
+          {
+            "k": "dim",
+            "text": "CI [3.99%, 9.33%] · p=0.0000 · significant"
+          }
+        ]
+      },
+      {
+        "label": "fair.py - MITIGATED MODEL",
+        "lines": [
+          {
+            "k": "head",
+            "text": "Model Accuracy: 63.63%"
+          },
+          {
+            "k": "good",
+            "text": "Black applicants : 62.06% flagged high-risk"
+          },
+          {
+            "k": "good",
+            "text": "White applicants : 56.90% flagged high-risk"
+          },
+          {
+            "k": "accent",
+            "text": "New Fairness Gap (Race): 5.16%"
+          },
+          {
+            "k": "dim",
+            "text": "CI [2.43%, 7.88%] · p=0.0004 · significant"
+          }
+        ]
+      }
+    ],
+    "insight": "Removing <code class=\"inline-code\">Race</code> from a tenant-screening model does almost nothing, because the score is built out of criminal-history counts - and those counts are not a race-neutral measure of risk. Prior arrest and conviction episodes measure how often the system has stopped, charged, and convicted a person, and over-policing means Black applicants carry more of them for the same behaviour. Every one of the twelve proxies differs by race at p far below 0.05, with prior violent-arrest and gun-charge history the strongest, and <code class=\"inline-code\">Residence_Changes</code> standing in for the eviction history real screeners buy. Dropping race and all twelve proxies only cuts the gap from 6.68% to 5.16% (a 23% reduction), and it stays significant (p=0.0004) - because the residual bias lives in the label itself. The model is trained to predict re-arrest, and re-arrest is a policed quantity. When the target is downstream of the same enforcement that produced the proxies, no feature removal fully closes the gap - the real remedy is questioning whether a re-arrest-derived score belongs in a housing decision at all.",
+    "related": [
+      "label-bias",
+      "feedback-loop-bias",
+      "equal-opportunity",
+      "geographic-proxies-and-redlining"
+    ],
+    "runFolder": "Tenant Screening",
+    "dataset": {
+      "name": "Tenant Screening - Rental Application Bias Audit",
+      "description": "Bias audit of a tenant-screening dataset. Demographic parity gap by race reduced from 6.68% (biased model) to 5.16% (fair model) - a 23% reduction.",
+      "measurementTechnique": "Demographic Parity (difference in positive-prediction rate between groups)",
+      "variableMeasured": [
+        {
+          "@type": "PropertyValue",
+          "name": "Race demographic parity gap, biased model",
+          "value": "6.68%"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Race demographic parity gap, fair model",
+          "value": "5.16%"
+        }
+      ]
+    }
+  }
+]

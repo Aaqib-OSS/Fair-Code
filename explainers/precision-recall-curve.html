@@ -28,70 +28,6 @@
 <meta name="twitter:title" content="What Is a Precision-Recall Curve? · Fair Code">
 <meta name="twitter:description" content="What precision-recall curves and average precision measure, and why they are the honest picture under the class imbalance of most fairness audits.">
 <meta name="twitter:image" content="https://www.thefaircode.xyz/assets/og/precision-recall-curve.png">
-
-<link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
-
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='32' y='18' width='13' height='64' fill='%2314171A'/><rect x='32' y='18' width='42' height='13' fill='%2314171A'/><rect x='32' y='44' width='36' height='13' fill='%234F7A5B'/></svg>">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<script>
-  (function () {
-    const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    const saved = localStorage.getItem('fc-theme') || systemPref;
-    document.documentElement.setAttribute('data-theme', saved);
-  })();
-</script>
-<link rel="stylesheet" href="../assets/explainers.css">
-<style>
-  :root {
-    --bg: #f4f1e8;
-    --surface: #ebe7d9;
-    --border: #d9d3c0;
-    --border2: #bdb59c;
-    --accent: #a63a22;
-    --accent3: #2f6b4f;
-    --text: #36321f;
-    --muted: #7d7459;
-    --white: #1d1910;
-    --bias-track-bg: #e2dcc9;
-
-    --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
-    --sans: 'Archivo', 'Helvetica Neue', sans-serif;
-    --mono: 'IBM Plex Mono', 'SF Mono', monospace;
-  }
-
-  html[data-theme="dark"] {
-    --bg: #15130d;
-    --surface: #1c1912;
-    --border: #2e2a1f;
-    --border2: #443e2d;
-    --accent: #cf6f49;
-    --accent3: #79b294;
-    --text: #cfc7b0;
-    --muted: #8d8367;
-    --white: #f1e9d4;
-    --bias-track-bg: #242013;
-  }
-
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: var(--sans);
-    background: var(--bg);
-    color: var(--text);
-    -webkit-font-smoothing: antialiased;
-    transition: background 0.3s, color 0.3s;
-  }
-  a { color: inherit; }
-  ::selection { background: var(--accent); color: var(--bg); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -109,7 +45,7 @@
       "inDefinedTermSet": {
         "@type": "DefinedTermSet",
         "name": "Fair Code Explainers",
-        "url": "https://www.thefaircode.xyz/index.html#explainers"
+        "url": "https://www.thefaircode.xyz/explainers.html"
       },
       "datePublished": "2026-08-17",
       "dateModified": "2026-10-24"
@@ -149,7 +85,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Explainers",
-          "item": "https://www.thefaircode.xyz/index.html#explainers"
+          "item": "https://www.thefaircode.xyz/explainers.html"
         },
         {
           "@type": "ListItem",
@@ -162,47 +98,88 @@
   ]
 }
 </script>
+<link rel="icon" href="../assets/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+<link rel="preload" href="../assets/fonts/BricolageGrotesque-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    var pref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var saved = null;
+    try { saved = localStorage.getItem('fc-theme'); } catch (e) {}
+    d.setAttribute('data-theme', saved || pref);
+  })();
+</script>
+<link rel="stylesheet" href="../assets/site.css">
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
   window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
 </script>
+<script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="84e0aebf-44e1-466e-b2c6-62f75e1c36c7"></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/explainers.css">
 </head>
 <body class="explainer-page">
-  <a class="skip-link" href="#explainer-start">Skip to content</a>
-  <main class="explainer-shell is-ready" data-explainer-shell>
-    <div class="explainer-topbar">
-      <a class="explainer-back" href="../index.html#explainers">← Back to explainers</a>
-      <div class="explainer-topbar-actions">
-        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/precision-recall-curve.md" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
-        <button class="explainer-theme-toggle" id="explainerThemeToggle" aria-label="Toggle theme" aria-pressed="false">☀</button>
-      </div>
+<a class="skip-link" href="#explainer-start">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol><symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.65-.2.65-.46v-1.7c-2.65.58-3.2-1.14-3.2-1.14-.43-1.1-1.06-1.4-1.06-1.4-.87-.6.07-.58.07-.58.96.07 1.47.99 1.47.99.85 1.46 2.24 1.04 2.78.8.09-.62.33-1.04.6-1.28-2.11-.24-4.33-1.06-4.33-4.7 0-1.04.37-1.88.98-2.55-.1-.24-.43-1.21.09-2.52 0 0 .8-.26 2.62.97a9 9 0 0 1 4.76 0c1.82-1.23 2.62-.97 2.62-.97.52 1.31.19 2.28.1 2.52.61.67.98 1.51.98 2.55 0 3.65-2.22 4.46-4.34 4.7.34.3.65.88.65 1.78v2.64c0 .26.16.56.66.46A9.5 9.5 0 0 0 12 2.5Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"/><path d="M15.5 8.5v-2a1.5 1.5 0 0 0-1.5-1.5H6.5A1.5 1.5 0 0 0 5 6.5V14a1.5 1.5 0 0 0 1.5 1.5h2"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></symbol><symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol></svg>
+<header class="site-nav" data-nav>
+  <div class="nav-bar wrap">
+    <a class="brand" href="../index.html" aria-label="Fair Code, home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="26" y="14" width="16" height="72" fill="currentColor"/><rect x="26" y="14" width="52" height="16" fill="currentColor"/><rect x="26" y="44" width="42" height="16" class="mark-bar"/></svg><span class="brand-name">Fair Code</span></a>
+    <nav class="nav-links" aria-label="Primary" id="primaryNav">
+      <ul>
+        <li><a href="../audits.html">Audits</a></li>
+        <li><a href="../explainers.html" aria-current="page">Explainers</a></li>
+        <li><a href="../profiler.html">Profiler</a></li>
+        <li><a href="../benchmark.html">Benchmark</a></li>
+        <li><a href="../method.html">Method</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <a class="nav-gh" href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-github"/></svg><span>GitHub</span></a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="ico ico-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><svg class="ico ico-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
+      <button class="icon-btn nav-burger" type="button" data-nav-toggle aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu"><svg class="ico ico-open" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><svg class="ico ico-close" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
     </div>
+  </div>
+</header>
+<div class="read-progress" aria-hidden="true"><i data-progress></i></div>
 
-    <section class="explainer-hero" id="explainer-start" tabindex="-1">
-      <div class="explainer-kicker">Explainer</div>
+<main>
+  <section class="explainer-hero" id="explainer-start" tabindex="-1">
+    <div class="wrap">
+      <a class="crumb" href="../explainers.html"><svg class="ico ico-back" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg> All explainers</a>
       <h1 class="explainer-headline">What Is a Precision-Recall Curve?</h1>
       <p class="explainer-lede">Why ROC/AUC looks fine while precision collapses under class imbalance.</p>
-      <p class="explainer-lede">Learn what a precision-recall curve and average precision (AP) measure, and why they&#x27;re the honest picture under the heavy class imbalance most fairness audits live in - rare positives, skewed base rates - where ROC/AUC&#x27;s own arithmetic stays lenient. Anchored to Healthcare Readmission&#x27;s 11.2% base rate (frozen 88.7% accuracy, 0.62 AUC, but 0.039 F1), with per-group average-precision detection code.</p>
-    </section>
+      <p class="explainer-summary">Learn what a precision-recall curve and average precision (AP) measure, and why they&#x27;re the honest picture under the heavy class imbalance most fairness audits live in - rare positives, skewed base rates - where ROC/AUC&#x27;s own arithmetic stays lenient. Anchored to Healthcare Readmission&#x27;s 11.2% base rate (frozen 88.7% accuracy, 0.62 AUC, but 0.039 F1), with per-group average-precision detection code.</p>
+      <div class="explainer-meta">
+        <span class="explainer-tags"><a class="tag" href="../explainers.html?tag=metrics">Metrics</a><a class="tag" href="../explainers.html?tag=detection">Detection</a></span>
+        <span class="explainer-facts">8 min read · No. 045 of 114</span>
+        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/precision-recall-curve.md" target="_blank" rel="noopener noreferrer">Edit on GitHub</a>
+      </div>
+    </div>
+  </section>
 
+  <div class="wrap explainer-layout">
+    <aside class="explainer-toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#the-one-sentence-definition">The One-Sentence Definition</a></li><li><a href="#why-it-matters">Why It Matters</a></li><li><a href="#reading-a-precision-recall-curve">Reading a Precision-Recall Curve</a></li><li><a href="#concrete-example-healthcare-readmission-audit-06">Concrete Example: Healthcare Readmission - Audit 06</a></li><li><a href="#detection-code">Detection Code</a></li><li><a href="#limitations">Limitations</a></li><li><a href="#related-concepts">Related Concepts</a></li><li><a href="#related-projects-in-this-repo">Related Projects in This Repo</a></li><li><a href="#further-reading">Further Reading</a></li></ol></aside>
     <article class="explainer-content"><blockquote><p><em>A hospital readmission model can be 88.7% accurate and still be almost useless - if only 11% of patients are ever readmitted, a model that flags nobody is already 89% &quot;correct.&quot; Accuracy and AUC both grade on that curve. Precision and recall don&#x27;t.</em></p></blockquote>
-<h3 id="the-one-sentence-definition">The One-Sentence Definition</h3>
+<h2 id="the-one-sentence-definition">The One-Sentence Definition</h2>
 <p><strong>A precision-recall (PR) curve</strong> plots a binary classifier&#x27;s precision (of the cases it flagged positive, how many really were) against its recall (of the cases that really were positive, how many it caught) at every decision threshold, and <strong>average precision (AP)</strong> - the area under that curve - collapses it into one number, the same way AUC collapses a ROC curve; the difference is that PR curves ignore the true negatives ROC curves lean on, which is exactly what makes them the honest picture when positives are rare.</p>
-<h3 id="why-it-matters">Why It Matters</h3>
+<h2 id="why-it-matters">Why It Matters</h2>
 <p>Most fairness audits live in exactly the regime PR curves were built for: rare positives, skewed base rates. A hospital readmission, a loan default, a flagged tenant, a denied claim - the outcome an audit cares about is usually the minority class, often by a wide margin. <a href="roc-curve-auc.html">ROC Curve and AUC</a> already covers why an aggregate ranking score can hide a group-level gap. This explainer covers a second, compounding problem: ROC/AUC&#x27;s own arithmetic is <em>lenient about rare positives</em> in a way that PR/AP is not.</p>
 <p>The reason is mechanical, not statistical. A ROC curve&#x27;s x-axis is the false positive rate - false positives divided by all true negatives. When true negatives vastly outnumber true positives (the readmission case above: 88.8% of patients are <em>not</em> readmitted), that denominator is huge, so even a large <em>number</em> of false positives barely moves the false positive rate, and AUC stays flat and reassuring. Precision&#x27;s denominator is different: false positives divided by <em>all positive predictions</em>, a much smaller number under class imbalance - so the same false positives that AUC shrugs off can crater precision. A model can hold a &quot;strong&quot; 0.85 AUC while its precision at the threshold you&#x27;d actually deploy is close to a coin flip, because almost every case it flags positive turns out to be wrong.</p>
 <p>This has a fairness edge, not just an accuracy one. If one subgroup has a rarer positive rate than another - a common, unremarkable fact about real populations, not itself a bias - a shared threshold tuned to the pooled data can land at defensible precision for the majority group and near-worthless precision for the minority one, while the <em>pooled</em> AUC never flags a problem, because AUC was never measuring the thing that broke.</p>
-<h3 id="reading-a-precision-recall-curve">Reading a Precision-Recall Curve</h3>
+<h2 id="reading-a-precision-recall-curve">Reading a Precision-Recall Curve</h2>
 <p>Every point on a PR curve is one threshold, same as ROC - it just plots different axes:</p>
 <ul><li>The <strong>y-axis is precision</strong> - of the cases flagged positive, what fraction really are.</li><li>The <strong>x-axis is recall</strong> (the same quantity as the ROC curve&#x27;s true positive rate) - of the cases that really are positive, what fraction the model caught.</li><li>There is no fixed &quot;coin flip&quot; diagonal the way ROC has one at AUC 0.5. A random classifier&#x27;s PR curve sits at a <em>horizontal</em> line equal to the population&#x27;s base rate - the rarer the positive class, the lower that floor sits, and the harder it is to tell a genuinely good classifier from a lucky one by eye.</li><li>The <strong>top-right corner</strong> is a perfect classifier: every positive caught, no false positives, precision and recall both 1.0.</li></ul>
 <div class="explainer-table-wrap"><table class="explainer-table"><thead><tr><th scope="col">What AP/PR tells you</th><th scope="col">What AP/PR does not tell you</th></tr></thead><tbody><tr><td>How well precision holds up as you demand more recall</td><td>Whether a &quot;good&quot; AP is good <em>relative to the base rate</em> - always compare against it</td></tr><tr><td>The trade-off you actually face when tuning a threshold under class imbalance</td><td>Anything about true negatives - it never rewards you for correctly ignoring the majority class</td></tr><tr><td>A picture that gets <em>harder</em> to look good on as positives get rarer</td><td>Group-level gaps - like AUC, it needs to be computed per group to see them</td></tr></tbody></table></div>
 <div class="explainer-table-wrap"><table class="explainer-table"><thead><tr><th scope="col">Base rate (rare positives)</th><th scope="col">ROC/AUC</th><th scope="col">PR/AP</th></tr></thead><tbody><tr><td>What moves</td><td>False positive rate barely moves - true negatives dominate the denominator</td><td>Precision moves a lot - false positives are a large share of a small &quot;flagged positive&quot; pool</td></tr><tr><td>Random baseline</td><td>Always 0.5, regardless of base rate</td><td>Equal to the base rate - drops toward 0 as positives get rarer</td></tr><tr><td>What a &quot;good&quot; score hides</td><td>A ranker that&#x27;s mediocre specifically among the flagged cases</td><td>Nothing extra beyond precision/recall themselves - which is the point</td></tr></tbody></table></div>
-<h3 id="concrete-example-healthcare-readmission-audit-06">Concrete Example: Healthcare Readmission - Audit 06</h3>
+<h2 id="concrete-example-healthcare-readmission-audit-06">Concrete Example: Healthcare Readmission - Audit 06</h2>
 <p>Audit 06 predicts 30-day hospital readmission from the Diabetes 130-US Hospitals dataset (101,766 records). Readmission is rare: only <strong>11.2%</strong> of patients in the dataset were readmitted within 30 days - the other 88.8% were not.</p>
 <p>The baseline logistic regression model&#x27;s frozen performance numbers (<code>paper/results-frozen/results_performance.csv</code>) look reasonable at a glance: <strong>88.7% accuracy</strong> and an <strong>AUC of 0.62</strong>. Its <strong>F1 score - the harmonic mean of precision and recall - is 0.039.</strong> F1 stays low because AUC never had to reckon with the base rate: sweeping every threshold shows the model <em>can</em> rank cases somewhat sensibly (AUC 0.62, better than a coin flip), but at the threshold that actually gets deployed, the number of false positives it generates is large relative to the tiny pool of true positives, so precision collapses. The random forest and gradient boosting baselines show the same pattern (AUC 0.65 and 0.67, F1 of 0.021 and 0.024) - this isn&#x27;t one unlucky model family, it&#x27;s the base rate.</p>
 <p>None of this is fairness-specific yet - it&#x27;s the same trap for everyone in the dataset. The fairness question is whether it traps one group worse than another:</p>
@@ -216,7 +193,7 @@ print(gaps)
 # Black   0.09      0.142  10091
 # gap     0.05        NaN    NaN</code></pre>
 <p>This is illustrative output, not a published result of Audit 06, but it shows the shape of the problem: the Black subgroup has a <em>higher</em> true readmission rate (0.142 vs. 0.108) yet a <em>lower</em> average precision (0.09 vs. 0.14) - the model&#x27;s flags are less trustworthy for exactly the group that needs the flag more often. A pooled AUC, computed the way <a href="roc-curve-auc.html">ROC Curve and AUC</a> describes, would not surface this: it would need a per-group breakdown to catch a ranking gap, and even then it wouldn&#x27;t show how badly precision degrades once class imbalance is factored back in per group.</p>
-<h3 id="detection-code">Detection Code</h3>
+<h2 id="detection-code">Detection Code</h2>
 <p>Computes average precision within each group (never just pooled, for the same reason <a href="roc-curve-auc.html">per-group AUC</a> matters), alongside each group&#x27;s own base rate - the number every AP score needs to be read against, since AP is not comparable across groups with different base rates the way a 0-to-1 accuracy scale might tempt you to assume.</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python">import numpy as np
 import pandas as pd
@@ -287,47 +264,71 @@ def group_pr_points(df, y_true_col, y_score_col, group_col):
 # Usage example
 # gaps = per_group_average_precision(readmission_df, &quot;readmitted&quot;, &quot;risk_score&quot;, &quot;race&quot;)
 # curves = group_pr_points(readmission_df, &quot;readmitted&quot;, &quot;risk_score&quot;, &quot;race&quot;)</code></pre>
-<h3 id="limitations">Limitations</h3>
-<h4 id="1-ap-is-not-comparable-across-groups-with-different-base-rates">1. AP is not comparable across groups with different base rates</h4>
+<h2 id="limitations">Limitations</h2>
+<h3 id="1-ap-is-not-comparable-across-groups-with-different-base-rates">1. AP is not comparable across groups with different base rates</h3>
 <p>An AP of 0.3 is excellent for a group with a 5% base rate and mediocre for a group with a 40% base rate - always report each group&#x27;s base rate alongside its AP, never AP alone.</p>
-<h4 id="2-small-groups-make-ap-noisy-and-rare-positive-groups-make-it-worse">2. Small groups make AP noisy, and rare-positive groups make it worse</h4>
+<h3 id="2-small-groups-make-ap-noisy-and-rare-positive-groups-make-it-worse">2. Small groups make AP noisy, and rare-positive groups make it worse</h3>
 <p>AP is computed over the positive cases specifically, so a subgroup that is both small <em>and</em> has a rare positive class can end up with an AP built on a handful of true positives. Report the count of positive cases per group, not just total n, and bootstrap a confidence interval before treating a gap as real.</p>
-<h4 id="3-a-single-summary-number-still-hides-the-threshold-you-deploy">3. A single summary number still hides the threshold you deploy</h4>
+<h3 id="3-a-single-summary-number-still-hides-the-threshold-you-deploy">3. A single summary number still hides the threshold you deploy</h3>
 <p>Same limitation as AUC: AP integrates over every threshold, but only one threshold ever ships. Report precision and recall <em>at the operating threshold</em>, by group, alongside any AP summary - see <a href="false-positives-vs-false-negatives.html">False Positives vs. False Negatives</a> for that per-threshold view.</p>
-<h4 id="4-equal-ap-across-groups-is-not-equal-treatment">4. Equal AP across groups is not equal treatment</h4>
+<h3 id="4-equal-ap-across-groups-is-not-equal-treatment">4. Equal AP across groups is not equal treatment</h3>
 <p>Two groups can have identical AP while one group&#x27;s curve reaches that area through high precision at low recall and the other&#x27;s through the reverse - meaning the two groups experience very different trade-offs at any shared threshold, even though the summary number matches.</p>
-<h3 id="related-concepts">Related Concepts</h3>
+<h2 id="related-concepts">Related Concepts</h2>
 <ul><li><a href="roc-curve-auc.html">ROC Curve and AUC</a> - the other threshold-free ranking summary, and why its own arithmetic is lenient about rare positives in exactly the way this explainer describes.</li><li><a href="false-positives-vs-false-negatives.html">False Positives vs. False Negatives in Medical Risk Models</a> - the per-threshold error breakdown that both AUC and AP average over.</li><li><a href="class-imbalance.html">What Is Class Imbalance?</a> - the underlying condition (skewed positive/negative ratios) that makes the ROC-vs-PR distinction matter in the first place.</li><li><a href="predictive-parity.html">What Is Predictive Parity?</a> - a fairness metric built directly from precision, and the COMPAS dispute over whether equalizing it is enough.</li><li><a href="decision-curve-analysis-by-group.html">What Is Decision Curve Analysis by Group?</a> - net benefit at each threshold, per group</li></ul>
-<h3 id="related-projects-in-this-repo">Related Projects in This Repo</h3>
-<ul><li><a href="../index.html#project-readmission"><code>Healthcare Readmission/</code></a> - the audit behind the concrete example above, where an 11.2% base rate turns a &quot;reasonable&quot; AUC into a near-worthless F1.</li><li><a href="../index.html#project-benefits"><code>Benefits Denial/</code></a> - a second audit with a skewed target (24% positive rate) where the same ROC-vs-PR gap is worth checking.</li></ul>
-<h3 id="further-reading">Further Reading</h3>
+<h2 id="related-projects-in-this-repo">Related Projects in This Repo</h2>
+<ul><li><a href="../audits/healthcare-readmission.html"><code>Healthcare Readmission/</code></a> - the audit behind the concrete example above, where an 11.2% base rate turns a &quot;reasonable&quot; AUC into a near-worthless F1.</li><li><a href="../audits/benefits-denial.html"><code>Benefits Denial/</code></a> - a second audit with a skewed target (24% positive rate) where the same ROC-vs-PR gap is worth checking.</li></ul>
+<h2 id="further-reading">Further Reading</h2>
 <ul><li><a href="https://dl.acm.org/doi/10.1145/1143844.1143874" target="_blank" rel="noreferrer noopener">Davis, J., Goadrich, M. (2006): The Relationship Between Precision-Recall and ROC Curves</a> - the paper that formally connects the two curve families and proves a curve dominating in ROC space also dominates in PR space, while showing why their <em>visual</em> impression of &quot;how good&quot; a model looks can differ sharply under imbalance.</li><li><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0118432" target="_blank" rel="noreferrer noopener">Saito, T., Rehmsmeier, M. (2015): The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets</a> - a direct empirical demonstration of the exact mechanism this explainer describes: ROC curves that look consistently strong across imbalance levels while the matching PR curves reveal deteriorating precision.</li><li><a href="https://fairmlbook.org/classification.html" target="_blank" rel="noreferrer noopener">Barocas, S., Hardt, M., Narayanan, A. (2019): <em>Fairness and Machine Learning</em></a> - the classification chapter&#x27;s discussion of base-rate differences across groups applies directly here: a shared threshold cannot equalize precision across groups with different base rates without giving something else up.</li></ul>
 <p><em>Part of <a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noreferrer noopener">The Fair Code Project</a> - exposing and fixing algorithmic bias with real data and open code.</em></p></article>
-  </main>
+  </div>
 
-  <script>
-    (function () {
-      const toggle = document.getElementById('explainerThemeToggle');
-      const html = document.documentElement;
-      const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  <section class="wrap explainer-after" aria-label="Keep reading">
+    <nav class="pager" aria-label="Neighbouring explainers"><a href="base-rate-fallacy.html"><span>Previous explainer</span><strong>What Is the Base Rate Fallacy?</strong></a><a href="equal-opportunity.html" class="pager-next"><span>Next explainer</span><strong>What Is Equal Opportunity (and How It Differs From Equalized Odds)?</strong></a></nav>
+    <div class="explainer-related"><h2>Related explainers</h2><ol class="ex-list"><li><a class="ex-item" href="base-rate-fallacy.html"><span class="n">044</span><h3>What Is the Base Rate Fallacy?</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>Why ignoring background prevalence makes screening tools mostly wrong - and drives fairness metric conflicts.</p></a></li><li><a class="ex-item" href="intersectional-bias.html"><span class="n">047</span><h3>What Is Intersectional Bias?</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>Checking one protected attribute at a time can hide harm concentrated at the intersection.</p></a></li><li><a class="ex-item" href="reject-inference.html"><span class="n">043</span><h3>What Is Reject Inference?</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>Why models trained only on approved applicants miss the risk of everyone else.</p></a></li></ol></div>
+  </section>
+</main>
 
-      function syncTheme() {
-        const current = html.getAttribute('data-theme') || systemPref;
-        toggle.textContent = current === 'light' ? '☾' : '☀';
-        toggle.setAttribute('aria-label', current === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
-        toggle.setAttribute('aria-pressed', current === 'dark' ? 'true' : 'false');
-      }
-
-      syncTheme();
-
-      toggle.addEventListener('click', () => {
-        const current = html.getAttribute('data-theme') || systemPref;
-        const next = current === 'dark' ? 'light' : 'dark';
-        html.setAttribute('data-theme', next);
-        localStorage.setItem('fc-theme', next);
-        syncTheme();
-      });
-    })();
-  </script>
+<footer class="site-footer theme-dark" role="contentinfo">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="foot-claim">Measure the gap.<br>Redact the cause.<br><span class="foot-hl">Measure again.</span></p>
+      <div class="foot-cols">
+        <div>
+          <h2 class="foot-h">Explore</h2>
+          <ul>
+            <li><a href="../audits.html">Audits</a></li>
+            <li><a href="../explainers.html">Explainers</a></li>
+            <li><a href="../profiler.html">Profiler</a></li>
+            <li><a href="../benchmark.html">Benchmark</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Project</h2>
+          <ul>
+            <li><a href="../method.html">Method</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../about.html#roadmap">Roadmap</a></li>
+            <li><a href="../about.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Elsewhere</h2>
+          <ul>
+            <li><a href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer">GitHub <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">Instagram <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/yash-kewlani-7ab090357" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://github.com/yakew7/Fair-Code/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>&copy; 2026 Yash Kewlani. Fair Code is research and educational content, not legal, medical or compliance advice.</p>
+      <p><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">@thefaircodeproject</a></p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/explainer.js" defer></script>
 </body>
 </html>

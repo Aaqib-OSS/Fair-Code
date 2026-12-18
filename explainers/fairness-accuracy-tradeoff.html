@@ -28,70 +28,6 @@
 <meta name="twitter:title" content="What Is the Fairness-Accuracy Trade-off? · Fair Code">
 <meta name="twitter:description" content="Why mitigation that shrinks a parity gap often costs accuracy, shown across all five strategies on COMPAS, and why the trade-off is not fixed.">
 <meta name="twitter:image" content="https://www.thefaircode.xyz/assets/og/fairness-accuracy-tradeoff.png">
-
-<link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
-
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='32' y='18' width='13' height='64' fill='%2314171A'/><rect x='32' y='18' width='42' height='13' fill='%2314171A'/><rect x='32' y='44' width='36' height='13' fill='%234F7A5B'/></svg>">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<script>
-  (function () {
-    const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    const saved = localStorage.getItem('fc-theme') || systemPref;
-    document.documentElement.setAttribute('data-theme', saved);
-  })();
-</script>
-<link rel="stylesheet" href="../assets/explainers.css">
-<style>
-  :root {
-    --bg: #f4f1e8;
-    --surface: #ebe7d9;
-    --border: #d9d3c0;
-    --border2: #bdb59c;
-    --accent: #a63a22;
-    --accent3: #2f6b4f;
-    --text: #36321f;
-    --muted: #7d7459;
-    --white: #1d1910;
-    --bias-track-bg: #e2dcc9;
-
-    --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
-    --sans: 'Archivo', 'Helvetica Neue', sans-serif;
-    --mono: 'IBM Plex Mono', 'SF Mono', monospace;
-  }
-
-  html[data-theme="dark"] {
-    --bg: #15130d;
-    --surface: #1c1912;
-    --border: #2e2a1f;
-    --border2: #443e2d;
-    --accent: #cf6f49;
-    --accent3: #79b294;
-    --text: #cfc7b0;
-    --muted: #8d8367;
-    --white: #f1e9d4;
-    --bias-track-bg: #242013;
-  }
-
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: var(--sans);
-    background: var(--bg);
-    color: var(--text);
-    -webkit-font-smoothing: antialiased;
-    transition: background 0.3s, color 0.3s;
-  }
-  a { color: inherit; }
-  ::selection { background: var(--accent); color: var(--bg); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -109,7 +45,7 @@
       "inDefinedTermSet": {
         "@type": "DefinedTermSet",
         "name": "Fair Code Explainers",
-        "url": "https://www.thefaircode.xyz/index.html#explainers"
+        "url": "https://www.thefaircode.xyz/explainers.html"
       },
       "datePublished": "2026-09-08",
       "dateModified": "2026-10-24"
@@ -149,7 +85,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Explainers",
-          "item": "https://www.thefaircode.xyz/index.html#explainers"
+          "item": "https://www.thefaircode.xyz/explainers.html"
         },
         {
           "@type": "ListItem",
@@ -162,48 +98,89 @@
   ]
 }
 </script>
+<link rel="icon" href="../assets/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+<link rel="preload" href="../assets/fonts/BricolageGrotesque-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    var pref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var saved = null;
+    try { saved = localStorage.getItem('fc-theme'); } catch (e) {}
+    d.setAttribute('data-theme', saved || pref);
+  })();
+</script>
+<link rel="stylesheet" href="../assets/site.css">
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
   window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
 </script>
+<script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="84e0aebf-44e1-466e-b2c6-62f75e1c36c7"></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/explainers.css">
 </head>
 <body class="explainer-page">
-  <a class="skip-link" href="#explainer-start">Skip to content</a>
-  <main class="explainer-shell is-ready" data-explainer-shell>
-    <div class="explainer-topbar">
-      <a class="explainer-back" href="../index.html#explainers">← Back to explainers</a>
-      <div class="explainer-topbar-actions">
-        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/fairness-accuracy-tradeoff.md" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
-        <button class="explainer-theme-toggle" id="explainerThemeToggle" aria-label="Toggle theme" aria-pressed="false">☀</button>
-      </div>
+<a class="skip-link" href="#explainer-start">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol><symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.65-.2.65-.46v-1.7c-2.65.58-3.2-1.14-3.2-1.14-.43-1.1-1.06-1.4-1.06-1.4-.87-.6.07-.58.07-.58.96.07 1.47.99 1.47.99.85 1.46 2.24 1.04 2.78.8.09-.62.33-1.04.6-1.28-2.11-.24-4.33-1.06-4.33-4.7 0-1.04.37-1.88.98-2.55-.1-.24-.43-1.21.09-2.52 0 0 .8-.26 2.62.97a9 9 0 0 1 4.76 0c1.82-1.23 2.62-.97 2.62-.97.52 1.31.19 2.28.1 2.52.61.67.98 1.51.98 2.55 0 3.65-2.22 4.46-4.34 4.7.34.3.65.88.65 1.78v2.64c0 .26.16.56.66.46A9.5 9.5 0 0 0 12 2.5Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"/><path d="M15.5 8.5v-2a1.5 1.5 0 0 0-1.5-1.5H6.5A1.5 1.5 0 0 0 5 6.5V14a1.5 1.5 0 0 0 1.5 1.5h2"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></symbol><symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol></svg>
+<header class="site-nav" data-nav>
+  <div class="nav-bar wrap">
+    <a class="brand" href="../index.html" aria-label="Fair Code, home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="26" y="14" width="16" height="72" fill="currentColor"/><rect x="26" y="14" width="52" height="16" fill="currentColor"/><rect x="26" y="44" width="42" height="16" class="mark-bar"/></svg><span class="brand-name">Fair Code</span></a>
+    <nav class="nav-links" aria-label="Primary" id="primaryNav">
+      <ul>
+        <li><a href="../audits.html">Audits</a></li>
+        <li><a href="../explainers.html" aria-current="page">Explainers</a></li>
+        <li><a href="../profiler.html">Profiler</a></li>
+        <li><a href="../benchmark.html">Benchmark</a></li>
+        <li><a href="../method.html">Method</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <a class="nav-gh" href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-github"/></svg><span>GitHub</span></a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="ico ico-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><svg class="ico ico-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
+      <button class="icon-btn nav-burger" type="button" data-nav-toggle aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu"><svg class="ico ico-open" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><svg class="ico ico-close" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
     </div>
+  </div>
+</header>
+<div class="read-progress" aria-hidden="true"><i data-progress></i></div>
 
-    <section class="explainer-hero" id="explainer-start" tabindex="-1">
-      <div class="explainer-kicker">Explainer</div>
+<main>
+  <section class="explainer-hero" id="explainer-start" tabindex="-1">
+    <div class="wrap">
+      <a class="crumb" href="../explainers.html"><svg class="ico ico-back" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg> All explainers</a>
       <h1 class="explainer-headline">What Is the Fairness-Accuracy Trade-off?</h1>
       <p class="explainer-lede">Closing a fairness gap is rarely free, and the cost isn&#x27;t always the same size.</p>
-      <p class="explainer-lede">Learn why fairness-mitigation strategies that shrink a demographic parity gap often also reduce model accuracy, using COMPAS&#x27;s real frozen numbers across all five strategies (accuracy falling from 65.3% to as low as 53.9% as the demographic parity gap closes from 85.5% toward roughly zero) - and why the trade-off isn&#x27;t a fixed, linear cost.</p>
-    </section>
+      <p class="explainer-summary">Learn why fairness-mitigation strategies that shrink a demographic parity gap often also reduce model accuracy, using COMPAS&#x27;s real frozen numbers across all five strategies (accuracy falling from 65.3% to as low as 53.9% as the demographic parity gap closes from 85.5% toward roughly zero) - and why the trade-off isn&#x27;t a fixed, linear cost.</p>
+      <div class="explainer-meta">
+        <span class="explainer-tags"><a class="tag" href="../explainers.html?tag=metrics">Metrics</a><a class="tag" href="../explainers.html?tag=data">Data bias</a></span>
+        <span class="explainer-facts">5 min read · No. 055 of 114</span>
+        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/fairness-accuracy-tradeoff.md" target="_blank" rel="noopener noreferrer">Edit on GitHub</a>
+      </div>
+    </div>
+  </section>
 
+  <div class="wrap explainer-layout">
+    <aside class="explainer-toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#the-one-sentence-definition">The One-Sentence Definition</a></li><li><a href="#why-it-matters">Why It Matters</a></li><li><a href="#concrete-example-compas-audit-01">Concrete Example: COMPAS - Audit 01</a></li><li><a href="#detection-code">Detection Code</a></li><li><a href="#limitations">Limitations</a></li><li><a href="#related-concepts">Related Concepts</a></li><li><a href="#related-projects-in-this-repo">Related Projects in This Repo</a></li><li><a href="#further-reading">Further Reading</a></li></ol></aside>
     <article class="explainer-content"><blockquote><p><em>Closing a fairness gap is rarely free - the same intervention that shrinks a demographic parity gap can quietly cost the model a meaningful share of its accuracy, and neither number tells the whole story alone.</em></p></blockquote>
-<h3 id="the-one-sentence-definition">The One-Sentence Definition</h3>
+<h2 id="the-one-sentence-definition">The One-Sentence Definition</h2>
 <p>The <strong>fairness-accuracy trade-off</strong> is the observation that fairness-mitigation strategies which reduce a model&#x27;s fairness gap often also reduce its predictive accuracy, and the two cannot always be improved together - a model sits somewhere on a Pareto frontier between them, not at an independently-optimal point on each.</p>
-<h3 id="why-it-matters">Why It Matters</h3>
+<h2 id="why-it-matters">Why It Matters</h2>
 <p><a href="mitigation-strategies.html">Pre-, In-, and Post-Processing Fairness Mitigations</a> walks through this repo&#x27;s five-strategy ladder and what each stage does to the fairness <em>gap</em>. It never mentions accuracy at all. That is the other half of the same story: every one of those strategies also changes model <em>performance</em>, and treating &quot;we closed the gap&quot; as the end of the evaluation - without asking what it cost - is exactly how a fairness intervention can look like an unambiguous win when it was actually a trade a team never explicitly agreed to make.</p>
 <p>This isn&#x27;t a reason to avoid fairness mitigation. It&#x27;s a reason to report both numbers side by side, every time, so the trade being made is visible and can be judged deliberately rather than discovered later.</p>
-<h3 id="concrete-example-compas-audit-01">Concrete Example: COMPAS - Audit 01</h3>
+<h2 id="concrete-example-compas-audit-01">Concrete Example: COMPAS - Audit 01</h2>
 <p>Both tables below use the baseline logistic regression model on race, across all five strategies, using the frozen numbers exactly as <code>faircode/benchmark.py</code> computed them (<code>paper/results-frozen/results_fairness.csv</code> and <code>paper/results-frozen/results_performance.csv</code>).</p>
 <div class="explainer-table-wrap"><table class="explainer-table"><thead><tr><th scope="col">Strategy</th><th scope="col">Demographic Parity Diff</th><th scope="col">Accuracy</th><th scope="col">Accuracy vs. S0</th></tr></thead><tbody><tr><td>S0 baseline</td><td>0.855 (sig.)</td><td>65.3%</td><td>-</td></tr><tr><td>S1 unawareness</td><td>0.172 (sig.)</td><td>57.1%</td><td>-8.2 pts</td></tr><tr><td>S2 unawareness_proxy_removal</td><td>0.115 (sig.)</td><td>57.2%</td><td>-8.1 pts</td></tr><tr><td>S3 in_processing</td><td>-0.014 (n.s.)</td><td>53.9%</td><td>-11.4 pts</td></tr><tr><td>S4 post_processing</td><td>0.023 (n.s.)</td><td>55.7%</td><td>-9.7 pts</td></tr></tbody></table></div>
 <p>The pattern <a href="mitigation-strategies.html">Mitigation Strategies</a> already shows on the fairness side - a huge S0→S1 improvement, a smaller S1→S2 gain, and S3/S4 converging near zero - has a cost sitting directly underneath it that a fairness-only table hides completely:</p>
 <p><strong>The single largest accuracy drop (S0 → S1, -8.2 points) coincides with the single largest fairness gain (85.5 → 17.2 points closed).</strong> Simply dropping the protected attribute buys most of the fairness improvement this ladder achieves, and most of the accuracy cost too, in the same step.</p>
 <p><strong>S3 in_processing reaches the best fairness number (-1.4 points, not statistically significant) at the worst accuracy (53.9%, an 11.4-point drop from baseline).</strong> This is the sharpest illustration of the trade-off on this audit: the strategy that gets closest to eliminating the demographic parity gap is also the one that costs the model the most predictive accuracy - not a coincidence, since <code>ExponentiatedGradient</code> is directly trading classification accuracy against the fairness constraint during training, by design.</p>
 <p><strong>S2 and S4 show it isn&#x27;t a strict, monotonic trade.</strong> S2 has a smaller fairness gap than S1 (11.5 vs. 17.2 points) at essentially the same accuracy (57.2% vs. 57.1%) - a case where fairness improved with no meaningful accuracy cost. S4 recovers some accuracy back from S3 (55.7% vs. 53.9%) while its fairness gap stays statistically indistinguishable from S3&#x27;s. The frontier isn&#x27;t a straight line where every fairness point costs a fixed accuracy price; some steps are close to free, and some are expensive, which is exactly why both numbers need checking at every step rather than assuming the relationship is linear.</p>
-<h3 id="detection-code">Detection Code</h3>
+<h2 id="detection-code">Detection Code</h2>
 <p>Pairs each strategy&#x27;s fairness gap with its accuracy so a table can&#x27;t report one without the other.</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python">import pandas as pd
 
@@ -254,47 +231,71 @@ def fairness_accuracy_tradeoff(fairness_df, performance_df, audit, fairness_metr
 # print(fairness_accuracy_tradeoff(
 #     fairness, performance, &quot;compas&quot;, &quot;demographic_parity_diff&quot;, &quot;race&quot;,
 # ))</code></pre>
-<h3 id="limitations">Limitations</h3>
-<h4 id="1-the-trade-off-isn-t-fixed-universal-or-always-present">1. The trade-off isn&#x27;t fixed, universal, or always present</h4>
+<h2 id="limitations">Limitations</h2>
+<h3 id="1-the-trade-off-isn-t-fixed-universal-or-always-present">1. The trade-off isn&#x27;t fixed, universal, or always present</h3>
 <p>As S2 shows above, a fairness gain can arrive at essentially no accuracy cost. The trade-off is a common empirical pattern on this benchmark, not a law - never assume a fairness fix must cost accuracy without checking, and never assume a specific ratio (e.g. &quot;1 fairness point costs 0.1 accuracy points&quot;) transfers from one audit or metric to another.</p>
-<h4 id="2-accuracy-is-itself-only-one-performance-metric-and-can-hide-its-own-asymmetry">2. &quot;Accuracy&quot; is itself only one performance metric, and can hide its own asymmetry</h4>
+<h3 id="2-accuracy-is-itself-only-one-performance-metric-and-can-hide-its-own-asymmetry">2. &quot;Accuracy&quot; is itself only one performance metric, and can hide its own asymmetry</h3>
 <p>A dropped-accuracy number doesn&#x27;t say <em>which</em> predictions got worse. <code>faircode/benchmark.py</code> also computes AUC and F1 alongside accuracy for exactly this reason - a strategy that trades away F1 while accuracy looks stable is a different trade than one that drops all three metrics together. See <a href="accuracy-equality.html">What Is Accuracy Equality?</a> for the parallel problem on the fairness side: a single blended number can hide two very different underlying stories.</p>
-<h4 id="3-the-pareto-frontier-is-estimated-from-a-specific-dataset-and-split">3. The Pareto frontier is estimated from a specific dataset and split</h4>
+<h3 id="3-the-pareto-frontier-is-estimated-from-a-specific-dataset-and-split">3. The Pareto frontier is estimated from a specific dataset and split</h3>
 <p>The exact numbers above hold for the COMPAS audit&#x27;s baseline logistic regression model and 80/20 stratified split (<code>random_state=42</code>) - a different model family, a different dataset, or a different split can land at a different point on the frontier. Treat the <em>pattern</em> (check both numbers, expect some cost, don&#x27;t assume it&#x27;s linear) as the transferable lesson, not the specific -8.2/-11.4/-9.7 point figures.</p>
-<h4 id="4-a-statistically-insignificant-fairness-gap-is-not-the-same-as-fixed">4. A statistically insignificant fairness gap is not the same as &quot;fixed&quot;</h4>
+<h3 id="4-a-statistically-insignificant-fairness-gap-is-not-the-same-as-fixed">4. A statistically insignificant fairness gap is not the same as &quot;fixed&quot;</h3>
 <p>S3&#x27;s -1.4-point gap and S4&#x27;s 2.3-point gap both have confidence intervals crossing zero (see <a href="bootstrap-confidence-intervals.html">What Is a Bootstrap Confidence Interval?</a>) - &quot;not statistically significant on this test set&quot; is weaker evidence than &quot;the disparity is gone,&quot; and shouldn&#x27;t be reported as though the accuracy cost bought a fully solved fairness problem.</p>
-<h3 id="related-concepts">Related Concepts</h3>
+<h2 id="related-concepts">Related Concepts</h2>
 <ul><li><a href="mitigation-strategies.html">What Are Pre-, In-, and Post-Processing Fairness Mitigations?</a> - the fairness-only half of the exact same S0-S4 progression used here.</li><li><a href="accuracy-equality.html">What Is Accuracy Equality?</a> - a fairness metric built on accuracy itself, and the parallel reminder that one blended accuracy number can hide asymmetry underneath it.</li><li><a href="bias-variance-tradeoff.html">What Is Bias-Variance Trade-off?</a> - a different, model-internal trade-off; useful for not confusing &quot;the model overfit&quot; with &quot;the model traded accuracy for fairness.&quot;</li><li><a href="fairness-regularization.html">Fairness Regularization</a> - a penalty weight traces the trade-off curve</li><li><a href="two-sided-fairness.html">What Is Two-Sided Fairness in a Marketplace?</a> - exposure for the ranked and utility for the searcher on one sweep</li></ul>
-<h3 id="related-projects-in-this-repo">Related Projects in This Repo</h3>
-<ul><li><a href="../index.html#project-compas"><code>COMPAS/</code></a> - the audit above, where S3 buys the best fairness number at the worst accuracy.</li><li><a href="../faircode/benchmark.py"><code>faircode/benchmark.py</code></a> - runs every strategy/model/metric combination in one uniform pipeline, producing both <code>results_fairness.csv</code> and <code>results_performance.csv</code> from the exact same train/test split so the two are directly comparable, strategy for strategy.</li></ul>
-<h3 id="further-reading">Further Reading</h3>
+<h2 id="related-projects-in-this-repo">Related Projects in This Repo</h2>
+<ul><li><a href="../audits/compas.html"><code>COMPAS/</code></a> - the audit above, where S3 buys the best fairness number at the worst accuracy.</li><li><a href="../faircode/benchmark.py"><code>faircode/benchmark.py</code></a> - runs every strategy/model/metric combination in one uniform pipeline, producing both <code>results_fairness.csv</code> and <code>results_performance.csv</code> from the exact same train/test split so the two are directly comparable, strategy for strategy.</li></ul>
+<h2 id="further-reading">Further Reading</h2>
 <ul><li><a href="https://arxiv.org/abs/1803.02453" target="_blank" rel="noreferrer noopener">Agarwal, A. et al. (2018): A Reductions Approach to Fair Classification</a> - the <code>ExponentiatedGradient</code> method behind this repo&#x27;s S3 in-processing strategy, framed explicitly as a constrained optimization trading accuracy against a fairness constraint.</li><li><a href="https://arxiv.org/abs/1610.02413" target="_blank" rel="noreferrer noopener">Hardt, M., Price, E., Srebro, N. (2016): Equality of Opportunity in Supervised Learning</a> - the <code>ThresholdOptimizer</code>-style post-processing method behind this repo&#x27;s S4 strategy.</li><li><a href="https://arxiv.org/abs/1808.00023" target="_blank" rel="noreferrer noopener">Corbett-Davies, S., Goel, S. (2018): The Measure and Mismeasure of Fairness</a> - a critical look at the assumptions underlying fairness-accuracy trade-off framings, including when the &quot;trade-off&quot; itself is an artifact of a poorly-chosen decision threshold rather than an unavoidable cost.</li></ul>
 <p><em>Part of <a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noreferrer noopener">The Fair Code Project</a> - exposing and fixing algorithmic bias with real data and open code.</em></p></article>
-  </main>
+  </div>
 
-  <script>
-    (function () {
-      const toggle = document.getElementById('explainerThemeToggle');
-      const html = document.documentElement;
-      const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  <section class="wrap explainer-after" aria-label="Keep reading">
+    <nav class="pager" aria-label="Neighbouring explainers"><a href="multiple-comparisons.html"><span>Previous explainer</span><strong>What Is a Multiple-Comparisons Correction (Bonferroni, Holm, and False Discovery Rate)?</strong></a><a href="treatment-equality.html" class="pager-next"><span>Next explainer</span><strong>What Is Treatment Equality?</strong></a></nav>
+    <div class="explainer-related"><h2>Related explainers</h2><ol class="ex-list"><li><a class="ex-item" href="simpsons-paradox.html"><span class="n">057</span><h3>What Is Simpson&#x27;s Paradox in Fairness Audits?</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>A gap that shows up in the aggregate can shrink, vanish, or reverse once you disaggregate.</p></a></li><li><a class="ex-item" href="differential-privacy.html"><span class="n">060</span><h3>What Is Differential Privacy (and Its Tension With Fairness)?</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>The accuracy cost of a privacy guarantee falls hardest on underrepresented groups.</p></a></li><li><a class="ex-item" href="mitigation-strategies.html"><span class="n">050</span><h3>What Are Pre-, In-, and Post-Processing Fairness Mitigations?</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>Where in the pipeline you intervene changes what a fairness fix can and can&#x27;t do.</p></a></li></ol></div>
+  </section>
+</main>
 
-      function syncTheme() {
-        const current = html.getAttribute('data-theme') || systemPref;
-        toggle.textContent = current === 'light' ? '☾' : '☀';
-        toggle.setAttribute('aria-label', current === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
-        toggle.setAttribute('aria-pressed', current === 'dark' ? 'true' : 'false');
-      }
-
-      syncTheme();
-
-      toggle.addEventListener('click', () => {
-        const current = html.getAttribute('data-theme') || systemPref;
-        const next = current === 'dark' ? 'light' : 'dark';
-        html.setAttribute('data-theme', next);
-        localStorage.setItem('fc-theme', next);
-        syncTheme();
-      });
-    })();
-  </script>
+<footer class="site-footer theme-dark" role="contentinfo">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="foot-claim">Measure the gap.<br>Redact the cause.<br><span class="foot-hl">Measure again.</span></p>
+      <div class="foot-cols">
+        <div>
+          <h2 class="foot-h">Explore</h2>
+          <ul>
+            <li><a href="../audits.html">Audits</a></li>
+            <li><a href="../explainers.html">Explainers</a></li>
+            <li><a href="../profiler.html">Profiler</a></li>
+            <li><a href="../benchmark.html">Benchmark</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Project</h2>
+          <ul>
+            <li><a href="../method.html">Method</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../about.html#roadmap">Roadmap</a></li>
+            <li><a href="../about.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Elsewhere</h2>
+          <ul>
+            <li><a href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer">GitHub <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">Instagram <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/yash-kewlani-7ab090357" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://github.com/yakew7/Fair-Code/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>&copy; 2026 Yash Kewlani. Fair Code is research and educational content, not legal, medical or compliance advice.</p>
+      <p><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">@thefaircodeproject</a></p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/explainer.js" defer></script>
 </body>
 </html>

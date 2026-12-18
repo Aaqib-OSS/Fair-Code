@@ -28,70 +28,6 @@
 <meta name="twitter:title" content="What Is Reject Inference? · Fair Code">
 <meta name="twitter:description" content="How missing outcomes for rejected applicants create sample selection bias in lending, and how IPW, parceling and Heckman models try to correct it.">
 <meta name="twitter:image" content="https://www.thefaircode.xyz/assets/og/reject-inference.png">
-
-<link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
-
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='32' y='18' width='13' height='64' fill='%2314171A'/><rect x='32' y='18' width='42' height='13' fill='%2314171A'/><rect x='32' y='44' width='36' height='13' fill='%234F7A5B'/></svg>">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<script>
-  (function () {
-    const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    const saved = localStorage.getItem('fc-theme') || systemPref;
-    document.documentElement.setAttribute('data-theme', saved);
-  })();
-</script>
-<link rel="stylesheet" href="../assets/explainers.css">
-<style>
-  :root {
-    --bg: #f4f1e8;
-    --surface: #ebe7d9;
-    --border: #d9d3c0;
-    --border2: #bdb59c;
-    --accent: #a63a22;
-    --accent3: #2f6b4f;
-    --text: #36321f;
-    --muted: #7d7459;
-    --white: #1d1910;
-    --bias-track-bg: #e2dcc9;
-
-    --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
-    --sans: 'Archivo', 'Helvetica Neue', sans-serif;
-    --mono: 'IBM Plex Mono', 'SF Mono', monospace;
-  }
-
-  html[data-theme="dark"] {
-    --bg: #15130d;
-    --surface: #1c1912;
-    --border: #2e2a1f;
-    --border2: #443e2d;
-    --accent: #cf6f49;
-    --accent3: #79b294;
-    --text: #cfc7b0;
-    --muted: #8d8367;
-    --white: #f1e9d4;
-    --bias-track-bg: #242013;
-  }
-
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: var(--sans);
-    background: var(--bg);
-    color: var(--text);
-    -webkit-font-smoothing: antialiased;
-    transition: background 0.3s, color 0.3s;
-  }
-  a { color: inherit; }
-  ::selection { background: var(--accent); color: var(--bg); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -109,7 +45,7 @@
       "inDefinedTermSet": {
         "@type": "DefinedTermSet",
         "name": "Fair Code Explainers",
-        "url": "https://www.thefaircode.xyz/index.html#explainers"
+        "url": "https://www.thefaircode.xyz/explainers.html"
       },
       "datePublished": "2026-08-14",
       "dateModified": "2026-10-23"
@@ -149,7 +85,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Explainers",
-          "item": "https://www.thefaircode.xyz/index.html#explainers"
+          "item": "https://www.thefaircode.xyz/explainers.html"
         },
         {
           "@type": "ListItem",
@@ -162,41 +98,81 @@
   ]
 }
 </script>
+<link rel="icon" href="../assets/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+<link rel="preload" href="../assets/fonts/BricolageGrotesque-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    var pref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var saved = null;
+    try { saved = localStorage.getItem('fc-theme'); } catch (e) {}
+    d.setAttribute('data-theme', saved || pref);
+  })();
+</script>
+<link rel="stylesheet" href="../assets/site.css">
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
   window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
 </script>
+<script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="84e0aebf-44e1-466e-b2c6-62f75e1c36c7"></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/explainers.css">
 </head>
 <body class="explainer-page">
-  <a class="skip-link" href="#explainer-start">Skip to content</a>
-  <main class="explainer-shell is-ready" data-explainer-shell>
-    <div class="explainer-topbar">
-      <a class="explainer-back" href="../index.html#explainers">← Back to explainers</a>
-      <div class="explainer-topbar-actions">
-        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/reject-inference.md" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
-        <button class="explainer-theme-toggle" id="explainerThemeToggle" aria-label="Toggle theme" aria-pressed="false">☀</button>
-      </div>
+<a class="skip-link" href="#explainer-start">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol><symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.65-.2.65-.46v-1.7c-2.65.58-3.2-1.14-3.2-1.14-.43-1.1-1.06-1.4-1.06-1.4-.87-.6.07-.58.07-.58.96.07 1.47.99 1.47.99.85 1.46 2.24 1.04 2.78.8.09-.62.33-1.04.6-1.28-2.11-.24-4.33-1.06-4.33-4.7 0-1.04.37-1.88.98-2.55-.1-.24-.43-1.21.09-2.52 0 0 .8-.26 2.62.97a9 9 0 0 1 4.76 0c1.82-1.23 2.62-.97 2.62-.97.52 1.31.19 2.28.1 2.52.61.67.98 1.51.98 2.55 0 3.65-2.22 4.46-4.34 4.7.34.3.65.88.65 1.78v2.64c0 .26.16.56.66.46A9.5 9.5 0 0 0 12 2.5Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"/><path d="M15.5 8.5v-2a1.5 1.5 0 0 0-1.5-1.5H6.5A1.5 1.5 0 0 0 5 6.5V14a1.5 1.5 0 0 0 1.5 1.5h2"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></symbol><symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol></svg>
+<header class="site-nav" data-nav>
+  <div class="nav-bar wrap">
+    <a class="brand" href="../index.html" aria-label="Fair Code, home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="26" y="14" width="16" height="72" fill="currentColor"/><rect x="26" y="14" width="52" height="16" fill="currentColor"/><rect x="26" y="44" width="42" height="16" class="mark-bar"/></svg><span class="brand-name">Fair Code</span></a>
+    <nav class="nav-links" aria-label="Primary" id="primaryNav">
+      <ul>
+        <li><a href="../audits.html">Audits</a></li>
+        <li><a href="../explainers.html" aria-current="page">Explainers</a></li>
+        <li><a href="../profiler.html">Profiler</a></li>
+        <li><a href="../benchmark.html">Benchmark</a></li>
+        <li><a href="../method.html">Method</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <a class="nav-gh" href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-github"/></svg><span>GitHub</span></a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="ico ico-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><svg class="ico ico-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
+      <button class="icon-btn nav-burger" type="button" data-nav-toggle aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu"><svg class="ico ico-open" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><svg class="ico ico-close" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
     </div>
+  </div>
+</header>
+<div class="read-progress" aria-hidden="true"><i data-progress></i></div>
 
-    <section class="explainer-hero" id="explainer-start" tabindex="-1">
-      <div class="explainer-kicker">Explainer</div>
+<main>
+  <section class="explainer-hero" id="explainer-start" tabindex="-1">
+    <div class="wrap">
+      <a class="crumb" href="../explainers.html"><svg class="ico ico-back" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg> All explainers</a>
       <h1 class="explainer-headline">What Is Reject Inference?</h1>
       <p class="explainer-lede">Why models trained only on approved applicants miss the risk of everyone else.</p>
-      <p class="explainer-lede">Learn how missing ground-truth outcomes for rejected applicants create sample selection bias in lending, hiring, and insurance models, and how correction techniques like IPW, parceling, and Heckman models attempt to fix it. Anchored to German Credit Lending with Python simulation and correction code.</p>
-    </section>
+      <p class="explainer-summary">Learn how missing ground-truth outcomes for rejected applicants create sample selection bias in lending, hiring, and insurance models, and how correction techniques like IPW, parceling, and Heckman models attempt to fix it. Anchored to German Credit Lending with Python simulation and correction code.</p>
+      <div class="explainer-meta">
+        <span class="explainer-tags"><a class="tag" href="../explainers.html?tag=data">Data bias</a><a class="tag" href="../explainers.html?tag=detection">Detection</a><a class="tag" href="../explainers.html?tag=metrics">Metrics</a></span>
+        <span class="explainer-facts">9 min read · No. 043 of 114</span>
+        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/reject-inference.md" target="_blank" rel="noopener noreferrer">Edit on GitHub</a>
+      </div>
+    </div>
+  </section>
 
-    <article class="explainer-content"><h2 id="what-is-reject-inference">What Is Reject Inference?</h2>
-<blockquote><p><em>A model trained only on the choices of past decision-makers learns their biases, not the true risk of the unchosen.</em></p></blockquote>
+  <div class="wrap explainer-layout">
+    <aside class="explainer-toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#the-one-sentence-definition">The One-Sentence Definition</a></li><li><a href="#why-it-matters">Why It Matters</a></li><li><a href="#how-it-works">How It Works</a></li><li><a href="#concrete-example-german-credit-lending-audit-03">Concrete Example: German Credit Lending - Audit 03</a></li><li><a href="#detection-and-mitigation-code">Detection and Mitigation Code</a></li><li><a href="#limitations-and-trade-offs">Limitations and Trade-offs</a></li><li><a href="#related-concepts">Related Concepts</a></li><li><a href="#further-reading">Further Reading</a></li></ol></aside>
+    <article class="explainer-content"><blockquote><p><em>A model trained only on the choices of past decision-makers learns their biases, not the true risk of the unchosen.</em></p></blockquote>
 <hr>
-<h3 id="the-one-sentence-definition">The One-Sentence Definition</h3>
+<h2 id="the-one-sentence-definition">The One-Sentence Definition</h2>
 <p><strong>Reject inference</strong> is the set of statistical and machine learning techniques used to infer the missing ground-truth outcomes of applicants turned away by an initial screening gate, solving the sample selection bias caused by training models exclusively on previously approved cases.</p>
 <hr>
-<h3 id="why-it-matters">Why It Matters</h3>
+<h2 id="why-it-matters">Why It Matters</h2>
 <p>High-stakes predictive models - in credit scoring, automated hiring, tenant screening, and insurance underwriting - are almost never trained on a random sample of the general population. They are trained on historical records of people who cleared a previous screening gate: applicants who were granted loans, candidates who were hired, or tenants who were offered leases.</p>
 <p>This creates a fundamental missing data problem. For approved applicants (<code>S = 1</code>), the ground-truth outcome <code>Y</code> (such as loan repayment, job performance, or tenancy duration) is eventually observed. For rejected applicants (<code>S = 0</code>), the outcome is completely unobserved. You can never observe whether a denied loan applicant would have repaid or defaulted, because they were never given the loan.</p>
 <p>Training a model strictly on approved applicants introduces <strong>sample selection bias</strong> (a form of survivorship bias). The conditional distribution of outcomes among approved borrowers, <code>P(Y | X, S = 1)</code>, does not match the distribution in the full applicant population, <code>P(Y | X)</code>. When an uncorrected model is deployed to score all future applicants, its risk estimates for previously rejected profiles become systematically distorted.</p>
@@ -219,18 +195,18 @@
 <p>For algorithmic fairness, reject inference is critical:</p>
 <ol><li><strong>Feedback Loops and Bias Reinforcement</strong>: If historical human underwriters or legacy rules systematically rejected younger, lower-income, or minority applicants at higher rates, those rejected individuals never generate repayment records. A model trained without reject inference treats their absence as proof of unsuitability, permanently locking in historical discrimination.</li><li><strong>Incomplete Fairness Audits</strong>: Standard fairness metrics - such as demographic parity or equalized odds computed on historical datasets like German Credit - evaluate fairness <em>conditional on approval</em>. They measure whether approved older and younger borrowers default at equal rates, but remain completely blind to demographic disparities in the selection gate that decided who entered the dataset.</li><li><strong>Threshold Distortion</strong>: When an institution attempts to expand credit access or adjust decision thresholds, a model trained without reject inference degrades rapidly because it has zero exposure to how previously rejected applicant profiles perform.</li></ol>
 <hr>
-<h3 id="how-it-works">How It Works</h3>
-<h4 id="the-missingness-mechanism-missing-not-at-random-mnar">The Missingness Mechanism: Missing Not At Random (MNAR)</h4>
+<h2 id="how-it-works">How It Works</h2>
+<h3 id="the-missingness-mechanism-missing-not-at-random-mnar">The Missingness Mechanism: Missing Not At Random (MNAR)</h3>
 <p>Let <code>X</code> denote an applicant&#x27;s observable features (income, debt ratio, credit score), <code>A</code> denote a protected attribute (such as age or race), <code>S</code> in <code>{0, 1}</code> denote the selection indicator (<code>1 = approved, 0 = rejected</code>), and <code>Y</code> in <code>{0, 1}</code> denote the true outcome (<code>1 = repayment/good, 0 = default/bad</code>).</p>
 <p>Because approval <code>S</code> depends directly on <code>X</code> and historical reviewer preferences, the missingness of <code>Y</code> is <strong>Missing Not At Random (MNAR)</strong>. The probability of being observed depends on the features that drove approval:</p>
 <p><code>P(Y = 1 | X, S = 1) ≠ P(Y = 1 | X)</code></p>
 <p>If a bank historically required younger applicants to meet a higher credit bar than older applicants, then the younger applicants present in the approved dataset (<code>S = 1</code>) represent an artificially selected, ultra-qualified subset of all young applicants. A model trained on this sample will overestimate the credit standards required for young borrowers to succeed.</p>
-<h4 id="core-reject-inference-techniques">Core Reject Inference Techniques</h4>
+<h3 id="core-reject-inference-techniques">Core Reject Inference Techniques</h3>
 <p>Practitioners use four main statistical approaches to correct for reject inference:</p>
 <div class="explainer-table-wrap"><table class="explainer-table"><thead><tr><th scope="col">Method</th><th scope="col">Core Mechanism</th><th scope="col">Strengths</th><th scope="col">Key Vulnerability</th></tr></thead><tbody><tr><td><strong>Hard Parceling (Pseudo-Labeling)</strong></td><td>Train initial model M1 on approved cases (S = 1); score rejected cases (S = 0); assign binary labels Y_hat via threshold; retrain M2 on all rows.</td><td>Simple to implement in standard ML pipelines.</td><td>Propagates initial model errors and thresholding artifacts into retraining.</td></tr><tr><td><strong>Soft Parceling / Fuzzy Augmentation</strong></td><td>Assign continuous predicted probability p_hat = M1(X) as soft targets or weights for rejected cases.</td><td>Avoids hard threshold cutoffs; preserves prediction uncertainty.</td><td>Dilutes training signal if initial model probability estimates are miscalibrated.</td></tr><tr><td><strong>Inverse Probability Weighting (IPW)</strong></td><td>Estimate selection propensity w(X) = P(S = 1 | X); weight approved cases by 1 / w(X) during training.</td><td>Theoretically unbiased under Missing At Random (MAR) assumptions.</td><td>Extreme weights when propensity P(S = 1 | X) ≈ 0 create high estimator variance.</td></tr><tr><td><strong>Heckman Two-Stage Model</strong></td><td>Stage 1: Fit probit model for selection S. Stage 2: Add Inverse Mills Ratio λ(Zγ) to outcome model to absorb correlation ρ(u, ε).</td><td>Explicitly models unobserved selection correlation ρ.</td><td>Relies heavily on bivariate normality and valid exclusion restrictions (Z).</td></tr></tbody></table></div>
 <hr>
-<h3 id="concrete-example-german-credit-lending-audit-03">Concrete Example: German Credit Lending - Audit 03</h3>
-<p><a href="../index.html#project-credit"><code>German Credit Lending/credit_customers.csv</code></a> is the dataset behind Audit 03 in this repository. Its <code>class</code> column contains exactly two values across all 1,000 rows: <code>good</code> (700 rows) and <code>bad</code> (300 rows).</p>
+<h2 id="concrete-example-german-credit-lending-audit-03">Concrete Example: German Credit Lending - Audit 03</h2>
+<p><a href="../audits/german-credit.html"><code>German Credit Lending/credit_customers.csv</code></a> is the dataset behind Audit 03 in this repository. Its <code>class</code> column contains exactly two values across all 1,000 rows: <code>good</code> (700 rows) and <code>bad</code> (300 rows).</p>
 <p>There is no third value for &quot;denied&quot; or &quot;rejected.&quot; Every single individual in <code>credit_customers.csv</code> cleared an initial credit approval gate before the dataset was assembled. It is, by construction, a <strong>reject-inference dataset</strong>.</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code>German Credit Sample Breakdown:
 +-------------------------------------------------------------+
@@ -246,7 +222,7 @@
 <p>That proxy-variable mitigation is valid for the rows in front of us. But it evaluates bias <strong>only among the 1,000 applicants who were already approved</strong>.</p>
 <p>If the original loan officers who built the historical portfolio rejected young applicants at higher rates unless they possessed exceptional income, then the 37.1% of young applicants in <code>credit_customers.csv</code> are not representative of all young credit seekers. The 1.89% residual gap measured by <code>fair.py</code> is a conditional snapshot. If the bank attempts to deploy <code>fair.py</code> to evaluate previously rejected applicant profiles, the model&#x27;s real-world default rate will diverge from its test set accuracy because it was trained without reject inference.</p>
 <hr>
-<h3 id="detection-and-mitigation-code">Detection and Mitigation Code</h3>
+<h2 id="detection-and-mitigation-code">Detection and Mitigation Code</h2>
 <p>Because rejected applicants leave no outcome rows in standard CSV files, demonstrating reject inference requires either a controlled simulation comparing a selection-gated model against full-population ground truth, or applying IPW and Soft Parceling corrections when unlabeled applicant logs exist.</p>
 <p>The following standalone script simulates a complete applicant pool, applies a biased historical selection gate, and compares three models: an uncorrected baseline model, an IPW-reweighted model, and a Soft-Parceled model.</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python">import numpy as np
@@ -374,7 +350,7 @@ if __name__ == &quot;__main__&quot;:
     results_df = simulate_reject_inference_pipeline()
     print(&quot;=== Reject Inference Correction Benchmark (Evaluated on Full Population U) ===&quot;)
     print(results_df.to_string())</code></pre>
-<h4 id="script-execution-output">Script Execution Output</h4>
+<h3 id="script-execution-output">Script Execution Output</h3>
 <pre tabindex="0" aria-label="Scrollable code block"><code>=== Reject Inference Correction Benchmark (Evaluated on Full Population U) ===
                        Population AUC  Population Accuracy  Older Approval Rate  Younger Approval Rate  Age Fairness Gap
 Naive (Approved Only)          0.9460               0.8851               0.5413                 0.5366            0.0047
@@ -385,50 +361,74 @@ Soft Parceled                  0.9238               0.8852               0.5413 
 <p>That is the expected result here, not a bug: <code>y_true</code> is generated with no age term (older and younger applicants both repay about 55% of the time), and every model is trained on <code>credit_score</code> and <code>income_k</code> only - both drawn independently of <code>age_young</code>. Selection that acts on age alone is therefore ignorable for estimating <code>P(Y | X)</code>, so a well-specified learner recovers a near-parity score distribution with or without a correction, and there is no naive-model gap for IPW to close.</p>
 <p>The disparity this simulation <em>does</em> contain lives entirely in the selection gate (older approval rate ~50%, younger ~35%). A fairness audit run on model scores - or on the approved-only rows, the only rows a real lender keeps - sees the near-parity table above and never detects it. That is the point of <em>Why It Matters</em> item 2: reconstructing the full population <code>U</code> is the only way the selection-gate disparity becomes visible at all. IPW and parceling earn their keep in the harder case where selection also depends on features the outcome model omits, or on the latent outcome itself (MNAR) - conditions this deliberately minimal simulation does not create.</p>
 <hr>
-<h3 id="limitations-and-trade-offs">Limitations and Trade-offs</h3>
-<h4 id="1-the-mar-assumption-is-unverifiable">1. The MAR Assumption Is Unverifiable</h4>
+<h2 id="limitations-and-trade-offs">Limitations and Trade-offs</h2>
+<h3 id="1-the-mar-assumption-is-unverifiable">1. The MAR Assumption Is Unverifiable</h3>
 <p>Inverse Probability Weighting (IPW) and propensity methods assume that selection is <strong>Missing At Random (MAR)</strong> conditional on observed features <code>X</code>. If historical underwriters relied on unobserved factors (such as qualitative interview notes or unrecorded personal references), MAR is violated, and IPW cannot eliminate selection bias.</p>
-<h4 id="2-pseudo-label-error-propagation">2. Pseudo-Label Error Propagation</h4>
+<h3 id="2-pseudo-label-error-propagation">2. Pseudo-Label Error Propagation</h3>
 <p>Parceling methods rely on an initial model <code>M1</code> to assign pseudo-labels to rejected applicants. If <code>M1</code> is severely biased or poorly calibrated due to sample selection, assigning its predictions as &quot;ground truth&quot; for rejected cases reinforces and amplifies that bias in subsequent training iterations.</p>
-<h4 id="3-propensity-weight-instability">3. Propensity Weight Instability</h4>
+<h3 id="3-propensity-weight-instability">3. Propensity Weight Instability</h3>
 <p>In strict selection regimes where certain applicant profiles have near-zero historical approval probabilities (<code>P(S = 1 | X) ≈ 0</code>), inverse weights <code>1 / P(S = 1 | X)</code> explode. This introduces extreme variance, requiring weight truncation or clipping that compromises statistical unbiasedness.</p>
-<h4 id="4-regulatory-and-compliance-constraints">4. Regulatory and Compliance Constraints</h4>
+<h3 id="4-regulatory-and-compliance-constraints">4. Regulatory and Compliance Constraints</h3>
 <p>In consumer credit under the Equal Credit Opportunity Act (ECOA) and Fair Credit Reporting Act (FCRA), lenders must issue Adverse Action notices detailing specific reasons for rejection. Inferring synthetic default labels for rejected applicants via parceling complicates regulatory auditing and compliance documentation.</p>
-<h4 id="5-statistical-adjustments-do-not-replace-ground-truth-pilots">5. Statistical Adjustments Do Not Replace Ground-Truth Pilots</h4>
+<h3 id="5-statistical-adjustments-do-not-replace-ground-truth-pilots">5. Statistical Adjustments Do Not Replace Ground-Truth Pilots</h3>
 <p>No post-hoc statistical correction (IPW, parceling, or Heckman models) can substitute for true randomized outcome data. Leading financial institutions address reject inference by running small-scale <strong>randomized approval pilots</strong> (or champion-challenger tests), approving a small percentage of near-marginal rejected applicants to collect untruncated ground-truth outcomes.</p>
 <hr>
-<h3 id="related-concepts">Related Concepts</h3>
+<h2 id="related-concepts">Related Concepts</h2>
 <ul><li><a href="selection-bias.html">What Is Selection Bias?</a> - the broad causal phenomenon where sample inclusion depends on the outcome; reject inference is the primary domain-specific solution framework in credit scoring.</li><li><a href="label-bias.html">What Is Label Bias?</a> - covers what happens when recorded labels are distorted by human prejudice. Reject inference addresses the earlier failure mode where labels are missing entirely for rejected cases.</li><li><a href="sampling-bias.html">What Is Sampling Bias?</a> - representation differences across groups in a collected dataset.</li><li><a href="distribution-shift.html">What Is Distribution Shift?</a> - performance loss when deploying a model trained on approved cases (<code>S = 1</code>) to the full applicant distribution (<code>S = 0, 1</code>).</li><li><a href="feedback-loop-bias.html">What Is Feedback Loop Bias?</a> - how excluding rejected applicants from future training sets locks in historical discrimination over time.</li><li><a href="survivorship-bias.html">Survivorship Bias</a> - estimating outcomes for the people a gate removed</li></ul>
 <hr>
-<h3 id="further-reading">Further Reading</h3>
+<h2 id="further-reading">Further Reading</h2>
 <ul><li><a href="https://doi.org/10.1111/j.1467-985X.1997.00078.x" target="_blank" rel="noreferrer noopener">Hand, D.J. &amp; Henley, W.E. (1997): Statistical Classification Methods in Consumer Credit Scoring: A Review, Journal of the Royal Statistical Society Series A 160(3), 523-541</a> - classic review covering credit scoring models, sample selection, and reject inference.</li><li><a href="https://doi.org/10.2307/1912352" target="_blank" rel="noreferrer noopener">Heckman, J.J. (1979): Sample Selection Bias as a Specification Error, Econometrica 47(1), 153-161</a> - foundational econometric paper introducing the Heckman two-stage selection correction model.</li><li><a href="https://doi.org/10.1057/palgrave.jors.2601578" target="_blank" rel="noreferrer noopener">Banasik, J., Crook, J.N., &amp; Thomas, L.C. (2003): Sample Selection Bias in Credit Scoring, Journal of the Operational Research Society 54(8), 822-832</a> - empirical evaluation of parceling, IPW, and bivariate probit models on real credit data.</li><li><a href="https://doi.org/10.1109/ICDM.2010.125" target="_blank" rel="noreferrer noopener">Brodersen, K.H., et al. (2010): Reject Inference in Credit Scoring Using Semi-Supervised Learning, IEEE International Conference on Data Mining (ICDM)</a> - modern semi-supervised approaches to reject inference.</li></ul>
 <hr>
 <p><em>Part of <a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noreferrer noopener">The Fair Code Project</a> - exposing and fixing algorithmic bias with real data and open code.</em></p></article>
-  </main>
+  </div>
 
-  <script>
-    (function () {
-      const toggle = document.getElementById('explainerThemeToggle');
-      const html = document.documentElement;
-      const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  <section class="wrap explainer-after" aria-label="Keep reading">
+    <nav class="pager" aria-label="Neighbouring explainers"><a href="race-correction-clinical-algorithms.html"><span>Previous explainer</span><strong>Race Correction in Clinical Algorithms</strong></a><a href="base-rate-fallacy.html" class="pager-next"><span>Next explainer</span><strong>What Is the Base Rate Fallacy?</strong></a></nav>
+    <div class="explainer-related"><h2>Related explainers</h2><ol class="ex-list"><li><a class="ex-item" href="race-correction-clinical-algorithms.html"><span class="n">042</span><h3>Race Correction in Clinical Algorithms</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>Why race-adjusted clinical formulas bake bias directly into the math.</p></a></li><li><a class="ex-item" href="underdiagnosis-bias.html"><span class="n">041</span><h3>Underdiagnosis Bias in Healthcare AI</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>When the label itself is sicker for one group.</p></a></li><li><a class="ex-item" href="obermeyer-cost-proxy.html"><span class="n">040</span><h3>The Obermeyer Case: When Cost Becomes a Proxy for Health Need</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>How predicting healthcare spending instead of illness systematically under-refers sicker Black patients.</p></a></li></ol></div>
+  </section>
+</main>
 
-      function syncTheme() {
-        const current = html.getAttribute('data-theme') || systemPref;
-        toggle.textContent = current === 'light' ? '☾' : '☀';
-        toggle.setAttribute('aria-label', current === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
-        toggle.setAttribute('aria-pressed', current === 'dark' ? 'true' : 'false');
-      }
-
-      syncTheme();
-
-      toggle.addEventListener('click', () => {
-        const current = html.getAttribute('data-theme') || systemPref;
-        const next = current === 'dark' ? 'light' : 'dark';
-        html.setAttribute('data-theme', next);
-        localStorage.setItem('fc-theme', next);
-        syncTheme();
-      });
-    })();
-  </script>
+<footer class="site-footer theme-dark" role="contentinfo">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="foot-claim">Measure the gap.<br>Redact the cause.<br><span class="foot-hl">Measure again.</span></p>
+      <div class="foot-cols">
+        <div>
+          <h2 class="foot-h">Explore</h2>
+          <ul>
+            <li><a href="../audits.html">Audits</a></li>
+            <li><a href="../explainers.html">Explainers</a></li>
+            <li><a href="../profiler.html">Profiler</a></li>
+            <li><a href="../benchmark.html">Benchmark</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Project</h2>
+          <ul>
+            <li><a href="../method.html">Method</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../about.html#roadmap">Roadmap</a></li>
+            <li><a href="../about.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Elsewhere</h2>
+          <ul>
+            <li><a href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer">GitHub <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">Instagram <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/yash-kewlani-7ab090357" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://github.com/yakew7/Fair-Code/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>&copy; 2026 Yash Kewlani. Fair Code is research and educational content, not legal, medical or compliance advice.</p>
+      <p><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">@thefaircodeproject</a></p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/explainer.js" defer></script>
 </body>
 </html>

@@ -67,6 +67,11 @@
 /assets/profiler.css @yakew7 @ahmdkaml
 /profiler.html @yakew7 @ahmdkaml
 /index.html @yakew7
+/audits.html @yakew7
+/audits/ @yakew7
+/explainers.html @yakew7
+/method.html @yakew7
+/about.html @yakew7
 /benchmark.html @yakew7
 
 # =========================
@@ -96,6 +101,8 @@
 # Top-level docs
 # =========================
 /README.md @yakew7 @Shreyash0712
+/PRODUCT.md @yakew7
+/.impeccable/config.json @yakew7
 /CHANGELOG.md @yakew7 @Shreyash0712
 /CONTRIBUTORS.md @yakew7 @Shreyash0712
 /METRICS.md @yakew7 @Shreyash0712

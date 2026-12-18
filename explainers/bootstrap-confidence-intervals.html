@@ -28,70 +28,6 @@
 <meta name="twitter:title" content="Bootstrap Confidence Intervals and Permutation Tests · Fair Code">
 <meta name="twitter:description" content="How bootstrap resampling gives a confidence interval and a permutation test gives a p-value for any fairness gap, and why both matter on small subgroups.">
 <meta name="twitter:image" content="https://www.thefaircode.xyz/assets/og/bootstrap-confidence-intervals.png">
-
-<link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
-
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='32' y='18' width='13' height='64' fill='%2314171A'/><rect x='32' y='18' width='42' height='13' fill='%2314171A'/><rect x='32' y='44' width='36' height='13' fill='%234F7A5B'/></svg>">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<script>
-  (function () {
-    const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    const saved = localStorage.getItem('fc-theme') || systemPref;
-    document.documentElement.setAttribute('data-theme', saved);
-  })();
-</script>
-<link rel="stylesheet" href="../assets/explainers.css">
-<style>
-  :root {
-    --bg: #f4f1e8;
-    --surface: #ebe7d9;
-    --border: #d9d3c0;
-    --border2: #bdb59c;
-    --accent: #a63a22;
-    --accent3: #2f6b4f;
-    --text: #36321f;
-    --muted: #7d7459;
-    --white: #1d1910;
-    --bias-track-bg: #e2dcc9;
-
-    --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
-    --sans: 'Archivo', 'Helvetica Neue', sans-serif;
-    --mono: 'IBM Plex Mono', 'SF Mono', monospace;
-  }
-
-  html[data-theme="dark"] {
-    --bg: #15130d;
-    --surface: #1c1912;
-    --border: #2e2a1f;
-    --border2: #443e2d;
-    --accent: #cf6f49;
-    --accent3: #79b294;
-    --text: #cfc7b0;
-    --muted: #8d8367;
-    --white: #f1e9d4;
-    --bias-track-bg: #242013;
-  }
-
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: var(--sans);
-    background: var(--bg);
-    color: var(--text);
-    -webkit-font-smoothing: antialiased;
-    transition: background 0.3s, color 0.3s;
-  }
-  a { color: inherit; }
-  ::selection { background: var(--accent); color: var(--bg); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -109,7 +45,7 @@
       "inDefinedTermSet": {
         "@type": "DefinedTermSet",
         "name": "Fair Code Explainers",
-        "url": "https://www.thefaircode.xyz/index.html#explainers"
+        "url": "https://www.thefaircode.xyz/explainers.html"
       },
       "datePublished": "2026-08-29",
       "dateModified": "2026-10-24"
@@ -149,7 +85,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Explainers",
-          "item": "https://www.thefaircode.xyz/index.html#explainers"
+          "item": "https://www.thefaircode.xyz/explainers.html"
         },
         {
           "@type": "ListItem",
@@ -162,52 +98,93 @@
   ]
 }
 </script>
+<link rel="icon" href="../assets/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+<link rel="preload" href="../assets/fonts/BricolageGrotesque-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    var pref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var saved = null;
+    try { saved = localStorage.getItem('fc-theme'); } catch (e) {}
+    d.setAttribute('data-theme', saved || pref);
+  })();
+</script>
+<link rel="stylesheet" href="../assets/site.css">
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
   window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
 </script>
+<script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="84e0aebf-44e1-466e-b2c6-62f75e1c36c7"></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/explainers.css">
 </head>
 <body class="explainer-page">
-  <a class="skip-link" href="#explainer-start">Skip to content</a>
-  <main class="explainer-shell is-ready" data-explainer-shell>
-    <div class="explainer-topbar">
-      <a class="explainer-back" href="../index.html#explainers">← Back to explainers</a>
-      <div class="explainer-topbar-actions">
-        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/bootstrap-confidence-intervals.md" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
-        <button class="explainer-theme-toggle" id="explainerThemeToggle" aria-label="Toggle theme" aria-pressed="false">☀</button>
-      </div>
+<a class="skip-link" href="#explainer-start">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol><symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.65-.2.65-.46v-1.7c-2.65.58-3.2-1.14-3.2-1.14-.43-1.1-1.06-1.4-1.06-1.4-.87-.6.07-.58.07-.58.96.07 1.47.99 1.47.99.85 1.46 2.24 1.04 2.78.8.09-.62.33-1.04.6-1.28-2.11-.24-4.33-1.06-4.33-4.7 0-1.04.37-1.88.98-2.55-.1-.24-.43-1.21.09-2.52 0 0 .8-.26 2.62.97a9 9 0 0 1 4.76 0c1.82-1.23 2.62-.97 2.62-.97.52 1.31.19 2.28.1 2.52.61.67.98 1.51.98 2.55 0 3.65-2.22 4.46-4.34 4.7.34.3.65.88.65 1.78v2.64c0 .26.16.56.66.46A9.5 9.5 0 0 0 12 2.5Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"/><path d="M15.5 8.5v-2a1.5 1.5 0 0 0-1.5-1.5H6.5A1.5 1.5 0 0 0 5 6.5V14a1.5 1.5 0 0 0 1.5 1.5h2"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></symbol><symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol></svg>
+<header class="site-nav" data-nav>
+  <div class="nav-bar wrap">
+    <a class="brand" href="../index.html" aria-label="Fair Code, home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="26" y="14" width="16" height="72" fill="currentColor"/><rect x="26" y="14" width="52" height="16" fill="currentColor"/><rect x="26" y="44" width="42" height="16" class="mark-bar"/></svg><span class="brand-name">Fair Code</span></a>
+    <nav class="nav-links" aria-label="Primary" id="primaryNav">
+      <ul>
+        <li><a href="../audits.html">Audits</a></li>
+        <li><a href="../explainers.html" aria-current="page">Explainers</a></li>
+        <li><a href="../profiler.html">Profiler</a></li>
+        <li><a href="../benchmark.html">Benchmark</a></li>
+        <li><a href="../method.html">Method</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <a class="nav-gh" href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-github"/></svg><span>GitHub</span></a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="ico ico-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><svg class="ico ico-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
+      <button class="icon-btn nav-burger" type="button" data-nav-toggle aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu"><svg class="ico ico-open" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><svg class="ico ico-close" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
     </div>
+  </div>
+</header>
+<div class="read-progress" aria-hidden="true"><i data-progress></i></div>
 
-    <section class="explainer-hero" id="explainer-start" tabindex="-1">
-      <div class="explainer-kicker">Explainer</div>
+<main>
+  <section class="explainer-hero" id="explainer-start" tabindex="-1">
+    <div class="wrap">
+      <a class="crumb" href="../explainers.html"><svg class="ico ico-back" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg> All explainers</a>
       <h1 class="explainer-headline">Bootstrap Confidence Intervals and Permutation Tests</h1>
       <p class="explainer-lede">A fairness gap without an interval attached is a number, not a finding.</p>
-      <p class="explainer-lede">Learn how bootstrap resampling estimates a confidence interval and a permutation test estimates a p-value for any fairness gap, and why both matter most on the small subgroups audits routinely hit. Contrasts two real frozen COMPAS results: a tight, clearly significant Equal Opportunity gap and a wide, inconclusive Predictive Parity gap measured from just 6 rows.</p>
-    </section>
+      <p class="explainer-summary">Learn how bootstrap resampling estimates a confidence interval and a permutation test estimates a p-value for any fairness gap, and why both matter most on the small subgroups audits routinely hit. Contrasts two real frozen COMPAS results: a tight, clearly significant Equal Opportunity gap and a wide, inconclusive Predictive Parity gap measured from just 6 rows.</p>
+      <div class="explainer-meta">
+        <span class="explainer-tags"><a class="tag" href="../explainers.html?tag=metrics">Metrics</a><a class="tag" href="../explainers.html?tag=detection">Detection</a></span>
+        <span class="explainer-facts">6 min read · No. 049 of 114</span>
+        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/bootstrap-confidence-intervals.md" target="_blank" rel="noopener noreferrer">Edit on GitHub</a>
+      </div>
+    </div>
+  </section>
 
+  <div class="wrap explainer-layout">
+    <aside class="explainer-toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#the-one-sentence-definition">The One-Sentence Definition</a></li><li><a href="#why-it-matters">Why It Matters</a></li><li><a href="#core-concept">Core Concept</a></li><li><a href="#concrete-example-compas-audit-01">Concrete Example: COMPAS - Audit 01</a></li><li><a href="#detection-code">Detection Code</a></li><li><a href="#limitations">Limitations</a></li><li><a href="#related-concepts">Related Concepts</a></li><li><a href="#related-projects-in-this-repo">Related Projects in This Repo</a></li><li><a href="#further-reading">Further Reading</a></li></ol></aside>
     <article class="explainer-content"><blockquote><p><em>A fairness gap is a number computed from a sample, not a fact about the world - a bootstrap confidence interval and a permutation-test p-value are what tell you whether that number is real or just noise from a small subgroup.</em></p></blockquote>
-<h3 id="the-one-sentence-definition">The One-Sentence Definition</h3>
+<h2 id="the-one-sentence-definition">The One-Sentence Definition</h2>
 <p>A <strong>bootstrap confidence interval</strong> estimates the range a fairness gap would plausibly fall in if you re-measured it on a different sample from the same population, by resampling the data you already have with replacement thousands of times; a <strong>permutation test</strong> estimates the probability of seeing a gap this large by chance alone, by reshuffling group labels and recomputing the gap under the assumption they carry no information.</p>
-<h3 id="why-it-matters">Why It Matters</h3>
+<h2 id="why-it-matters">Why It Matters</h2>
 <p>Every fairness metric explainer in this repo - <a href="equal-opportunity.html">Equal Opportunity</a>, <a href="equalized-odds.html">Equalized Odds</a>, <a href="demographic-parity.html">Demographic Parity</a>, and the rest - reports a gap between two groups. A gap on its own is a single number computed from whatever rows happened to land in that dataset. It says nothing about whether a different, equally valid sample from the same underlying population would show a similar gap, a much smaller one, or none at all.</p>
 <p>That question matters most exactly where fairness audits are weakest: small subgroups. A 12-point gap measured on 1,000 people per group is a very different claim than the same 12-point gap measured on 6 people in one group - the first is almost certainly a real pattern, the second could easily be five people going one way and one going the other. Without a confidence interval and a p-value attached, &quot;is this gap real or just noise on a small subgroup&quot; - the question this repo&#x27;s own <code>small_sample_warning</code> flag exists to raise - has no answer at all.</p>
 <p><code>faircode/significance.py</code> attaches both to every one of the six fairness metrics, for every audit, strategy, and model this repo&#x27;s benchmark harness runs: a 95% bootstrap confidence interval and a permutation-test p-value, computed the same way, every time.</p>
-<h3 id="core-concept">Core Concept</h3>
+<h2 id="core-concept">Core Concept</h2>
 <p>Both methods are non-parametric - they assume nothing about the shape of the underlying distribution, which matters because fairness metrics here are built on binary prediction rates, not smooth continuous measurements.</p>
 <p><strong>Bootstrap confidence interval.</strong> Resample each group independently, with replacement, back up to its own original size, and recompute the gap. Do this thousands of times (<code>faircode/significance.py</code> defaults to 10,000 resamples), and take the 2.5th and 97.5th percentile of the resulting distribution of gaps - that range is the 95% confidence interval. It answers: &quot;given only the data I have, how much would this gap plausibly move around if I could resample from the same population again?&quot;</p>
 <p><strong>Permutation-test p-value.</strong> Under the null hypothesis, group membership carries no real information about the outcome - so pool both groups together, reshuffle which rows are labeled which group, and recompute the gap. Repeat thousands of times (10,000, matching the CI resample count). The p-value is the fraction of those reshuffled gaps that are at least as extreme as the one actually observed. It answers a different question than the CI: &quot;if there were truly no difference between groups, how often would random chance alone produce a gap this large?&quot;</p>
 <p>Neither method assumes normality, a minimum sample size, or a particular metric - the same two functions apply identically whether the metric is a proportion, a rate difference, or a ratio.</p>
-<h3 id="concrete-example-compas-audit-01">Concrete Example: COMPAS - Audit 01</h3>
+<h2 id="concrete-example-compas-audit-01">Concrete Example: COMPAS - Audit 01</h2>
 <p>Two rows from the exact same audit and model show what a difference in sample size does to certainty, using frozen numbers straight from <code>paper/results-frozen/results_fairness.csv</code> (baseline logistic regression, race):</p>
 <div class="explainer-table-wrap"><table class="explainer-table"><thead><tr><th scope="col">Metric</th><th scope="col">Value</th><th scope="col">95% CI</th><th scope="col">p-value</th><th scope="col">n (disadv. / adv.)</th><th scope="col">Verdict</th></tr></thead><tbody><tr><td>Equal Opportunity Diff</td><td>0.926</td><td>[0.909, 0.942]</td><td>0.0</td><td>1,048 / 467</td><td>Clearly real</td></tr><tr><td>Predictive Parity Diff (random forest)</td><td>0.128</td><td>[-0.218, 0.475]</td><td>0.663</td><td>1,552 / 6</td><td>Cannot tell</td></tr></tbody></table></div>
 <p>The first row has a huge effect and a tight interval - 1.7 percentage points wide, entirely on one side of zero, p essentially 0. There is no ambiguity: African-American defendants who did not reoffend were flagged as high-risk at a dramatically higher rate than Caucasian defendants who did not reoffend, and that conclusion would survive almost any resample.</p>
 <p>The second row, on the same audit, has a point estimate of 12.8 points - not small - but the confidence interval runs from -21.8 to +47.5, spanning zero by a wide margin, and the permutation p-value is 0.663 (not remotely significant). The reason is visible in the last column: only 6 Caucasian defendants had a positive prediction to measure predictive parity against. A gap computed from 6 people can point in almost any direction depending on which 6 people happened to be in the sample - <code>faircode/metrics.py</code>&#x27;s own <code>small_sample_warning</code> flag is <code>True</code> on this row for exactly that reason. Reporting the 12.8-point number alone, without the interval, would misrepresent a genuinely uncertain measurement as a finding.</p>
-<h3 id="detection-code">Detection Code</h3>
+<h2 id="detection-code">Detection Code</h2>
 <p>A minimal, from-scratch implementation of both methods, so the mechanics are visible directly on the page rather than hidden behind a library call - this mirrors <code>faircode/significance.py</code>&#x27;s approach independently rather than wrapping it.</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python">import numpy as np
 
@@ -268,47 +245,71 @@ def bootstrap_ci_and_permutation_p(group_a, group_b, n_resamples=10000,
 # print(result)
 # A CI that spans zero, or a small_sample_warning, means &quot;cannot conclude a
 # real gap exists&quot; - regardless of how large the point estimate looks.</code></pre>
-<h3 id="limitations">Limitations</h3>
-<h4 id="1-small-n-instability-is-fundamental-not-a-bug-the-ci-fixes">1. Small-n instability is fundamental, not a bug the CI fixes</h4>
+<h2 id="limitations">Limitations</h2>
+<h3 id="1-small-n-instability-is-fundamental-not-a-bug-the-ci-fixes">1. Small-n instability is fundamental, not a bug the CI fixes</h3>
 <p>A wide confidence interval on a small subgroup is not a flaw in the bootstrap method - it is the bootstrap correctly reporting that the data genuinely can&#x27;t support a precise estimate. More resamples don&#x27;t narrow a CI built on 6 real data points; only more real data does.</p>
-<h4 id="2-multiple-comparisons-inflate-the-chance-of-a-false-positive">2. Multiple comparisons inflate the chance of a false positive</h4>
+<h3 id="2-multiple-comparisons-inflate-the-chance-of-a-false-positive">2. Multiple comparisons inflate the chance of a false positive</h3>
 <p>This repo&#x27;s benchmark harness computes six metrics across every protected attribute, model, and strategy for seven audits - dozens of p-values per audit. At a 0.05 threshold, running enough independent tests will eventually produce a &quot;significant&quot; result by chance alone, even with no real effect anywhere. No correction (e.g. Bonferroni) is currently applied across this full set; a single p-value should be read in that context, not treated as a standalone finding.</p>
-<h4 id="3-neither-method-fixes-a-biased-ground-truth-label">3. Neither method fixes a biased ground-truth label</h4>
+<h3 id="3-neither-method-fixes-a-biased-ground-truth-label">3. Neither method fixes a biased ground-truth label</h3>
 <p>A confidence interval quantifies uncertainty in the <em>estimate</em> of a gap; it says nothing about whether the label the gap is measured against is itself trustworthy. See <a href="label-bias.html">What Is Label Bias?</a>.</p>
-<h4 id="4-a-significant-p-value-is-not-the-same-as-a-large-or-important-gap">4. A significant p-value is not the same as a large or important gap</h4>
+<h3 id="4-a-significant-p-value-is-not-the-same-as-a-large-or-important-gap">4. A significant p-value is not the same as a large or important gap</h3>
 <p>With enough rows, even a trivially small gap can produce a low p-value. Always read the point estimate, the confidence interval, and the p-value together - not the p-value alone.</p>
-<h3 id="related-concepts">Related Concepts</h3>
+<h2 id="related-concepts">Related Concepts</h2>
 <ul><li><a href="base-rate-fallacy.html">What Is the Base Rate Fallacy?</a> - like a confidence interval, a reminder that a raw number can mislead without the right context attached.</li><li><a href="equal-opportunity.html">What Is Equal Opportunity?</a> - one of the metrics whose CI and p-value this explainer&#x27;s example uses directly.</li><li><a href="intersectional-bias.html">What Is Intersectional Bias?</a> - intersectional subgroups are smaller by construction, making this explainer&#x27;s small-n warning especially relevant there.</li></ul>
-<h3 id="related-projects-in-this-repo">Related Projects in This Repo</h3>
-<ul><li><a href="../faircode/significance.py"><code>faircode/significance.py</code></a> - the frozen implementation this explainer&#x27;s detection code mirrors independently.</li><li><a href="../index.html#project-compas"><code>COMPAS/</code></a> - the audit above, where the same model produces both a rock-solid and a completely inconclusive gap depending on which metric&#x27;s subgroup size you land on.</li></ul>
-<h3 id="further-reading">Further Reading</h3>
+<h2 id="related-projects-in-this-repo">Related Projects in This Repo</h2>
+<ul><li><a href="../faircode/significance.py"><code>faircode/significance.py</code></a> - the frozen implementation this explainer&#x27;s detection code mirrors independently.</li><li><a href="../audits/compas.html"><code>COMPAS/</code></a> - the audit above, where the same model produces both a rock-solid and a completely inconclusive gap depending on which metric&#x27;s subgroup size you land on.</li></ul>
+<h2 id="further-reading">Further Reading</h2>
 <ul><li><a href="https://doi.org/10.1201/9780429246593" target="_blank" rel="noreferrer noopener">Efron, B., Tibshirani, R. (1993): <em>An Introduction to the Bootstrap</em></a> - the foundational reference for the bootstrap resampling method used here.</li><li><a href="https://doi.org/10.1007/b138696" target="_blank" rel="noreferrer noopener">Good, P. (2005): <em>Permutation, Parametric, and Bootstrap Tests of Hypotheses</em></a> - covers permutation testing as a distribution-free alternative to classical significance tests.</li><li><a href="https://doi.org/10.1198/016214505000001258" target="_blank" rel="noreferrer noopener">Ho, D. E., Imai, K. (2006): Randomization Inference With Natural Experiments</a> - a practical treatment of permutation-based inference outside a designed experiment, close to how audit data is actually collected.</li></ul>
 <p><em>Part of <a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noreferrer noopener">The Fair Code Project</a> - exposing and fixing algorithmic bias with real data and open code.</em></p></article>
-  </main>
+  </div>
 
-  <script>
-    (function () {
-      const toggle = document.getElementById('explainerThemeToggle');
-      const html = document.documentElement;
-      const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  <section class="wrap explainer-after" aria-label="Keep reading">
+    <nav class="pager" aria-label="Neighbouring explainers"><a href="accuracy-equality.html"><span>Previous explainer</span><strong>What Is Accuracy Equality?</strong></a><a href="mitigation-strategies.html" class="pager-next"><span>Next explainer</span><strong>What Are Pre-, In-, and Post-Processing Fairness Mitigations?</strong></a></nav>
+    <div class="explainer-related"><h2>Related explainers</h2><ol class="ex-list"><li><a class="ex-item" href="intersectional-bias.html"><span class="n">047</span><h3>What Is Intersectional Bias?</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>Checking one protected attribute at a time can hide harm concentrated at the intersection.</p></a></li><li><a class="ex-item" href="precision-recall-curve.html"><span class="n">045</span><h3>What Is a Precision-Recall Curve?</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>Why ROC/AUC looks fine while precision collapses under class imbalance.</p></a></li><li><a class="ex-item" href="base-rate-fallacy.html"><span class="n">044</span><h3>What Is the Base Rate Fallacy?</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>Why ignoring background prevalence makes screening tools mostly wrong - and drives fairness metric conflicts.</p></a></li></ol></div>
+  </section>
+</main>
 
-      function syncTheme() {
-        const current = html.getAttribute('data-theme') || systemPref;
-        toggle.textContent = current === 'light' ? '☾' : '☀';
-        toggle.setAttribute('aria-label', current === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
-        toggle.setAttribute('aria-pressed', current === 'dark' ? 'true' : 'false');
-      }
-
-      syncTheme();
-
-      toggle.addEventListener('click', () => {
-        const current = html.getAttribute('data-theme') || systemPref;
-        const next = current === 'dark' ? 'light' : 'dark';
-        html.setAttribute('data-theme', next);
-        localStorage.setItem('fc-theme', next);
-        syncTheme();
-      });
-    })();
-  </script>
+<footer class="site-footer theme-dark" role="contentinfo">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="foot-claim">Measure the gap.<br>Redact the cause.<br><span class="foot-hl">Measure again.</span></p>
+      <div class="foot-cols">
+        <div>
+          <h2 class="foot-h">Explore</h2>
+          <ul>
+            <li><a href="../audits.html">Audits</a></li>
+            <li><a href="../explainers.html">Explainers</a></li>
+            <li><a href="../profiler.html">Profiler</a></li>
+            <li><a href="../benchmark.html">Benchmark</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Project</h2>
+          <ul>
+            <li><a href="../method.html">Method</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../about.html#roadmap">Roadmap</a></li>
+            <li><a href="../about.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Elsewhere</h2>
+          <ul>
+            <li><a href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer">GitHub <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">Instagram <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/yash-kewlani-7ab090357" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://github.com/yakew7/Fair-Code/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>&copy; 2026 Yash Kewlani. Fair Code is research and educational content, not legal, medical or compliance advice.</p>
+      <p><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">@thefaircodeproject</a></p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/explainer.js" defer></script>
 </body>
 </html>

@@ -28,70 +28,6 @@
 <meta name="twitter:title" content="Calibration · Fair Code">
 <meta name="twitter:description" content="Check whether predicted probabilities match real-world frequencies across groups and where calibration can still fail.">
 <meta name="twitter:image" content="https://www.thefaircode.xyz/assets/og/calibration.png">
-
-<link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
-
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='32' y='18' width='13' height='64' fill='%2314171A'/><rect x='32' y='18' width='42' height='13' fill='%2314171A'/><rect x='32' y='44' width='36' height='13' fill='%234F7A5B'/></svg>">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<script>
-  (function () {
-    const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    const saved = localStorage.getItem('fc-theme') || systemPref;
-    document.documentElement.setAttribute('data-theme', saved);
-  })();
-</script>
-<link rel="stylesheet" href="../assets/explainers.css">
-<style>
-  :root {
-    --bg: #f4f1e8;
-    --surface: #ebe7d9;
-    --border: #d9d3c0;
-    --border2: #bdb59c;
-    --accent: #a63a22;
-    --accent3: #2f6b4f;
-    --text: #36321f;
-    --muted: #7d7459;
-    --white: #1d1910;
-    --bias-track-bg: #e2dcc9;
-
-    --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
-    --sans: 'Archivo', 'Helvetica Neue', sans-serif;
-    --mono: 'IBM Plex Mono', 'SF Mono', monospace;
-  }
-
-  html[data-theme="dark"] {
-    --bg: #15130d;
-    --surface: #1c1912;
-    --border: #2e2a1f;
-    --border2: #443e2d;
-    --accent: #cf6f49;
-    --accent3: #79b294;
-    --text: #cfc7b0;
-    --muted: #8d8367;
-    --white: #f1e9d4;
-    --bias-track-bg: #242013;
-  }
-
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: var(--sans);
-    background: var(--bg);
-    color: var(--text);
-    -webkit-font-smoothing: antialiased;
-    transition: background 0.3s, color 0.3s;
-  }
-  a { color: inherit; }
-  ::selection { background: var(--accent); color: var(--bg); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -109,7 +45,7 @@
       "inDefinedTermSet": {
         "@type": "DefinedTermSet",
         "name": "Fair Code Explainers",
-        "url": "https://www.thefaircode.xyz/index.html#explainers"
+        "url": "https://www.thefaircode.xyz/explainers.html"
       },
       "datePublished": "2026-05-23",
       "dateModified": "2026-10-24"
@@ -149,7 +85,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Explainers",
-          "item": "https://www.thefaircode.xyz/index.html#explainers"
+          "item": "https://www.thefaircode.xyz/explainers.html"
         },
         {
           "@type": "ListItem",
@@ -162,51 +98,91 @@
   ]
 }
 </script>
+<link rel="icon" href="../assets/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+<link rel="preload" href="../assets/fonts/BricolageGrotesque-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    var pref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var saved = null;
+    try { saved = localStorage.getItem('fc-theme'); } catch (e) {}
+    d.setAttribute('data-theme', saved || pref);
+  })();
+</script>
+<link rel="stylesheet" href="../assets/site.css">
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
   window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
 </script>
+<script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="84e0aebf-44e1-466e-b2c6-62f75e1c36c7"></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/explainers.css">
 </head>
 <body class="explainer-page">
-  <a class="skip-link" href="#explainer-start">Skip to content</a>
-  <main class="explainer-shell is-ready" data-explainer-shell>
-    <div class="explainer-topbar">
-      <a class="explainer-back" href="../index.html#explainers">← Back to explainers</a>
-      <div class="explainer-topbar-actions">
-        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/calibration.md" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
-        <button class="explainer-theme-toggle" id="explainerThemeToggle" aria-label="Toggle theme" aria-pressed="false">☀</button>
-      </div>
+<a class="skip-link" href="#explainer-start">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol><symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.65-.2.65-.46v-1.7c-2.65.58-3.2-1.14-3.2-1.14-.43-1.1-1.06-1.4-1.06-1.4-.87-.6.07-.58.07-.58.96.07 1.47.99 1.47.99.85 1.46 2.24 1.04 2.78.8.09-.62.33-1.04.6-1.28-2.11-.24-4.33-1.06-4.33-4.7 0-1.04.37-1.88.98-2.55-.1-.24-.43-1.21.09-2.52 0 0 .8-.26 2.62.97a9 9 0 0 1 4.76 0c1.82-1.23 2.62-.97 2.62-.97.52 1.31.19 2.28.1 2.52.61.67.98 1.51.98 2.55 0 3.65-2.22 4.46-4.34 4.7.34.3.65.88.65 1.78v2.64c0 .26.16.56.66.46A9.5 9.5 0 0 0 12 2.5Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"/><path d="M15.5 8.5v-2a1.5 1.5 0 0 0-1.5-1.5H6.5A1.5 1.5 0 0 0 5 6.5V14a1.5 1.5 0 0 0 1.5 1.5h2"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></symbol><symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol></svg>
+<header class="site-nav" data-nav>
+  <div class="nav-bar wrap">
+    <a class="brand" href="../index.html" aria-label="Fair Code, home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="26" y="14" width="16" height="72" fill="currentColor"/><rect x="26" y="14" width="52" height="16" fill="currentColor"/><rect x="26" y="44" width="42" height="16" class="mark-bar"/></svg><span class="brand-name">Fair Code</span></a>
+    <nav class="nav-links" aria-label="Primary" id="primaryNav">
+      <ul>
+        <li><a href="../audits.html">Audits</a></li>
+        <li><a href="../explainers.html" aria-current="page">Explainers</a></li>
+        <li><a href="../profiler.html">Profiler</a></li>
+        <li><a href="../benchmark.html">Benchmark</a></li>
+        <li><a href="../method.html">Method</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <a class="nav-gh" href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-github"/></svg><span>GitHub</span></a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="ico ico-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><svg class="ico ico-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
+      <button class="icon-btn nav-burger" type="button" data-nav-toggle aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu"><svg class="ico ico-open" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><svg class="ico ico-close" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
     </div>
+  </div>
+</header>
+<div class="read-progress" aria-hidden="true"><i data-progress></i></div>
 
-    <section class="explainer-hero" id="explainer-start" tabindex="-1">
-      <div class="explainer-kicker">Explainer</div>
+<main>
+  <section class="explainer-hero" id="explainer-start" tabindex="-1">
+    <div class="wrap">
+      <a class="crumb" href="../explainers.html"><svg class="ico ico-back" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg> All explainers</a>
       <h1 class="explainer-headline">Calibration</h1>
       <p class="explainer-lede">When a model score actually means what it says.</p>
-      <p class="explainer-lede">Check whether predicted probabilities match real-world frequencies across groups and where calibration can still fail.</p>
-    </section>
+      <p class="explainer-summary">Check whether predicted probabilities match real-world frequencies across groups and where calibration can still fail.</p>
+      <div class="explainer-meta">
+        <span class="explainer-tags"><a class="tag" href="../explainers.html?tag=metrics">Metrics</a></span>
+        <span class="explainer-facts">5 min read · No. 008 of 114</span>
+        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/calibration.md" target="_blank" rel="noopener noreferrer">Edit on GitHub</a>
+      </div>
+    </div>
+  </section>
 
-    <article class="explainer-content"><h2 id="explainer-what-is-calibration">Explainer: What is Calibration?</h2>
-<blockquote><p><em>The reason a model can be &quot;equally accurate&quot; for everyone - and still treat them unequally.</em></p></blockquote>
+  <div class="wrap explainer-layout">
+    <aside class="explainer-toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#the-one-sentence-definition">The One-Sentence Definition</a></li><li><a href="#why-it-matters">Why It Matters</a></li><li><a href="#concrete-example-compas-recidivism-scores">Concrete Example: COMPAS Recidivism Scores</a></li><li><a href="#how-to-measure-calibration">How to Measure Calibration</a></li><li><a href="#limitations-and-trade-offs">Limitations and Trade-offs</a></li><li><a href="#related-concepts">Related Concepts</a></li><li><a href="#further-reading">Further Reading</a></li></ol></aside>
+    <article class="explainer-content"><blockquote><p><em>The reason a model can be &quot;equally accurate&quot; for everyone - and still treat them unequally.</em></p></blockquote>
 <hr>
-<h3 id="the-one-sentence-definition">The One-Sentence Definition</h3>
+<h2 id="the-one-sentence-definition">The One-Sentence Definition</h2>
 <p>A model is <strong>calibrated</strong> for a group if its predicted probabilities actually match real-world outcomes - so when it says &quot;70% risk,&quot; roughly 70% of people in that group actually experience the outcome.</p>
 <hr>
-<h3 id="why-it-matters">Why It Matters</h3>
+<h2 id="why-it-matters">Why It Matters</h2>
 <p>Most people evaluate AI models on accuracy. Calibration is a different question: <em>do the scores mean the same thing across demographic groups?</em></p>
 <p>If a risk-scoring system assigns a &quot;70% recidivism risk&quot; score to Black defendants and a &quot;70% risk&quot; score to White defendants, calibration asks: does 70% actually mean 70% for <em>both</em> groups? If the model is miscalibrated for one group - say, 70% translates to 50% actual recidivism for White defendants but 80% for Black defendants - then identical scores are producing fundamentally different real-world stakes depending on who receives them.</p>
 <p>This is called <strong>differential calibration</strong>, and it&#x27;s one of the central problems exposed by the ProPublica COMPAS investigation. It&#x27;s also why calibration is often in direct conflict with other fairness metrics like equalized odds - you frequently cannot satisfy both at the same time.</p>
 <hr>
-<h3 id="concrete-example-compas-recidivism-scores">Concrete Example: COMPAS Recidivism Scores</h3>
+<h2 id="concrete-example-compas-recidivism-scores">Concrete Example: COMPAS Recidivism Scores</h2>
 <p>The COMPAS risk tool, used in U.S. courts to inform bail and sentencing decisions, became the centre of a landmark fairness debate in 2016. ProPublica found that the tool made systematically different kinds of errors for Black and White defendants.</p>
 <p>Northpointe (the tool&#x27;s developer) responded that COMPAS <em>was</em> calibrated: among defendants scored &quot;high risk,&quot; roughly the same proportion reoffended regardless of race. That claim is true by the numbers. But calibration alone masked a different problem - the tool reached that calibration through asymmetric error rates. Black defendants were far more likely to be falsely labelled high risk (false positives), while White defendants were more likely to be falsely labelled low risk (false negatives).</p>
 <p>This is the <a href="https://arxiv.org/abs/1703.00056" target="_blank" rel="noreferrer noopener">Chouldechova (2017)</a> result in practice: <strong>when base rates differ between groups, you cannot simultaneously achieve calibration and equal false positive/false negative rates.</strong> You have to choose. COMPAS chose calibration. ProPublica measured the error rates. Both were right about what they measured.</p>
 <p>Reproducing Northpointe&#x27;s and ProPublica&#x27;s exact tables takes ProPublica&#x27;s independent <em>two-year recidivism outcome</em> - whether a defendant was actually rearrested within two years - matched against COMPAS&#x27;s own score. This repo&#x27;s <code>COMPAS/compas-scores-raw.csv</code> is the raw score file only: it has <code>ScoreText</code>/<code>DecileScore</code> (what COMPAS predicted) but no such outcome column to check those scores against, so the calibration gap above can&#x27;t be reproduced from this file alone.</p>
-<p>What this repo <em>can</em> verify directly is the same concept - do predicted probabilities match real outcome rates across groups? - on an audit that has both a model&#x27;s own predicted probabilities and a genuine historical outcome: <a href="../index.html#project-credit">German Credit Lending</a>, where <code>class</code> (good/bad credit history) is a real recorded label, not a derived score.</p>
+<p>What this repo <em>can</em> verify directly is the same concept - do predicted probabilities match real outcome rates across groups? - on an audit that has both a model&#x27;s own predicted probabilities and a genuine historical outcome: <a href="../audits/german-credit.html">German Credit Lending</a>, where <code>class</code> (good/bad credit history) is a real recorded label, not a derived score.</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python">import pandas as pd
 import numpy as np
 from sklearn.ensemble import RandomForestClassifier
@@ -248,7 +224,7 @@ for group, label in [(1, &#x27;Young (&lt;30)&#x27;), (0, &#x27;Older (30+)&#x27
 <div class="explainer-table-wrap"><table class="explainer-table"><thead><tr><th scope="col">Group</th><th scope="col">Predicted</th><th scope="col">Actual</th></tr></thead><tbody><tr><td>Young (&lt;30)</td><td>0.32</td><td>0.29</td></tr><tr><td>Young (&lt;30)</td><td>0.52</td><td>0.62</td></tr><tr><td>Young (&lt;30)</td><td>0.71</td><td>0.71</td></tr><tr><td>Young (&lt;30)</td><td>0.90</td><td>1.00</td></tr><tr><td>Older (30+)</td><td>0.19</td><td>0.00</td></tr><tr><td>Older (30+)</td><td>0.36</td><td>0.43</td></tr><tr><td>Older (30+)</td><td>0.53</td><td>0.41</td></tr><tr><td>Older (30+)</td><td>0.71</td><td>0.80</td></tr><tr><td>Older (30+)</td><td>0.90</td><td>0.91</td></tr></tbody></table></div>
 <p>Mean Absolute Calibration Error: <strong>0.0559</strong> for young applicants, <strong>0.0964</strong> for older applicants - the model is <em>better</em> calibrated for young applicants here, the opposite of what the German Credit Lending audit&#x27;s own headline gap (young applicants flagged as bad credit risks at a higher rate, see <a href="README.html"><code>German Credit Lending/README.md</code></a>) might suggest. That&#x27;s the point calibration and error-rate metrics make separately: a model can be reasonably calibrated for a group (its probabilities mean roughly what they say) while still treating that group&#x27;s <em>predictions</em> asymmetrically - the same tension Northpointe and ProPublica each measured correctly, just along different axes.</p>
 <hr>
-<h3 id="how-to-measure-calibration">How to Measure Calibration</h3>
+<h2 id="how-to-measure-calibration">How to Measure Calibration</h2>
 <p>Calibration is measured by comparing predicted probabilities to actual outcome rates within prediction bins. The standard approach is a <strong>calibration curve</strong> (also called a reliability diagram).</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python">import pandas as pd
 import numpy as np
@@ -325,45 +301,69 @@ calibration_gap(results)</code></pre>
 <p>(group <code>0</code> = older/30+, group <code>1</code> = young/&lt;30, matching the worked example above exactly - this function is the reusable version of the same computation.)</p>
 <p>A perfectly calibrated model produces a diagonal line from (0, 0) to (1, 1). A model that is calibrated for one group but not another will show one group&#x27;s curve hugging the diagonal while the other curves away - the gap between those curves is the differential calibration.</p>
 <hr>
-<h3 id="limitations-and-trade-offs">Limitations and Trade-offs</h3>
+<h2 id="limitations-and-trade-offs">Limitations and Trade-offs</h2>
 <p>Calibration is not a complete picture of fairness, and it has well-documented limitations.</p>
 <p><strong>1. Calibration can coexist with discriminatory error patterns.</strong> A model can be calibrated across groups while still generating far more false positives for one group than another. Northpointe&#x27;s defence of COMPAS is the canonical example. Calibration and equalised false positive/false negative rates are mathematically incompatible when base rates differ between groups - this is the Chouldechova (2017) impossibility result. See the <a href="fairness-metric-conflicts.html">Fairness Metric Conflicts explainer</a> for the full proof.</p>
 <p><strong>2. Calibration is sensitive to base rate differences.</strong> If Group A has a 20% base rate and Group B has a 40% base rate for the outcome, a model can be well-calibrated for both groups and still assign systematically higher scores to Group B - scores that reflect historical data patterns, not individual risk.</p>
 <p><strong>3. Calibration says nothing about whether the outcome itself is fair.</strong> A model perfectly calibrated on arrest rates is calibrated on a measure that reflects over-policing, not actual crime. The fairness of the calibration target matters as much as the calibration itself.</p>
 <p><strong>4. Small group sizes inflate calibration error estimates.</strong> With fewer samples, calibration curves are noisier. Always check sample size per bin before drawing conclusions about a subgroup&#x27;s calibration.</p>
 <hr>
-<h3 id="related-concepts">Related Concepts</h3>
-<ul><li><a href="proxy-variables.html">Proxy Variables</a> - features that encode protected attributes and corrupt training data before calibration is even measured</li><li><a href="equalized-odds.html">Equalized Odds</a> - the metric that measures false positive and false negative rates across groups; often in direct conflict with calibration</li><li><a href="fairness-metric-conflicts.html">Fairness Metric Conflicts</a> - the mathematical proof that calibration, demographic parity, and equalized odds cannot all be satisfied simultaneously when base rates differ</li><li><a href="../index.html#project-compas">COMPAS/</a> - the audit where calibration vs. equalized odds plays out in full with real data</li><li><a href="decision-curve-analysis-by-group.html">What Is Decision Curve Analysis by Group?</a> - net benefit at each threshold, per group</li></ul>
+<h2 id="related-concepts">Related Concepts</h2>
+<ul><li><a href="proxy-variables.html">Proxy Variables</a> - features that encode protected attributes and corrupt training data before calibration is even measured</li><li><a href="equalized-odds.html">Equalized Odds</a> - the metric that measures false positive and false negative rates across groups; often in direct conflict with calibration</li><li><a href="fairness-metric-conflicts.html">Fairness Metric Conflicts</a> - the mathematical proof that calibration, demographic parity, and equalized odds cannot all be satisfied simultaneously when base rates differ</li><li><a href="../audits/compas.html">COMPAS/</a> - the audit where calibration vs. equalized odds plays out in full with real data</li><li><a href="decision-curve-analysis-by-group.html">What Is Decision Curve Analysis by Group?</a> - net benefit at each threshold, per group</li></ul>
 <hr>
-<h3 id="further-reading">Further Reading</h3>
+<h2 id="further-reading">Further Reading</h2>
 <ul><li><a href="https://www.propublica.org/article/machine-bias-risk-assessments-in-criminal-sentencing" target="_blank" rel="noreferrer noopener">ProPublica: Machine Bias (2016)</a> - the original investigation that triggered the calibration vs. error rate debate</li><li><a href="https://arxiv.org/abs/1703.00056" target="_blank" rel="noreferrer noopener">Chouldechova, A.: Fair Prediction with Disparate Impact (2017)</a> - the paper that proved the mathematical incompatibility between calibration and equal error rates</li><li><a href="https://fairmlbook.org/" target="_blank" rel="noreferrer noopener">Barocas, Hardt &amp; Narayanan: Fairness and Machine Learning (2023)</a> - Chapter 3 covers calibration in depth with formal definitions</li></ul>
 <hr>
 <p><em>Part of <a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noreferrer noopener">The Fair Code Project</a> - exposing and fixing algorithmic bias with real data and open code.</em></p></article>
-  </main>
+  </div>
 
-  <script>
-    (function () {
-      const toggle = document.getElementById('explainerThemeToggle');
-      const html = document.documentElement;
-      const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  <section class="wrap explainer-after" aria-label="Keep reading">
+    <nav class="pager" aria-label="Neighbouring explainers"><a href="fairness-metric-conflicts.html"><span>Previous explainer</span><strong>Fairness Metric Conflicts</strong></a><a href="demographic-parity.html" class="pager-next"><span>Next explainer</span><strong>Demographic Parity</strong></a></nav>
+    <div class="explainer-related"><h2>Related explainers</h2><ol class="ex-list"><li><a class="ex-item" href="demographic-parity.html"><span class="n">009</span><h3>Demographic Parity</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>Equal positive rates across groups.</p></a></li><li><a class="ex-item" href="fairness-metric-conflicts.html"><span class="n">007</span><h3>Fairness Metric Conflicts</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>Why one fairness definition often breaks another.</p></a></li><li><a class="ex-item" href="disparate-treatment.html"><span class="n">006</span><h3>Disparate Treatment</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>Direct discrimination instead of proxy discrimination.</p></a></li></ol></div>
+  </section>
+</main>
 
-      function syncTheme() {
-        const current = html.getAttribute('data-theme') || systemPref;
-        toggle.textContent = current === 'light' ? '☾' : '☀';
-        toggle.setAttribute('aria-label', current === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
-        toggle.setAttribute('aria-pressed', current === 'dark' ? 'true' : 'false');
-      }
-
-      syncTheme();
-
-      toggle.addEventListener('click', () => {
-        const current = html.getAttribute('data-theme') || systemPref;
-        const next = current === 'dark' ? 'light' : 'dark';
-        html.setAttribute('data-theme', next);
-        localStorage.setItem('fc-theme', next);
-        syncTheme();
-      });
-    })();
-  </script>
+<footer class="site-footer theme-dark" role="contentinfo">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="foot-claim">Measure the gap.<br>Redact the cause.<br><span class="foot-hl">Measure again.</span></p>
+      <div class="foot-cols">
+        <div>
+          <h2 class="foot-h">Explore</h2>
+          <ul>
+            <li><a href="../audits.html">Audits</a></li>
+            <li><a href="../explainers.html">Explainers</a></li>
+            <li><a href="../profiler.html">Profiler</a></li>
+            <li><a href="../benchmark.html">Benchmark</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Project</h2>
+          <ul>
+            <li><a href="../method.html">Method</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../about.html#roadmap">Roadmap</a></li>
+            <li><a href="../about.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Elsewhere</h2>
+          <ul>
+            <li><a href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer">GitHub <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">Instagram <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/yash-kewlani-7ab090357" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://github.com/yakew7/Fair-Code/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>&copy; 2026 Yash Kewlani. Fair Code is research and educational content, not legal, medical or compliance advice.</p>
+      <p><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">@thefaircodeproject</a></p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/explainer.js" defer></script>
 </body>
 </html>

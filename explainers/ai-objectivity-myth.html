@@ -28,70 +28,6 @@
 <meta name="twitter:title" content="The Biggest Myth About AI Objectivity · Fair Code">
 <meta name="twitter:description" content="Learn why statistical models trained on biased history reproduce that bias regardless of intent.">
 <meta name="twitter:image" content="https://www.thefaircode.xyz/assets/og/ai-objectivity-myth.png">
-
-<link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
-
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='32' y='18' width='13' height='64' fill='%2314171A'/><rect x='32' y='18' width='42' height='13' fill='%2314171A'/><rect x='32' y='44' width='36' height='13' fill='%234F7A5B'/></svg>">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<script>
-  (function () {
-    const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    const saved = localStorage.getItem('fc-theme') || systemPref;
-    document.documentElement.setAttribute('data-theme', saved);
-  })();
-</script>
-<link rel="stylesheet" href="../assets/explainers.css">
-<style>
-  :root {
-    --bg: #f4f1e8;
-    --surface: #ebe7d9;
-    --border: #d9d3c0;
-    --border2: #bdb59c;
-    --accent: #a63a22;
-    --accent3: #2f6b4f;
-    --text: #36321f;
-    --muted: #7d7459;
-    --white: #1d1910;
-    --bias-track-bg: #e2dcc9;
-
-    --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
-    --sans: 'Archivo', 'Helvetica Neue', sans-serif;
-    --mono: 'IBM Plex Mono', 'SF Mono', monospace;
-  }
-
-  html[data-theme="dark"] {
-    --bg: #15130d;
-    --surface: #1c1912;
-    --border: #2e2a1f;
-    --border2: #443e2d;
-    --accent: #cf6f49;
-    --accent3: #79b294;
-    --text: #cfc7b0;
-    --muted: #8d8367;
-    --white: #f1e9d4;
-    --bias-track-bg: #242013;
-  }
-
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: var(--sans);
-    background: var(--bg);
-    color: var(--text);
-    -webkit-font-smoothing: antialiased;
-    transition: background 0.3s, color 0.3s;
-  }
-  a { color: inherit; }
-  ::selection { background: var(--accent); color: var(--bg); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -109,7 +45,7 @@
       "inDefinedTermSet": {
         "@type": "DefinedTermSet",
         "name": "Fair Code Explainers",
-        "url": "https://www.thefaircode.xyz/index.html#explainers"
+        "url": "https://www.thefaircode.xyz/explainers.html"
       },
       "datePublished": "2026-06-14",
       "dateModified": "2026-10-23"
@@ -149,7 +85,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Explainers",
-          "item": "https://www.thefaircode.xyz/index.html#explainers"
+          "item": "https://www.thefaircode.xyz/explainers.html"
         },
         {
           "@type": "ListItem",
@@ -162,49 +98,90 @@
   ]
 }
 </script>
+<link rel="icon" href="../assets/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+<link rel="preload" href="../assets/fonts/BricolageGrotesque-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    var pref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var saved = null;
+    try { saved = localStorage.getItem('fc-theme'); } catch (e) {}
+    d.setAttribute('data-theme', saved || pref);
+  })();
+</script>
+<link rel="stylesheet" href="../assets/site.css">
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
   window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
 </script>
+<script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="84e0aebf-44e1-466e-b2c6-62f75e1c36c7"></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/explainers.css">
 </head>
 <body class="explainer-page">
-  <a class="skip-link" href="#explainer-start">Skip to content</a>
-  <main class="explainer-shell is-ready" data-explainer-shell>
-    <div class="explainer-topbar">
-      <a class="explainer-back" href="../index.html#explainers">← Back to explainers</a>
-      <div class="explainer-topbar-actions">
-        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/ai-objectivity-myth.md" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
-        <button class="explainer-theme-toggle" id="explainerThemeToggle" aria-label="Toggle theme" aria-pressed="false">☀</button>
-      </div>
+<a class="skip-link" href="#explainer-start">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol><symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.65-.2.65-.46v-1.7c-2.65.58-3.2-1.14-3.2-1.14-.43-1.1-1.06-1.4-1.06-1.4-.87-.6.07-.58.07-.58.96.07 1.47.99 1.47.99.85 1.46 2.24 1.04 2.78.8.09-.62.33-1.04.6-1.28-2.11-.24-4.33-1.06-4.33-4.7 0-1.04.37-1.88.98-2.55-.1-.24-.43-1.21.09-2.52 0 0 .8-.26 2.62.97a9 9 0 0 1 4.76 0c1.82-1.23 2.62-.97 2.62-.97.52 1.31.19 2.28.1 2.52.61.67.98 1.51.98 2.55 0 3.65-2.22 4.46-4.34 4.7.34.3.65.88.65 1.78v2.64c0 .26.16.56.66.46A9.5 9.5 0 0 0 12 2.5Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"/><path d="M15.5 8.5v-2a1.5 1.5 0 0 0-1.5-1.5H6.5A1.5 1.5 0 0 0 5 6.5V14a1.5 1.5 0 0 0 1.5 1.5h2"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></symbol><symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol></svg>
+<header class="site-nav" data-nav>
+  <div class="nav-bar wrap">
+    <a class="brand" href="../index.html" aria-label="Fair Code, home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="26" y="14" width="16" height="72" fill="currentColor"/><rect x="26" y="14" width="52" height="16" fill="currentColor"/><rect x="26" y="44" width="42" height="16" class="mark-bar"/></svg><span class="brand-name">Fair Code</span></a>
+    <nav class="nav-links" aria-label="Primary" id="primaryNav">
+      <ul>
+        <li><a href="../audits.html">Audits</a></li>
+        <li><a href="../explainers.html" aria-current="page">Explainers</a></li>
+        <li><a href="../profiler.html">Profiler</a></li>
+        <li><a href="../benchmark.html">Benchmark</a></li>
+        <li><a href="../method.html">Method</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <a class="nav-gh" href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-github"/></svg><span>GitHub</span></a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="ico ico-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><svg class="ico ico-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
+      <button class="icon-btn nav-burger" type="button" data-nav-toggle aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu"><svg class="ico ico-open" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><svg class="ico ico-close" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
     </div>
+  </div>
+</header>
+<div class="read-progress" aria-hidden="true"><i data-progress></i></div>
 
-    <section class="explainer-hero" id="explainer-start" tabindex="-1">
-      <div class="explainer-kicker">Explainer</div>
+<main>
+  <section class="explainer-hero" id="explainer-start" tabindex="-1">
+    <div class="wrap">
+      <a class="crumb" href="../explainers.html"><svg class="ico ico-back" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg> All explainers</a>
       <h1 class="explainer-headline">The Biggest Myth About AI Objectivity</h1>
       <p class="explainer-lede">&quot;It&#x27;s just math&quot; is not a defense</p>
-      <p class="explainer-lede">Learn why statistical models trained on biased history reproduce that bias regardless of intent. See how COMPAS&#x27;s &quot;neutral&quot; risk score hid an 86.77% fairness gap until the right proxies were found.</p>
-    </section>
+      <p class="explainer-summary">Learn why statistical models trained on biased history reproduce that bias regardless of intent. See how COMPAS&#x27;s &quot;neutral&quot; risk score hid an 86.77% fairness gap until the right proxies were found.</p>
+      <div class="explainer-meta">
+        <span class="explainer-tags"><a class="tag" href="../explainers.html?tag=data">Data bias</a><a class="tag" href="../explainers.html?tag=explainability">Explainability</a></span>
+        <span class="explainer-facts">6 min read · No. 022 of 114</span>
+        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/ai-objectivity-myth.md" target="_blank" rel="noopener noreferrer">Edit on GitHub</a>
+      </div>
+    </div>
+  </section>
 
+  <div class="wrap explainer-layout">
+    <aside class="explainer-toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#the-one-sentence-definition">The One-Sentence Definition</a></li><li><a href="#why-it-matters">Why It Matters</a></li><li><a href="#where-the-myth-comes-from">Where the Myth Comes From</a></li><li><a href="#concrete-example-compas-audit-01">Concrete Example: COMPAS - Audit 01</a></li><li><a href="#detection-code">Detection Code</a></li><li><a href="#limitations-and-trade-offs">Limitations and Trade-offs</a></li><li><a href="#related-concepts">Related Concepts</a></li><li><a href="#related-projects-in-this-repo">Related Projects in This Repo</a></li><li><a href="#further-reading">Further Reading</a></li></ol></aside>
     <article class="explainer-content"><blockquote><p><em>&quot;The algorithm is just math&quot; is the most dangerous sentence in AI - because math trained on biased history produces biased math, and the bias arrives wearing a lab coat.</em></p></blockquote>
-<h3 id="the-one-sentence-definition">The One-Sentence Definition</h3>
+<h2 id="the-one-sentence-definition">The One-Sentence Definition</h2>
 <p>The <strong>AI objectivity myth</strong> is the false belief that because a model&#x27;s decisions come from numbers and statistics rather than human judgment, those decisions are neutral, unbiased, and free of the prejudices that affect human decision-makers.</p>
-<h3 id="why-it-matters">Why It Matters</h3>
+<h2 id="why-it-matters">Why It Matters</h2>
 <p>This myth is why biased systems survive contact with the public. A loan officer who denies Black applicants at twice the rate of white applicants with identical financial profiles would face a discrimination lawsuit. A model that does the exact same thing gets described as &quot;data-driven&quot; and &quot;removing human bias from the loop.&quot; The math doesn&#x27;t make the outcome any less discriminatory - it just makes it harder to challenge, because &quot;the computer said so&quot; sounds like a fact rather than a decision.</p>
 <p>The myth breaks the standard defense people reach for first: &quot;we didn&#x27;t tell it to discriminate, so it can&#x27;t be discriminating.&quot; That defense assumes bias requires intent. It doesn&#x27;t. A Random Forest Classifier has no intent at all - it just finds whatever patterns minimize prediction error on the training data. If the training data encodes a history of unequal policing, unequal lending, or unequal healthcare access, the model will faithfully learn that history and apply it forward. Objectivity isn&#x27;t a property the model starts with. It&#x27;s a property someone has to build in, audit for, and prove.</p>
-<h3 id="where-the-myth-comes-from">Where the Myth Comes From</h3>
+<h2 id="where-the-myth-comes-from">Where the Myth Comes From</h2>
 <p>The myth has three load-bearing assumptions, and every audit in this repo breaks at least one of them.</p>
-<h4 id="1-it-s-just-statistics-and-statistics-don-t-have-opinions">1. &quot;It&#x27;s just statistics, and statistics don&#x27;t have opinions&quot;</h4>
+<h3 id="1-it-s-just-statistics-and-statistics-don-t-have-opinions">1. &quot;It&#x27;s just statistics, and statistics don&#x27;t have opinions&quot;</h3>
 <p>Statistics describe whatever data you feed them. If the data itself reflects a biased world - more policing in some neighborhoods, fewer approved loans to some groups historically, different diagnostic follow-up by demographic - the statistics will describe that bias accurately. Accurate description of a biased world is not the same as a fair decision rule for that world. See <a href="label-bias.html">label-bias.md</a> for how this plays out when the &quot;ground truth&quot; labels themselves are the product of biased human decisions.</p>
-<h4 id="2-we-removed-the-protected-attribute-so-it-can-t-use-it">2. &quot;We removed the protected attribute, so it can&#x27;t use it&quot;</h4>
+<h3 id="2-we-removed-the-protected-attribute-so-it-can-t-use-it">2. &quot;We removed the protected attribute, so it can&#x27;t use it&quot;</h3>
 <p>This is the single most common justification, and it&#x27;s the one Fair Code exists to disprove. Every audit in this repo starts here. Dropping <code>race</code> or <code>gender</code> or <code>age</code> from the feature list does nothing if other columns - <code>CustodyStatus</code>, <code>employment</code> tenure, <code>payer_code</code>, <code>occupation</code> - carry the same signal through a side door. See <a href="proxy-variables.html">proxy-variables.md</a> and <a href="proxy-entanglement.html">proxy-entanglement.md</a> for the mechanics.</p>
-<h4 id="3-high-accuracy-means-the-model-is-correct">3. &quot;High accuracy means the model is correct&quot;</h4>
+<h3 id="3-high-accuracy-means-the-model-is-correct">3. &quot;High accuracy means the model is correct&quot;</h3>
 <p>A model can be 99% accurate on its test set and still be wrong in exactly the cases that matter most - the ones involving the population it was never properly trained on, or the ones where &quot;accurate&quot; was measured against biased labels in the first place. Accuracy answers &quot;does the model match the data?&quot; It does not answer &quot;is the data, or the decision rule, fair?&quot; Those are different questions, and the objectivity myth conflates them.</p>
-<h3 id="concrete-example-compas-audit-01">Concrete Example: COMPAS - Audit 01</h3>
+<h2 id="concrete-example-compas-audit-01">Concrete Example: COMPAS - Audit 01</h2>
 <p>COMPAS is used across 46 US states to score a defendant&#x27;s likelihood of reoffending, and judges use that score in bail, sentencing, and parole decisions. It is presented to courts as a neutral, statistically validated risk tool - the textbook case of the objectivity myth in production.</p>
 <p>The biased model (<code>unfair.py</code>), trained with race included, produced a &quot;High Risk&quot; classification rate of 86.77% for one group versus 0.4% for another - an 86.77% percentage-point fairness gap on a tool actively informing custody decisions for over a million people a year.</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python"># unfair.py - race_binary included as a direct feature
@@ -215,7 +192,7 @@ model = RandomForestClassifier(n_estimators=100, random_state=42)
 model.fit(X_train, y_train)
 # Fairness Gap: 86.77%</code></pre>
 <p>Removing <code>race_binary</code> alone takes the gap from 86.77pp down to 18.38pp - a real, large drop, not a &quot;barely moves&quot; story. <code>CustodyStatus</code> does correlate with race (communities that were over-policed historically generate more &quot;custody status&quot; records today, independent of actual reoffense risk), but its own marginal contribution on top of race is only about 2.7 points: dropping <code>race_binary</code> <em>and</em> <code>CustodyStatus</code> together reaches 15.69%, an 82% reduction overall. The model was never neutral. It was a faithful record of an unequal criminal justice system, expressed as a probability - and most of that record ran through race directly, not through a single proxy standing in for it.</p>
-<h3 id="detection-code">Detection Code</h3>
+<h2 id="detection-code">Detection Code</h2>
 <p>This function checks whether a model&#x27;s outcome rates differ across protected groups by more than a configurable threshold, and flags features that correlate with the protected attribute strongly enough to explain the gap on their own.</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python">import pandas as pd
 from scipy.stats import chi2_contingency, pearsonr
@@ -274,48 +251,72 @@ def find_features_explaining_gap(df, protected_col, candidate_cols, p_threshold=
 # Usage example
 # audit_objectivity_claim(df, &quot;predicted_high_risk&quot;, &quot;race_binary&quot;)
 # find_features_explaining_gap(df, &quot;race_binary&quot;, [&quot;CustodyStatus&quot;, &quot;MaritalStatus&quot;, &quot;Sex_Code_Text&quot;])</code></pre>
-<h3 id="limitations-and-trade-offs">Limitations and Trade-offs</h3>
-<h4 id="1-a-passing-audit-is-a-snapshot-not-a-guarantee">1. A passing audit is a snapshot, not a guarantee</h4>
+<h2 id="limitations-and-trade-offs">Limitations and Trade-offs</h2>
+<h3 id="1-a-passing-audit-is-a-snapshot-not-a-guarantee">1. A passing audit is a snapshot, not a guarantee</h3>
 <p>Demonstrating that a model&#x27;s outcome rates are close across groups today says nothing about tomorrow. Retraining on new data, a shift in the applicant or defendant population, or a change in how an upstream system labels its inputs can reopen a gap that was previously closed. See <a href="distribution-shift.html">distribution-shift.md</a>.</p>
-<h4 id="2-objective-and-explainable-are-not-the-same-thing">2. &quot;Objective&quot; and &quot;explainable&quot; are not the same thing</h4>
+<h3 id="2-objective-and-explainable-are-not-the-same-thing">2. &quot;Objective&quot; and &quot;explainable&quot; are not the same thing</h3>
 <p>A model can produce numerically identical outcome rates across groups while still being a black box about <em>why</em> it reached any individual decision. Demographic parity at the aggregate level does not mean any single person can get a meaningful answer to &quot;why was I denied?&quot; That&#x27;s a separate problem - see <a href="shap-values.html">shap-values.md</a>.</p>
-<h4 id="3-removing-the-myth-doesn-t-remove-the-trade-off">3. Removing the myth doesn&#x27;t remove the trade-off</h4>
+<h3 id="3-removing-the-myth-doesn-t-remove-the-trade-off">3. Removing the myth doesn&#x27;t remove the trade-off</h3>
 <p>Even a model that has been correctly audited and stripped of protected attributes and known proxies still has to choose <em>which</em> fairness definition to satisfy, and <a href="fairness-metric-conflicts.html">fairness-metric-conflicts.md</a> shows that several of the most common definitions are mathematically impossible to satisfy all at once. &quot;We fixed the objectivity problem&quot; can quietly become &quot;we picked one fairness metric and stopped checking the others.&quot;</p>
-<h4 id="4-the-myth-can-survive-the-audit-just-relocated">4. The myth can survive the audit, just relocated</h4>
+<h3 id="4-the-myth-can-survive-the-audit-just-relocated">4. The myth can survive the audit, just relocated</h3>
 <p>Even after a model is shown not to be objective, the institutional response is often to treat the <em>next</em> model as objective by default, restarting the same cycle. Calling out the myth once does not install permanent skepticism - it has to be re-applied to every new system, every retraining cycle, and every vendor claim of &quot;AI-powered, bias-free decisioning.&quot;</p>
-<h3 id="related-concepts">Related Concepts</h3>
+<h2 id="related-concepts">Related Concepts</h2>
 <ul><li><a href="ml-bias.html">What Is Machine Learning Bias?</a> - the four entry points (data, labels, proxies, feedback loops) through which the &quot;neutral&quot; model absorbs bias in the first place.</li><li><a href="proxy-variables.html">What Is a Proxy Variable?</a> - the specific mechanism behind &quot;we removed the protected attribute, so it&#x27;s fine.&quot;</li><li><a href="label-bias.html">What Is Label Bias?</a> - why the &quot;ground truth&quot; a model is trained to match is itself a human judgment, not a fact.</li><li><a href="how-ai-detects-patterns.html">How Does AI Detect Patterns?</a> - the mechanical reason a Random Forest cannot tell a causal pattern from a discriminatory one.</li><li><a href="automation-bias.html">What Is Automation Bias?</a> - why deference to a score is misplaced</li></ul>
-<h3 id="related-projects-in-this-repo">Related Projects in This Repo</h3>
-<ul><li><a href="../index.html#project-compas"><code>COMPAS/</code></a> - the highest-profile example of a &quot;neutral risk score&quot; actively used in court decisions, with an 86.77% fairness gap before mitigation.</li><li><a href="../index.html#project-benefits"><code>Benefits Denial/</code></a> - a welfare eligibility model where &quot;objective&quot; income and household features encode sex, race, and national origin simultaneously.</li><li><a href="../index.html#project-readmission"><code>Healthcare Readmission/</code></a> - clinical &quot;risk scores&quot; that look like medicine but encode insurance access and discharge-destination disparities.</li></ul>
-<h3 id="further-reading">Further Reading</h3>
+<h2 id="related-projects-in-this-repo">Related Projects in This Repo</h2>
+<ul><li><a href="../audits/compas.html"><code>COMPAS/</code></a> - the highest-profile example of a &quot;neutral risk score&quot; actively used in court decisions, with an 86.77% fairness gap before mitigation.</li><li><a href="../audits/benefits-denial.html"><code>Benefits Denial/</code></a> - a welfare eligibility model where &quot;objective&quot; income and household features encode sex, race, and national origin simultaneously.</li><li><a href="../audits/healthcare-readmission.html"><code>Healthcare Readmission/</code></a> - clinical &quot;risk scores&quot; that look like medicine but encode insurance access and discharge-destination disparities.</li></ul>
+<h2 id="further-reading">Further Reading</h2>
 <ul><li><a href="https://www.penguinrandomhouse.com/books/241363/weapons-of-math-destruction-by-cathy-oneil/" target="_blank" rel="noreferrer noopener">O&#x27;Neil, C. (2016): Weapons of Math Destruction</a> - the foundational case for why &quot;it&#x27;s just an algorithm&quot; is not a defense, with examples spanning credit, employment, and criminal justice.</li><li><a href="https://www.propublica.org/article/machine-bias-risk-assessments-in-criminal-sentencing" target="_blank" rel="noreferrer noopener">Angwin, J. et al. (2016): Machine Bias, ProPublica</a> - the original investigation showing COMPAS scores were presented as objective risk assessments while producing racially disparate outcomes.</li><li><a href="https://fairmlbook.org" target="_blank" rel="noreferrer noopener">Barocas, S., Hardt, M., &amp; Narayanan, A.: <em>Fairness and Machine Learning</em> (fairmlbook.org)</a> - the standard reference for why statistical models trained on historical data inherit the properties of that history, including its inequities.</li></ul>
 <hr>
 <p><em>Part of <a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noreferrer noopener">The Fair Code Project</a> - exposing and fixing algorithmic bias with real data and open code.</em></p></article>
-  </main>
+  </div>
 
-  <script>
-    (function () {
-      const toggle = document.getElementById('explainerThemeToggle');
-      const html = document.documentElement;
-      const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  <section class="wrap explainer-after" aria-label="Keep reading">
+    <nav class="pager" aria-label="Neighbouring explainers"><a href="distribution-shift.html"><span>Previous explainer</span><strong>Distribution Shift</strong></a><a href="confounding-variable.html" class="pager-next"><span>Next explainer</span><strong>Confounding Variable</strong></a></nav>
+    <div class="explainer-related"><h2>Related explainers</h2><ol class="ex-list"><li><a class="ex-item" href="ml-bias.html"><span class="n">018</span><h3>What Is Machine Learning Bias?</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>Four entry points. One pipeline. Measurable everywhere.</p></a></li><li><a class="ex-item" href="supervised-learning.html"><span class="n">026</span><h3>What Is Supervised Learning?</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>Teaching a model to reproduce exactly what it was shown</p></a></li><li><a class="ex-item" href="proxy-entanglement.html"><span class="n">017</span><h3>Proxy Entanglement</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>When proxies form clusters instead of single features.</p></a></li></ol></div>
+  </section>
+</main>
 
-      function syncTheme() {
-        const current = html.getAttribute('data-theme') || systemPref;
-        toggle.textContent = current === 'light' ? '☾' : '☀';
-        toggle.setAttribute('aria-label', current === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
-        toggle.setAttribute('aria-pressed', current === 'dark' ? 'true' : 'false');
-      }
-
-      syncTheme();
-
-      toggle.addEventListener('click', () => {
-        const current = html.getAttribute('data-theme') || systemPref;
-        const next = current === 'dark' ? 'light' : 'dark';
-        html.setAttribute('data-theme', next);
-        localStorage.setItem('fc-theme', next);
-        syncTheme();
-      });
-    })();
-  </script>
+<footer class="site-footer theme-dark" role="contentinfo">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="foot-claim">Measure the gap.<br>Redact the cause.<br><span class="foot-hl">Measure again.</span></p>
+      <div class="foot-cols">
+        <div>
+          <h2 class="foot-h">Explore</h2>
+          <ul>
+            <li><a href="../audits.html">Audits</a></li>
+            <li><a href="../explainers.html">Explainers</a></li>
+            <li><a href="../profiler.html">Profiler</a></li>
+            <li><a href="../benchmark.html">Benchmark</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Project</h2>
+          <ul>
+            <li><a href="../method.html">Method</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../about.html#roadmap">Roadmap</a></li>
+            <li><a href="../about.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Elsewhere</h2>
+          <ul>
+            <li><a href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer">GitHub <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">Instagram <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/yash-kewlani-7ab090357" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://github.com/yakew7/Fair-Code/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>&copy; 2026 Yash Kewlani. Fair Code is research and educational content, not legal, medical or compliance advice.</p>
+      <p><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">@thefaircodeproject</a></p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/explainer.js" defer></script>
 </body>
 </html>

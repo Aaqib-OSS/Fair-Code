@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Method · Fair Code</title>
+<meta name="description" content="How every Fair Code audit works: train, measure the gap, remove protected attributes and proxies, retrain, measure again. Six fairness metrics, five strategies, bootstrap confidence intervals.">
+<meta name="author" content="Yash Kewlani">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.thefaircode.xyz/method.html">
+<meta property="og:site_name" content="Fair Code">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Method · Fair Code">
+<meta property="og:description" content="The pipeline behind every Fair Code audit: measure the gap, remove protected attributes and proxies, measure again.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.thefaircode.xyz/method.html">
+<meta property="og:image" content="https://www.thefaircode.xyz/assets/og/home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Method · Fair Code">
+<meta name="twitter:description" content="The pipeline behind every Fair Code audit: measure the gap, remove protected attributes and proxies, measure again.">
+<meta name="twitter:image" content="https://www.thefaircode.xyz/assets/og/home.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Fair Code", "item": "https://www.thefaircode.xyz/"},
+    {"@type": "ListItem", "position": 2, "name": "Method", "item": "https://www.thefaircode.xyz/method.html"}
+  ]
+}
+</script>
+<!--site:head-->
+<link rel="icon" href="assets/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+<link rel="preload" href="assets/fonts/BricolageGrotesque-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    var pref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var saved = null;
+    try { saved = localStorage.getItem('fc-theme'); } catch (e) {}
+    d.setAttribute('data-theme', saved || pref);
+  })();
+</script>
+<link rel="stylesheet" href="assets/site.css">
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="84e0aebf-44e1-466e-b2c6-62f75e1c36c7"></script>
+<!--/site:head-->
+<link rel="stylesheet" href="assets/page.css">
+</head>
+<body data-page="method">
+<a class="skip-link" href="#main">Skip to content</a>
+<!--site:nav-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol><symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.65-.2.65-.46v-1.7c-2.65.58-3.2-1.14-3.2-1.14-.43-1.1-1.06-1.4-1.06-1.4-.87-.6.07-.58.07-.58.96.07 1.47.99 1.47.99.85 1.46 2.24 1.04 2.78.8.09-.62.33-1.04.6-1.28-2.11-.24-4.33-1.06-4.33-4.7 0-1.04.37-1.88.98-2.55-.1-.24-.43-1.21.09-2.52 0 0 .8-.26 2.62.97a9 9 0 0 1 4.76 0c1.82-1.23 2.62-.97 2.62-.97.52 1.31.19 2.28.1 2.52.61.67.98 1.51.98 2.55 0 3.65-2.22 4.46-4.34 4.7.34.3.65.88.65 1.78v2.64c0 .26.16.56.66.46A9.5 9.5 0 0 0 12 2.5Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"/><path d="M15.5 8.5v-2a1.5 1.5 0 0 0-1.5-1.5H6.5A1.5 1.5 0 0 0 5 6.5V14a1.5 1.5 0 0 0 1.5 1.5h2"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></symbol><symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol></svg>
+<header class="site-nav" data-nav>
+  <div class="nav-bar wrap">
+    <a class="brand" href="index.html" aria-label="Fair Code, home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="26" y="14" width="16" height="72" fill="currentColor"/><rect x="26" y="14" width="52" height="16" fill="currentColor"/><rect x="26" y="44" width="42" height="16" class="mark-bar"/></svg><span class="brand-name">Fair Code</span></a>
+    <nav class="nav-links" aria-label="Primary" id="primaryNav">
+      <ul>
+        <li><a href="audits.html">Audits</a></li>
+        <li><a href="explainers.html">Explainers</a></li>
+        <li><a href="profiler.html">Profiler</a></li>
+        <li><a href="benchmark.html">Benchmark</a></li>
+        <li><a href="method.html" aria-current="page">Method</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <a class="nav-gh" href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-github"/></svg><span>GitHub</span></a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="ico ico-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><svg class="ico ico-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
+      <button class="icon-btn nav-burger" type="button" data-nav-toggle aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu"><svg class="ico ico-open" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><svg class="ico ico-close" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
+    </div>
+  </div>
+</header>
+<!--/site:nav-->
+
+<main id="main" tabindex="-1">
+  <header class="page-hero wrap">
+    <h1 class="page-title"><span class="mask" data-reveal><span>Measure.</span></span><span class="mask" data-reveal style="--d:100ms"><span>Redact.</span></span><span class="mask" data-reveal style="--d:200ms"><span><mark class="hl">Measure</mark> again.</span></span></h1>
+    <p class="page-lede" data-reveal style="--d:320ms">Every audit in this repo follows one pipeline. It is reproducible, it is the same for all seven domains, and every step is a few lines of Python you can read.</p>
+  </header>
+
+  <section class="section--tight wrap" aria-labelledby="pipeline-title">
+    <div class="split">
+      <div class="sticky" data-reveal>
+        <h2 id="pipeline-title">The pipeline</h2>
+        <div class="prose" style="margin-top:20px"><p>The fixed settings are deliberately boring, so the only thing that changes between the biased and the fair model is what the model is allowed to see.</p></div>
+        <pre data-no-copy tabindex="0" aria-label="Audit configuration" style="margin-top:28px"><code>model   = RandomForestClassifier
+split   = train_test_split(test_size=0.2,
+                           random_state=42)
+metric  = demographic_parity
+fix     = drop protected attributes + proxies
+stats   = bootstrap CI + permutation test</code></pre>
+      </div>
+      <ol class="steps" data-reveal>
+        <li class="step"><h3>Load a real dataset</h3><p>Real data with demographic signals: ProPublica's COMPAS scores, Kaggle recruitment and insurance data, the UCI census and credit sets, a hospital readmission study, the NIJ recidivism challenge. Datasets live beside the scripts.</p></li>
+        <li class="step"><h3>Train the biased model</h3><p>Protected attributes such as race, gender and age stay in alongside the predictive features. <code>unfair.py</code> shows what a model learns when nothing stops it.</p></li>
+        <li class="step"><h3>Measure the gap</h3><p>Compare the positive prediction rate across demographic groups. Each gap ships with a 95% bootstrap confidence interval and a permutation-test p-value, so a real disparity can be told apart from sampling noise.</p></li>
+        <li class="step"><h3>Remove attributes and proxies</h3><p>Drop the protected attributes, then the correlated proxy variables that smuggle the signal back in: <code>CustodyStatus</code> in COMPAS, <code>employment</code> in German credit, <code>payer_code</code> in readmission. Each audit's <code>audit.yaml</code> declares both lists.</p></li>
+        <li class="step"><h3>Retrain and measure again</h3><p>A fair model trained on the remaining features, then the gap is measured the same way. <code>fair.py</code> prints both results side by side.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section band-alt" aria-labelledby="metrics-title">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <h2 id="metrics-title">Six ways to measure the same model.</h2>
+        <p>Demographic parity is the metric the audits mitigate. The benchmark harness scores every run on all six, because no single number captures fairness.</p>
+      </div>
+      <div class="tbl-wrap" data-reveal>
+        <table class="tbl">
+          <thead><tr><th scope="col">Metric</th><th scope="col">What it compares across groups</th><th scope="col">Explainer</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Demographic parity difference</th><td>The rate of favorable outcomes.</td><td><a href="explainers/demographic-parity.html">Demographic Parity</a></td></tr>
+            <tr><th scope="row">Disparate impact ratio</th><td>The ratio of favorable-outcome rates. Below 0.8 fails the four-fifths rule.</td><td><a href="explainers/disparate-impact.html">Disparate Impact</a></td></tr>
+            <tr><th scope="row">Equal opportunity difference</th><td>The true positive rate, among people who deserved a favorable outcome.</td><td><a href="explainers/equal-opportunity.html">Equal Opportunity</a></td></tr>
+            <tr><th scope="row">Equalized odds difference</th><td>Both error rates: true positives and false positives.</td><td><a href="explainers/equalized-odds.html">Equalized Odds</a></td></tr>
+            <tr><th scope="row">Predictive parity difference</th><td>Precision: how often a positive prediction is right.</td><td><a href="explainers/predictive-parity.html">Predictive Parity</a></td></tr>
+            <tr><th scope="row">Accuracy equality difference</th><td>Overall accuracy.</td><td><a href="explainers/accuracy-equality.html">Accuracy Equality</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="prose" style="margin-top:28px" data-reveal><a href="explainers/fairness-metric-conflicts.html">Why fairness metrics conflict</a> explains why a model can pass one and fail another, and why picking the metric is itself a judgment call.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="strat-title">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <h2 id="strat-title">Five strategies, compared.</h2>
+        <p>The per-audit scripts use the simple drop-the-columns fix. The benchmark harness runs five strategies across three model families on every audit.</p>
+      </div>
+      <div class="tbl-wrap" data-reveal>
+        <table class="tbl">
+          <thead><tr><th scope="col">Strategy</th><th scope="col">Stage</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Baseline</th><td>None</td><td>Train on every column, protected attribute included.</td></tr>
+            <tr><th scope="row">Drop protected</th><td>Pre-processing</td><td>Remove the protected attribute. Also called fairness through unawareness.</td></tr>
+            <tr><th scope="row">Drop protected + proxies</th><td>Pre-processing</td><td>Remove the protected attribute and the columns that stand in for it.</td></tr>
+            <tr><th scope="row">ExponentiatedGradient</th><td>In-processing</td><td>Fairlearn trains the model under a demographic parity constraint.</td></tr>
+            <tr><th scope="row">ThresholdOptimizer</th><td>Post-processing</td><td>Fairlearn keeps the model and tunes a decision threshold per group.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="prose" style="margin-top:28px" data-reveal>See the strategies side by side in the <a href="benchmark.html">benchmark dashboard</a>, or read <a href="explainers/choosing-a-mitigation-strategy.html">choosing a mitigation strategy</a>.</p>
+    </div>
+  </section>
+
+  <section class="section band theme-dark" aria-labelledby="honest-title">
+    <div class="wrap split">
+      <div class="sticky" data-reveal><h2 id="honest-title">What this does not show.</h2></div>
+      <div class="prose" data-reveal style="--d:100ms">
+        <p><strong>A small gap is not a proof of fairness.</strong> Some audits end with a gap that is not statistically significant before or after, such as German Credit on a 200-row test set. The confidence interval is printed so you can see that.</p>
+        <p><strong>Removing columns can leave a gap that the labels created.</strong> Tenant Screening only falls from 6.68 to 5.16 points because the model predicts re-arrest, and re-arrest is itself a policed quantity.</p>
+        <p><strong>Constraint methods hit the metric they optimise.</strong> A near-zero parity gap from in-processing or post-processing should be read next to its accuracy cost and the other five metrics.</p>
+        <p><strong>Which numbers are quoted.</strong> Benchmark figures on this site come from <code>results/</code> (current). <code>paper/results-frozen/</code> is an earlier snapshot kept for comparison.</p>
+        <p>None of this is legal, medical or compliance advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-flag" aria-labelledby="reproduce-title">
+    <div class="wrap split">
+      <div data-reveal>
+        <h2 id="reproduce-title">Reproduce a result.</h2>
+        <div class="prose" style="margin-top:20px"><p style="color:#1d1e21">Python 3.10 or newer, then run any audit's two scripts from the repository root. Pinned versions are in <code>requirements-lock.txt</code>.</p></div>
+        <p style="margin-top:28px"><a class="btn btn--ink" href="audits.html">Pick an audit <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></p>
+      </div>
+      <pre data-reveal style="--d:100ms;background:var(--on-flag);color:#f0f0ea;border-color:transparent" tabindex="0" aria-label="Setup commands"><code>git clone https://github.com/yakew7/Fair-Code
+cd Fair-Code
+make setup
+python "COMPAS/unfair.py"
+python "COMPAS/fair.py"</code></pre>
+    </div>
+  </section>
+</main>
+
+<!--site:footer-->
+<footer class="site-footer theme-dark" role="contentinfo">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="foot-claim">Measure the gap.<br>Redact the cause.<br><span class="foot-hl">Measure again.</span></p>
+      <div class="foot-cols">
+        <div>
+          <h2 class="foot-h">Explore</h2>
+          <ul>
+            <li><a href="audits.html">Audits</a></li>
+            <li><a href="explainers.html">Explainers</a></li>
+            <li><a href="profiler.html">Profiler</a></li>
+            <li><a href="benchmark.html">Benchmark</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Project</h2>
+          <ul>
+            <li><a href="method.html">Method</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="about.html#roadmap">Roadmap</a></li>
+            <li><a href="about.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Elsewhere</h2>
+          <ul>
+            <li><a href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer">GitHub <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">Instagram <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/yash-kewlani-7ab090357" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://github.com/yakew7/Fair-Code/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>&copy; 2026 Yash Kewlani. Fair Code is research and educational content, not legal, medical or compliance advice.</p>
+      <p><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">@thefaircodeproject</a></p>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
+<!--/site:footer-->
+</body>
+</html>

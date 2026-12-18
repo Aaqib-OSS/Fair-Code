@@ -78,6 +78,7 @@ def _git_repo(root, *, failing_builder=False, require_new_assets=False, hanging_
         builder = "pass\n"
     (scripts / "build_explainers.py").write_text("pass\n" if hanging_builder == "generate_og_images.py" else builder, encoding="utf-8")
     (scripts / "generate_og_images.py").write_text(builder if hanging_builder == "generate_og_images.py" else "pass\n", encoding="utf-8")
+    (scripts / "build_site.py").write_text("pass\n", encoding="utf-8")  # the site-shell step is a no-op in the fixture repo
     (scripts / "freeze_paper_results.py").write_text(
         "def mirror_for_mcp(): pass\ndef mirror_current_for_mcp(): pass\n",
         encoding="utf-8",

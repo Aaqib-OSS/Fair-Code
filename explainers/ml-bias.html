@@ -28,70 +28,6 @@
 <meta name="twitter:title" content="What Is Machine Learning Bias? · Fair Code">
 <meta name="twitter:description" content="How bias enters AI systems through training data, labels, proxy variables and feedback loops, with detection code and examples from every audit.">
 <meta name="twitter:image" content="https://www.thefaircode.xyz/assets/og/ml-bias.png">
-
-<link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
-
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='32' y='18' width='13' height='64' fill='%2314171A'/><rect x='32' y='18' width='42' height='13' fill='%2314171A'/><rect x='32' y='44' width='36' height='13' fill='%234F7A5B'/></svg>">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<script>
-  (function () {
-    const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    const saved = localStorage.getItem('fc-theme') || systemPref;
-    document.documentElement.setAttribute('data-theme', saved);
-  })();
-</script>
-<link rel="stylesheet" href="../assets/explainers.css">
-<style>
-  :root {
-    --bg: #f4f1e8;
-    --surface: #ebe7d9;
-    --border: #d9d3c0;
-    --border2: #bdb59c;
-    --accent: #a63a22;
-    --accent3: #2f6b4f;
-    --text: #36321f;
-    --muted: #7d7459;
-    --white: #1d1910;
-    --bias-track-bg: #e2dcc9;
-
-    --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
-    --sans: 'Archivo', 'Helvetica Neue', sans-serif;
-    --mono: 'IBM Plex Mono', 'SF Mono', monospace;
-  }
-
-  html[data-theme="dark"] {
-    --bg: #15130d;
-    --surface: #1c1912;
-    --border: #2e2a1f;
-    --border2: #443e2d;
-    --accent: #cf6f49;
-    --accent3: #79b294;
-    --text: #cfc7b0;
-    --muted: #8d8367;
-    --white: #f1e9d4;
-    --bias-track-bg: #242013;
-  }
-
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: var(--sans);
-    background: var(--bg);
-    color: var(--text);
-    -webkit-font-smoothing: antialiased;
-    transition: background 0.3s, color 0.3s;
-  }
-  a { color: inherit; }
-  ::selection { background: var(--accent); color: var(--bg); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -109,7 +45,7 @@
       "inDefinedTermSet": {
         "@type": "DefinedTermSet",
         "name": "Fair Code Explainers",
-        "url": "https://www.thefaircode.xyz/index.html#explainers"
+        "url": "https://www.thefaircode.xyz/explainers.html"
       },
       "datePublished": "2026-06-10",
       "dateModified": "2026-10-23"
@@ -149,7 +85,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Explainers",
-          "item": "https://www.thefaircode.xyz/index.html#explainers"
+          "item": "https://www.thefaircode.xyz/explainers.html"
         },
         {
           "@type": "ListItem",
@@ -162,68 +98,108 @@
   ]
 }
 </script>
+<link rel="icon" href="../assets/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+<link rel="preload" href="../assets/fonts/BricolageGrotesque-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    var pref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var saved = null;
+    try { saved = localStorage.getItem('fc-theme'); } catch (e) {}
+    d.setAttribute('data-theme', saved || pref);
+  })();
+</script>
+<link rel="stylesheet" href="../assets/site.css">
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
   window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
 </script>
+<script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="84e0aebf-44e1-466e-b2c6-62f75e1c36c7"></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/explainers.css">
 </head>
 <body class="explainer-page">
-  <a class="skip-link" href="#explainer-start">Skip to content</a>
-  <main class="explainer-shell is-ready" data-explainer-shell>
-    <div class="explainer-topbar">
-      <a class="explainer-back" href="../index.html#explainers">← Back to explainers</a>
-      <div class="explainer-topbar-actions">
-        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/ml-bias.md" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
-        <button class="explainer-theme-toggle" id="explainerThemeToggle" aria-label="Toggle theme" aria-pressed="false">☀</button>
-      </div>
+<a class="skip-link" href="#explainer-start">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol><symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.65-.2.65-.46v-1.7c-2.65.58-3.2-1.14-3.2-1.14-.43-1.1-1.06-1.4-1.06-1.4-.87-.6.07-.58.07-.58.96.07 1.47.99 1.47.99.85 1.46 2.24 1.04 2.78.8.09-.62.33-1.04.6-1.28-2.11-.24-4.33-1.06-4.33-4.7 0-1.04.37-1.88.98-2.55-.1-.24-.43-1.21.09-2.52 0 0 .8-.26 2.62.97a9 9 0 0 1 4.76 0c1.82-1.23 2.62-.97 2.62-.97.52 1.31.19 2.28.1 2.52.61.67.98 1.51.98 2.55 0 3.65-2.22 4.46-4.34 4.7.34.3.65.88.65 1.78v2.64c0 .26.16.56.66.46A9.5 9.5 0 0 0 12 2.5Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"/><path d="M15.5 8.5v-2a1.5 1.5 0 0 0-1.5-1.5H6.5A1.5 1.5 0 0 0 5 6.5V14a1.5 1.5 0 0 0 1.5 1.5h2"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></symbol><symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol></svg>
+<header class="site-nav" data-nav>
+  <div class="nav-bar wrap">
+    <a class="brand" href="../index.html" aria-label="Fair Code, home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="26" y="14" width="16" height="72" fill="currentColor"/><rect x="26" y="14" width="52" height="16" fill="currentColor"/><rect x="26" y="44" width="42" height="16" class="mark-bar"/></svg><span class="brand-name">Fair Code</span></a>
+    <nav class="nav-links" aria-label="Primary" id="primaryNav">
+      <ul>
+        <li><a href="../audits.html">Audits</a></li>
+        <li><a href="../explainers.html" aria-current="page">Explainers</a></li>
+        <li><a href="../profiler.html">Profiler</a></li>
+        <li><a href="../benchmark.html">Benchmark</a></li>
+        <li><a href="../method.html">Method</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <a class="nav-gh" href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-github"/></svg><span>GitHub</span></a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="ico ico-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><svg class="ico ico-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
+      <button class="icon-btn nav-burger" type="button" data-nav-toggle aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu"><svg class="ico ico-open" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><svg class="ico ico-close" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
     </div>
+  </div>
+</header>
+<div class="read-progress" aria-hidden="true"><i data-progress></i></div>
 
-    <section class="explainer-hero" id="explainer-start" tabindex="-1">
-      <div class="explainer-kicker">Explainer</div>
+<main>
+  <section class="explainer-hero" id="explainer-start" tabindex="-1">
+    <div class="wrap">
+      <a class="crumb" href="../explainers.html"><svg class="ico ico-back" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg> All explainers</a>
       <h1 class="explainer-headline">What Is Machine Learning Bias?</h1>
       <p class="explainer-lede">Four entry points. One pipeline. Measurable everywhere.</p>
-      <p class="explainer-lede">Understand how bias enters AI systems through training data, labels, proxy variables, and feedback loops - with detection code and real examples from every audit in this repo.</p>
-    </section>
+      <p class="explainer-summary">Understand how bias enters AI systems through training data, labels, proxy variables, and feedback loops - with detection code and real examples from every audit in this repo.</p>
+      <div class="explainer-meta">
+        <span class="explainer-tags"><a class="tag" href="../explainers.html?tag=detection">Detection</a><a class="tag" href="../explainers.html?tag=data">Data bias</a><a class="tag" href="../explainers.html?tag=explainability">Explainability</a></span>
+        <span class="explainer-facts">9 min read · No. 018 of 114</span>
+        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/ml-bias.md" target="_blank" rel="noopener noreferrer">Edit on GitHub</a>
+      </div>
+    </div>
+  </section>
 
-    <article class="explainer-content"><h2 id="explainer-what-is-machine-learning-bias">Explainer: What Is Machine Learning Bias?</h2>
-<blockquote><p><em>Machine learning bias is not a bug. It is a feature of systems trained on human decisions - and the first step to fixing it is understanding exactly what kind of bias you are dealing with.</em></p></blockquote>
+  <div class="wrap explainer-layout">
+    <aside class="explainer-toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#the-one-sentence-definition">The One-Sentence Definition</a></li><li><a href="#why-it-matters">Why It Matters</a></li><li><a href="#the-four-entry-points">The Four Entry Points</a></li><li><a href="#the-two-kinds-of-bias-by-intent">The Two Kinds of Bias By Intent</a></li><li><a href="#concrete-example-compas-audit-01">Concrete Example: COMPAS - Audit 01</a></li><li><a href="#detection-code">Detection Code</a></li><li><a href="#the-fairness-metric-question">The Fairness Metric Question</a></li><li><a href="#limitations">Limitations</a></li><li><a href="#related-concepts">Related Concepts</a></li><li><a href="#related-projects-in-this-repo">Related Projects in This Repo</a></li><li><a href="#further-reading">Further Reading</a></li></ol></aside>
+    <article class="explainer-content"><blockquote><p><em>Machine learning bias is not a bug. It is a feature of systems trained on human decisions - and the first step to fixing it is understanding exactly what kind of bias you are dealing with.</em></p></blockquote>
 <hr>
-<h3 id="the-one-sentence-definition">The One-Sentence Definition</h3>
+<h2 id="the-one-sentence-definition">The One-Sentence Definition</h2>
 <p><strong>Machine learning bias</strong> occurs when a model produces systematically different outcomes for different demographic groups - not because of legitimate differences in the underlying signal, but because of how the training data was collected, labelled, or used.</p>
 <hr>
-<h3 id="why-it-matters">Why It Matters</h3>
+<h2 id="why-it-matters">Why It Matters</h2>
 <p>Every audit in this repository starts from the same premise: the bias is real, it is measurable, and it is fixable. But before you can measure or fix it, you need a precise vocabulary for what you are looking at.</p>
 <p>ML bias is not one thing. It enters a model at multiple stages - in the data before training begins, in the labels that define what the model is optimised for, in the features chosen to represent the world, and in the feedback loops that form when a deployed model&#x27;s outputs become the next round of training data. A practitioner who treats all of these as one undifferentiated problem will keep patching the wrong stage.</p>
 <p>The real-world stakes are not abstract. COMPAS-style recidivism tools flag Black defendants as high-risk at nearly twice the rate of white defendants with equivalent profiles. Hiring AI screens out women from technical roles before a human sees the resume. Credit scoring penalises young borrowers for not having lived long enough to accumulate tenure. These outcomes are not accidents - they are the predictable result of training on historical data that encoded historical inequality, and then deploying the result as if it were neutral.</p>
 <hr>
-<h3 id="the-four-entry-points">The Four Entry Points</h3>
+<h2 id="the-four-entry-points">The Four Entry Points</h2>
 <p>ML bias enters the pipeline at four distinct stages. Each one has a different cause, a different detection method, and a different fix.</p>
-<h4 id="1-training-data-bias">1. Training Data Bias</h4>
+<h3 id="1-training-data-bias">1. Training Data Bias</h3>
 <p>The model learns from data. If the data misrepresents the world - because certain groups were undersampled, oversampled, or not collected at all - the model inherits that misrepresentation.</p>
 <p>This is <strong>sampling bias</strong>: when the population in the training set does not match the population the model will be deployed on. A facial recognition model trained predominantly on lighter-skinned faces will underperform on darker-skinned faces - not because the architecture is wrong, but because the distribution of training examples was wrong. See <a href="sampling-bias.html">Sampling Bias</a> for the full treatment.</p>
-<h4 id="2-label-bias">2. Label Bias</h4>
+<h3 id="2-label-bias">2. Label Bias</h3>
 <p>Labels define what the model is trying to predict. If those labels were generated by human decisions - hiring outcomes, loan approvals, recidivism flags - they inherit the prejudice of the humans who made them.</p>
 <p>A hiring model trained on past hiring decisions learns to replicate what past hiring managers preferred. If past managers systematically downgraded women, the model learns to downgrade women. The features may look clean. The label is the problem. See <a href="label-bias.html">Label Bias</a> for the full treatment.</p>
-<h4 id="3-proxy-variables">3. Proxy Variables</h4>
+<h3 id="3-proxy-variables">3. Proxy Variables</h3>
 <p>Removing a protected attribute - race, gender, age - from the feature set is the most common first response to documented bias. It is almost never sufficient.</p>
 <p>A <strong>proxy variable</strong> is a feature that is not the protected attribute but correlates strongly with it. Zip code correlates with race due to historical redlining. Employment tenure correlates with age because young people cannot have long tenures. Relationship status correlates with sex because caregiving roles are gendered. When a protected attribute is removed, the model reconstructs it from the proxies that remain.</p>
 <p>Every audit in this repository demonstrates this. COMPAS reconstructs race from custody status. The hiring model reconstructs gender from age. German credit scoring reconstructs age from employment tenure. See <a href="proxy-variables.html">Proxy Variables</a> for the full treatment.</p>
-<h4 id="4-feedback-loop-bias">4. Feedback Loop Bias</h4>
+<h3 id="4-feedback-loop-bias">4. Feedback Loop Bias</h3>
 <p>A deployed model produces outputs. Those outputs influence real-world decisions. Those decisions generate new data. That new data is used to retrain the model. If the original model was biased, the outputs were biased, the new data encodes that bias, and the retrained model is more biased than the original - not less.</p>
 <p>This is <strong>feedback loop bias</strong>, and it compounds across retraining cycles. A predictive policing model that over-flags certain neighbourhoods increases arrests in those neighbourhoods, which increases the training signal for flagging those neighbourhoods. The model did not introduce the disparity - but it amplified it and laundered it as objective prediction. See <a href="feedback-loop-bias.html">Feedback Loop Bias</a> for the full treatment.</p>
 <hr>
-<h3 id="the-two-kinds-of-bias-by-intent">The Two Kinds of Bias By Intent</h3>
+<h2 id="the-two-kinds-of-bias-by-intent">The Two Kinds of Bias By Intent</h2>
 <p>Beyond the four entry points, bias in AI systems is also classified by whether the protected attribute is used <em>intentionally</em> or <em>structurally</em>.</p>
 <p><strong>Disparate treatment</strong> is direct: the protected attribute, or a known proxy for it, is explicitly included as a model input. COMPAS including race as a feature is disparate treatment. It is the easier case to detect and - under US employment and lending law - the more clearly unlawful one. See <a href="disparate-treatment.html">Disparate Treatment</a>.</p>
 <p><strong>Disparate impact</strong> is structural: the model does not use the protected attribute directly, but produces outcomes that fall disproportionately on one group - typically measured by the Four-Fifths Rule. A test that disqualifies 50% of white applicants and 80% of Black applicants creates disparate impact even if race never appears in the model. See <a href="disparate-impact.html">Disparate Impact</a>.</p>
 <p>Most production bias is disparate impact, not disparate treatment. The protected attribute was removed. The proxies were not.</p>
 <hr>
-<h3 id="concrete-example-compas-audit-01">Concrete Example: COMPAS - Audit 01</h3>
+<h2 id="concrete-example-compas-audit-01">Concrete Example: COMPAS - Audit 01</h2>
 <p>The COMPAS audit is the sharpest illustration of how all four entry points converge in a single system.</p>
 <p><strong>Training data:</strong> 60,000+ records from Broward County, Florida. Predominantly from a jurisdiction with documented history of racially unequal policing - meaning the training distribution reflects over-policing of Black communities, not actual recidivism rates.</p>
 <p><strong>Labels:</strong> The label used here, <code>is_high_risk</code>, is derived from <code>ScoreText</code> - COMPAS&#x27;s <em>own</em> existing risk classification (High/Medium vs. Low), not an independent ground-truth reoffense outcome. Training a new model to predict COMPAS&#x27;s own risk category means the model is learning to reproduce whatever pattern - and whatever bias - the original scoring system already encoded, using demographic-correlated features as its inputs. See <a href="label-bias.html">label-bias.md</a> for why training on a system&#x27;s own past decisions, rather than an independent outcome, compounds this problem.</p>
@@ -265,7 +241,7 @@ print(f&quot;Black defendants flagged high-risk: {black_rate:.2%}&quot;)
 print(f&quot;White defendants flagged high-risk: {white_rate:.2%}&quot;)
 print(f&quot;Fairness gap: {abs(black_rate - white_rate):.2%}&quot;)</code></pre>
 <hr>
-<h3 id="detection-code">Detection Code</h3>
+<h2 id="detection-code">Detection Code</h2>
 <p>The standard fairness check for any binary classifier is demographic parity - the difference in positive prediction rates across groups. It requires only the model&#x27;s predictions and the demographic column.</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python">import pandas as pd
 
@@ -326,54 +302,78 @@ def check_proxy(df, feature_col, protected_col, p_threshold=0.05):
 # for col in feature_cols:
 #     check_proxy(df, feature_col=col, protected_col=&#x27;race&#x27;)</code></pre>
 <hr>
-<h3 id="the-fairness-metric-question">The Fairness Metric Question</h3>
+<h2 id="the-fairness-metric-question">The Fairness Metric Question</h2>
 <p>Detecting a gap requires choosing a metric. Fair Code uses <strong>demographic parity</strong> as the default: equal positive prediction rates across groups. But demographic parity is not the only option, and it is not always the right one. There are at least three fairness metrics that practitioners commonly reach for, and it has been mathematically proven that you cannot satisfy all three simultaneously except in degenerate cases.</p>
 <div class="explainer-table-wrap"><table class="explainer-table"><thead><tr><th scope="col">Metric</th><th scope="col">What it requires</th></tr></thead><tbody><tr><td>Demographic Parity</td><td>Equal positive prediction rates across groups</td></tr><tr><td>Equalized Odds</td><td>Equal true positive and false positive rates across groups</td></tr><tr><td>Predictive Parity</td><td>Equal precision (positive predictive value) across groups</td></tr></tbody></table></div>
 <p>Choosing the wrong metric for a domain produces a model that looks fair on the metric you chose and is biased on the metrics you ignored. See <a href="fairness-metric-conflicts.html">Why Fairness Metrics Conflict</a> for the full mathematical proof and guidance on which metric fits which domain.</p>
 <hr>
-<h3 id="limitations">Limitations</h3>
-<h4 id="bias-reduction-is-not-bias-elimination">Bias Reduction Is Not Bias Elimination</h4>
+<h2 id="limitations">Limitations</h2>
+<h3 id="bias-reduction-is-not-bias-elimination">Bias Reduction Is Not Bias Elimination</h3>
 <p>Every audit in this repository demonstrates reduction, not elimination. Removing proxies reduces the fairness gap because it cuts off the most direct channels through which the protected signal flows into the model. It does not remove structural inequality from the world, and it does not remove all correlations between the remaining features and the protected attribute. A 70% reduction is a meaningful improvement. It is not a certification of fairness.</p>
-<h4 id="the-protected-attribute-must-be-measured-to-be-audited">The Protected Attribute Must Be Measured to Be Audited</h4>
+<h3 id="the-protected-attribute-must-be-measured-to-be-audited">The Protected Attribute Must Be Measured to Be Audited</h3>
 <p>You cannot measure a fairness gap without demographic labels in your test set. Many production systems do not collect this data - either because the system was not designed for auditing, or because collection is legally complex in certain jurisdictions. A model that has never been audited by race is not a model that is unbiased by race. It is a model whose bias has not been measured.</p>
-<h4 id="demographic-parity-may-not-be-the-appropriate-metric-for-your-domain">Demographic Parity May Not Be the Appropriate Metric for Your Domain</h4>
+<h3 id="demographic-parity-may-not-be-the-appropriate-metric-for-your-domain">Demographic Parity May Not Be the Appropriate Metric for Your Domain</h3>
 <p>A recidivism tool and a medical diagnostic tool have different fairness requirements. Equalising positive prediction rates in a medical context might mean under-diagnosing a disease in one group while over-diagnosing it in another. The correct metric for clinical AI is typically closer to equalized odds - equal sensitivity and specificity across groups - not demographic parity. Applying the wrong metric produces a false sense of fairness.</p>
 <hr>
-<h3 id="related-concepts">Related Concepts</h3>
+<h2 id="related-concepts">Related Concepts</h2>
 <ul><li><a href="proxy-variables.html">Proxy Variables</a> - The single most common mechanism by which protected signal survives removal of the protected attribute.</li><li><a href="sampling-bias.html">Sampling Bias</a> - How a misrepresentative training distribution creates bias before the first line of model code is written.</li><li><a href="label-bias.html">Label Bias</a> - How historical human decisions pollute the labels the model is trained to replicate.</li><li><a href="feedback-loop-bias.html">Feedback Loop Bias</a> - How a biased deployment compounds bias across retraining cycles.</li><li><a href="disparate-impact.html">Disparate Impact</a> - The legal standard and the Four-Fifths Rule.</li><li><a href="disparate-treatment.html">Disparate Treatment</a> - When the protected attribute is used directly.</li><li><a href="fairness-metric-conflicts.html">Why Fairness Metrics Conflict</a> - The mathematical impossibility result that constrains all fairness work.</li><li><a href="proxy-entanglement.html">Proxy Entanglement</a> - What happens when proxy variables form a correlated cluster rather than independent channels.</li><li><a href="ai-objectivity-myth.html">The Biggest Myth About AI Objectivity</a> - why &quot;the algorithm is neutral&quot; is not a defence</li></ul>
 <hr>
-<h3 id="related-projects-in-this-repo">Related Projects in This Repo</h3>
-<ul><li><a href="../index.html#project-compas"><code>COMPAS/</code></a> - All four bias entry points in a single production system: biased training data, biased labels, proxy variables, and feedback loop risk.</li><li><a href="../index.html#project-hiring"><code>AI Fair Recruitment/</code></a> - Label bias and proxy variables in a hiring context; gender reconstructed from age after sex is removed.</li><li><a href="../index.html#project-credit"><code>German Credit Lending/</code></a> - Age discrimination via employment tenure as a proxy.</li><li><a href="../index.html#project-benefits"><code>Benefits Denial/</code></a> - Multiple protected attributes, multiple proxy clusters, welfare eligibility decisions.</li></ul>
+<h2 id="related-projects-in-this-repo">Related Projects in This Repo</h2>
+<ul><li><a href="../audits/compas.html"><code>COMPAS/</code></a> - All four bias entry points in a single production system: biased training data, biased labels, proxy variables, and feedback loop risk.</li><li><a href="../audits/ai-hiring.html"><code>AI Fair Recruitment/</code></a> - Label bias and proxy variables in a hiring context; gender reconstructed from age after sex is removed.</li><li><a href="../audits/german-credit.html"><code>German Credit Lending/</code></a> - Age discrimination via employment tenure as a proxy.</li><li><a href="../audits/benefits-denial.html"><code>Benefits Denial/</code></a> - Multiple protected attributes, multiple proxy clusters, welfare eligibility decisions.</li></ul>
 <hr>
-<h3 id="further-reading">Further Reading</h3>
+<h2 id="further-reading">Further Reading</h2>
 <ul><li><a href="https://fairmlbook.org" target="_blank" rel="noreferrer noopener">Barocas &amp; Hardt &amp; Narayanan: Fairness and Machine Learning</a> - The standard reference text. Covers all major fairness criteria, their mathematical relationships, and their limitations. Free online.</li><li><a href="https://www.propublica.org/article/machine-bias-risk-assessments-in-criminal-sentencing" target="_blank" rel="noreferrer noopener">ProPublica: Machine Bias (2016)</a> - The original investigative reporting that brought COMPAS bias to public attention. The dataset used in Audit 01 comes from this investigation.</li><li><a href="https://www.science.org/doi/10.1126/science.aax2342" target="_blank" rel="noreferrer noopener">Obermeyer et al. (2019): Dissecting Racial Bias in an Algorithm Used to Manage the Health of Populations</a> - Demonstrates label bias in commercial healthcare AI: cost used as a proxy for health need, with severe racial consequences.</li></ul>
 <hr>
 <p><em>Part of <a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noreferrer noopener">The Fair Code Project</a> - exposing and fixing algorithmic bias with real data and open code.</em></p></article>
-  </main>
+  </div>
 
-  <script>
-    (function () {
-      const toggle = document.getElementById('explainerThemeToggle');
-      const html = document.documentElement;
-      const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  <section class="wrap explainer-after" aria-label="Keep reading">
+    <nav class="pager" aria-label="Neighbouring explainers"><a href="proxy-entanglement.html"><span>Previous explainer</span><strong>Proxy Entanglement</strong></a><a href="data-leakage.html" class="pager-next"><span>Next explainer</span><strong>What Is Data Leakage?</strong></a></nav>
+    <div class="explainer-related"><h2>Related explainers</h2><ol class="ex-list"><li><a class="ex-item" href="proxy-entanglement.html"><span class="n">017</span><h3>Proxy Entanglement</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>When proxies form clusters instead of single features.</p></a></li><li><a class="ex-item" href="bias-variance-tradeoff.html"><span class="n">033</span><h3>What Is the Bias-Variance Trade-off?</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>Why an overfit model can memorize the majority and fail the minority.</p></a></li><li><a class="ex-item" href="protected-attribute.html"><span class="n">035</span><h3>What Is a Protected Attribute?</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>Why removing race from a dataset does not remove the bias.</p></a></li></ol></div>
+  </section>
+</main>
 
-      function syncTheme() {
-        const current = html.getAttribute('data-theme') || systemPref;
-        toggle.textContent = current === 'light' ? '☾' : '☀';
-        toggle.setAttribute('aria-label', current === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
-        toggle.setAttribute('aria-pressed', current === 'dark' ? 'true' : 'false');
-      }
-
-      syncTheme();
-
-      toggle.addEventListener('click', () => {
-        const current = html.getAttribute('data-theme') || systemPref;
-        const next = current === 'dark' ? 'light' : 'dark';
-        html.setAttribute('data-theme', next);
-        localStorage.setItem('fc-theme', next);
-        syncTheme();
-      });
-    })();
-  </script>
+<footer class="site-footer theme-dark" role="contentinfo">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="foot-claim">Measure the gap.<br>Redact the cause.<br><span class="foot-hl">Measure again.</span></p>
+      <div class="foot-cols">
+        <div>
+          <h2 class="foot-h">Explore</h2>
+          <ul>
+            <li><a href="../audits.html">Audits</a></li>
+            <li><a href="../explainers.html">Explainers</a></li>
+            <li><a href="../profiler.html">Profiler</a></li>
+            <li><a href="../benchmark.html">Benchmark</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Project</h2>
+          <ul>
+            <li><a href="../method.html">Method</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../about.html#roadmap">Roadmap</a></li>
+            <li><a href="../about.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Elsewhere</h2>
+          <ul>
+            <li><a href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer">GitHub <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">Instagram <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/yash-kewlani-7ab090357" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://github.com/yakew7/Fair-Code/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>&copy; 2026 Yash Kewlani. Fair Code is research and educational content, not legal, medical or compliance advice.</p>
+      <p><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">@thefaircodeproject</a></p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/explainer.js" defer></script>
 </body>
 </html>

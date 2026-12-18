@@ -28,70 +28,6 @@
 <meta name="twitter:title" content="AI Hallucinations · Fair Code">
 <meta name="twitter:description" content="See how hallucinations interact with bias, why they are dangerous, and how to spot them in practice.">
 <meta name="twitter:image" content="https://www.thefaircode.xyz/assets/og/ai-hallucinations.png">
-
-<link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
-
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='32' y='18' width='13' height='64' fill='%2314171A'/><rect x='32' y='18' width='42' height='13' fill='%2314171A'/><rect x='32' y='44' width='36' height='13' fill='%234F7A5B'/></svg>">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<script>
-  (function () {
-    const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    const saved = localStorage.getItem('fc-theme') || systemPref;
-    document.documentElement.setAttribute('data-theme', saved);
-  })();
-</script>
-<link rel="stylesheet" href="../assets/explainers.css">
-<style>
-  :root {
-    --bg: #f4f1e8;
-    --surface: #ebe7d9;
-    --border: #d9d3c0;
-    --border2: #bdb59c;
-    --accent: #a63a22;
-    --accent3: #2f6b4f;
-    --text: #36321f;
-    --muted: #7d7459;
-    --white: #1d1910;
-    --bias-track-bg: #e2dcc9;
-
-    --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
-    --sans: 'Archivo', 'Helvetica Neue', sans-serif;
-    --mono: 'IBM Plex Mono', 'SF Mono', monospace;
-  }
-
-  html[data-theme="dark"] {
-    --bg: #15130d;
-    --surface: #1c1912;
-    --border: #2e2a1f;
-    --border2: #443e2d;
-    --accent: #cf6f49;
-    --accent3: #79b294;
-    --text: #cfc7b0;
-    --muted: #8d8367;
-    --white: #f1e9d4;
-    --bias-track-bg: #242013;
-  }
-
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: var(--sans);
-    background: var(--bg);
-    color: var(--text);
-    -webkit-font-smoothing: antialiased;
-    transition: background 0.3s, color 0.3s;
-  }
-  a { color: inherit; }
-  ::selection { background: var(--accent); color: var(--bg); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -109,7 +45,7 @@
       "inDefinedTermSet": {
         "@type": "DefinedTermSet",
         "name": "Fair Code Explainers",
-        "url": "https://www.thefaircode.xyz/index.html#explainers"
+        "url": "https://www.thefaircode.xyz/explainers.html"
       },
       "datePublished": "2026-06-05",
       "dateModified": "2026-08-12"
@@ -149,7 +85,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Explainers",
-          "item": "https://www.thefaircode.xyz/index.html#explainers"
+          "item": "https://www.thefaircode.xyz/explainers.html"
         },
         {
           "@type": "ListItem",
@@ -162,65 +98,105 @@
   ]
 }
 </script>
+<link rel="icon" href="../assets/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+<link rel="preload" href="../assets/fonts/BricolageGrotesque-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    var pref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var saved = null;
+    try { saved = localStorage.getItem('fc-theme'); } catch (e) {}
+    d.setAttribute('data-theme', saved || pref);
+  })();
+</script>
+<link rel="stylesheet" href="../assets/site.css">
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
   window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
 </script>
+<script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="84e0aebf-44e1-466e-b2c6-62f75e1c36c7"></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/explainers.css">
 </head>
 <body class="explainer-page">
-  <a class="skip-link" href="#explainer-start">Skip to content</a>
-  <main class="explainer-shell is-ready" data-explainer-shell>
-    <div class="explainer-topbar">
-      <a class="explainer-back" href="../index.html#explainers">← Back to explainers</a>
-      <div class="explainer-topbar-actions">
-        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/ai-hallucinations.md" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
-        <button class="explainer-theme-toggle" id="explainerThemeToggle" aria-label="Toggle theme" aria-pressed="false">☀</button>
-      </div>
+<a class="skip-link" href="#explainer-start">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol><symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.65-.2.65-.46v-1.7c-2.65.58-3.2-1.14-3.2-1.14-.43-1.1-1.06-1.4-1.06-1.4-.87-.6.07-.58.07-.58.96.07 1.47.99 1.47.99.85 1.46 2.24 1.04 2.78.8.09-.62.33-1.04.6-1.28-2.11-.24-4.33-1.06-4.33-4.7 0-1.04.37-1.88.98-2.55-.1-.24-.43-1.21.09-2.52 0 0 .8-.26 2.62.97a9 9 0 0 1 4.76 0c1.82-1.23 2.62-.97 2.62-.97.52 1.31.19 2.28.1 2.52.61.67.98 1.51.98 2.55 0 3.65-2.22 4.46-4.34 4.7.34.3.65.88.65 1.78v2.64c0 .26.16.56.66.46A9.5 9.5 0 0 0 12 2.5Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"/><path d="M15.5 8.5v-2a1.5 1.5 0 0 0-1.5-1.5H6.5A1.5 1.5 0 0 0 5 6.5V14a1.5 1.5 0 0 0 1.5 1.5h2"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></symbol><symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol></svg>
+<header class="site-nav" data-nav>
+  <div class="nav-bar wrap">
+    <a class="brand" href="../index.html" aria-label="Fair Code, home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="26" y="14" width="16" height="72" fill="currentColor"/><rect x="26" y="14" width="52" height="16" fill="currentColor"/><rect x="26" y="44" width="42" height="16" class="mark-bar"/></svg><span class="brand-name">Fair Code</span></a>
+    <nav class="nav-links" aria-label="Primary" id="primaryNav">
+      <ul>
+        <li><a href="../audits.html">Audits</a></li>
+        <li><a href="../explainers.html" aria-current="page">Explainers</a></li>
+        <li><a href="../profiler.html">Profiler</a></li>
+        <li><a href="../benchmark.html">Benchmark</a></li>
+        <li><a href="../method.html">Method</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <a class="nav-gh" href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-github"/></svg><span>GitHub</span></a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="ico ico-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><svg class="ico ico-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
+      <button class="icon-btn nav-burger" type="button" data-nav-toggle aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu"><svg class="ico ico-open" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><svg class="ico ico-close" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
     </div>
+  </div>
+</header>
+<div class="read-progress" aria-hidden="true"><i data-progress></i></div>
 
-    <section class="explainer-hero" id="explainer-start" tabindex="-1">
-      <div class="explainer-kicker">Explainer</div>
+<main>
+  <section class="explainer-hero" id="explainer-start" tabindex="-1">
+    <div class="wrap">
+      <a class="crumb" href="../explainers.html"><svg class="ico ico-back" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg> All explainers</a>
       <h1 class="explainer-headline">AI Hallucinations</h1>
       <p class="explainer-lede">Confident outputs that are still wrong.</p>
-      <p class="explainer-lede">See how hallucinations interact with bias, why they are dangerous, and how to spot them in practice.</p>
-    </section>
+      <p class="explainer-summary">See how hallucinations interact with bias, why they are dangerous, and how to spot them in practice.</p>
+      <div class="explainer-meta">
+        <span class="explainer-tags"><a class="tag" href="../explainers.html?tag=explainability">Explainability</a><a class="tag" href="../explainers.html?tag=case-study">Case study</a></span>
+        <span class="explainer-facts">8 min read · No. 015 of 114</span>
+        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/ai-hallucinations.md" target="_blank" rel="noopener noreferrer">Edit on GitHub</a>
+      </div>
+    </div>
+  </section>
 
-    <article class="explainer-content"><h2 id="explainer-why-ai-hallucinates">Explainer: Why AI Hallucinates</h2>
-<blockquote><p><em>When training data is sparse, models optimize for plausibility over truth - leading to high-confidence fabrications.</em></p></blockquote>
+  <div class="wrap explainer-layout">
+    <aside class="explainer-toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#the-one-sentence-definition">The One-Sentence Definition</a></li><li><a href="#why-it-matters-domain-dependence-high-stakes">Why It Matters (Domain Dependence &amp; High Stakes)</a></li><li><a href="#real-world-case-mata-v-avianca-inc-678-f-supp-3d-443">Real-World Case: Mata v. Avianca, Inc. (678 F.Supp.3d 443)</a></li><li><a href="#tabular-proof-insurance-denial-model">Tabular Proof: Insurance Denial Model</a></li><li><a href="#detection-code-verification-scaffolding">Detection Code &amp; Verification Scaffolding</a></li><li><a href="#how-to-mitigate-it">How to Mitigate It</a></li><li><a href="#limitations-and-trade-offs">Limitations and Trade-offs</a></li><li><a href="#related-concepts">Related Concepts</a></li><li><a href="#related-projects-in-this-repo">Related Projects in This Repo</a></li><li><a href="#further-reading">Further Reading</a></li></ol></aside>
+    <article class="explainer-content"><blockquote><p><em>When training data is sparse, models optimize for plausibility over truth - leading to high-confidence fabrications.</em></p></blockquote>
 <hr>
-<h3 id="the-one-sentence-definition">The One-Sentence Definition</h3>
+<h2 id="the-one-sentence-definition">The One-Sentence Definition</h2>
 <p>A model <strong>&quot;hallucinates&quot;</strong> when it outputs fluent, confident text or predictions that are factually wrong or entirely fabricated, because it is optimising for plausible outputs rather than verified facts.</p>
 <hr>
-<h3 id="why-it-matters-domain-dependence-high-stakes">Why It Matters (Domain Dependence &amp; High Stakes)</h3>
+<h2 id="why-it-matters-domain-dependence-high-stakes">Why It Matters (Domain Dependence &amp; High Stakes)</h2>
 <p>Hallucination is highly domain-dependent and becomes exponentially more dangerous in high-stakes fields. As explored in <a href="https://arxiv.org/abs/2309.06794" target="_blank" rel="noreferrer noopener">&quot;Cognitive Mirage: A Review of Hallucinations in Large Language Models&quot; (Ye et al., 2023)</a>, a hallucination in casual conversation is merely an annoyance, but in legal tech, healthcare, or finance, it can have severe real-world consequences.</p>
 <p>Most users assume that if a model outputs a prediction or text with high confidence, it must have strong evidence to support it. This is a fundamental misunderstanding of machine learning.</p>
 <p>A model does not possess a concept of &quot;truth&quot; or &quot;facts.&quot; Instead, it is a statistical pattern matcher that estimates probability distributions based on its training data. When a model is queried in a region of the feature space where training data is sparse or non-existent, it does not stop or output a warning. Instead, it extrapolates from the patterns it learned in dense regions.</p>
 <p>Because the model&#x27;s loss function penalises implausible or poorly formatted outputs, the model prioritises generating a <em>plausible-sounding</em> output. In sparse regions, this optimization force creates <strong>hallucination</strong>: highly confident, syntactically perfect predictions that are completely unsupported by the evidence. This failure mode behaves identically whether the model is a Large Language Model (LLM) fabricating legal precedents or a tabular random forest classifier confidently denying health insurance claims.</p>
 <hr>
-<h3 id="real-world-case-mata-v-avianca-inc-678-f-supp-3d-443">Real-World Case: Mata v. Avianca, Inc. (678 F.Supp.3d 443)</h3>
+<h2 id="real-world-case-mata-v-avianca-inc-678-f-supp-3d-443">Real-World Case: Mata v. Avianca, Inc. (678 F.Supp.3d 443)</h2>
 <p>The primary source and most famous, legally documented illustration of AI hallucination is the federal court case <a href="https://www.courtlistener.com/docket/67104031/mata-v-avianca-inc/" target="_blank" rel="noreferrer noopener"><em>Mata v. Avianca, Inc.</em> (2023)</a>.</p>
 <p>An attorney representing a plaintiff suing Avianca Airlines used ChatGPT to research legal precedents. The attorney asked ChatGPT to find cases supporting his argument. ChatGPT responded with a list of highly relevant, detailed cases, including <em>Martinez v. Delta Air Lines</em> and <em>Varghese v. China Southern Airlines Co.</em>, complete with docket numbers, dates, and elaborate internal quotes.</p>
 <p>The problem: <strong>none of these cases existed.</strong> ChatGPT had entirely fabricated them.</p>
 <p>Because the model was trained on the language of legal briefs, it knew exactly what a valid court citation <em>should</em> look like (fluent, structured, citing specific airline cases). When queried about a specific legal scenario where actual training evidence was thin, ChatGPT optimized for <em>plausible legal syntax</em> over historical facts, generating fictional precedents that looked identical to real ones. The attorney, trusting the AI&#x27;s confident tone, submitted the brief to a federal judge and was subsequently sanctioned and fined.</p>
 <hr>
-<h3 id="tabular-proof-insurance-denial-model">Tabular Proof: Insurance Denial Model</h3>
+<h2 id="tabular-proof-insurance-denial-model">Tabular Proof: Insurance Denial Model</h2>
 <p>We can see this exact same failure mode in the <code>Insurance Denial</code> audit in this repository.</p>
 <p>The biased model (<code>unfair.py</code>) is trained on a dataset of patient features to predict whether an insurance claim will be high-cost (which flags it for denial). Among the features are <code>bmi</code>, <code>smoker</code> status, and <code>diabetic</code> status.</p>
 <p>In this dataset, smoking is a dominant predictive signal: smokers are highly likely to have high claim costs. The model splits on this feature early. However, when we look at underweight patients who smoke and are diabetic, the training evidence is incredibly thin.</p>
 <p>By grouping the entire dataset into bins of BMI category, smoking status, and diabetes status, we can compare the <strong>Sample Density</strong> (how many patients fit this profile in the training data) against the <strong>Model&#x27;s Prediction Probability of Denial</strong>:</p>
 <div class="explainer-table-wrap"><table class="explainer-table"><thead><tr><th scope="col">BMI Category</th><th scope="col">Smoker</th><th scope="col">Diabetic</th><th scope="col">Sample Count (Density)</th><th scope="col">Mean Predicted Probability of Denial</th><th scope="col">Mean Prediction</th></tr></thead><tbody><tr><td><strong>Underweight</strong></td><td><strong>Yes</strong></td><td><strong>No</strong></td><td><strong>1</strong></td><td><strong>98.0%</strong></td><td><strong>Deny (1.0)</strong></td></tr><tr><td><strong>Underweight</strong></td><td><strong>Yes</strong></td><td><strong>Yes</strong></td><td><strong>4</strong></td><td><strong>95.3%</strong></td><td><strong>Deny (1.0)</strong></td></tr><tr><td>Underweight</td><td>No</td><td>Yes</td><td>6</td><td>28.0%</td><td>Approve (0.0)</td></tr><tr><td>Underweight</td><td>No</td><td>No</td><td>9</td><td>33.9%</td><td>Approve (0.0)</td></tr><tr><td>Normal</td><td>Yes</td><td>No</td><td>22</td><td>99.1%</td><td>Deny (1.0)</td></tr><tr><td>Normal</td><td>Yes</td><td>Yes</td><td>28</td><td>99.3%</td><td>Deny (1.0)</td></tr><tr><td>Overweight</td><td>Yes</td><td>Yes</td><td>35</td><td>99.5%</td><td>Deny (1.0)</td></tr><tr><td>Overweight</td><td>Yes</td><td>No</td><td>39</td><td>99.5%</td><td>Deny (1.0)</td></tr><tr><td>Obese</td><td>Yes</td><td>Yes</td><td>69</td><td>99.6%</td><td>Deny (1.0)</td></tr><tr><td>Obese</td><td>Yes</td><td>No</td><td>76</td><td>99.7%</td><td>Deny (1.0)</td></tr><tr><td>Normal</td><td>No</td><td>No</td><td>83</td><td>31.6%</td><td>Approve (0.0)</td></tr><tr><td>Normal</td><td>No</td><td>Yes</td><td>90</td><td>28.9%</td><td>Approve (0.0)</td></tr><tr><td>Overweight</td><td>No</td><td>Yes</td><td>148</td><td>36.4%</td><td>Approve (0.0)</td></tr><tr><td>Overweight</td><td>No</td><td>No</td><td>167</td><td>33.2%</td><td>Approve (0.0)</td></tr><tr><td>Obese</td><td>No</td><td>Yes</td><td>262</td><td>43.6%</td><td>Approve (0.0)</td></tr><tr><td>Obese</td><td>No</td><td>No</td><td>301</td><td>42.5%</td><td>Approve (0.0)</td></tr></tbody></table></div>
-<h4 id="the-hallucination-mechanism">The Hallucination Mechanism</h4>
+<h3 id="the-hallucination-mechanism">The Hallucination Mechanism</h3>
 <p>Look at the first two rows. There is only <strong>one</strong> underweight smoker in the entire dataset, and only <strong>four</strong> underweight smokers who are diabetic. The training evidence for these sub-populations is virtually non-existent.</p>
 <p>Yet, the model predicts a <strong>98.0%</strong> and <strong>95.3% probability of denial</strong> for these applicants.</p>
 <p>The model is &quot;hallucinating&quot; certainty. Because it has plenty of training data showing that obese and overweight smokers are denied, and because it has no local density to tell it that underweight smokers might have different risk profiles, it confidently extrapolates the &quot;smoker = high risk&quot; rule to the underweight region. The model outputs near-absolute certainty (95%+ confidence) in a region of the feature space where it has almost zero evidence.</p>
 <p>This is a classic failure of Out-of-Distribution (OOD) Detection and Probability Calibration. As outlined in the <a href="https://scikit-learn.org/stable/modules/calibration.html" target="_blank" rel="noreferrer noopener">Scikit-learn Documentation on Probability Calibration</a>, a classifier&#x27;s raw output score is rarely a true probability. Without explicit calibration, the model lacks the &quot;scaffolding&quot; to know when it is guessing in the dark.</p>
 <hr>
-<h3 id="detection-code-verification-scaffolding">Detection Code &amp; Verification Scaffolding</h3>
+<h2 id="detection-code-verification-scaffolding">Detection Code &amp; Verification Scaffolding</h2>
 <p>To prevent AI systems from hallucinating high-confidence decisions in sparse regions, you must audit the feature space for density. If a model is making a high-confidence prediction on a query that falls into an under-represented combination of features, the system should flag it for human review or refuse to predict.</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python">import pandas as pd
 import numpy as np
@@ -292,58 +268,82 @@ audit_hallucination_risk(df_expanded, [&#x27;bmi_cat&#x27;, &#x27;smoker&#x27;, 
 <p>For generative text tasks, similar &quot;System 2&quot; measurement and scaffolding frameworks exist:</p>
 <ul><li><strong><a href="https://docs.ragas.io/en/stable/" target="_blank" rel="noreferrer noopener">Ragas (Retrieval Augmented Generation Assessment)</a></strong>: A framework for evaluating faithfulness, context precision, and hallucination mathematically.</li><li><strong><a href="https://towardsai.net/p/machine-learning/langgraph-multi-agent-architecture-building-a-self-critiquing-ai-debate-system" target="_blank" rel="noreferrer noopener">LangGraph Multi-Agent Architecture</a></strong>: Building a self-critiquing AI debate system, highly relevant for building adversarial verification loops and stateful scaffolding.</li><li><strong><a href="https://www.langchain.com/blog/reflection-agents" target="_blank" rel="noreferrer noopener">LangChain Reflection Agents</a></strong>: Official documentation on implementing reflective and adversarial evaluation steps.</li></ul>
 <hr>
-<h3 id="how-to-mitigate-it">How to Mitigate It</h3>
+<h2 id="how-to-mitigate-it">How to Mitigate It</h2>
 <p>Reducing hallucination in high-stakes domains-such as legal tech, medicine, or finance where incorrect outputs have severe real-world consequences-requires moving beyond training better models. As practitioners in legal tech (such as AI Workdeck) have noted, the fix is not better models alone, but better <em>scaffolding</em> around them.</p>
 <p>The key patterns for reducing hallucination include:</p>
 <ol><li><strong>Retrieval-First Architecture:</strong> Instead of relying on the model&#x27;s parameterized memory for factual lookup, force the model through a retrieval step. The model must locate relevant verified documents first, and then synthesize the response from those documents <em>only</em>.</li><li><strong>Source Grounding:</strong> Require that every generated output traces back to a specific document passage or citation. If a generated claim cannot be mathematically mapped to a retrieved source text, the output is flagged as ungrounded and rejected.</li><li><strong>Adversarial Verification:</strong> Implement a multi-agent validation step where a second model pass acts as a critic, challenging the primary model&#x27;s outputs (e.g., asking: <em>&quot;Does this case citation actually exist in the database? Does the summary faithfully represent the source passage?&quot;</em>).</li><li><strong>Confidence Calibration:</strong> Models are often confidently wrong. Calibrating the model&#x27;s confidence scores against actual accuracy rates for the target domain ensures that the probability score aligns with reality, helping users understand when they can trust the output.</li></ol>
 <hr>
-<h3 id="limitations-and-trade-offs">Limitations and Trade-offs</h3>
+<h2 id="limitations-and-trade-offs">Limitations and Trade-offs</h2>
 <p>Mitigating hallucination requires navigating structural trade-offs in model architecture and deployment rules. As detailed in <a href="https://arxiv.org/abs/2309.01219" target="_blank" rel="noreferrer noopener"><em>Siren&#x27;s Song in the AI Ocean: A Survey on Hallucination in Large Language Models</em></a>, these trade-offs include:</p>
-<h4 id="1-hallucination-conflates-distinct-failure-modes">1. &quot;Hallucination&quot; Conflates Distinct Failure Modes</h4>
+<h3 id="1-hallucination-conflates-distinct-failure-modes">1. &quot;Hallucination&quot; Conflates Distinct Failure Modes</h3>
 <p>Using the term &quot;hallucination&quot; as a catch-all is misleading because it groups different technical failures based on exact taxonomy:</p>
 <ul><li><strong>Confabulation:</strong> The model invents facts entirely out of thin air (e.g., ChatGPT creating <em>Varghese v. China Southern Airlines</em>).</li><li><strong>Extrinsic Hallucination / Context-Conflict:</strong> The model outputs details that are factually plausible but cannot be verified from the input context (e.g., summarizing an article and adding unmentioned background facts).</li><li><strong>Intrinsic Hallucination / Input-Conflict:</strong> The model directly contradicts the provided source context (e.g., misreading a medical report and stating a negative test was positive).</li></ul>
 <p>Mitigation strategies differ: extrinsic hallucinations require strict context grounding, whereas confabulations require factual database retrieval.</p>
-<h4 id="2-retrieval-augmented-generation-rag-is-not-a-cure">2. Retrieval-Augmented Generation (RAG) is Not a Cure</h4>
+<h3 id="2-retrieval-augmented-generation-rag-is-not-a-cure">2. Retrieval-Augmented Generation (RAG) is Not a Cure</h3>
 <p>RAG restricts a model&#x27;s generation space by supplying verified external documents (e.g., searching a database of real court cases before answering). While RAG drastically reduces hallucination rates, it does not solve it. Models can still misinterpret highly complex sentences, ignore parts of the retrieved documents, or synthesize conflicting sources into a new, confidently wrong claim.</p>
-<h4 id="3-refusal-fine-tuning-degrades-helpfulness-rlhf-over-conservatism">3. Refusal Fine-Tuning Degrades Helpfulness (RLHF Over-Conservatism)</h4>
+<h3 id="3-refusal-fine-tuning-degrades-helpfulness-rlhf-over-conservatism">3. Refusal Fine-Tuning Degrades Helpfulness (RLHF Over-Conservatism)</h3>
 <p>To prevent hallucination, models are often fine-tuned (e.g., via Reinforcement Learning from Human Feedback) to refuse prompts when they are uncertain. However, this introduces a severe trade-off between honesty and helpfulness:</p>
 <ul><li><strong>Cautiousness Creep:</strong> Models become overly timid, refusing to answer benign queries that they actually have sufficient evidence for, reducing their overall utility.</li><li><strong>Calibration Distortion:</strong> Forcing a model to output a canned refusal statement when its internal probability falls below a threshold corrupts its confidence scoring. Instead of a model saying &quot;I am 55% sure of this,&quot; it simply refuses, destroying valuable probabilistic nuance. This connects directly to the <a href="calibration.html">Calibration explainer</a>.</li></ul>
 <hr>
-<h3 id="related-concepts">Related Concepts</h3>
+<h2 id="related-concepts">Related Concepts</h2>
 <ul><li><a href="calibration.html">Calibration</a> - Measures whether a model&#x27;s confidence matches its actual accuracy. Hallucinating models are severely miscalibrated in sparse regions.</li><li><a href="sampling-bias.html">Sampling Bias</a> - When certain feature combinations are completely omitted or underrepresented in the training data, it guarantees the existence of the sparse spaces where models are forced to hallucinate.</li><li><strong>Retrieval-Augmented Generation (RAG) Architecture</strong> - How it mitigates but doesn&#x27;t solve hallucination. (See: IBM Research on <em>What is RAG?</em>)</li><li><strong>Sycophancy in LLMs</strong> - When models hallucinate to agree with the user. (See: Anthropic Research on <em>Sycophancy</em>)</li></ul>
 <hr>
-<h3 id="related-projects-in-this-repo">Related Projects in This Repo</h3>
-<ul><li><a href="../index.html#project-insurance"><code>Insurance Denial/</code></a> - The healthcare denial audit where the biased model (<code>unfair.py</code>) contains the exact sparse BMI, smoking, and diabetic combinations where the model hallucinates 95%+ denial probabilities on thin training data.</li></ul>
+<h2 id="related-projects-in-this-repo">Related Projects in This Repo</h2>
+<ul><li><a href="../audits/insurance-denial.html"><code>Insurance Denial/</code></a> - The healthcare denial audit where the biased model (<code>unfair.py</code>) contains the exact sparse BMI, smoking, and diabetic combinations where the model hallucinates 95%+ denial probabilities on thin training data.</li></ul>
 <hr>
-<h3 id="further-reading">Further Reading</h3>
+<h2 id="further-reading">Further Reading</h2>
 <ul><li><a href="https://www.courtlistener.com/docket/63107798/mata-v-avianca-inc/" target="_blank" rel="noreferrer noopener">Mata v. Avianca, No. 1:22-cv-01461 (S.D.N.Y. 2023)</a> - U.S. District Court docket containing Judge P. Kevin Castel&#x27;s complete sanctions opinion detailing the ChatGPT-fabricated cases.</li><li><a href="https://arxiv.org/abs/2202.03629" target="_blank" rel="noreferrer noopener">Ji et al. (2023): Survey of Hallucination in Natural Language Processing</a> - The definitive academic survey classifying the types, causes, and detection methods for generative hallucinations.</li><li><a href="https://arxiv.org/abs/2309.05922" target="_blank" rel="noreferrer noopener">Rawte et al. (2023): A Survey of Hallucination in Large Foundation Models</a></li><li><a href="https://aclanthology.org/2023.emnlp-main.245/" target="_blank" rel="noreferrer noopener">McKenna et al. (2023): Sources of Hallucination by Large Language Models on Inference Tasks</a></li><li><a href="https://arxiv.org/abs/1703.00056" target="_blank" rel="noreferrer noopener">Chouldechova (2017): Fair Prediction with Disparate Impact</a> - Foundational paper on metric trade-offs, showing how calibration requirements can force models to rely on coarse, unfair correlations in sparse subgroups.</li></ul>
 <hr>
 <p><em>Part of <a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noreferrer noopener">The Fair Code Project</a> - exposing and fixing algorithmic bias with real data and open code.</em></p></article>
-  </main>
+  </div>
 
-  <script>
-    (function () {
-      const toggle = document.getElementById('explainerThemeToggle');
-      const html = document.documentElement;
-      const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  <section class="wrap explainer-after" aria-label="Keep reading">
+    <nav class="pager" aria-label="Neighbouring explainers"><a href="neural-networks.html"><span>Previous explainer</span><strong>Neural Networks</strong></a><a href="reinforcement-learning.html" class="pager-next"><span>Next explainer</span><strong>Reinforcement Learning</strong></a></nav>
+    <div class="explainer-related"><h2>Related explainers</h2><ol class="ex-list"><li><a class="ex-item" href="reinforcement-learning.html"><span class="n">016</span><h3>Reinforcement Learning</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>When reward signals shape real-world policy.</p></a></li><li><a class="ex-item" href="unsupervised-learning.html"><span class="n">027</span><h3>What Is Unsupervised Learning?</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>It found the split on its own, because the split was already in the data</p></a></li><li><a class="ex-item" href="neural-networks.html"><span class="n">014</span><h3>Neural Networks</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>How complex models can hide simple bias.</p></a></li></ol></div>
+  </section>
+</main>
 
-      function syncTheme() {
-        const current = html.getAttribute('data-theme') || systemPref;
-        toggle.textContent = current === 'light' ? '☾' : '☀';
-        toggle.setAttribute('aria-label', current === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
-        toggle.setAttribute('aria-pressed', current === 'dark' ? 'true' : 'false');
-      }
-
-      syncTheme();
-
-      toggle.addEventListener('click', () => {
-        const current = html.getAttribute('data-theme') || systemPref;
-        const next = current === 'dark' ? 'light' : 'dark';
-        html.setAttribute('data-theme', next);
-        localStorage.setItem('fc-theme', next);
-        syncTheme();
-      });
-    })();
-  </script>
+<footer class="site-footer theme-dark" role="contentinfo">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="foot-claim">Measure the gap.<br>Redact the cause.<br><span class="foot-hl">Measure again.</span></p>
+      <div class="foot-cols">
+        <div>
+          <h2 class="foot-h">Explore</h2>
+          <ul>
+            <li><a href="../audits.html">Audits</a></li>
+            <li><a href="../explainers.html">Explainers</a></li>
+            <li><a href="../profiler.html">Profiler</a></li>
+            <li><a href="../benchmark.html">Benchmark</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Project</h2>
+          <ul>
+            <li><a href="../method.html">Method</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../about.html#roadmap">Roadmap</a></li>
+            <li><a href="../about.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Elsewhere</h2>
+          <ul>
+            <li><a href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer">GitHub <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">Instagram <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/yash-kewlani-7ab090357" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://github.com/yakew7/Fair-Code/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>&copy; 2026 Yash Kewlani. Fair Code is research and educational content, not legal, medical or compliance advice.</p>
+      <p><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">@thefaircodeproject</a></p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/explainer.js" defer></script>
 </body>
 </html>

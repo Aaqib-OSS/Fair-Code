@@ -28,70 +28,6 @@
 <meta name="twitter:title" content="What Is Simpson&#x27;s Paradox in Fairness Audits? · Fair Code">
 <meta name="twitter:description" content="Why an aggregate fairness metric is a weighted average of within-group rates, so pooling can create or flip a disparity, shown on Benefits Denial.">
 <meta name="twitter:image" content="https://www.thefaircode.xyz/assets/og/simpsons-paradox.png">
-
-<link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
-
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='32' y='18' width='13' height='64' fill='%2314171A'/><rect x='32' y='18' width='42' height='13' fill='%2314171A'/><rect x='32' y='44' width='36' height='13' fill='%234F7A5B'/></svg>">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<script>
-  (function () {
-    const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    const saved = localStorage.getItem('fc-theme') || systemPref;
-    document.documentElement.setAttribute('data-theme', saved);
-  })();
-</script>
-<link rel="stylesheet" href="../assets/explainers.css">
-<style>
-  :root {
-    --bg: #f4f1e8;
-    --surface: #ebe7d9;
-    --border: #d9d3c0;
-    --border2: #bdb59c;
-    --accent: #a63a22;
-    --accent3: #2f6b4f;
-    --text: #36321f;
-    --muted: #7d7459;
-    --white: #1d1910;
-    --bias-track-bg: #e2dcc9;
-
-    --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
-    --sans: 'Archivo', 'Helvetica Neue', sans-serif;
-    --mono: 'IBM Plex Mono', 'SF Mono', monospace;
-  }
-
-  html[data-theme="dark"] {
-    --bg: #15130d;
-    --surface: #1c1912;
-    --border: #2e2a1f;
-    --border2: #443e2d;
-    --accent: #cf6f49;
-    --accent3: #79b294;
-    --text: #cfc7b0;
-    --muted: #8d8367;
-    --white: #f1e9d4;
-    --bias-track-bg: #242013;
-  }
-
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: var(--sans);
-    background: var(--bg);
-    color: var(--text);
-    -webkit-font-smoothing: antialiased;
-    transition: background 0.3s, color 0.3s;
-  }
-  a { color: inherit; }
-  ::selection { background: var(--accent); color: var(--bg); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -109,7 +45,7 @@
       "inDefinedTermSet": {
         "@type": "DefinedTermSet",
         "name": "Fair Code Explainers",
-        "url": "https://www.thefaircode.xyz/index.html#explainers"
+        "url": "https://www.thefaircode.xyz/explainers.html"
       },
       "datePublished": "2026-09-09",
       "dateModified": "2026-10-23"
@@ -149,7 +85,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Explainers",
-          "item": "https://www.thefaircode.xyz/index.html#explainers"
+          "item": "https://www.thefaircode.xyz/explainers.html"
         },
         {
           "@type": "ListItem",
@@ -162,52 +98,92 @@
   ]
 }
 </script>
+<link rel="icon" href="../assets/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+<link rel="preload" href="../assets/fonts/BricolageGrotesque-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    var pref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var saved = null;
+    try { saved = localStorage.getItem('fc-theme'); } catch (e) {}
+    d.setAttribute('data-theme', saved || pref);
+  })();
+</script>
+<link rel="stylesheet" href="../assets/site.css">
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
   window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
 </script>
+<script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="84e0aebf-44e1-466e-b2c6-62f75e1c36c7"></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/explainers.css">
 </head>
 <body class="explainer-page">
-  <a class="skip-link" href="#explainer-start">Skip to content</a>
-  <main class="explainer-shell is-ready" data-explainer-shell>
-    <div class="explainer-topbar">
-      <a class="explainer-back" href="../index.html#explainers">← Back to explainers</a>
-      <div class="explainer-topbar-actions">
-        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/simpsons-paradox.md" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
-        <button class="explainer-theme-toggle" id="explainerThemeToggle" aria-label="Toggle theme" aria-pressed="false">☀</button>
-      </div>
+<a class="skip-link" href="#explainer-start">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol><symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.65-.2.65-.46v-1.7c-2.65.58-3.2-1.14-3.2-1.14-.43-1.1-1.06-1.4-1.06-1.4-.87-.6.07-.58.07-.58.96.07 1.47.99 1.47.99.85 1.46 2.24 1.04 2.78.8.09-.62.33-1.04.6-1.28-2.11-.24-4.33-1.06-4.33-4.7 0-1.04.37-1.88.98-2.55-.1-.24-.43-1.21.09-2.52 0 0 .8-.26 2.62.97a9 9 0 0 1 4.76 0c1.82-1.23 2.62-.97 2.62-.97.52 1.31.19 2.28.1 2.52.61.67.98 1.51.98 2.55 0 3.65-2.22 4.46-4.34 4.7.34.3.65.88.65 1.78v2.64c0 .26.16.56.66.46A9.5 9.5 0 0 0 12 2.5Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"/><path d="M15.5 8.5v-2a1.5 1.5 0 0 0-1.5-1.5H6.5A1.5 1.5 0 0 0 5 6.5V14a1.5 1.5 0 0 0 1.5 1.5h2"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></symbol><symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol></svg>
+<header class="site-nav" data-nav>
+  <div class="nav-bar wrap">
+    <a class="brand" href="../index.html" aria-label="Fair Code, home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="26" y="14" width="16" height="72" fill="currentColor"/><rect x="26" y="14" width="52" height="16" fill="currentColor"/><rect x="26" y="44" width="42" height="16" class="mark-bar"/></svg><span class="brand-name">Fair Code</span></a>
+    <nav class="nav-links" aria-label="Primary" id="primaryNav">
+      <ul>
+        <li><a href="../audits.html">Audits</a></li>
+        <li><a href="../explainers.html" aria-current="page">Explainers</a></li>
+        <li><a href="../profiler.html">Profiler</a></li>
+        <li><a href="../benchmark.html">Benchmark</a></li>
+        <li><a href="../method.html">Method</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <a class="nav-gh" href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-github"/></svg><span>GitHub</span></a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="ico ico-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><svg class="ico ico-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
+      <button class="icon-btn nav-burger" type="button" data-nav-toggle aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu"><svg class="ico ico-open" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><svg class="ico ico-close" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
     </div>
+  </div>
+</header>
+<div class="read-progress" aria-hidden="true"><i data-progress></i></div>
 
-    <section class="explainer-hero" id="explainer-start" tabindex="-1">
-      <div class="explainer-kicker">Explainer</div>
+<main>
+  <section class="explainer-hero" id="explainer-start" tabindex="-1">
+    <div class="wrap">
+      <a class="crumb" href="../explainers.html"><svg class="ico ico-back" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg> All explainers</a>
       <h1 class="explainer-headline">What Is Simpson&#x27;s Paradox in Fairness Audits?</h1>
       <p class="explainer-lede">A gap that shows up in the aggregate can shrink, vanish, or reverse once you disaggregate.</p>
-      <p class="explainer-lede">Learn why an aggregate fairness metric is a weighted average of within-stratum rates, so pooling groups of different sizes can manufacture or flip a disparity. Uses the Benefits Denial (Adult Census) audit: the aggregate sex income gap of +19.6 pp collapses to roughly +3 pp within marital-status strata and reverses to -0.9 pp inside the largest one.</p>
-    </section>
+      <p class="explainer-summary">Learn why an aggregate fairness metric is a weighted average of within-stratum rates, so pooling groups of different sizes can manufacture or flip a disparity. Uses the Benefits Denial (Adult Census) audit: the aggregate sex income gap of +19.6 pp collapses to roughly +3 pp within marital-status strata and reverses to -0.9 pp inside the largest one.</p>
+      <div class="explainer-meta">
+        <span class="explainer-tags"><a class="tag" href="../explainers.html?tag=metrics">Metrics</a><a class="tag" href="../explainers.html?tag=data">Data bias</a><a class="tag" href="../explainers.html?tag=detection">Detection</a></span>
+        <span class="explainer-facts">8 min read · No. 057 of 114</span>
+        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/simpsons-paradox.md" target="_blank" rel="noopener noreferrer">Edit on GitHub</a>
+      </div>
+    </div>
+  </section>
 
-    <article class="explainer-content"><h2 id="what-is-simpson-s-paradox-in-fairness-audits">What Is Simpson&#x27;s Paradox in Fairness Audits?</h2>
-<blockquote><p><em>A model can look fair in aggregate while every disaggregated subgroup shows the opposite pattern, or look unfair in aggregate when no subgroup does - because pooling groups of different sizes and base rates lets the mix, not the model, drive the headline number.</em></p></blockquote>
-<h3 id="the-one-sentence-definition">The One-Sentence Definition</h3>
+  <div class="wrap explainer-layout">
+    <aside class="explainer-toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#the-one-sentence-definition">The One-Sentence Definition</a></li><li><a href="#why-it-matters">Why It Matters</a></li><li><a href="#how-it-works">How It Works</a></li><li><a href="#concrete-example-benefits-denial-audit-05">Concrete Example: Benefits Denial - Audit 05</a></li><li><a href="#detection-code">Detection Code</a></li><li><a href="#limitations-and-trade-offs">Limitations and Trade-offs</a></li><li><a href="#related-concepts">Related Concepts</a></li><li><a href="#related-projects-in-this-repo">Related Projects in This Repo</a></li><li><a href="#further-reading">Further Reading</a></li></ol></aside>
+    <article class="explainer-content"><blockquote><p><em>A model can look fair in aggregate while every disaggregated subgroup shows the opposite pattern, or look unfair in aggregate when no subgroup does - because pooling groups of different sizes and base rates lets the mix, not the model, drive the headline number.</em></p></blockquote>
+<h2 id="the-one-sentence-definition">The One-Sentence Definition</h2>
 <p><strong>Simpson&#x27;s Paradox</strong> is a statistical phenomenon in which a trend or association that holds within every subgroup of the data reverses, disappears, or appears out of nowhere once the subgroups are combined into a single aggregate, because the subgroups differ in size and in their baseline rates.</p>
-<h3 id="why-it-matters">Why It Matters</h3>
+<h2 id="why-it-matters">Why It Matters</h2>
 <p>Almost every fairness metric in this repo is a single aggregate number: one <code>demographic_parity_diff</code>, one selection-rate gap, one accuracy-equality figure per audit. That number is computed by pooling every row for a protected group and comparing the pooled rate to another group&#x27;s pooled rate.</p>
 <p>Pooling is not neutral. When a protected group is distributed differently across the strata of some other variable - an occupation, a marital status, a loan product, a hospital - than the comparison group is, the aggregate comparison silently reweights those strata. The result is a headline gap that can be several times larger than any gap that actually exists within a stratum, can point the opposite direction from every stratum, or can vanish entirely.</p>
 <p>This is distinct from <a href="intersectional-bias.html">intersectional bias</a>, which is about a compounding gap that only appears at the <em>intersection</em> of two attributes and is hidden when you check one attribute at a time. Simpson&#x27;s Paradox is the reverse direction: a gap that appears (or flips) in the <em>aggregate</em> and is not present, or is present with the opposite sign, once you disaggregate. Both are failures of looking at the data at the wrong level, but they pull in opposite directions, and a serious audit has to check for both.</p>
 <p>Simpson&#x27;s Paradox does not tell you which view is correct. It only tells you that the aggregate and the disaggregated pictures disagree, which means the aggregate number alone cannot be trusted as a fairness finding without knowing why they disagree.</p>
-<h3 id="how-it-works">How It Works</h3>
+<h2 id="how-it-works">How It Works</h2>
 <p>Let <code>Y</code> be a binary outcome (1 = the favorable outcome), <code>G</code> a protected group, and <code>S</code> a stratifying variable with levels <code>s</code>. The aggregate rate for a group is a weighted average of its within-stratum rates, where the weights are how that group is distributed across strata:</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code>P(Y = 1 | G = g) = sum over s of  P(S = s | G = g) * P(Y = 1 | G = g, S = s)</code></pre>
 <p>Two things vary between groups in that sum: the within-stratum rates <code>P(Y = 1 | G = g, S = s)</code>, and the stratum weights <code>P(S = s | G = g)</code>. The aggregate gap between two groups blends both. If the weights differ enough, the weight term can dominate and the aggregate gap stops reflecting the within-stratum rates at all.</p>
-<h4 id="a-minimal-reversal">A minimal reversal</h4>
+<h3 id="a-minimal-reversal">A minimal reversal</h3>
 <p>Consider a hiring screen with two departments. Within each department the callback rate for Group A is higher than for Group B:</p>
 <div class="explainer-table-wrap"><table class="explainer-table"><thead><tr><th scope="col">Department</th><th scope="col">Group A callbacks</th><th scope="col">Group B callbacks</th></tr></thead><tbody><tr><td>Engineering (easy to pass)</td><td>70 / 80 = <strong>87.5%</strong></td><td>18 / 20 = <strong>90.0%</strong></td></tr><tr><td>Design (hard to pass)</td><td>2 / 20 = <strong>10.0%</strong></td><td>8 / 80 = <strong>10.0%</strong></td></tr><tr><td><strong>Pooled</strong></td><td>72 / 100 = <strong>72.0%</strong></td><td>26 / 100 = <strong>26.0%</strong></td></tr></tbody></table></div>
 <p>Within Engineering, Group B does slightly better (90.0% vs 87.5%); within Design the two are tied (10.0% vs 10.0%). Neither department favors Group A. Yet the pooled rate shows Group A ahead by 46 points, because 80% of Group A&#x27;s applicants are in the high-callback department and 80% of Group B&#x27;s are in the low-callback one. The pooled 46-point &quot;gap&quot; is entirely a fact about where each group applied, not about how either group was treated inside a department.</p>
-<h3 id="concrete-example-benefits-denial-audit-05">Concrete Example: Benefits Denial - Audit 05</h3>
+<h2 id="concrete-example-benefits-denial-audit-05">Concrete Example: Benefits Denial - Audit 05</h2>
 <p><code>Benefits Denial/</code> audits the Adult Census Income dataset (<code>adult.csv</code>, 32,561 rows), where the target is <code>income == &#x27;&gt;50K&#x27;</code> and <code>sex</code> is a declared protected attribute. These are the dataset&#x27;s own outcome rates (not a model&#x27;s predictions), which is the base rate a demographic-parity check on the labels compares.</p>
 <p><strong>Aggregate:</strong></p>
 <div class="explainer-table-wrap"><table class="explainer-table"><thead><tr><th scope="col">Group</th><th scope="col">n</th><th scope="col">P(income &gt; 50K)</th></tr></thead><tbody><tr><td>Male</td><td>21,790</td><td><strong>30.6%</strong></td></tr><tr><td>Female</td><td>10,771</td><td><strong>10.9%</strong></td></tr><tr><td>Gap (M - F)</td><td></td><td><strong>+19.6 pp</strong></td></tr></tbody></table></div>
@@ -234,7 +210,7 @@ print(&quot;aggregate:&quot;, sex_gap(df))
 married = df[df[&quot;marital.status&quot;] == &quot;Married-civ-spouse&quot;]
 print(&quot;married-civ-spouse:&quot;, sex_gap(married))
 # (0.4458, 0.4550, -0.0092)  &lt;- sign reversed</code></pre>
-<h3 id="detection-code">Detection Code</h3>
+<h2 id="detection-code">Detection Code</h2>
 <p>The following module compares a rate gap computed in aggregate against the same gap computed within each stratum of a chosen variable, and reports whether the aggregate sign matches the strata, whether it is inflated, or whether it reverses.</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python">import numpy as np
 import pandas as pd
@@ -338,48 +314,72 @@ def print_simpsons_report(result: dict) -&gt; None:
 # print_simpsons_report(simpsons_check(
 #     df, &quot;high_income&quot;, &quot;sex&quot;, &quot;Male&quot;, &quot;Female&quot;, &quot;marital.status&quot;))</code></pre>
 <p>Run against <code>Benefits Denial/adult.csv</code> with <code>stratify_col=&quot;marital.status&quot;</code>, this reports <code>inflated</code>, not <code>sign_reversal</code> - even though <code>Married-civ-spouse</code> (46% of the sample) reverses sign on its own, <code>sign_reversal</code> requires either the <em>weighted-average</em> within-stratum gap to disagree in sign with the aggregate, or a strict majority (over 50% of rows, not just the largest single stratum) to be opposite-signed. Neither holds here: the weighted within-stratum gap (<code>+0.024</code>) agrees in sign with the aggregate (<code>+0.196</code>), and the other five strata&#x27;s combined weight still outweighs <code>Married-civ-spouse</code>&#x27;s 46%. What the aggregate figure is doing instead is amplifying a real, same-direction effect roughly eightfold (<code>0.196</code> vs. <code>0.024</code>), which is exactly what <code>inflated</code> means - a single large, sign-reversed stratum is a real and worth-noting finding on its own, but it isn&#x27;t sufficient by itself to call the aggregate a fabrication; that requires weighing every stratum, not eyeballing the biggest one.</p>
-<h3 id="limitations-and-trade-offs">Limitations and Trade-offs</h3>
-<h4 id="1-there-is-no-single-correct-level-of-aggregation">1. There is no single correct level of aggregation</h4>
+<h2 id="limitations-and-trade-offs">Limitations and Trade-offs</h2>
+<h3 id="1-there-is-no-single-correct-level-of-aggregation">1. There is no single correct level of aggregation</h3>
 <p>Simpson&#x27;s Paradox flags a disagreement; it does not adjudicate it. Whether the aggregate or the within-stratum view is the &quot;real&quot; fairness finding depends on whether the stratifying variable is a legitimate explanation for the outcome difference or is itself part of the discrimination. Conditioning on a variable that is a proxy for the protected attribute launders the disparity away (see <a href="proxy-variables.html">Proxy Variables</a>); conditioning on a genuinely exogenous factor removes a confound. That judgment is normative and domain-specific, not statistical.</p>
-<h4 id="2-choosing-the-stratifying-variable-is-a-modeling-decision">2. Choosing the stratifying variable is a modeling decision</h4>
+<h3 id="2-choosing-the-stratifying-variable-is-a-modeling-decision">2. Choosing the stratifying variable is a modeling decision</h3>
 <p>You will not find a reversal for every variable. The detection code above tests one variable at a time; running it across many candidate strata invites finding a reversal by chance, especially with small strata. A reported reversal is only meaningful for a variable there is an independent reason to care about.</p>
-<h4 id="3-small-strata-produce-unstable-per-group-rates">3. Small strata produce unstable per-group rates</h4>
+<h3 id="3-small-strata-produce-unstable-per-group-rates">3. Small strata produce unstable per-group rates</h3>
 <p>Disaggregation shrinks sample sizes fast. A stratum where one group has 30 members will have a within-stratum rate with a wide confidence interval, and its &quot;gap&quot; can flip sign across dataset splits from noise alone. The <code>min_group_in_stratum</code> guard mitigates but does not eliminate this.</p>
-<h4 id="4-continuous-confounders-need-binning-and-the-bins-matter">4. Continuous confounders need binning, and the bins matter</h4>
+<h3 id="4-continuous-confounders-need-binning-and-the-bins-matter">4. Continuous confounders need binning, and the bins matter</h3>
 <p>The example used a categorical stratifier. For a continuous confounder (age, income, tenure) you have to choose bin edges, and coarse or misaligned bins can hide a reversal that finer bins would show, or manufacture one. Report the binning alongside the result.</p>
-<h3 id="related-concepts">Related Concepts</h3>
+<h2 id="related-concepts">Related Concepts</h2>
 <ul><li><a href="intersectional-bias.html">What Is Intersectional Bias?</a> - the opposite failure: a compounding gap visible only at the intersection of two attributes, hidden when each is checked alone.</li><li><a href="conditional-demographic-parity.html">What Is Conditional Demographic Parity?</a> - the fairness metric built specifically around checking parity <em>within</em> strata of a chosen legitimate factor.</li><li><a href="confounding-variable.html">What Is a Confounding Variable?</a> - the underlying causal structure that makes Simpson&#x27;s reversals possible.</li><li><a href="base-rate-fallacy.html">What Is the Base Rate Fallacy?</a> - a related error about ignoring prior probabilities when reading a conditional rate.</li><li><a href="proxy-variables.html">What Is a Proxy Variable?</a> - why conditioning on the wrong variable can hide real discrimination instead of explaining it.</li><li><a href="aggregation-bias.html">Aggregation Bias</a> - when one pooled model fits no group well, the model-level version of the same reversal</li></ul>
-<h3 id="related-projects-in-this-repo">Related Projects in This Repo</h3>
-<ul><li><a href="../index.html#project-benefits"><code>Benefits Denial/</code></a> - the Adult Census Income audit used above; the aggregate <code>sex</code> income gap is roughly five times any within-marital-status gap and reverses inside the largest stratum.</li><li><a href="../index.html#project-readmission"><code>Healthcare Readmission/</code></a> - a multi-hospital readmission audit where per-facility case mix is a natural stratifier for an aggregate readmission-rate gap.</li></ul>
-<h3 id="further-reading">Further Reading</h3>
+<h2 id="related-projects-in-this-repo">Related Projects in This Repo</h2>
+<ul><li><a href="../audits/benefits-denial.html"><code>Benefits Denial/</code></a> - the Adult Census Income audit used above; the aggregate <code>sex</code> income gap is roughly five times any within-marital-status gap and reverses inside the largest stratum.</li><li><a href="../audits/healthcare-readmission.html"><code>Healthcare Readmission/</code></a> - a multi-hospital readmission audit where per-facility case mix is a natural stratifier for an aggregate readmission-rate gap.</li></ul>
+<h2 id="further-reading">Further Reading</h2>
 <ul><li><a href="https://www.science.org/doi/10.1126/science.187.4175.398" target="_blank" rel="noreferrer noopener">Bickel, P. J., Hammel, E. A., O&#x27;Connell, J. W. (1975): Sex Bias in Graduate Admissions: Data from Berkeley, <em>Science</em>, 187(4175), 398-404</a> - the canonical worked example: Berkeley&#x27;s aggregate admit rate favored men, but department by department it did not.</li><li><a href="https://www.jstor.org/stable/2984065" target="_blank" rel="noreferrer noopener">Simpson, E. H. (1951): The Interpretation of Interaction in Contingency Tables, <em>Journal of the Royal Statistical Society B</em>, 13(2), 238-241</a> - the paper the effect is named after.</li><li><a href="https://ftp.cs.ucla.edu/pub/stat_ser/r414.pdf" target="_blank" rel="noreferrer noopener">Pearl, J. (2014): Comment: Understanding Simpson&#x27;s Paradox, <em>The American Statistician</em>, 68(1), 8-13</a> - why the paradox is a causal question, not a statistical one, and why no purely statistical rule resolves it.</li></ul>
 <hr>
 <p><em>Part of <a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noreferrer noopener">The Fair Code Project</a> - exposing and fixing algorithmic bias with real data and open code.</em></p></article>
-  </main>
+  </div>
 
-  <script>
-    (function () {
-      const toggle = document.getElementById('explainerThemeToggle');
-      const html = document.documentElement;
-      const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  <section class="wrap explainer-after" aria-label="Keep reading">
+    <nav class="pager" aria-label="Neighbouring explainers"><a href="treatment-equality.html"><span>Previous explainer</span><strong>What Is Treatment Equality?</strong></a><a href="conditional-demographic-parity.html" class="pager-next"><span>Next explainer</span><strong>What Is Conditional Demographic Parity?</strong></a></nav>
+    <div class="explainer-related"><h2>Related explainers</h2><ol class="ex-list"><li><a class="ex-item" href="reject-inference.html"><span class="n">043</span><h3>What Is Reject Inference?</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>Why models trained only on approved applicants miss the risk of everyone else.</p></a></li><li><a class="ex-item" href="race-correction-clinical-algorithms.html"><span class="n">042</span><h3>Race Correction in Clinical Algorithms</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>Why race-adjusted clinical formulas bake bias directly into the math.</p></a></li><li><a class="ex-item" href="underdiagnosis-bias.html"><span class="n">041</span><h3>Underdiagnosis Bias in Healthcare AI</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>When the label itself is sicker for one group.</p></a></li></ol></div>
+  </section>
+</main>
 
-      function syncTheme() {
-        const current = html.getAttribute('data-theme') || systemPref;
-        toggle.textContent = current === 'light' ? '☾' : '☀';
-        toggle.setAttribute('aria-label', current === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
-        toggle.setAttribute('aria-pressed', current === 'dark' ? 'true' : 'false');
-      }
-
-      syncTheme();
-
-      toggle.addEventListener('click', () => {
-        const current = html.getAttribute('data-theme') || systemPref;
-        const next = current === 'dark' ? 'light' : 'dark';
-        html.setAttribute('data-theme', next);
-        localStorage.setItem('fc-theme', next);
-        syncTheme();
-      });
-    })();
-  </script>
+<footer class="site-footer theme-dark" role="contentinfo">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="foot-claim">Measure the gap.<br>Redact the cause.<br><span class="foot-hl">Measure again.</span></p>
+      <div class="foot-cols">
+        <div>
+          <h2 class="foot-h">Explore</h2>
+          <ul>
+            <li><a href="../audits.html">Audits</a></li>
+            <li><a href="../explainers.html">Explainers</a></li>
+            <li><a href="../profiler.html">Profiler</a></li>
+            <li><a href="../benchmark.html">Benchmark</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Project</h2>
+          <ul>
+            <li><a href="../method.html">Method</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../about.html#roadmap">Roadmap</a></li>
+            <li><a href="../about.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Elsewhere</h2>
+          <ul>
+            <li><a href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer">GitHub <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">Instagram <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/yash-kewlani-7ab090357" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://github.com/yakew7/Fair-Code/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>&copy; 2026 Yash Kewlani. Fair Code is research and educational content, not legal, medical or compliance advice.</p>
+      <p><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">@thefaircodeproject</a></p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/explainer.js" defer></script>
 </body>
 </html>

@@ -28,70 +28,6 @@
 <meta name="twitter:title" content="Individual Fairness · Fair Code">
 <meta name="twitter:description" content="Understand the promise and difficulty of fairness definitions that focus on person-by-person consistency.">
 <meta name="twitter:image" content="https://www.thefaircode.xyz/assets/og/individual-fairness.png">
-
-<link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
-
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='32' y='18' width='13' height='64' fill='%2314171A'/><rect x='32' y='18' width='42' height='13' fill='%2314171A'/><rect x='32' y='44' width='36' height='13' fill='%234F7A5B'/></svg>">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<script>
-  (function () {
-    const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    const saved = localStorage.getItem('fc-theme') || systemPref;
-    document.documentElement.setAttribute('data-theme', saved);
-  })();
-</script>
-<link rel="stylesheet" href="../assets/explainers.css">
-<style>
-  :root {
-    --bg: #f4f1e8;
-    --surface: #ebe7d9;
-    --border: #d9d3c0;
-    --border2: #bdb59c;
-    --accent: #a63a22;
-    --accent3: #2f6b4f;
-    --text: #36321f;
-    --muted: #7d7459;
-    --white: #1d1910;
-    --bias-track-bg: #e2dcc9;
-
-    --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
-    --sans: 'Archivo', 'Helvetica Neue', sans-serif;
-    --mono: 'IBM Plex Mono', 'SF Mono', monospace;
-  }
-
-  html[data-theme="dark"] {
-    --bg: #15130d;
-    --surface: #1c1912;
-    --border: #2e2a1f;
-    --border2: #443e2d;
-    --accent: #cf6f49;
-    --accent3: #79b294;
-    --text: #cfc7b0;
-    --muted: #8d8367;
-    --white: #f1e9d4;
-    --bias-track-bg: #242013;
-  }
-
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: var(--sans);
-    background: var(--bg);
-    color: var(--text);
-    -webkit-font-smoothing: antialiased;
-    transition: background 0.3s, color 0.3s;
-  }
-  a { color: inherit; }
-  ::selection { background: var(--accent); color: var(--bg); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -109,7 +45,7 @@
       "inDefinedTermSet": {
         "@type": "DefinedTermSet",
         "name": "Fair Code Explainers",
-        "url": "https://www.thefaircode.xyz/index.html#explainers"
+        "url": "https://www.thefaircode.xyz/explainers.html"
       },
       "datePublished": "2026-06-01",
       "dateModified": "2026-09-26"
@@ -149,7 +85,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Explainers",
-          "item": "https://www.thefaircode.xyz/index.html#explainers"
+          "item": "https://www.thefaircode.xyz/explainers.html"
         },
         {
           "@type": "ListItem",
@@ -162,49 +98,89 @@
   ]
 }
 </script>
+<link rel="icon" href="../assets/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+<link rel="preload" href="../assets/fonts/BricolageGrotesque-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    var pref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var saved = null;
+    try { saved = localStorage.getItem('fc-theme'); } catch (e) {}
+    d.setAttribute('data-theme', saved || pref);
+  })();
+</script>
+<link rel="stylesheet" href="../assets/site.css">
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
   window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
 </script>
+<script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="84e0aebf-44e1-466e-b2c6-62f75e1c36c7"></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/explainers.css">
 </head>
 <body class="explainer-page">
-  <a class="skip-link" href="#explainer-start">Skip to content</a>
-  <main class="explainer-shell is-ready" data-explainer-shell>
-    <div class="explainer-topbar">
-      <a class="explainer-back" href="../index.html#explainers">← Back to explainers</a>
-      <div class="explainer-topbar-actions">
-        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/individual-fairness.md" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
-        <button class="explainer-theme-toggle" id="explainerThemeToggle" aria-label="Toggle theme" aria-pressed="false">☀</button>
-      </div>
+<a class="skip-link" href="#explainer-start">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol><symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.65-.2.65-.46v-1.7c-2.65.58-3.2-1.14-3.2-1.14-.43-1.1-1.06-1.4-1.06-1.4-.87-.6.07-.58.07-.58.96.07 1.47.99 1.47.99.85 1.46 2.24 1.04 2.78.8.09-.62.33-1.04.6-1.28-2.11-.24-4.33-1.06-4.33-4.7 0-1.04.37-1.88.98-2.55-.1-.24-.43-1.21.09-2.52 0 0 .8-.26 2.62.97a9 9 0 0 1 4.76 0c1.82-1.23 2.62-.97 2.62-.97.52 1.31.19 2.28.1 2.52.61.67.98 1.51.98 2.55 0 3.65-2.22 4.46-4.34 4.7.34.3.65.88.65 1.78v2.64c0 .26.16.56.66.46A9.5 9.5 0 0 0 12 2.5Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"/><path d="M15.5 8.5v-2a1.5 1.5 0 0 0-1.5-1.5H6.5A1.5 1.5 0 0 0 5 6.5V14a1.5 1.5 0 0 0 1.5 1.5h2"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></symbol><symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol></svg>
+<header class="site-nav" data-nav>
+  <div class="nav-bar wrap">
+    <a class="brand" href="../index.html" aria-label="Fair Code, home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="26" y="14" width="16" height="72" fill="currentColor"/><rect x="26" y="14" width="52" height="16" fill="currentColor"/><rect x="26" y="44" width="42" height="16" class="mark-bar"/></svg><span class="brand-name">Fair Code</span></a>
+    <nav class="nav-links" aria-label="Primary" id="primaryNav">
+      <ul>
+        <li><a href="../audits.html">Audits</a></li>
+        <li><a href="../explainers.html" aria-current="page">Explainers</a></li>
+        <li><a href="../profiler.html">Profiler</a></li>
+        <li><a href="../benchmark.html">Benchmark</a></li>
+        <li><a href="../method.html">Method</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <a class="nav-gh" href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-github"/></svg><span>GitHub</span></a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="ico ico-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><svg class="ico ico-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
+      <button class="icon-btn nav-burger" type="button" data-nav-toggle aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu"><svg class="ico ico-open" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><svg class="ico ico-close" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
     </div>
+  </div>
+</header>
+<div class="read-progress" aria-hidden="true"><i data-progress></i></div>
 
-    <section class="explainer-hero" id="explainer-start" tabindex="-1">
-      <div class="explainer-kicker">Explainer</div>
+<main>
+  <section class="explainer-hero" id="explainer-start" tabindex="-1">
+    <div class="wrap">
+      <a class="crumb" href="../explainers.html"><svg class="ico ico-back" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg> All explainers</a>
       <h1 class="explainer-headline">Individual Fairness</h1>
       <p class="explainer-lede">Similar people should get similar outcomes.</p>
-      <p class="explainer-lede">Understand the promise and difficulty of fairness definitions that focus on person-by-person consistency.</p>
-    </section>
+      <p class="explainer-summary">Understand the promise and difficulty of fairness definitions that focus on person-by-person consistency.</p>
+      <div class="explainer-meta">
+        <span class="explainer-tags"><a class="tag" href="../explainers.html?tag=metrics">Metrics</a></span>
+        <span class="explainer-facts">10 min read · No. 012 of 114</span>
+        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/individual-fairness.md" target="_blank" rel="noopener noreferrer">Edit on GitHub</a>
+      </div>
+    </div>
+  </section>
 
-    <article class="explainer-content"><h2 id="explainer-what-is-individual-fairness">Explainer: What is Individual Fairness?</h2>
-<blockquote><p><em>Group fairness says the model treats groups equally. Individual fairness asks something harder: does it treat similar people similarly - regardless of which group they belong to?</em></p></blockquote>
+  <div class="wrap explainer-layout">
+    <aside class="explainer-toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#the-one-sentence-definition">The One-Sentence Definition</a></li><li><a href="#why-this-matters">Why This Matters</a></li><li><a href="#the-formal-definition">The Formal Definition</a></li><li><a href="#concrete-example-ai-fair-recruitment">Concrete Example: AI Fair Recruitment</a></li><li><a href="#how-to-measure-it-in-python">How to Measure It in Python</a></li><li><a href="#individual-fairness-vs-group-fairness">Individual Fairness vs. Group Fairness</a></li><li><a href="#the-similarity-metric-problem">The Similarity Metric Problem</a></li><li><a href="#limitations-trade-offs">Limitations / Trade-offs</a></li><li><a href="#the-bigger-picture">The Bigger Picture</a></li><li><a href="#related-concepts">Related Concepts</a></li><li><a href="#related-projects-in-this-repo">Related Projects in This Repo</a></li><li><a href="#further-reading">Further Reading</a></li></ol></aside>
+    <article class="explainer-content"><blockquote><p><em>Group fairness says the model treats groups equally. Individual fairness asks something harder: does it treat similar people similarly - regardless of which group they belong to?</em></p></blockquote>
 <hr>
-<h3 id="the-one-sentence-definition">The One-Sentence Definition</h3>
+<h2 id="the-one-sentence-definition">The One-Sentence Definition</h2>
 <p><strong>Individual Fairness</strong> is a fairness criterion that requires a model to produce similar predictions for individuals who are similar with respect to the task at hand - so that two people who are equally qualified, equally risky, or equally creditworthy receive equally favourable outcomes, regardless of demographic group membership.</p>
 <p>It was formalised by Dwork et al. (2012) as: <em>&quot;similar individuals should be treated similarly.&quot;</em></p>
 <hr>
-<h3 id="why-this-matters">Why This Matters</h3>
+<h2 id="why-this-matters">Why This Matters</h2>
 <p>Every other fairness metric in this series - Demographic Parity, Equalized Odds, Disparate Impact - is a <em>group-level</em> measure. It asks whether two demographic populations receive equal treatment in aggregate. A model can pass every group-level fairness check and still discriminate against a specific individual, so long as that discrimination is consistent enough not to shift the group averages.</p>
 <p>Consider two candidates for the same role:</p>
 <ul><li><strong>Candidate A:</strong> 9 years of experience, technical test score 88 - rejected</li><li><strong>Candidate B:</strong> 9 years of experience, technical test score 88 - hired</li></ul>
 <p>The only meaningful difference is demographic group membership. Group-level metrics will not catch this. If the pattern is consistent - women with score 88 rejected, men with score 88 hired - the Demographic Parity ratio might still hover near 0.80 and pass the Four-Fifths Rule. The individual is still harmed.</p>
 <p>This is the gap individual fairness is designed to close: it operates at the level of the person, not the population.</p>
 <hr>
-<h3 id="the-formal-definition">The Formal Definition</h3>
+<h2 id="the-formal-definition">The Formal Definition</h2>
 <p>Dwork et al. formalise individual fairness using a <strong>task-specific similarity metric</strong> <code>d(x, y)</code> over individuals, and a <strong>distance metric</strong> <code>D(f(x), f(y))</code> over model outputs. The requirement is:</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code>For any two individuals x and y:
 D(f(x), f(y)) ≤ L · d(x, y)</code></pre>
@@ -213,8 +189,8 @@ D(f(x), f(y)) ≤ L · d(x, y)</code></pre>
 <p>Plain English: if two people are close in the space of features that matter for the task, the model&#x27;s decisions about them should also be close. Demographic group membership - being in <code>d(x, y)</code> - should not expand the decision gap beyond what the task-relevant distance justifies.</p>
 <p>The key term is <strong>task-relevant</strong>. Individual fairness does not require treating everyone identically. It requires that differences in outcomes be proportional to differences in merit, risk, or qualification - and not inflated by demographic proxies.</p>
 <hr>
-<h3 id="concrete-example-ai-fair-recruitment">Concrete Example: AI Fair Recruitment</h3>
-<p>The <a href="../index.html#project-hiring"><code>AI Fair Recruitment</code></a> audit in this repo is a direct worked example of an individual fairness violation that group metrics partially miss.</p>
+<h2 id="concrete-example-ai-fair-recruitment">Concrete Example: AI Fair Recruitment</h2>
+<p>The <a href="../audits/ai-hiring.html"><code>AI Fair Recruitment</code></a> audit in this repo is a direct worked example of an individual fairness violation that group metrics partially miss.</p>
 <p>Two candidates matched on the merit features the fair model retains:</p>
 <div class="explainer-table-wrap"><table class="explainer-table"><thead><tr><th scope="col">Feature</th><th scope="col">Candidate A (Female)</th><th scope="col">Candidate B (Male)</th></tr></thead><tbody><tr><td>Experience Years</td><td>8</td><td>8</td></tr><tr><td>Technical Test Score</td><td>84</td><td>84</td></tr><tr><td><strong>Biased model prediction</strong></td><td><strong>0 - rejected</strong></td><td><strong>1 - hired</strong></td></tr></tbody></table></div>
 <p><code>d(A, B)</code> on task-relevant features: <strong>zero</strong> - they are identical. <code>D(f(A), f(B))</code> on model output: <strong>1</strong> - opposite decisions.</p>
@@ -267,9 +243,9 @@ print(f&quot;Violation rate: {len(violations)/len(matched)*100:.1f}%&quot;)
 # Individual fairness violations: 11
 # Violation rate: 25.0% - 1 in 4 identical profiles, different outcomes</code></pre>
 <hr>
-<h3 id="how-to-measure-it-in-python">How to Measure It in Python</h3>
+<h2 id="how-to-measure-it-in-python">How to Measure It in Python</h2>
 <p>Individual fairness has no single universal metric - it requires defining what &quot;similar&quot; means for the task. The three practical approaches are: matched-pair testing, Lipschitz testing, and consistency scoring.</p>
-<h4 id="1-matched-pair-consistency-test">1. Matched-pair consistency test</h4>
+<h3 id="1-matched-pair-consistency-test">1. Matched-pair consistency test</h3>
 <p>The most interpretable approach: find pairs of individuals who are identical (or very close) on task-relevant features and measure how often the model gives them different predictions.</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python">import pandas as pd
 from sklearn.metrics.pairwise import euclidean_distances
@@ -325,7 +301,7 @@ def individual_fairness_audit(
         &#x27;violation_rate&#x27;: round(len(violations) / total_similar_pairs, 3) if total_similar_pairs &gt; 0 else None,
         &#x27;examples&#x27;: violations[:5],  # first 5 for inspection
     }</code></pre>
-<h4 id="2-lipschitz-consistency-score-counterfactual-perturbation">2. Lipschitz consistency score (counterfactual perturbation)</h4>
+<h3 id="2-lipschitz-consistency-score-counterfactual-perturbation">2. Lipschitz consistency score (counterfactual perturbation)</h3>
 <p>This approach measures how much the model&#x27;s output changes when you make small, demographic-only changes to an individual&#x27;s record - keeping all task-relevant features fixed.</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python">import pandas as pd
 import numpy as np
@@ -370,7 +346,7 @@ def lipschitz_consistency_score(model, X_test, group_col, other_group_val, featu
             &#x27;Acceptable individual fairness - predictions stable across group flip&#x27;
         ),
     }</code></pre>
-<h4 id="3-consistency-metric-zemel-et-al">3. Consistency metric (Zemel et al.)</h4>
+<h3 id="3-consistency-metric-zemel-et-al">3. Consistency metric (Zemel et al.)</h3>
 <p>The consistency metric from Zemel et al. (2013) formalises the matched-pair idea as a single number: for each individual, find their <em>k</em> nearest neighbours on task-relevant features and measure how often the model agrees with itself across the neighbourhood.</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python">import numpy as np
 from sklearn.neighbors import NearestNeighbors
@@ -417,13 +393,13 @@ def consistency_score(X, y_pred, feature_cols, k=5):
         ),
     }</code></pre>
 <hr>
-<h3 id="individual-fairness-vs-group-fairness">Individual Fairness vs. Group Fairness</h3>
+<h2 id="individual-fairness-vs-group-fairness">Individual Fairness vs. Group Fairness</h2>
 <p>The two families of fairness criteria are not alternatives - they are different questions with different failure modes.</p>
 <div class="explainer-table-wrap"><table class="explainer-table"><thead><tr><th scope="col"></th><th scope="col"><strong>Group Fairness</strong></th><th scope="col"><strong>Individual Fairness</strong></th></tr></thead><tbody><tr><td><strong>Unit of analysis</strong></td><td>Demographic population</td><td>Specific individual</td></tr><tr><td><strong>Question</strong></td><td>Are outcomes equal across groups?</td><td>Are similar people treated similarly?</td></tr><tr><td><strong>Can be satisfied without the other?</strong></td><td>Yes</td><td>Yes</td></tr><tr><td><strong>Legal grounding</strong></td><td>Disparate Impact (Title VII)</td><td>Intentional discrimination, due process</td></tr><tr><td><strong>What it catches</strong></td><td>Systematic demographic gaps</td><td>Within-group and cross-group inconsistency</td></tr><tr><td><strong>What it misses</strong></td><td>Harm to specific individuals inside a passing aggregate</td><td>Whether the task-relevant similarity metric is itself fair</td></tr><tr><td><strong>Typical detection method</strong></td><td>Fairness ratio, MetricFrame</td><td>Matched-pair tests, consistency score, counterfactual probing</td></tr><tr><td><strong>Repair strategy</strong></td><td>Resampling, reweighting, post-processing constraints</td><td>Regularisation, fairness-aware representation learning</td></tr></tbody></table></div>
 <p>A model can pass Demographic Parity - equal hire rates across genders - while still systematically giving inconsistent decisions to matched pairs across groups. Equally, a model can achieve high individual consistency while producing aggregate outcome gaps if one group contains fewer high-merit individuals in the dataset (which may itself reflect historical bias, not ability).</p>
 <p>The two are complementary, not competing. A complete fairness audit runs both.</p>
 <hr>
-<h3 id="the-similarity-metric-problem">The Similarity Metric Problem</h3>
+<h2 id="the-similarity-metric-problem">The Similarity Metric Problem</h2>
 <p>Individual fairness has one foundational difficulty: the framework requires a <strong>task-specific similarity metric</strong> <code>d(x, y)</code>, and defining a fair one is not a technical problem - it is a normative one.</p>
 <p>Who decides that two people are &quot;similar enough&quot; to deserve similar treatment? The features included in <code>d</code> define what the task considers relevant. If the definition embeds a biased standard - for example, treating years-at-current-employer as a task-relevant merit signal when it structurally disadvantages career-changers and parents returning from leave - the individual fairness framework will certify those decisions as consistent, even though the similarity metric itself was discriminatory.</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python"># Similarity metric embeds the bias
@@ -440,68 +416,92 @@ d_fair = [&#x27;experience_years&#x27;, &#x27;technical_test_score&#x27;]
 # artifacts of a biased distance function.</code></pre>
 <p>This is not a flaw to be patched - it is the central normative question that individual fairness makes explicit: <em>what does it mean to be equally qualified for this task?</em> The answer requires domain expertise, stakeholder input, and legal grounding. It cannot be solved by optimising a loss function.</p>
 <hr>
-<h3 id="limitations-trade-offs">Limitations / Trade-offs</h3>
-<h4 id="defining-the-similarity-metric-requires-external-judgment">Defining the similarity metric requires external judgment</h4>
+<h2 id="limitations-trade-offs">Limitations / Trade-offs</h2>
+<h3 id="defining-the-similarity-metric-requires-external-judgment">Defining the similarity metric requires external judgment</h3>
 <p>The framework is only as fair as the task-relevant distance function. A biased similarity metric produces certified-consistent discrimination. There is no purely technical solution - the metric requires normative input from domain experts, affected communities, and legal frameworks.</p>
-<h4 id="it-can-conflict-with-group-fairness-when-base-rates-differ">It can conflict with group fairness when base rates differ</h4>
+<h3 id="it-can-conflict-with-group-fairness-when-base-rates-differ">It can conflict with group fairness when base rates differ</h3>
 <p>If the underlying population has different distributions of task-relevant features across groups - not because of bias, but because of genuine variation - strict individual fairness can produce demographic outcome gaps, and strict group fairness can require treating dissimilar individuals as similar. These are the same impossibility constraints documented in Chouldechova (2017) and Kleinberg et al. (2016). No single metric resolves them. See the <a href="fairness-metric-conflicts.html">fairness metric conflicts explainer</a>.</p>
-<h4 id="computational-cost-scales-with-dataset-size">Computational cost scales with dataset size</h4>
+<h3 id="computational-cost-scales-with-dataset-size">Computational cost scales with dataset size</h3>
 <p>The matched-pair audit and consistency score both require pairwise distance computation. On large datasets this becomes expensive. Approximate nearest-neighbour search (<code>sklearn.neighbors.NearestNeighbors</code> with <code>algorithm=&#x27;ball_tree&#x27;</code>) mitigates this at scale; exact exhaustive search is impractical above ~50,000 records.</p>
-<h4 id="consistency-does-not-imply-correctness">Consistency does not imply correctness</h4>
+<h3 id="consistency-does-not-imply-correctness">Consistency does not imply correctness</h3>
 <p>A model that rejects every applicant is perfectly consistent. A model that applies the same wrong standard uniformly satisfies individual fairness. Consistency is a necessary condition for fairness, not a sufficient one. It must be paired with accuracy, calibration, and group-level audits.</p>
-<h4 id="it-provides-weaker-legal-protection-than-group-metrics">It provides weaker legal protection than group metrics</h4>
+<h3 id="it-provides-weaker-legal-protection-than-group-metrics">It provides weaker legal protection than group metrics</h3>
 <p>Disparate Impact under Title VII and the EEOC&#x27;s Four-Fifths Rule are legally enforceable in the United States. Individual fairness as a technical criterion has no direct legal analogue - courts assess discrimination through statistical patterns across groups and through specific instances of disparate treatment. Individual fairness violation evidence can support a disparate treatment claim, but it does not automatically constitute one.</p>
 <hr>
-<h3 id="the-bigger-picture">The Bigger Picture</h3>
+<h2 id="the-bigger-picture">The Bigger Picture</h2>
 <p>Group fairness and individual fairness are not rival frameworks. They are different lenses on the same underlying problem: a decision system that uses demographic signal - directly or through proxies - to produce unequal outcomes for people who deserve equal ones.</p>
 <p>Group metrics tell you that something is wrong at the population level. Individual fairness tells you exactly what that looks like for a specific person: they submitted the same credentials as someone else, and they received the opposite verdict.</p>
 <p>The combination is also what turns a bias audit into evidence. A Demographic Parity gap tells you there is a problem. Matched-pair violations tell you the mechanism. A defendant flagged as high-risk by COMPAS, whose criminal history profile is identical to a defendant flagged as low-risk, is not a statistical artifact - that is a person who can point to a specific instance of unequal treatment. Individual fairness makes that visible in the data.</p>
 <p><strong>The goal is not a model that treats groups equally in the aggregate. The goal is a model that gives the same answer to the same person regardless of which group that person belongs to. Group fairness is the aggregate consequence. Individual fairness is the standard.</strong></p>
 <hr>
-<h3 id="related-concepts">Related Concepts</h3>
-<h4 id="demographic-parity">Demographic Parity</h4>
+<h2 id="related-concepts">Related Concepts</h2>
+<h3 id="demographic-parity">Demographic Parity</h3>
 <p>Demographic Parity is the group-level counterpart: equal positive prediction rates across demographic groups. A model can satisfy Demographic Parity while failing individual fairness, and vice versa. The two are complementary, not interchangeable. See the <a href="demographic-parity.html">demographic parity explainer</a>.</p>
-<h4 id="disparate-treatment">Disparate Treatment</h4>
+<h3 id="disparate-treatment">Disparate Treatment</h3>
 <p>Disparate Treatment occurs when a protected attribute is a direct model input. Every instance of disparate treatment produces individual fairness violations - but individual fairness violations can occur even when the protected attribute is not in the feature set, if proxy variables reconstruct the same signal. See the <a href="disparate-treatment.html">disparate treatment explainer</a>.</p>
-<h4 id="proxy-variables">Proxy Variables</h4>
+<h3 id="proxy-variables">Proxy Variables</h3>
 <p>Proxy variables are the mechanism that produces individual fairness violations in models where the protected attribute itself has been removed. Two people identical on merit features may receive different outcomes because a correlated proxy carries the demographic signal through. See the <a href="proxy-variables.html">proxy variables explainer</a>.</p>
-<h4 id="fairness-metric-conflicts">Fairness Metric Conflicts</h4>
+<h3 id="fairness-metric-conflicts">Fairness Metric Conflicts</h3>
 <p>When base rates differ across demographic groups, there are provable mathematical incompatibilities between group-level and individual-level fairness criteria. Satisfying one can require violating another. See the <a href="fairness-metric-conflicts.html">fairness metric conflicts explainer</a>.</p>
-<h4 id="counterfactual-fairness">Counterfactual Fairness</h4>
+<h3 id="counterfactual-fairness">Counterfactual Fairness</h3>
 <p>Counterfactual fairness (Kusner et al., 2017) is a closely related criterion: a model is counterfactually fair if its predictions would be the same had the individual belonged to a different demographic group, holding all causally independent factors constant. Individual fairness asks whether similar people receive similar treatment in the observed data; counterfactual fairness asks whether the same person would receive the same treatment in a counterfactual world where they belong to a different group. The two are complementary; individual fairness is easier to measure empirically, counterfactual fairness requires a causal graph.</p>
 <hr>
-<h3 id="related-projects-in-this-repo">Related Projects in This Repo</h3>
-<ul><li><a href="../index.html#project-hiring"><code>AI Fair Recruitment/</code></a> - the clearest worked example: the biased model produces matched-pair violations at a rate of ~21% across identical merit profiles. The fair model collapses this to near zero.</li><li><a href="../index.html#project-compas"><code>COMPAS/</code></a> - individual fairness violations are embedded in the dataset: defendants with identical prior-record profiles receive different risk scores depending on race. The 86.77pp group gap is the aggregate signature of those individual violations.</li><li><a href="../index.html#project-credit"><code>German Credit Lending/</code></a> - age used as a direct feature produces individual fairness violations for young applicants whose credit profiles are identical to older applicants rated good.</li></ul>
+<h2 id="related-projects-in-this-repo">Related Projects in This Repo</h2>
+<ul><li><a href="../audits/ai-hiring.html"><code>AI Fair Recruitment/</code></a> - the clearest worked example: the biased model produces matched-pair violations at a rate of ~21% across identical merit profiles. The fair model collapses this to near zero.</li><li><a href="../audits/compas.html"><code>COMPAS/</code></a> - individual fairness violations are embedded in the dataset: defendants with identical prior-record profiles receive different risk scores depending on race. The 86.77pp group gap is the aggregate signature of those individual violations.</li><li><a href="../audits/german-credit.html"><code>German Credit Lending/</code></a> - age used as a direct feature produces individual fairness violations for young applicants whose credit profiles are identical to older applicants rated good.</li></ul>
 <hr>
-<h3 id="further-reading">Further Reading</h3>
+<h2 id="further-reading">Further Reading</h2>
 <ul><li><a href="https://arxiv.org/abs/1104.3913" target="_blank" rel="noreferrer noopener">Dwork et al. (2012): <em>Fairness Through Awareness</em>, ITCS 2012</a> - the paper that formalised individual fairness and introduced the Lipschitz condition</li><li><a href="https://proceedings.mlr.press/v28/zemel13.html" target="_blank" rel="noreferrer noopener">Zemel et al. (2013): <em>Learning Fair Representations</em>, ICML 2013</a> - introduces the consistency metric used in the detection code above</li><li><a href="https://arxiv.org/abs/1703.06856" target="_blank" rel="noreferrer noopener">Kusner et al. (2017): <em>Counterfactual Fairness</em>, NeurIPS 2017</a> - counterfactual fairness as an individual-level causal complement to the Dwork framework</li><li><a href="https://arxiv.org/abs/1703.00056" target="_blank" rel="noreferrer noopener">Chouldechova (2017): <em>Fair Prediction with Disparate Impact</em></a> - the impossibility result showing where individual and group fairness conflict when base rates differ</li></ul>
 <hr>
 <p><em>Part of <a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noreferrer noopener">The Fair Code Project</a> - exposing and fixing algorithmic bias with real data and open code.</em></p></article>
-  </main>
+  </div>
 
-  <script>
-    (function () {
-      const toggle = document.getElementById('explainerThemeToggle');
-      const html = document.documentElement;
-      const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  <section class="wrap explainer-after" aria-label="Keep reading">
+    <nav class="pager" aria-label="Neighbouring explainers"><a href="label-bias.html"><span>Previous explainer</span><strong>Label Bias</strong></a><a href="counterfactual-fairness.html" class="pager-next"><span>Next explainer</span><strong>Counterfactual Fairness</strong></a></nav>
+    <div class="explainer-related"><h2>Related explainers</h2><ol class="ex-list"><li><a class="ex-item" href="demographic-parity.html"><span class="n">009</span><h3>Demographic Parity</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>Equal positive rates across groups.</p></a></li><li><a class="ex-item" href="calibration.html"><span class="n">008</span><h3>Calibration</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>When a model score actually means what it says.</p></a></li><li><a class="ex-item" href="fairness-metric-conflicts.html"><span class="n">007</span><h3>Fairness Metric Conflicts</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>Why one fairness definition often breaks another.</p></a></li></ol></div>
+  </section>
+</main>
 
-      function syncTheme() {
-        const current = html.getAttribute('data-theme') || systemPref;
-        toggle.textContent = current === 'light' ? '☾' : '☀';
-        toggle.setAttribute('aria-label', current === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
-        toggle.setAttribute('aria-pressed', current === 'dark' ? 'true' : 'false');
-      }
-
-      syncTheme();
-
-      toggle.addEventListener('click', () => {
-        const current = html.getAttribute('data-theme') || systemPref;
-        const next = current === 'dark' ? 'light' : 'dark';
-        html.setAttribute('data-theme', next);
-        localStorage.setItem('fc-theme', next);
-        syncTheme();
-      });
-    })();
-  </script>
+<footer class="site-footer theme-dark" role="contentinfo">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="foot-claim">Measure the gap.<br>Redact the cause.<br><span class="foot-hl">Measure again.</span></p>
+      <div class="foot-cols">
+        <div>
+          <h2 class="foot-h">Explore</h2>
+          <ul>
+            <li><a href="../audits.html">Audits</a></li>
+            <li><a href="../explainers.html">Explainers</a></li>
+            <li><a href="../profiler.html">Profiler</a></li>
+            <li><a href="../benchmark.html">Benchmark</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Project</h2>
+          <ul>
+            <li><a href="../method.html">Method</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../about.html#roadmap">Roadmap</a></li>
+            <li><a href="../about.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Elsewhere</h2>
+          <ul>
+            <li><a href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer">GitHub <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">Instagram <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/yash-kewlani-7ab090357" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://github.com/yakew7/Fair-Code/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>&copy; 2026 Yash Kewlani. Fair Code is research and educational content, not legal, medical or compliance advice.</p>
+      <p><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">@thefaircodeproject</a></p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/explainer.js" defer></script>
 </body>
 </html>

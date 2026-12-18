@@ -28,70 +28,6 @@
 <meta name="twitter:title" content="Disparate Impact · Fair Code">
 <meta name="twitter:description" content="Measure whether a model or policy produces unequal results across groups, even when the protected attribute is hidden.">
 <meta name="twitter:image" content="https://www.thefaircode.xyz/assets/og/disparate-impact.png">
-
-<link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
-
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='32' y='18' width='13' height='64' fill='%2314171A'/><rect x='32' y='18' width='42' height='13' fill='%2314171A'/><rect x='32' y='44' width='36' height='13' fill='%234F7A5B'/></svg>">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<script>
-  (function () {
-    const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    const saved = localStorage.getItem('fc-theme') || systemPref;
-    document.documentElement.setAttribute('data-theme', saved);
-  })();
-</script>
-<link rel="stylesheet" href="../assets/explainers.css">
-<style>
-  :root {
-    --bg: #f4f1e8;
-    --surface: #ebe7d9;
-    --border: #d9d3c0;
-    --border2: #bdb59c;
-    --accent: #a63a22;
-    --accent3: #2f6b4f;
-    --text: #36321f;
-    --muted: #7d7459;
-    --white: #1d1910;
-    --bias-track-bg: #e2dcc9;
-
-    --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
-    --sans: 'Archivo', 'Helvetica Neue', sans-serif;
-    --mono: 'IBM Plex Mono', 'SF Mono', monospace;
-  }
-
-  html[data-theme="dark"] {
-    --bg: #15130d;
-    --surface: #1c1912;
-    --border: #2e2a1f;
-    --border2: #443e2d;
-    --accent: #cf6f49;
-    --accent3: #79b294;
-    --text: #cfc7b0;
-    --muted: #8d8367;
-    --white: #f1e9d4;
-    --bias-track-bg: #242013;
-  }
-
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: var(--sans);
-    background: var(--bg);
-    color: var(--text);
-    -webkit-font-smoothing: antialiased;
-    transition: background 0.3s, color 0.3s;
-  }
-  a { color: inherit; }
-  ::selection { background: var(--accent); color: var(--bg); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -109,7 +45,7 @@
       "inDefinedTermSet": {
         "@type": "DefinedTermSet",
         "name": "Fair Code Explainers",
-        "url": "https://www.thefaircode.xyz/index.html#explainers"
+        "url": "https://www.thefaircode.xyz/explainers.html"
       },
       "datePublished": "2026-05-19",
       "dateModified": "2026-10-24"
@@ -149,7 +85,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Explainers",
-          "item": "https://www.thefaircode.xyz/index.html#explainers"
+          "item": "https://www.thefaircode.xyz/explainers.html"
         },
         {
           "@type": "ListItem",
@@ -162,64 +98,104 @@
   ]
 }
 </script>
+<link rel="icon" href="../assets/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+<link rel="preload" href="../assets/fonts/BricolageGrotesque-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    var pref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var saved = null;
+    try { saved = localStorage.getItem('fc-theme'); } catch (e) {}
+    d.setAttribute('data-theme', saved || pref);
+  })();
+</script>
+<link rel="stylesheet" href="../assets/site.css">
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
   window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
 </script>
+<script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="84e0aebf-44e1-466e-b2c6-62f75e1c36c7"></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/explainers.css">
 </head>
 <body class="explainer-page">
-  <a class="skip-link" href="#explainer-start">Skip to content</a>
-  <main class="explainer-shell is-ready" data-explainer-shell>
-    <div class="explainer-topbar">
-      <a class="explainer-back" href="../index.html#explainers">← Back to explainers</a>
-      <div class="explainer-topbar-actions">
-        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/disparate-impact.md" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
-        <button class="explainer-theme-toggle" id="explainerThemeToggle" aria-label="Toggle theme" aria-pressed="false">☀</button>
-      </div>
+<a class="skip-link" href="#explainer-start">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol><symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.65-.2.65-.46v-1.7c-2.65.58-3.2-1.14-3.2-1.14-.43-1.1-1.06-1.4-1.06-1.4-.87-.6.07-.58.07-.58.96.07 1.47.99 1.47.99.85 1.46 2.24 1.04 2.78.8.09-.62.33-1.04.6-1.28-2.11-.24-4.33-1.06-4.33-4.7 0-1.04.37-1.88.98-2.55-.1-.24-.43-1.21.09-2.52 0 0 .8-.26 2.62.97a9 9 0 0 1 4.76 0c1.82-1.23 2.62-.97 2.62-.97.52 1.31.19 2.28.1 2.52.61.67.98 1.51.98 2.55 0 3.65-2.22 4.46-4.34 4.7.34.3.65.88.65 1.78v2.64c0 .26.16.56.66.46A9.5 9.5 0 0 0 12 2.5Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"/><path d="M15.5 8.5v-2a1.5 1.5 0 0 0-1.5-1.5H6.5A1.5 1.5 0 0 0 5 6.5V14a1.5 1.5 0 0 0 1.5 1.5h2"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></symbol><symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol></svg>
+<header class="site-nav" data-nav>
+  <div class="nav-bar wrap">
+    <a class="brand" href="../index.html" aria-label="Fair Code, home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="26" y="14" width="16" height="72" fill="currentColor"/><rect x="26" y="14" width="52" height="16" fill="currentColor"/><rect x="26" y="44" width="42" height="16" class="mark-bar"/></svg><span class="brand-name">Fair Code</span></a>
+    <nav class="nav-links" aria-label="Primary" id="primaryNav">
+      <ul>
+        <li><a href="../audits.html">Audits</a></li>
+        <li><a href="../explainers.html" aria-current="page">Explainers</a></li>
+        <li><a href="../profiler.html">Profiler</a></li>
+        <li><a href="../benchmark.html">Benchmark</a></li>
+        <li><a href="../method.html">Method</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <a class="nav-gh" href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-github"/></svg><span>GitHub</span></a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="ico ico-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><svg class="ico ico-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
+      <button class="icon-btn nav-burger" type="button" data-nav-toggle aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu"><svg class="ico ico-open" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><svg class="ico ico-close" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
     </div>
+  </div>
+</header>
+<div class="read-progress" aria-hidden="true"><i data-progress></i></div>
 
-    <section class="explainer-hero" id="explainer-start" tabindex="-1">
-      <div class="explainer-kicker">Explainer</div>
+<main>
+  <section class="explainer-hero" id="explainer-start" tabindex="-1">
+    <div class="wrap">
+      <a class="crumb" href="../explainers.html"><svg class="ico ico-back" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg> All explainers</a>
       <h1 class="explainer-headline">Disparate Impact</h1>
       <p class="explainer-lede">When outcomes differ even without explicit intent.</p>
-      <p class="explainer-lede">Measure whether a model or policy produces unequal results across groups, even when the protected attribute is hidden.</p>
-    </section>
+      <p class="explainer-summary">Measure whether a model or policy produces unequal results across groups, even when the protected attribute is hidden.</p>
+      <div class="explainer-meta">
+        <span class="explainer-tags"><a class="tag" href="../explainers.html?tag=metrics">Metrics</a></span>
+        <span class="explainer-facts">8 min read · No. 005 of 114</span>
+        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/disparate-impact.md" target="_blank" rel="noopener noreferrer">Edit on GitHub</a>
+      </div>
+    </div>
+  </section>
 
-    <article class="explainer-content"><h2 id="explainer-what-is-disparate-impact-the-80-rule">Explainer: What is Disparate Impact (The 80% Rule)?</h2>
-<blockquote><p><em>The legal test that has decided employment discrimination cases in US courtrooms since 1971 - and the simplest fairness check you can run on any hiring model.</em></p></blockquote>
+  <div class="wrap explainer-layout">
+    <aside class="explainer-toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#the-one-sentence-definition">The One-Sentence Definition</a></li><li><a href="#why-this-matters">Why This Matters</a></li><li><a href="#real-world-proof-ai-fair-recruitment-audit">Real-World Proof: AI Fair Recruitment Audit</a></li><li><a href="#detection-code-how-to-calculate-it-in-python">Detection Code: How to Calculate It in Python</a></li><li><a href="#the-math">The Math</a></li><li><a href="#limitations-trade-offs">Limitations / Trade-offs</a></li><li><a href="#the-bigger-picture">The Bigger Picture</a></li><li><a href="#related-concepts">Related Concepts</a></li><li><a href="#related-projects-in-this-repo">Related Projects in This Repo</a></li><li><a href="#further-reading">Further Reading</a></li></ol></aside>
+    <article class="explainer-content"><blockquote><p><em>The legal test that has decided employment discrimination cases in US courtrooms since 1971 - and the simplest fairness check you can run on any hiring model.</em></p></blockquote>
 <hr>
-<h3 id="the-one-sentence-definition">The One-Sentence Definition</h3>
+<h2 id="the-one-sentence-definition">The One-Sentence Definition</h2>
 <p><strong>Disparate Impact</strong> is a legal and statistical test that flags a selection process as discriminatory when the selection rate for a protected group (women, racial minorities, applicants over 40, etc.) is <strong>less than 80% of the selection rate for the most-selected group</strong>.</p>
 <p>That 80% threshold is called the <strong>Four-Fifths Rule</strong> - codified in the U.S. Equal Employment Opportunity Commission&#x27;s <a href="https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XIV/part-1607" target="_blank" rel="noreferrer noopener">Uniform Guidelines on Employee Selection Procedures (1978), 29 CFR §1607.4(D)</a>.</p>
 <hr>
-<h3 id="why-this-matters">Why This Matters</h3>
+<h2 id="why-this-matters">Why This Matters</h2>
 <p>Most fairness metrics are abstract. The 80% rule is not. It is the actual threshold the EEOC, federal courts, and the Department of Labor use to decide whether to investigate an employer for discriminatory hiring, promotion, or firing.</p>
 <p>If your model selects men at 80% and women at 60%, the ratio is 60 / 80 = <strong>0.75</strong>. Below 0.80. The selection process can be challenged as discriminatory under <em>Griggs v. Duke Power Co.</em>, 401 U.S. 424 (1971) - the Supreme Court case that established the disparate-impact doctrine even when there is <strong>no proof of intent</strong> to discriminate.</p>
 <p>This is the rule that matters in practice:</p>
 <ul><li>HR teams use it to screen vendor hiring tools before deployment</li><li>Auditors use it to flag protected-class disparities for further investigation</li><li>Plaintiffs use it as the <em>prima facie</em> evidence threshold in Title VII employment-discrimination lawsuits</li><li>Procurement teams use it as a contractual acceptance criterion for AI screening products</li></ul>
 <p>A model can have 95% accuracy and still fail the 80% rule. Accuracy says nothing about who is being filtered out at the gate.</p>
 <hr>
-<h3 id="real-world-proof-ai-fair-recruitment-audit">Real-World Proof: AI Fair Recruitment Audit</h3>
-<p>The <a href="../index.html#project-hiring"><code>AI Fair Recruitment</code></a> audit in this repo trains a Random Forest classifier on a recruitment dataset with gender, age, experience, and technical test scores. Apply the 80% rule directly to its outputs:</p>
-<h4 id="biased-model-unfair-py-ai-20fair-20recruitment-unfair-py">Biased Model - <a href="../AI%20Fair%20Recruitment/unfair.py"><code>unfair.py</code></a></h4>
+<h2 id="real-world-proof-ai-fair-recruitment-audit">Real-World Proof: AI Fair Recruitment Audit</h2>
+<p>The <a href="../audits/ai-hiring.html"><code>AI Fair Recruitment</code></a> audit in this repo trains a Random Forest classifier on a recruitment dataset with gender, age, experience, and technical test scores. Apply the 80% rule directly to its outputs:</p>
+<h3 id="biased-model-unfair-py-ai-20fair-20recruitment-unfair-py">Biased Model - <a href="../AI%20Fair%20Recruitment/unfair.py"><code>unfair.py</code></a></h3>
 <p>The dataset&#x27;s <code>Gender</code> column has three values, not two - Male, Female, and Other. The Four-Fifths Rule compares <em>every</em> group&#x27;s selection rate against the highest, not just whichever two look most convenient to compare:</p>
 <div class="explainer-table-wrap"><table class="explainer-table"><thead><tr><th scope="col">Group</th><th scope="col">Hire Rate</th></tr></thead><tbody><tr><td>Men</td><td>21.62%</td></tr><tr><td>Women</td><td>17.59%</td></tr><tr><td>Other</td><td>13.40%</td></tr></tbody></table></div>
 <p><strong>Disparate Impact Ratio = 13.40 / 21.62 = 0.620</strong> (lowest rate ÷ highest rate, across all three groups - not just Men vs. Women)</p>
 <p><strong>0.620 &lt; 0.80 → FAILS the Four-Fifths Rule.</strong></p>
 <p>Stopping at a Men-vs-Women comparison alone would understate the problem: that pair alone gives 17.59 / 21.62 = 0.81, just above the 0.80 line - a &quot;pass&quot; that hides the fact that the Other group is actually the most disadvantaged of the three, well below the threshold. A real EEOC complaint filed against this model would survive the <em>prima facie</em> stage. The employer would then bear the burden of proving the selection process is &quot;job-related and consistent with business necessity&quot; - the legal standard set in <em>Griggs</em> and codified in 42 U.S.C. §2000e-2(k).</p>
-<h4 id="mitigated-model-fair-py-ai-20fair-20recruitment-fair-py">Mitigated Model - <a href="../AI%20Fair%20Recruitment/fair.py"><code>fair.py</code></a></h4>
+<h3 id="mitigated-model-fair-py-ai-20fair-20recruitment-fair-py">Mitigated Model - <a href="../AI%20Fair%20Recruitment/fair.py"><code>fair.py</code></a></h3>
 <p>After dropping <code>Gender</code> and <code>Age</code> and retraining on <code>Experience_Years</code> and <code>Technical_Test_Score</code> only:</p>
 <div class="explainer-table-wrap"><table class="explainer-table"><thead><tr><th scope="col">Group</th><th scope="col">Hire Rate</th></tr></thead><tbody><tr><td>Men</td><td>11.48%</td></tr><tr><td>Women</td><td>11.32%</td></tr><tr><td>Other</td><td>11.62%</td></tr></tbody></table></div>
 <p><strong>Disparate Impact Ratio = 11.32 / 11.62 = 0.974</strong> (lowest ÷ highest, across all three groups)</p>
 <p><strong>0.974 ≥ 0.80 → PASSES the Four-Fifths Rule</strong> - for every group, not just the two that happened to fail before.</p>
 <p>The legal exposure is gone, and the model is selecting candidates on demonstrated ability rather than inferred demographic signal.</p>
 <hr>
-<h3 id="detection-code-how-to-calculate-it-in-python">Detection Code: How to Calculate It in Python</h3>
+<h2 id="detection-code-how-to-calculate-it-in-python">Detection Code: How to Calculate It in Python</h2>
 <p>The 80% rule is one of the cheapest fairness checks you can run. No external library required.</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python">import pandas as pd
 
@@ -248,7 +224,7 @@ def disparate_impact_ratio(df, prediction_col, group_col, positive_label=1):
         &quot;disparate_impact_ratio&quot;: round(ratio, 3),
         &quot;passes_four_fifths_rule&quot;: bool(passes),
     }</code></pre>
-<h4 id="applying-it-to-the-hiring-audit">Applying it to the hiring audit</h4>
+<h3 id="applying-it-to-the-hiring-audit">Applying it to the hiring audit</h3>
 <p>Drop this into <code>AI Fair Recruitment/unfair.py</code> right after the predictions are generated:</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python">test_results[&quot;Gender&quot;] = df.loc[X_test.index, &quot;Gender&quot;].values
 
@@ -270,7 +246,7 @@ print(result)
 # ratio (Other&#x27;s rate vs Male&#x27;s) than the Male/Female-only figure quoted
 # above, which comes from unfair.py&#x27;s own two-way &quot;male_col&quot; dummy split.</code></pre>
 <p>Run the same snippet against <code>fair.py</code> and the ratio climbs to <strong>0.989</strong> - passing.</p>
-<h4 id="using-fairlearn">Using Fairlearn</h4>
+<h3 id="using-fairlearn">Using Fairlearn</h3>
 <p>The same metric is available out-of-the-box in <a href="https://fairlearn.org/" target="_blank" rel="noreferrer noopener">Fairlearn</a>:</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python">from fairlearn.metrics import demographic_parity_ratio
 
@@ -283,7 +259,7 @@ ratio = demographic_parity_ratio(
 print(f&quot;DI ratio: {ratio:.3f}  |  passes 80% rule: {ratio &gt;= 0.80}&quot;)</code></pre>
 <p><code>demographic_parity_ratio</code> is mathematically identical to the Four-Fifths Rule ratio - <code>min(rate) / max(rate)</code> across groups.</p>
 <hr>
-<h3 id="the-math">The Math</h3>
+<h2 id="the-math">The Math</h2>
 <p>For a protected attribute <code>A</code> taking values <code>a</code> (disadvantaged) and <code>b</code> (advantaged):</p>
 <p><strong>Selection rate for group g:</strong></p>
 <p>P(Ŷ = 1 | A = g)</p>
@@ -296,66 +272,90 @@ print(f&quot;DI ratio: {ratio:.3f}  |  passes 80% rule: {ratio &gt;= 0.80}&quot;
 <ul><li>Ŷ = model decision (hire / no hire, approve / deny, etc.)</li><li>A = protected attribute (gender, race, age class, etc.)</li></ul>
 <p>The rule is symmetric - you always divide the smaller rate by the larger rate, so the ratio sits in [0, 1].</p>
 <hr>
-<h3 id="limitations-trade-offs">Limitations / Trade-offs</h3>
+<h2 id="limitations-trade-offs">Limitations / Trade-offs</h2>
 <p>The 80% rule is a legal screen, not a complete fairness audit. Treat it as a floor, not a ceiling.</p>
-<h4 id="it-is-a-threshold-not-a-guarantee">It is a threshold, not a guarantee</h4>
+<h3 id="it-is-a-threshold-not-a-guarantee">It is a threshold, not a guarantee</h3>
 <p>A model with a ratio of 0.81 passes the rule and a model at 0.79 fails it, but the real-world disparity is essentially identical. Courts treat the 80% line as a heuristic for triggering further investigation, not as a bright-line proof of fairness. The EEOC&#x27;s own guidelines warn that &quot;smaller differences in selection rate may nevertheless constitute adverse impact&quot; when the sample size is large.</p>
-<h4 id="it-ignores-error-types">It ignores error types</h4>
+<h3 id="it-ignores-error-types">It ignores error types</h3>
 <p>Disparate Impact only measures <em>who gets selected</em>. It says nothing about <em>who got selected wrongly</em>. A model that hires equal proportions of men and women - but among those rejected, disproportionately rejects qualified women - passes the 80% rule and still discriminates. <a href="equalized-odds.html">Equalized Odds</a> is the metric that catches that.</p>
-<h4 id="it-is-satisfiable-by-lowering-the-bar">It is satisfiable by lowering the bar</h4>
+<h3 id="it-is-satisfiable-by-lowering-the-bar">It is satisfiable by lowering the bar</h3>
 <p>You can pass the 80% rule by hiring everyone, or by hiring no one. Neither is fairness. The rule must be paired with a job-relatedness analysis: the selection process must still be predictive of actual performance. <em>Griggs v. Duke Power</em> and §2000e-2(k) both require this - passing the 80% rule does not exempt the employer from showing the process is &quot;job-related and consistent with business necessity.&quot;</p>
-<h4 id="it-conflicts-with-equalized-odds-when-base-rates-differ">It conflicts with Equalized Odds when base rates differ</h4>
+<h3 id="it-conflicts-with-equalized-odds-when-base-rates-differ">It conflicts with Equalized Odds when base rates differ</h3>
 <p>If qualification rates genuinely differ across groups in the underlying population, enforcing equal selection rates can require selecting unqualified members of the lower-rate group - or rejecting qualified members of the higher-rate group. This is the same impossibility result that governs Equalized Odds and calibration: when base rates differ, no model can satisfy every fairness definition at once. See <a href="https://arxiv.org/abs/1703.00056" target="_blank" rel="noreferrer noopener">Chouldechova (2017)</a>.</p>
-<h4 id="proxy-variables-defeat-it">Proxy variables defeat it</h4>
+<h3 id="proxy-variables-defeat-it">Proxy variables defeat it</h3>
 <p>Dropping the protected attribute is not enough. If <code>zip_code</code>, <code>employment_tenure</code>, or <code>CustodyStatus</code> correlate with the protected attribute, the model will reconstruct the bias from those proxies and the disparate-impact ratio will stay below 0.80. The Four-Fifths Rule tells you the model is biased; it does not tell you <em>which feature</em> is causing it. See the <a href="proxy-variables.html">proxy variables explainer</a>.</p>
 <hr>
-<h3 id="the-bigger-picture">The Bigger Picture</h3>
+<h2 id="the-bigger-picture">The Bigger Picture</h2>
 <p>The 80% rule is one of the few places where civil-rights law, statistics, and machine learning all agree on the same number. It was written in 1978 for paper-and-pen hiring tests; it applies word-for-word to a Random Forest classifier in 2026.</p>
 <p>That is what makes it useful as a deployment check: it is not a research metric. It is the metric that triggers an EEOC investigation, that survives the motion-to-dismiss stage of a Title VII lawsuit, and that procurement teams put in vendor contracts. If your hiring model fails it, you do not need a fairness expert to explain why that is a problem - the law has already explained it for you.</p>
 <p><strong>Run the 80% rule against every classifier that decides who gets a job, a loan, a lease, or an insurance policy. If it fails, you have a legal problem before you have a technical one.</strong></p>
 <hr>
-<h3 id="related-concepts">Related Concepts</h3>
-<h4 id="demographic-parity">Demographic Parity</h4>
+<h2 id="related-concepts">Related Concepts</h2>
+<h3 id="demographic-parity">Demographic Parity</h3>
 <p>Demographic Parity is the academic name for the same idea: equal positive prediction rates across groups. The 80% rule is its legal-threshold version. A model that achieves Demographic Parity automatically passes the Four-Fifths Rule. The reverse is not true - a model can pass the 80% rule with a ratio of 0.81 and still have a real disparity worth fixing.</p>
-<h4 id="equalized-odds">Equalized Odds</h4>
+<h3 id="equalized-odds">Equalized Odds</h3>
 <p>Equalized Odds checks equal <em>error rates</em> - true positives and false positives - across groups. Disparate Impact checks equal <em>selection rates</em>. These are different metrics and can conflict. A model can pass one and fail the other. See the <a href="equalized-odds.html">equalized-odds explainer</a>.</p>
-<h4 id="proxy-variables">Proxy Variables</h4>
+<h3 id="proxy-variables">Proxy Variables</h3>
 <p>Removing the protected attribute does not automatically fix disparate impact. Features that correlate with the protected attribute will reconstruct the bias. The COMPAS audit&#x27;s <code>CustodyStatus</code> and the German Credit audit&#x27;s <code>employment</code> tenure are both worked examples. See the <a href="proxy-variables.html">proxy-variables explainer</a>.</p>
-<h4 id="business-necessity-defense">Business Necessity Defense</h4>
+<h3 id="business-necessity-defense">Business Necessity Defense</h3>
 <p>Under Title VII, an employer that fails the 80% rule can still defend its selection process by proving it is &quot;job-related and consistent with business necessity.&quot; This is the legal counterweight to the Four-Fifths Rule and the reason the rule alone is not a complete fairness standard - courts weigh the disparity against the predictive validity of the selection process.</p>
 <hr>
-<h3 id="related-projects-in-this-repo">Related Projects in This Repo</h3>
-<ul><li><a href="../index.html#project-hiring"><code>AI Fair Recruitment/</code></a> - the hiring audit this explainer is grounded in. Biased model fails the 80% rule (0.620, across all three Gender groups); mitigated model passes (0.974).</li><li><a href="../index.html#project-compas"><code>COMPAS/</code></a> - same rule applied to criminal risk scoring. The biased COMPAS model has a Black-vs-White high-risk-flag ratio of 0.40 / 87.16 ≈ 0.005 - a catastrophic Four-Fifths Rule failure.</li><li><a href="../index.html#project-credit"><code>German Credit Lending/</code></a> - same rule applied to credit decisions. Useful contrast: the gap is smaller (7.16 pp) but still legally relevant under the Equal Credit Opportunity Act, which adopts a similar disparate-impact analysis.</li><li><a href="equalized-odds.html"><code>explainers/equalized-odds.md</code></a> - the error-rate counterpart to selection-rate fairness</li><li><a href="proxy-variables.html"><code>explainers/proxy-variables.md</code></a> - why models keep failing the 80% rule even after you drop the protected attribute</li></ul>
+<h2 id="related-projects-in-this-repo">Related Projects in This Repo</h2>
+<ul><li><a href="../audits/ai-hiring.html"><code>AI Fair Recruitment/</code></a> - the hiring audit this explainer is grounded in. Biased model fails the 80% rule (0.620, across all three Gender groups); mitigated model passes (0.974).</li><li><a href="../audits/compas.html"><code>COMPAS/</code></a> - same rule applied to criminal risk scoring. The biased COMPAS model has a Black-vs-White high-risk-flag ratio of 0.40 / 87.16 ≈ 0.005 - a catastrophic Four-Fifths Rule failure.</li><li><a href="../audits/german-credit.html"><code>German Credit Lending/</code></a> - same rule applied to credit decisions. Useful contrast: the gap is smaller (7.16 pp) but still legally relevant under the Equal Credit Opportunity Act, which adopts a similar disparate-impact analysis.</li><li><a href="equalized-odds.html"><code>explainers/equalized-odds.md</code></a> - the error-rate counterpart to selection-rate fairness</li><li><a href="proxy-variables.html"><code>explainers/proxy-variables.md</code></a> - why models keep failing the 80% rule even after you drop the protected attribute</li></ul>
 <hr>
-<h3 id="further-reading">Further Reading</h3>
+<h2 id="further-reading">Further Reading</h2>
 <ul><li><a href="https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XIV/part-1607" target="_blank" rel="noreferrer noopener">EEOC Uniform Guidelines on Employee Selection Procedures, 29 CFR Part 1607</a> - the source text of the Four-Fifths Rule (§1607.4(D))</li><li><a href="https://supreme.justia.com/cases/federal/us/401/424/" target="_blank" rel="noreferrer noopener"><em>Griggs v. Duke Power Co.</em>, 401 U.S. 424 (1971)</a> - the Supreme Court case establishing the disparate-impact doctrine</li><li><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2477899" target="_blank" rel="noreferrer noopener">Barocas &amp; Selbst (2016): <em>Big Data&#x27;s Disparate Impact</em>, 104 Calif. L. Rev. 671</a> - how the Four-Fifths Rule applies to algorithmic decision-making</li><li><a href="https://arxiv.org/abs/1703.00056" target="_blank" rel="noreferrer noopener">Chouldechova (2017): <em>Fair Prediction with Disparate Impact</em></a> - the impossibility result connecting disparate impact, calibration, and equalized odds</li><li><a href="https://fairlearn.org/main/user_guide/assessment/common_fairness_metrics.html" target="_blank" rel="noreferrer noopener">Fairlearn: <code>demographic_parity_ratio</code></a> - the library implementation used in the code snippet above</li></ul>
 <hr>
 <p><em>Part of <a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noreferrer noopener">The Fair Code Project</a> - exposing and fixing algorithmic bias with real data and open code.</em></p></article>
-  </main>
+  </div>
 
-  <script>
-    (function () {
-      const toggle = document.getElementById('explainerThemeToggle');
-      const html = document.documentElement;
-      const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  <section class="wrap explainer-after" aria-label="Keep reading">
+    <nav class="pager" aria-label="Neighbouring explainers"><a href="shap-values.html"><span>Previous explainer</span><strong>SHAP Values</strong></a><a href="disparate-treatment.html" class="pager-next"><span>Next explainer</span><strong>Disparate Treatment</strong></a></nav>
+    <div class="explainer-related"><h2>Related explainers</h2><ol class="ex-list"><li><a class="ex-item" href="disparate-treatment.html"><span class="n">006</span><h3>Disparate Treatment</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>Direct discrimination instead of proxy discrimination.</p></a></li><li><a class="ex-item" href="fairness-metric-conflicts.html"><span class="n">007</span><h3>Fairness Metric Conflicts</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>Why one fairness definition often breaks another.</p></a></li><li><a class="ex-item" href="calibration.html"><span class="n">008</span><h3>Calibration</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>When a model score actually means what it says.</p></a></li></ol></div>
+  </section>
+</main>
 
-      function syncTheme() {
-        const current = html.getAttribute('data-theme') || systemPref;
-        toggle.textContent = current === 'light' ? '☾' : '☀';
-        toggle.setAttribute('aria-label', current === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
-        toggle.setAttribute('aria-pressed', current === 'dark' ? 'true' : 'false');
-      }
-
-      syncTheme();
-
-      toggle.addEventListener('click', () => {
-        const current = html.getAttribute('data-theme') || systemPref;
-        const next = current === 'dark' ? 'light' : 'dark';
-        html.setAttribute('data-theme', next);
-        localStorage.setItem('fc-theme', next);
-        syncTheme();
-      });
-    })();
-  </script>
+<footer class="site-footer theme-dark" role="contentinfo">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="foot-claim">Measure the gap.<br>Redact the cause.<br><span class="foot-hl">Measure again.</span></p>
+      <div class="foot-cols">
+        <div>
+          <h2 class="foot-h">Explore</h2>
+          <ul>
+            <li><a href="../audits.html">Audits</a></li>
+            <li><a href="../explainers.html">Explainers</a></li>
+            <li><a href="../profiler.html">Profiler</a></li>
+            <li><a href="../benchmark.html">Benchmark</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Project</h2>
+          <ul>
+            <li><a href="../method.html">Method</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../about.html#roadmap">Roadmap</a></li>
+            <li><a href="../about.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Elsewhere</h2>
+          <ul>
+            <li><a href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer">GitHub <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">Instagram <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/yash-kewlani-7ab090357" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://github.com/yakew7/Fair-Code/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>&copy; 2026 Yash Kewlani. Fair Code is research and educational content, not legal, medical or compliance advice.</p>
+      <p><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">@thefaircodeproject</a></p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/explainer.js" defer></script>
 </body>
 </html>

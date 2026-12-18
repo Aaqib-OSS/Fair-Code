@@ -91,6 +91,14 @@ DATA_JSON = ROOT / "assets" / "explainers-data.json"
 OG_DIMENSIONS = (1200, 630)
 
 TEXT_GLOBS = [
+    "index.html",
+    "audits.html",
+    "audits/*.html",
+    "explainers.html",
+    "method.html",
+    "about.html",
+    "profiler.html",
+    "benchmark.html",
     "explainers/*.html",
     "assets/explainers-data.js",
     "sitemap.xml",
@@ -215,6 +223,7 @@ def _fresh_build_dir(stack):
 
     for cmd in (
         [sys.executable, "scripts/build_explainers.py"],
+        [sys.executable, "scripts/build_site.py"],
         [sys.executable, "scripts/generate_og_images.py"],
         [sys.executable, "-c",
          "from scripts.freeze_paper_results import mirror_for_mcp, mirror_current_for_mcp; "

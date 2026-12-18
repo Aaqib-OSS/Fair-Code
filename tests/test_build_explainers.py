@@ -195,7 +195,7 @@ def test_resolve_link_target_handles_unknown_markdown_and_project_paths():
     script = importlib.import_module("scripts.build_explainers")
 
     assert script.resolve_link_target("unknown-topic.md?view=full#intro", {"known-topic"}) == "unknown-topic.html?view=full#intro"
-    assert script.resolve_link_target("../Benefits%20Denial/", set()) == "../index.html#project-benefits"
+    assert script.resolve_link_target("../Benefits%20Denial/", set()) == "../audits/benefits-denial.html"
     assert script.resolve_link_target("../notebooks/example.ipynb", set()) == "../notebooks/example.ipynb"
 
 
@@ -371,7 +371,8 @@ def test_every_page_starts_with_a_skip_link_to_the_content(site):
         first_focusable = re.search(r"<(a|button)\b[^>]*>", body).group(0)
         assert first_focusable == '<a class="skip-link" href="#explainer-start">'
         assert '<section class="explainer-hero" id="explainer-start" tabindex="-1">' in body
-    css = (REPO_ROOT / "assets" / "explainers.css").read_text(encoding="utf-8")
+    # the skip link's styles live in the shared site stylesheet every page loads
+    css = (REPO_ROOT / "assets" / "site.css").read_text(encoding="utf-8")
     assert ".skip-link:focus" in css
 
 
@@ -381,8 +382,9 @@ def test_the_sitemap_lists_the_site_pages_and_each_explainer_with_lastmod(site):
     xml = (root / "sitemap.xml").read_text(encoding="utf-8")
     assert xml.startswith('<?xml version="1.0" encoding="UTF-8"?>')
     urls = re.findall(r"<loc>(.*?)</loc>", xml)
-    assert urls[:3] == ["https://www.thefaircode.xyz/", "https://www.thefaircode.xyz/profiler.html",
-                        "https://www.thefaircode.xyz/benchmark.html"]
+    assert urls[0] == "https://www.thefaircode.xyz/"
+    for page in ("explainers.html", "method.html", "about.html", "profiler.html", "benchmark.html"):
+        assert f"https://www.thefaircode.xyz/{page}" in urls
     assert "https://www.thefaircode.xyz/explainers/sample-topic.html" in urls
     assert xml.count("<lastmod>2026-01-02</lastmod>") == len(urls)
 

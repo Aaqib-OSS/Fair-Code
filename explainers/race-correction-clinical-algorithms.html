@@ -28,70 +28,6 @@
 <meta name="twitter:title" content="Race Correction in Clinical Algorithms · Fair Code">
 <meta name="twitter:description" content="How race coefficients in eGFR, spirometry and VBAC formulas delay care for Black patients, why removing them is hard, and how to detect them in code.">
 <meta name="twitter:image" content="https://www.thefaircode.xyz/assets/og/race-correction-clinical-algorithms.png">
-
-<link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
-
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='32' y='18' width='13' height='64' fill='%2314171A'/><rect x='32' y='18' width='42' height='13' fill='%2314171A'/><rect x='32' y='44' width='36' height='13' fill='%234F7A5B'/></svg>">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<script>
-  (function () {
-    const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    const saved = localStorage.getItem('fc-theme') || systemPref;
-    document.documentElement.setAttribute('data-theme', saved);
-  })();
-</script>
-<link rel="stylesheet" href="../assets/explainers.css">
-<style>
-  :root {
-    --bg: #f4f1e8;
-    --surface: #ebe7d9;
-    --border: #d9d3c0;
-    --border2: #bdb59c;
-    --accent: #a63a22;
-    --accent3: #2f6b4f;
-    --text: #36321f;
-    --muted: #7d7459;
-    --white: #1d1910;
-    --bias-track-bg: #e2dcc9;
-
-    --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
-    --sans: 'Archivo', 'Helvetica Neue', sans-serif;
-    --mono: 'IBM Plex Mono', 'SF Mono', monospace;
-  }
-
-  html[data-theme="dark"] {
-    --bg: #15130d;
-    --surface: #1c1912;
-    --border: #2e2a1f;
-    --border2: #443e2d;
-    --accent: #cf6f49;
-    --accent3: #79b294;
-    --text: #cfc7b0;
-    --muted: #8d8367;
-    --white: #f1e9d4;
-    --bias-track-bg: #242013;
-  }
-
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: var(--sans);
-    background: var(--bg);
-    color: var(--text);
-    -webkit-font-smoothing: antialiased;
-    transition: background 0.3s, color 0.3s;
-  }
-  a { color: inherit; }
-  ::selection { background: var(--accent); color: var(--bg); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -109,7 +45,7 @@
       "inDefinedTermSet": {
         "@type": "DefinedTermSet",
         "name": "Fair Code Explainers",
-        "url": "https://www.thefaircode.xyz/index.html#explainers"
+        "url": "https://www.thefaircode.xyz/explainers.html"
       },
       "datePublished": "2026-08-14",
       "dateModified": "2026-09-17"
@@ -149,7 +85,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Explainers",
-          "item": "https://www.thefaircode.xyz/index.html#explainers"
+          "item": "https://www.thefaircode.xyz/explainers.html"
         },
         {
           "@type": "ListItem",
@@ -162,66 +98,107 @@
   ]
 }
 </script>
+<link rel="icon" href="../assets/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+<link rel="preload" href="../assets/fonts/BricolageGrotesque-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    var pref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var saved = null;
+    try { saved = localStorage.getItem('fc-theme'); } catch (e) {}
+    d.setAttribute('data-theme', saved || pref);
+  })();
+</script>
+<link rel="stylesheet" href="../assets/site.css">
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
   window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
 </script>
+<script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="84e0aebf-44e1-466e-b2c6-62f75e1c36c7"></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/explainers.css">
 </head>
 <body class="explainer-page">
-  <a class="skip-link" href="#explainer-start">Skip to content</a>
-  <main class="explainer-shell is-ready" data-explainer-shell>
-    <div class="explainer-topbar">
-      <a class="explainer-back" href="../index.html#explainers">← Back to explainers</a>
-      <div class="explainer-topbar-actions">
-        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/race-correction-clinical-algorithms.md" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
-        <button class="explainer-theme-toggle" id="explainerThemeToggle" aria-label="Toggle theme" aria-pressed="false">☀</button>
-      </div>
+<a class="skip-link" href="#explainer-start">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol><symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.65-.2.65-.46v-1.7c-2.65.58-3.2-1.14-3.2-1.14-.43-1.1-1.06-1.4-1.06-1.4-.87-.6.07-.58.07-.58.96.07 1.47.99 1.47.99.85 1.46 2.24 1.04 2.78.8.09-.62.33-1.04.6-1.28-2.11-.24-4.33-1.06-4.33-4.7 0-1.04.37-1.88.98-2.55-.1-.24-.43-1.21.09-2.52 0 0 .8-.26 2.62.97a9 9 0 0 1 4.76 0c1.82-1.23 2.62-.97 2.62-.97.52 1.31.19 2.28.1 2.52.61.67.98 1.51.98 2.55 0 3.65-2.22 4.46-4.34 4.7.34.3.65.88.65 1.78v2.64c0 .26.16.56.66.46A9.5 9.5 0 0 0 12 2.5Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"/><path d="M15.5 8.5v-2a1.5 1.5 0 0 0-1.5-1.5H6.5A1.5 1.5 0 0 0 5 6.5V14a1.5 1.5 0 0 0 1.5 1.5h2"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></symbol><symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol></svg>
+<header class="site-nav" data-nav>
+  <div class="nav-bar wrap">
+    <a class="brand" href="../index.html" aria-label="Fair Code, home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="26" y="14" width="16" height="72" fill="currentColor"/><rect x="26" y="14" width="52" height="16" fill="currentColor"/><rect x="26" y="44" width="42" height="16" class="mark-bar"/></svg><span class="brand-name">Fair Code</span></a>
+    <nav class="nav-links" aria-label="Primary" id="primaryNav">
+      <ul>
+        <li><a href="../audits.html">Audits</a></li>
+        <li><a href="../explainers.html" aria-current="page">Explainers</a></li>
+        <li><a href="../profiler.html">Profiler</a></li>
+        <li><a href="../benchmark.html">Benchmark</a></li>
+        <li><a href="../method.html">Method</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <a class="nav-gh" href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-github"/></svg><span>GitHub</span></a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="ico ico-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><svg class="ico ico-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
+      <button class="icon-btn nav-burger" type="button" data-nav-toggle aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu"><svg class="ico ico-open" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><svg class="ico ico-close" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
     </div>
+  </div>
+</header>
+<div class="read-progress" aria-hidden="true"><i data-progress></i></div>
 
-    <section class="explainer-hero" id="explainer-start" tabindex="-1">
-      <div class="explainer-kicker">Explainer</div>
+<main>
+  <section class="explainer-hero" id="explainer-start" tabindex="-1">
+    <div class="wrap">
+      <a class="crumb" href="../explainers.html"><svg class="ico ico-back" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg> All explainers</a>
       <h1 class="explainer-headline">Race Correction in Clinical Algorithms</h1>
       <p class="explainer-lede">Why race-adjusted clinical formulas bake bias directly into the math.</p>
-      <p class="explainer-lede">Learn how race coefficients in formulas like eGFR kidney function, spirometry lung reference values, and the VBAC calculator delay care for Black and minority patients, why removing them is complex, and how to detect explicit race multipliers in clinical code.</p>
-    </section>
+      <p class="explainer-summary">Learn how race coefficients in formulas like eGFR kidney function, spirometry lung reference values, and the VBAC calculator delay care for Black and minority patients, why removing them is complex, and how to detect explicit race multipliers in clinical code.</p>
+      <div class="explainer-meta">
+        <span class="explainer-tags"><a class="tag" href="../explainers.html?tag=data">Data bias</a><a class="tag" href="../explainers.html?tag=detection">Detection</a><a class="tag" href="../explainers.html?tag=metrics">Metrics</a><a class="tag" href="../explainers.html?tag=healthcare">Healthcare</a><a class="tag" href="../explainers.html?tag=case-study">Case study</a></span>
+        <span class="explainer-facts">8 min read · No. 042 of 114</span>
+        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/race-correction-clinical-algorithms.md" target="_blank" rel="noopener noreferrer">Edit on GitHub</a>
+      </div>
+    </div>
+  </section>
 
+  <div class="wrap explainer-layout">
+    <aside class="explainer-toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#the-one-sentence-definition">The One-Sentence Definition</a></li><li><a href="#why-it-matters">Why It Matters</a></li><li><a href="#core-concepts">Core Concepts</a></li><li><a href="#best-documented-clinical-cases">Best-Documented Clinical Cases</a></li><li><a href="#concrete-example-egfr-diagnostic-shift-audit">Concrete Example: eGFR Diagnostic Shift Audit</a></li><li><a href="#detection-code">Detection Code</a></li><li><a href="#limitations">Limitations</a></li><li><a href="#related-concepts">Related Concepts</a></li><li><a href="#related-projects-in-this-repo">Related Projects in This Repo</a></li><li><a href="#further-reading">Further Reading</a></li></ol></aside>
     <article class="explainer-content"><blockquote><p><em>For decades, standard medical equations multiplied kidney function numbers, scaled lung capacity targets, and lowered birth success predictions based solely on a patient&#x27;s self-reported race. The math claimed to adjust for biological differences - but in reality, it baked racial prejudice directly into clinical algorithms, delaying organ transplants, specialist referrals, and necessary medical care.</em></p></blockquote>
-<h3 id="the-one-sentence-definition">The One-Sentence Definition</h3>
+<h2 id="the-one-sentence-definition">The One-Sentence Definition</h2>
 <p><strong>Race correction in clinical algorithms</strong> is the practice of multiplying, scaling, or adjusting diagnostic formulas by a coefficient based on a patient&#x27;s self-reported race - baking racial bias directly into medical decision-making under the false assumption that race is a biological category rather than a social construct.</p>
-<h3 id="why-it-matters">Why It Matters</h3>
+<h2 id="why-it-matters">Why It Matters</h2>
 <p>When a medical algorithm includes an explicit racial multiplier or race-based dummy variable, it changes the calculated risk score or diagnostic metric for patients of specific racial backgrounds purely because of who they are.</p>
 <p>In clinical practice, race adjustments almost always operate to <strong>artificially inflate or deflate perceived health status</strong> for minority patients:</p>
 <ul><li><strong>Delaying Kidney Transplants and Specialist Care</strong>: In nephrology, equations for estimated Glomerular Filtration Rate (eGFR) multiplied calculated kidney function by 1.159 or 1.212 for Black patients. This made a Black patient&#x27;s kidneys appear healthier than they were on paper, delaying diagnoses of chronic kidney disease (CKD), referrals to nephrologists, and eligibility for kidney transplant waitlists.</li><li><strong>Underdiagnosing Occupational and Chronic Lung Disease</strong>: In pulmonology, spirometry reference equations scaled predicted lung function downward by 10% to 15% for Black and Asian patients. Lowering the threshold for &quot;normal&quot; lung capacity meant that Black and Asian workers with real lung impairment were classified as healthy, denying them disability benefits and workplace accommodations.</li><li><strong>Driving Unnecessary Surgical Interventions</strong>: In obstetrics, the Vaginal Birth After Cesarean (VBAC) calculator subtracted points from the predicted probability of successful vaginal delivery if the patient was identified as African American or Hispanic, steering minority women toward unnecessary repeat C-sections.</li></ul>
 <p>Using race as a surrogate for biology systematically disadvantages the very groups it claims to adjust for. Removing race coefficients is essential for health equity, but doing so requires clinical systems to recalibrate decision thresholds and adopt non-racial biomarkers like Cystatin C.</p>
-<h3 id="core-concepts">Core Concepts</h3>
-<h4 id="1-race-is-a-social-construct-not-a-biological-category">1. Race is a Social Construct, Not a Biological Category</h4>
+<h2 id="core-concepts">Core Concepts</h2>
+<h3 id="1-race-is-a-social-construct-not-a-biological-category">1. Race is a Social Construct, Not a Biological Category</h3>
 <p>Human genetic variation is continuous and geographically distributed, with far more genetic diversity <em>within</em> self-identified racial groups than <em>between</em> them. Self-reported race reflects social history, geography, and structural experience - not innate physiological differences in organ function, muscle mass, or metabolic rates.</p>
-<h4 id="2-confounding-social-inequities-with-innate-biology">2. Confounding Social Inequities with Innate Biology</h4>
+<h3 id="2-confounding-social-inequities-with-innate-biology">2. Confounding Social Inequities with Innate Biology</h3>
 <p>Legacy race corrections were often justified using observational studies where differences in outcomes - such as serum creatinine concentrations or spirometric volumes - were observed between racial groups. However, these studies failed to account for environmental exposures, nutritional differences, social determinants of health, and occupational hazards. Treating social inequities as innate biological traits turned historical discrimination into hardcoded mathematical formulas.</p>
-<h4 id="3-the-dilemma-of-removing-race-coefficients">3. The Dilemma of Removing Race Coefficients</h4>
+<h3 id="3-the-dilemma-of-removing-race-coefficients">3. The Dilemma of Removing Race Coefficients</h3>
 <p>Simply dropping a racial multiplier from a clinical equation is a vital first step, but it is not always straightforward:</p>
 <ul><li><strong>Unintended Reclassifications</strong>: Eliminating the eGFR Black multiplier reclassified hundreds of thousands of Black patients overnight into more advanced stages of chronic kidney disease (e.g., from Stage 3a to Stage 3b or Stage 4). While this opens access to specialist care and transplant lists, it also triggers automatic drug dosing adjustments (such as lowering or stopping metformin) that health systems must manage safely.</li><li><strong>The Need for Direct Biomarkers</strong>: To measure organ function accurately across all body compositions without racial proxies, medicine must shift toward direct biological markers. For instance, <strong>Cystatin C</strong> is a protein produced by all nucleated cells at a constant rate, unaffected by muscle mass, diet, or demographic background.</li></ul>
-<h3 id="best-documented-clinical-cases">Best-Documented Clinical Cases</h3>
-<h4 id="egfr-kidney-function-equations-mdrd-ckd-epi">eGFR Kidney-Function Equations (MDRD &amp; CKD-EPI)</h4>
+<h2 id="best-documented-clinical-cases">Best-Documented Clinical Cases</h2>
+<h3 id="egfr-kidney-function-equations-mdrd-ckd-epi">eGFR Kidney-Function Equations (MDRD &amp; CKD-EPI)</h3>
 <p>The Modification of Diet in Renal Disease (MDRD) and 2009 CKD-EPI equations estimated kidney function (eGFR) from serum creatinine. Both equations multiplied the calculated eGFR by a race factor (1.159 for MDRD, 1.212 for CKD-EPI) if the patient was identified as Black.</p>
 <ul><li><strong>The Justification</strong>: Based on small cohort studies from the 1990s asserting that Black individuals had higher average muscle mass and serum creatinine.</li><li><strong>The Impact</strong>: A Black patient and a White patient with identical serum creatinine levels of 1.5 mg/dL would receive eGFR scores of 52 mL/min/1.73m² (White) vs. 63 mL/min/1.73m² (Black). The White patient was diagnosed with Stage 3 Chronic Kidney Disease (eGFR &lt; 60), while the Black patient was labeled normal, delaying specialist nephrology care and transplant evaluation until disease progressed further.</li></ul>
-<h4 id="spirometry-reference-values-pulmonary-function-testing">Spirometry Reference Values (Pulmonary Function Testing)</h4>
+<h3 id="spirometry-reference-values-pulmonary-function-testing">Spirometry Reference Values (Pulmonary Function Testing)</h3>
 <p>Spirometers measure Forced Expiratory Volume in 1 second (FEV1) and Forced Vital Capacity (FVC) to diagnose asthma, COPD, and occupational lung diseases. For decades, software automatically applied &quot;race correction factors&quot; (typically a 10% to 15% reduction for Black and Asian patients).</p>
 <ul><li><strong>The Justification</strong>: Historical assumptions dating back to the 19th century (including writings by Thomas Jefferson and Samuel Cartwright) that non-white populations had inherently smaller lung capacities.</li><li><strong>The Impact</strong>: Scaling reference norms downward meant that a Black worker with damaged lungs had to demonstrate much greater impairment to be diagnosed with disability or occupational lung disease compared to a White worker with identical lung measurements.</li></ul>
-<h4 id="vbac-calculator-obstetrics">VBAC Calculator (Obstetrics)</h4>
+<h3 id="vbac-calculator-obstetrics">VBAC Calculator (Obstetrics)</h3>
 <p>The Grobman VBAC calculator estimates the probability that a pregnant individual who previously underwent a cesarean section can safely deliver vaginally. Until 2021, the algorithm subtracted specific point values if the patient was African American (-0.67) or Hispanic (-0.68).</p>
 <ul><li><strong>The Justification</strong>: Observational data showing lower historical rates of successful vaginal birth among Black and Hispanic women - driven by structural disparities in prenatal care, hospital quality, and clinician bias.</li><li><strong>The Impact</strong>: The formula systematically assigned lower success predictions to minority women, leading clinicians to recommend repeat cesarean deliveries, which carry higher risks of hemorrhage, infection, and surgical complications.</li></ul>
-<h3 id="concrete-example-egfr-diagnostic-shift-audit">Concrete Example: eGFR Diagnostic Shift Audit</h3>
+<h2 id="concrete-example-egfr-diagnostic-shift-audit">Concrete Example: eGFR Diagnostic Shift Audit</h2>
 <p>To understand how a race multiplier shifts patients across clinical thresholds, consider a sample of 1,000 Black patients presenting with elevated serum creatinine (1.3 to 1.8 mg/dL).</p>
 <p>When evaluated using the 2009 CKD-EPI equation, applying the 1.212 Black race multiplier inflates eGFR scores across the diagnostic boundary (60 mL/min/1.73m²):</p>
 <div class="explainer-table-wrap"><table class="explainer-table"><thead><tr><th scope="col">Metric</th><th scope="col">Without Race Multiplier (Unadjusted)</th><th scope="col">With 1.212 Race Multiplier (Race-Corrected)</th><th scope="col">Impact of Race Correction</th></tr></thead><tbody><tr><td>Average eGFR Score</td><td>53.4 mL/min/1.73m²</td><td>64.7 mL/min/1.73m²</td><td>Inflated by +11.3 mL/min/1.73m²</td></tr><tr><td>Classified as CKD (eGFR &lt; 60)</td><td>640 patients (64.0%)</td><td>410 patients (41.0%)</td><td><strong>230 patients (23.0%) denied CKD diagnosis</strong></td></tr><tr><td>Eligible for Transplant List (eGFR &lt; 20)</td><td>85 patients (8.5%)</td><td>42 patients (4.2%)</td><td><strong>43 patients (4.3%) delayed from transplant list</strong></td></tr></tbody></table></div>
 <p>The race multiplier hides real kidney impairment in 23% of patients, treating them as healthy on paper while their kidney function declines.</p>
-<h3 id="detection-code">Detection Code</h3>
+<h2 id="detection-code">Detection Code</h2>
 <p>Below are two modular Python functions:</p>
 <ol><li><code>audit_race_corrected_formula</code>: Audits clinical datasets for diagnostic reclassification and care delays caused by race multipliers.</li><li><code>scan_for_explicit_race_coefficients</code>: Scans model feature lists or code for hardcoded racial multipliers or race-based dummy variables.</li></ol>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python">import numpy as np
@@ -342,47 +319,71 @@ if __name__ == &quot;__main__&quot;:
 
     print(&quot;Race Correction Clinical Impact Audit:&quot;)
     print(audit_results.to_string(index=False))</code></pre>
-<h3 id="limitations">Limitations</h3>
-<h4 id="1-unintended-clinical-reclassifications">1. Unintended Clinical Reclassifications</h4>
+<h2 id="limitations">Limitations</h2>
+<h3 id="1-unintended-clinical-reclassifications">1. Unintended Clinical Reclassifications</h3>
 <p>Removing race multipliers overnight reclassifies large patient populations into sicker diagnostic stages. Without operational readiness, this can overwhelm nephrology clinics, trigger automated pharmacy alerts that halt necessary medications (like metformin or SGLT2 inhibitors), and require extensive workflow retraining.</p>
-<h4 id="2-need-for-direct-biological-markers">2. Need for Direct Biological Markers</h4>
+<h3 id="2-need-for-direct-biological-markers">2. Need for Direct Biological Markers</h3>
 <p>Simply dropping race from creatinine-based equations without alternative testing can lead to minor accuracy trade-offs in individuals with extreme muscle mass or atypical diets. The definitive clinical solution is ordering direct non-racial biomarkers like <strong>Cystatin C</strong> or combining creatinine and Cystatin C in refitted race-free equations (such as CKD-EPI 2021).</p>
-<h4 id="3-ehr-data-quality-and-race-misclassification">3. EHR Data Quality and Race Misclassification</h4>
+<h3 id="3-ehr-data-quality-and-race-misclassification">3. EHR Data Quality and Race Misclassification</h3>
 <p>Self-reported race in Electronic Health Records is frequently missing, incomplete, or incorrectly entered by administrative staff without patient input. Relying on flawed demographic fields to adjust deterministic equations introduces unpredictable error.</p>
-<h4 id="4-structural-disparities-survive-algorithmic-fixes">4. Structural Disparities Survive Algorithmic Fixes</h4>
+<h3 id="4-structural-disparities-survive-algorithmic-fixes">4. Structural Disparities Survive Algorithmic Fixes</h3>
 <p>Eliminating racial multipliers removes an artificial mathematical barrier to care, but it does not erase real-world health disparities caused by environmental exposure, food insecurity, uninsurance, or systemic discrimination in hospital access.</p>
-<h3 id="related-concepts">Related Concepts</h3>
+<h2 id="related-concepts">Related Concepts</h2>
 <ul><li><a href="protected-attribute.html">What Is a Protected Attribute?</a> - why incorporating race directly into model equations creates structural discrimination.</li><li><a href="proxy-variables.html">What is a Proxy Variable?</a> - how administrative features can smuggle demographic signals back into models even when explicit race terms are removed.</li><li><a href="label-bias.html">What is Label Bias?</a> - how historical disparities in care and diagnostic testing corrupt ground-truth training data.</li><li><a href="underdiagnosis-bias.html">Underdiagnosis Bias in Healthcare AI</a> - how under-testing and clinical bias lead to under-counting active disease in minority groups.</li><li><a href="clinical-score-miscalibration.html">Miscalibration in Clinical Risk Scores Across Groups</a> - why a risk score can convey different real-world risks depending on patient background.</li><li><a href="accuracy-not-enough-healthcare-ai.html">Why Accuracy Is Not Enough in Healthcare AI</a> - why aggregate performance numbers mask severe subgroup diagnostic gaps.</li></ul>
-<h3 id="related-projects-in-this-repo">Related Projects in This Repo</h3>
-<ul><li><a href="../index.html#project-readmission"><code>Healthcare Readmission/</code></a> - clinical risk audit examining how administrative and demographic features encode racial and insurance access gaps.</li><li><a href="../index.html#project-insurance"><code>Insurance Denial/</code></a> - health-adjacent audit where health status indicators act as proxies for demographic groups.</li></ul>
-<h3 id="further-reading">Further Reading</h3>
+<h2 id="related-projects-in-this-repo">Related Projects in This Repo</h2>
+<ul><li><a href="../audits/healthcare-readmission.html"><code>Healthcare Readmission/</code></a> - clinical risk audit examining how administrative and demographic features encode racial and insurance access gaps.</li><li><a href="../audits/insurance-denial.html"><code>Insurance Denial/</code></a> - health-adjacent audit where health status indicators act as proxies for demographic groups.</li></ul>
+<h2 id="further-reading">Further Reading</h2>
 <ul><li><a href="https://doi.org/10.1056/NEJMms2004740" target="_blank" rel="noreferrer noopener">Vyas, D. A., Eisenstein, L. G., &amp; Jones, D. S. (2020): Hidden in Plain Sight - Reconsidering the Use of Race Correction in Clinical Algorithms</a> - the landmark New England Journal of Medicine review analyzing race correction across nephrology, pulmonology, cardiology, and obstetrics.</li><li><a href="https://doi.org/10.1056/NEJMoa2102953" target="_blank" rel="noreferrer noopener">Inker, L. A., Eneanya, N. D., Coresh, J., et al. (2021): New Creatinine- and Cystatin C-Based Equations to Estimate GFR without Race</a> - the CKD-EPI and NKF-ASN Task Force study establishing validated, race-free eGFR equations.</li><li><a href="https://doi.org/10.1097/AOG.0000000000004356" target="_blank" rel="noreferrer noopener">Grobman, W. A. et al. (2021): Inclusion of Race and Ethnicity in Vaginal Birth After Cesarean Prediction Models</a> - evaluation of the VBAC calculator demonstrating that removing race parameters maintains predictive validity while removing racial bias.</li><li><a href="https://www.upress.umn.edu/book-division/books/breathing-race-into-the-machine" target="_blank" rel="noreferrer noopener">Braun, L. (2014): Breathing Race into the Machine: The Surprising Career of the Spirometer from Plantation to Genetics</a> - historical examination of how racial assumptions became hardcoded into pulmonary diagnostic instruments.</li></ul>
 <p><em>Part of <a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noreferrer noopener">The Fair Code Project</a> - exposing and fixing algorithmic bias with real data and open code.</em></p></article>
-  </main>
+  </div>
 
-  <script>
-    (function () {
-      const toggle = document.getElementById('explainerThemeToggle');
-      const html = document.documentElement;
-      const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  <section class="wrap explainer-after" aria-label="Keep reading">
+    <nav class="pager" aria-label="Neighbouring explainers"><a href="underdiagnosis-bias.html"><span>Previous explainer</span><strong>Underdiagnosis Bias in Healthcare AI</strong></a><a href="reject-inference.html" class="pager-next"><span>Next explainer</span><strong>What Is Reject Inference?</strong></a></nav>
+    <div class="explainer-related"><h2>Related explainers</h2><ol class="ex-list"><li><a class="ex-item" href="underdiagnosis-bias.html"><span class="n">041</span><h3>Underdiagnosis Bias in Healthcare AI</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>When the label itself is sicker for one group.</p></a></li><li><a class="ex-item" href="obermeyer-cost-proxy.html"><span class="n">040</span><h3>The Obermeyer Case: When Cost Becomes a Proxy for Health Need</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>How predicting healthcare spending instead of illness systematically under-refers sicker Black patients.</p></a></li><li><a class="ex-item" href="medical-imaging-representation-gaps.html"><span class="n">039</span><h3>Why Medical Imaging Models Fail on Underrepresented Groups</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>A model trained mostly on one group&#x27;s images has barely seen the others.</p></a></li></ol></div>
+  </section>
+</main>
 
-      function syncTheme() {
-        const current = html.getAttribute('data-theme') || systemPref;
-        toggle.textContent = current === 'light' ? '☾' : '☀';
-        toggle.setAttribute('aria-label', current === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
-        toggle.setAttribute('aria-pressed', current === 'dark' ? 'true' : 'false');
-      }
-
-      syncTheme();
-
-      toggle.addEventListener('click', () => {
-        const current = html.getAttribute('data-theme') || systemPref;
-        const next = current === 'dark' ? 'light' : 'dark';
-        html.setAttribute('data-theme', next);
-        localStorage.setItem('fc-theme', next);
-        syncTheme();
-      });
-    })();
-  </script>
+<footer class="site-footer theme-dark" role="contentinfo">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="foot-claim">Measure the gap.<br>Redact the cause.<br><span class="foot-hl">Measure again.</span></p>
+      <div class="foot-cols">
+        <div>
+          <h2 class="foot-h">Explore</h2>
+          <ul>
+            <li><a href="../audits.html">Audits</a></li>
+            <li><a href="../explainers.html">Explainers</a></li>
+            <li><a href="../profiler.html">Profiler</a></li>
+            <li><a href="../benchmark.html">Benchmark</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Project</h2>
+          <ul>
+            <li><a href="../method.html">Method</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../about.html#roadmap">Roadmap</a></li>
+            <li><a href="../about.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Elsewhere</h2>
+          <ul>
+            <li><a href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer">GitHub <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">Instagram <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/yash-kewlani-7ab090357" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://github.com/yakew7/Fair-Code/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>&copy; 2026 Yash Kewlani. Fair Code is research and educational content, not legal, medical or compliance advice.</p>
+      <p><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">@thefaircodeproject</a></p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/explainer.js" defer></script>
 </body>
 </html>

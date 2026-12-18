@@ -1,0 +1,49 @@
+/* Fair Code - skin for the Dataset Profiler and Benchmark Dashboard.
+   profiler.css / benchmark.css were written against an older palette and keep their layout;
+   this file maps their variables onto the site tokens and restyles the shell. */
+
+body.profiler-page {
+  --surface: var(--panel);
+  --border: var(--line);
+  --border2: var(--line-2);
+  --text: var(--fg);
+  --muted: var(--fg-3);
+  --white: var(--fg);
+  --accent: var(--fg);
+  --accent3: var(--clear);
+  --bias-track-bg: color-mix(in srgb, var(--fg) 10%, transparent);
+  --warn: #8a6200;
+  --serif: var(--display);
+}
+html[data-theme='dark'] body.profiler-page { --warn: #ffd400; }
+
+.profiler-shell { width: 100%; max-width: var(--wrap); padding: clamp(28px, 5vw, 64px) var(--gutter) clamp(64px, 9vw, 112px); }
+.profiler-hero { margin-bottom: 36px; }
+.profiler-headline {
+  font-family: var(--display); font-weight: 800; font-stretch: 76%; letter-spacing: -0.02em;
+  font-size: clamp(3rem, 8vw, 5.4rem); line-height: 0.94; color: var(--fg); margin: 0 0 24px; max-width: 14ch;
+}
+.profiler-lede { font-size: clamp(1.05rem, 1.6vw, 1.25rem); line-height: 1.55; color: var(--fg-2); max-width: 46rem; }
+.profiler-privacy { border-left: 0; background: var(--flag); color: var(--on-flag); padding: 12px 18px; border-radius: 4px; display: inline-block; font-weight: 550; }
+.profiler-privacy .lock { display: none; }
+
+/* controls */
+.dropzone { border-radius: 6px; border-width: 2px; background: var(--panel); }
+.dropzone:hover, .dropzone:focus-visible, .dropzone.dragover { border-color: var(--fg); background: color-mix(in srgb, var(--flag) 18%, var(--panel)); }
+.dropzone-icon { color: var(--fg); }
+.bench-load-btn, .dropzone .btn, .proxy-hints-btn, .action-btn { border-radius: 999px; }
+.bench-load-btn { background: var(--fg); color: var(--bg); font-family: var(--sans); font-weight: 650; padding: 12px 22px; }
+.bench-load-btn:hover { background: var(--flag); color: var(--on-flag); }
+.bench-tab[aria-selected='true'] { border-bottom-color: var(--flag); box-shadow: 0 2px 0 var(--fg); color: var(--fg); }
+
+/* bars: yellow = flagged / under-represented, green = fine */
+.bar-fill { background: var(--clear-fill); }
+.bar-row.under .bar-fill, .bar-fill.bad { background: var(--flag); box-shadow: inset 0 0 0 1px var(--fg); }
+.bar-fill.good { background: var(--clear-fill); }
+.bar-track { border-radius: 2px; }
+.bar-fill { border-radius: 2px; }
+.bar-small::after, .bar-row .flag::after { color: var(--fg); }
+
+/* footer note */
+.profiler-foot { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line-2); color: var(--fg-2); font-size: 0.95rem; max-width: 52rem; }
+.profiler-foot a { text-decoration-color: var(--flag); text-decoration-thickness: 2px; }

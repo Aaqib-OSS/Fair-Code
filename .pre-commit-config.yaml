@@ -27,6 +27,13 @@ repos:
         pass_filenames: false
         files: '^(explainers/.*\.md|assets/explainers-data\.json|assets/explainers-ui\.js)$'
 
+      - id: build-site
+        name: sync the site shell (nav, footer, explainer lists, audit pages)
+        entry: python3 scripts/build_site.py
+        language: system
+        pass_filenames: false
+        files: '^(explainers/.*\.md|assets/explainers-data\.json|assets/audits-data\.json|results/summary\.csv|scripts/(build_site|site_layout)\.py|(index|explainers|method|about|profiler|benchmark)\.html)$'
+
       - id: generate-og-images
         name: regenerate OG/Twitter social preview images
         entry: python3 scripts/generate_og_images.py

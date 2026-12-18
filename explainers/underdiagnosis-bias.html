@@ -28,70 +28,6 @@
 <meta name="twitter:title" content="Underdiagnosis Bias in Healthcare AI · Fair Code">
 <meta name="twitter:description" content="How gaps in diagnostic testing leave recorded labels under-counting disease in underserved groups, and how to check biomarker-to-label consistency.">
 <meta name="twitter:image" content="https://www.thefaircode.xyz/assets/og/underdiagnosis-bias.png">
-
-<link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
-
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='32' y='18' width='13' height='64' fill='%2314171A'/><rect x='32' y='18' width='42' height='13' fill='%2314171A'/><rect x='32' y='44' width='36' height='13' fill='%234F7A5B'/></svg>">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<script>
-  (function () {
-    const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    const saved = localStorage.getItem('fc-theme') || systemPref;
-    document.documentElement.setAttribute('data-theme', saved);
-  })();
-</script>
-<link rel="stylesheet" href="../assets/explainers.css">
-<style>
-  :root {
-    --bg: #f4f1e8;
-    --surface: #ebe7d9;
-    --border: #d9d3c0;
-    --border2: #bdb59c;
-    --accent: #a63a22;
-    --accent3: #2f6b4f;
-    --text: #36321f;
-    --muted: #7d7459;
-    --white: #1d1910;
-    --bias-track-bg: #e2dcc9;
-
-    --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
-    --sans: 'Archivo', 'Helvetica Neue', sans-serif;
-    --mono: 'IBM Plex Mono', 'SF Mono', monospace;
-  }
-
-  html[data-theme="dark"] {
-    --bg: #15130d;
-    --surface: #1c1912;
-    --border: #2e2a1f;
-    --border2: #443e2d;
-    --accent: #cf6f49;
-    --accent3: #79b294;
-    --text: #cfc7b0;
-    --muted: #8d8367;
-    --white: #f1e9d4;
-    --bias-track-bg: #242013;
-  }
-
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: var(--sans);
-    background: var(--bg);
-    color: var(--text);
-    -webkit-font-smoothing: antialiased;
-    transition: background 0.3s, color 0.3s;
-  }
-  a { color: inherit; }
-  ::selection { background: var(--accent); color: var(--bg); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -109,7 +45,7 @@
       "inDefinedTermSet": {
         "@type": "DefinedTermSet",
         "name": "Fair Code Explainers",
-        "url": "https://www.thefaircode.xyz/index.html#explainers"
+        "url": "https://www.thefaircode.xyz/explainers.html"
       },
       "datePublished": "2026-08-14",
       "dateModified": "2026-10-23"
@@ -149,7 +85,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Explainers",
-          "item": "https://www.thefaircode.xyz/index.html#explainers"
+          "item": "https://www.thefaircode.xyz/explainers.html"
         },
         {
           "@type": "ListItem",
@@ -162,66 +98,107 @@
   ]
 }
 </script>
+<link rel="icon" href="../assets/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+<link rel="preload" href="../assets/fonts/BricolageGrotesque-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    var pref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var saved = null;
+    try { saved = localStorage.getItem('fc-theme'); } catch (e) {}
+    d.setAttribute('data-theme', saved || pref);
+  })();
+</script>
+<link rel="stylesheet" href="../assets/site.css">
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
   window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
 </script>
+<script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="84e0aebf-44e1-466e-b2c6-62f75e1c36c7"></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/explainers.css">
 </head>
 <body class="explainer-page">
-  <a class="skip-link" href="#explainer-start">Skip to content</a>
-  <main class="explainer-shell is-ready" data-explainer-shell>
-    <div class="explainer-topbar">
-      <a class="explainer-back" href="../index.html#explainers">← Back to explainers</a>
-      <div class="explainer-topbar-actions">
-        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/underdiagnosis-bias.md" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
-        <button class="explainer-theme-toggle" id="explainerThemeToggle" aria-label="Toggle theme" aria-pressed="false">☀</button>
-      </div>
+<a class="skip-link" href="#explainer-start">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol><symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.65-.2.65-.46v-1.7c-2.65.58-3.2-1.14-3.2-1.14-.43-1.1-1.06-1.4-1.06-1.4-.87-.6.07-.58.07-.58.96.07 1.47.99 1.47.99.85 1.46 2.24 1.04 2.78.8.09-.62.33-1.04.6-1.28-2.11-.24-4.33-1.06-4.33-4.7 0-1.04.37-1.88.98-2.55-.1-.24-.43-1.21.09-2.52 0 0 .8-.26 2.62.97a9 9 0 0 1 4.76 0c1.82-1.23 2.62-.97 2.62-.97.52 1.31.19 2.28.1 2.52.61.67.98 1.51.98 2.55 0 3.65-2.22 4.46-4.34 4.7.34.3.65.88.65 1.78v2.64c0 .26.16.56.66.46A9.5 9.5 0 0 0 12 2.5Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"/><path d="M15.5 8.5v-2a1.5 1.5 0 0 0-1.5-1.5H6.5A1.5 1.5 0 0 0 5 6.5V14a1.5 1.5 0 0 0 1.5 1.5h2"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></symbol><symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol></svg>
+<header class="site-nav" data-nav>
+  <div class="nav-bar wrap">
+    <a class="brand" href="../index.html" aria-label="Fair Code, home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="26" y="14" width="16" height="72" fill="currentColor"/><rect x="26" y="14" width="52" height="16" fill="currentColor"/><rect x="26" y="44" width="42" height="16" class="mark-bar"/></svg><span class="brand-name">Fair Code</span></a>
+    <nav class="nav-links" aria-label="Primary" id="primaryNav">
+      <ul>
+        <li><a href="../audits.html">Audits</a></li>
+        <li><a href="../explainers.html" aria-current="page">Explainers</a></li>
+        <li><a href="../profiler.html">Profiler</a></li>
+        <li><a href="../benchmark.html">Benchmark</a></li>
+        <li><a href="../method.html">Method</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <a class="nav-gh" href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-github"/></svg><span>GitHub</span></a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="ico ico-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><svg class="ico ico-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
+      <button class="icon-btn nav-burger" type="button" data-nav-toggle aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu"><svg class="ico ico-open" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><svg class="ico ico-close" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
     </div>
+  </div>
+</header>
+<div class="read-progress" aria-hidden="true"><i data-progress></i></div>
 
-    <section class="explainer-hero" id="explainer-start" tabindex="-1">
-      <div class="explainer-kicker">Explainer</div>
+<main>
+  <section class="explainer-hero" id="explainer-start" tabindex="-1">
+    <div class="wrap">
+      <a class="crumb" href="../explainers.html"><svg class="ico ico-back" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg> All explainers</a>
       <h1 class="explainer-headline">Underdiagnosis Bias in Healthcare AI</h1>
       <p class="explainer-lede">When the label itself is sicker for one group.</p>
-      <p class="explainer-lede">Learn how historical gaps in diagnostic testing and healthcare access cause ground-truth labels to under-count active disease in underserved groups - training models to systematically under-flag those exact patients. Covers the gap between true disease state and recorded EHR labels, why standard audits fail to catch unobserved false negatives, and biomarker-to-label consistency detection code.</p>
-    </section>
+      <p class="explainer-summary">Learn how historical gaps in diagnostic testing and healthcare access cause ground-truth labels to under-count active disease in underserved groups - training models to systematically under-flag those exact patients. Covers the gap between true disease state and recorded EHR labels, why standard audits fail to catch unobserved false negatives, and biomarker-to-label consistency detection code.</p>
+      <div class="explainer-meta">
+        <span class="explainer-tags"><a class="tag" href="../explainers.html?tag=data">Data bias</a><a class="tag" href="../explainers.html?tag=detection">Detection</a><a class="tag" href="../explainers.html?tag=metrics">Metrics</a><a class="tag" href="../explainers.html?tag=healthcare">Healthcare</a><a class="tag" href="../explainers.html?tag=case-study">Case study</a></span>
+        <span class="explainer-facts">8 min read · No. 041 of 114</span>
+        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/underdiagnosis-bias.md" target="_blank" rel="noopener noreferrer">Edit on GitHub</a>
+      </div>
+    </div>
+  </section>
 
+  <div class="wrap explainer-layout">
+    <aside class="explainer-toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#the-one-sentence-definition">The One-Sentence Definition</a></li><li><a href="#why-it-matters">Why It Matters</a></li><li><a href="#how-underdiagnosis-corrupts-the-target-variable">How Underdiagnosis Corrupts the Target Variable</a></li><li><a href="#concrete-example-healthcare-utilization-vs-true-disease-burden">Concrete Example: Healthcare Utilization vs. True Disease Burden</a></li><li><a href="#detection-code">Detection Code</a></li><li><a href="#limitations">Limitations</a></li><li><a href="#related-concepts">Related Concepts</a></li><li><a href="#related-projects-in-this-repo">Related Projects in This Repo</a></li><li><a href="#further-reading">Further Reading</a></li></ol></aside>
     <article class="explainer-content"><blockquote><p><em>A clinical model trained on electronic health records does not predict who is actually sick - it predicts who was tested, diagnosed, and recorded as sick. If a group faced historical barriers to care, systemic under-testing, or clinical dismissal, their negative labels include untreated disease - and the model learns to under-diagnose them too.</em></p></blockquote>
-<h3 id="the-one-sentence-definition">The One-Sentence Definition</h3>
+<h2 id="the-one-sentence-definition">The One-Sentence Definition</h2>
 <p><strong>Underdiagnosis bias</strong> is a clinical-specific form of label bias that occurs when historical disparities in healthcare access, diagnostic testing, or clinical recognition cause true disease cases in underserved or marginalized groups to be recorded as negative labels (<code>0</code>) in electronic health records - creating an unobserved label error that trains predictive models to systematically under-flag those exact groups.</p>
-<h3 id="why-it-matters">Why It Matters</h3>
+<h2 id="why-it-matters">Why It Matters</h2>
 <p>Machine learning models in healthcare are trained under the implicit assumption that the ground-truth target label Y accurately reflects patient health. In reality, Y represents a <em>recorded diagnosis</em> - a downstream artifact requiring a patient to seek care, have health insurance, access a clinician, undergo diagnostic testing, and have that condition correctly coded in an Electronic Health Record (EHR).</p>
 <p>When a patient group experiences systemic barriers to care - such as lower health insurance coverage, geographic provider shortages, implicit bias during clinical encounters, or diagnostic criteria validated only on majority populations - sick patients in that group remain undiagnosed. In the training data, their target variable is recorded as <code>disease = 0</code> (negative) despite active disease.</p>
 <p>When a supervised model trains on these corrupted labels:</p>
 <ol><li><strong>Target Contamination</strong>: The <code>0</code> label is noisy and asymmetric - <code>0</code> for the reference group means &quot;tested and healthy&quot;, while <code>0</code> for the underdiagnosed group means &quot;healthy OR sick but unobserved&quot;.</li><li><strong>Predictive Under-flagging</strong>: The model learns feature patterns associated with underdiagnosed patients and maps them to low risk.</li><li><strong>Automated Perpetuation</strong>: When deployed, the model assigns lower risk scores or fails to recommend diagnostic testing and follow-up care to the very patients who were historically missed, locking the historical access gap into automated clinical workflows.</li></ol>
 <p>Unlike standard label bias in hiring or lending (where human managers actively make discriminatory decisions), underdiagnosis bias is often passive and structural: the data pipeline reflects diagnostic absence rather than disease absence.</p>
-<h3 id="how-underdiagnosis-corrupts-the-target-variable">How Underdiagnosis Corrupts the Target Variable</h3>
+<h2 id="how-underdiagnosis-corrupts-the-target-variable">How Underdiagnosis Corrupts the Target Variable</h2>
 <p>Standard fairness evaluations assume that the target column Y in a benchmark dataset represents objective ground truth. In clinical datasets, this assumption fails because of the gap between true disease state and recorded diagnostic label:</p>
 <ul><li>*<em>True Disease State (Y</em>)*<em>: The biological reality of whether a patient has a condition (Y</em> = 0 or 1).</li><li><strong>Diagnostic Encounter (D)</strong>: Whether the healthcare system actually evaluated and tested the patient for the condition (D = 0 or 1).</li><li><strong>Recorded Diagnosis Label (Y)</strong>: The value recorded in the EHR (Y = 0 or 1).</li></ul>
 <p>A positive diagnosis requires both disease presence and diagnostic detection:</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code>Y = Y* × D</code></pre>
 <p>If a patient is never tested or their symptoms are dismissed (D = 0), their recorded label is Y = 0, regardless of whether Y* = 1.</p>
-<h4 id="asymmetric-label-noise-across-groups">Asymmetric Label Noise Across Groups</h4>
+<h3 id="asymmetric-label-noise-across-groups">Asymmetric Label Noise Across Groups</h3>
 <p>For a privileged or high-access group (A = 0), diagnostic detection probability conditional on illness is close to complete:</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code>P(D = 1 | Y* = 1, A = 0) ≈ 1.0  =&gt;  P(Y = 0 | Y* = 1, A = 0) ≈ 0.0</code></pre>
 <p>For an under-served group (A = 1), diagnostic barriers introduce a non-zero underdiagnosis rate eta &gt; 0:</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code>P(D = 1 | Y* = 1, A = 1) = 1 - eta  =&gt;  P(Y = 0 | Y* = 1, A = 1) = eta</code></pre>
 <p>This creates <strong>group-conditional false-negative label noise</strong>. The label column Y is systematically sicker for A = 1 than the numbers show, because a fraction eta of sick individuals in A = 1 are labeled as healthy <code>0</code>s.</p>
-<h4 id="why-standard-bias-audits-fail-to-catch-it">Why Standard Bias Audits Fail to Catch It</h4>
+<h3 id="why-standard-bias-audits-fail-to-catch-it">Why Standard Bias Audits Fail to Catch It</h3>
 <p>Standard fairness metrics - such as Equalized Odds, Demographic Parity, or False Negative Rates - compare model predictions Y_pred against recorded labels Y.</p>
 <p>If a model predicts Y_pred = 0 for an undiagnosed sick patient in A = 1, standard evaluation compares Y_pred = 0 to Y = 0 and counts it as a <strong>True Negative</strong>, praising the model for high accuracy. In biological reality, relative to Y* = 1, the decision is a <strong>Clinical False Negative</strong>. Standard audits reward the model for faithfully reproducing the healthcare system&#x27;s failure to diagnose.</p>
-<h3 id="concrete-example-healthcare-utilization-vs-true-disease-burden">Concrete Example: Healthcare Utilization vs. True Disease Burden</h3>
+<h2 id="concrete-example-healthcare-utilization-vs-true-disease-burden">Concrete Example: Healthcare Utilization vs. True Disease Burden</h2>
 <p>Underdiagnosis bias appears across clinical specialties, EHR risk models, and medical device benchmarks.</p>
-<h4 id="1-audit-06-healthcare-readmission">1. Audit 06: Healthcare Readmission</h4>
+<h3 id="1-audit-06-healthcare-readmission">1. Audit 06: Healthcare Readmission</h3>
 <p>In Audit 06 of this repo (<code>Healthcare Readmission/</code>), models predict 30-day hospital readmission from the Diabetes 130-US Hospitals dataset (101,766 records). Predictor features include <code>number_inpatient</code>, <code>number_emergency</code>, <code>number_diagnoses</code>, and prior hospitalizations.</p>
 <p>In EHR datasets, features measuring prior hospital visits or recorded chronic comorbidities reflect <strong>healthcare utilization</strong> rather than raw disease burden. A patient with fewer recorded hospital visits or unlisted chronic conditions may appear lower risk to a model. If structural barriers prevent underserved patients from accessing inpatient care, their lower recorded visit count and un-coded comorbidities act as proxies for underdiagnosis, causing models to systematically underestimate their true readmission risk.</p>
-<h4 id="2-documented-real-world-clinical-cases">2. Documented Real-World Clinical Cases</h4>
+<h3 id="2-documented-real-world-clinical-cases">2. Documented Real-World Clinical Cases</h3>
 <ul><li><strong>Kidney Disease (CKD and eGFR)</strong>: Historical clinical algorithms used race-adjusted estimated Glomerular Filtration Rate (eGFR) equations that added a multiplier for Black patients. This artificially inflated reported kidney function, delaying Stage 3/4 Chronic Kidney Disease diagnoses and specialist referrals. Models trained on historical EHR ICD codes inherited these delayed diagnosis labels.</li><li><strong>Underdiagnosis in Medical Imaging (Seyyed-Kalantari et al., 2021)</strong>: An audit of deep learning models trained on chest X-rays (MIMIC-CXR and CheXpert) revealed consistent underdiagnosis bias across underserved patient subpopulations. The algorithms produced significantly higher false-negative rates for female, Black, Hispanic, and lower-socioeconomic patients - under-flagging active pulmonary pathology despite identical imaging quality.</li><li><strong>Healthcare Cost as a Proxy for Health Need (Obermeyer et al., 2019)</strong>: A commercial risk score used for 200 million patients annually predicted future healthcare costs as a proxy for health need. At any given risk score, Black patients were considerably sicker than White patients (having more unmanaged chronic conditions) because historical healthcare spending on Black patients was lower due to access barriers. Using cost (Y) as the target created an underdiagnosis bias that halved the number of Black patients enrolled in high-risk care management programs.</li></ul>
-<h3 id="detection-code">Detection Code</h3>
+<h2 id="detection-code">Detection Code</h2>
 <p>The Python code below demonstrates how underdiagnosis bias corrupts model evaluation. It creates a synthetic patient cohort where true disease status (Y*) is generated from biological markers, but recorded diagnosis (Y) suffers from group-conditional under-testing.</p>
 <p>It runs two parallel audits:</p>
 <ol><li><strong>Standard Audit (against observed EHR labels Y)</strong>: Shows how standard evaluation hides the bias.</li><li>*<em>Ground-Truth Audit (against true disease state Y</em>)**: Reveals the true false-negative gap.</li><li><strong>Biomarker-to-Label Consistency Test</strong>: Audits diagnosis rates across groups within matched lab value bands to flag suspected underdiagnosis in real-world data without unobserved labels.</li></ol>
@@ -354,49 +331,73 @@ diagnosis_rates = biomarker_label_consistency(
 )
 print(&quot;Diagnostic label rate by biomarker band:&quot;)
 print(diagnosis_rates)</code></pre>
-<h4 id="output-interpretation">Output Interpretation</h4>
+<h3 id="output-interpretation">Output Interpretation</h3>
 <ol><li><strong>The Evaluation Trap</strong>: Against observed EHR labels (<code>obs_recall</code>), the model already recalls Group B worse than Group A (<strong>~0.64</strong> vs <strong>~0.33</strong>), but standard evaluation reads that as the model faithfully matching a lower &quot;disease rate&quot; in Group B. Against true disease status (<code>true_recall</code>), the real picture is worse: the model catches <strong>62.5%</strong> of sick Group A patients versus only <strong>29.2%</strong> of sick Group B patients - a <strong>33.3-point true false-negative gap</strong>, most of which standard evaluation scores as correct True Negatives.</li><li><strong>The Biomarker Audit</strong>: In the highest biomarker band (Q4), Group A patients have a <strong>0.785</strong> recorded-diagnosis rate while Group B has a <strong>0.497</strong> rate, despite sharing the same objective clinical values. Disparities in diagnostic coding within matched biomarker bands flag underdiagnosis bias directly from EHR records, without needing the unobserved true label.</li></ol>
-<h3 id="limitations">Limitations</h3>
-<h4 id="1-unobserved-true-disease-state-y">1. Unobserved True Disease State (Y*)</h4>
+<h2 id="limitations">Limitations</h2>
+<h3 id="1-unobserved-true-disease-state-y">1. Unobserved True Disease State (Y*)</h3>
 <p>In observational healthcare data, true disease status Y* is rarely recorded. Identifying underdiagnosis requires objective proxy biomarkers (e.g., lab results, physiological waveforms), prospective screening studies, or external clinical audit samples.</p>
-<h4 id="2-missing-lab-data-confounding">2. Missing Lab Data Confounding</h4>
+<h3 id="2-missing-lab-data-confounding">2. Missing Lab Data Confounding</h3>
 <p>Biomarker-to-label audits rely on lab test values. However, if underserved patients also face lab testing access barriers, their lab results will be systematically missing (see the <a href="missing-data-bias-ehr.html">missing data bias in EHR explainer</a>).</p>
-<h4 id="3-post-processing-fairness-constraints-can-backfire">3. Post-Processing Fairness Constraints Can Backfire</h4>
+<h3 id="3-post-processing-fairness-constraints-can-backfire">3. Post-Processing Fairness Constraints Can Backfire</h3>
 <p>Applying standard post-processing algorithms (e.g., equalizing positive prediction rates relative to observed Y) can reinforce bias. Equalizing prediction rates against a target Y that under-counts disease in Group B forces the model to maintain artificially low flag rates for Group B.</p>
-<h4 id="4-over-testing-vs-under-testing-balance">4. Over-testing vs. Under-testing Balance</h4>
+<h3 id="4-over-testing-vs-under-testing-balance">4. Over-testing vs. Under-testing Balance</h3>
 <p>Mitigating underdiagnosis bias requires expanding diagnostic testing and lowering intervention thresholds for underserved groups. Clinical teams must balance this against over-testing, alert fatigue, and unnecessary medical procedures.</p>
-<h3 id="related-concepts">Related Concepts</h3>
+<h2 id="related-concepts">Related Concepts</h2>
 <ul><li><a href="label-bias.html">What is Label Bias?</a> - the overarching category of target variable corruption where historical human decisions introduce label noise.</li><li><a href="missing-data-bias-ehr.html">Missing Data as Bias in Electronic Health Records</a> - how structural care access gaps cause missing lab fields and unrecorded observations.</li><li><a href="selection-bias.html">What Is Selection Bias?</a> - how dataset entry filters exclude individuals before diagnostic labels are even created.</li><li><a href="accuracy-not-enough-healthcare-ai.html">Why Accuracy Is Not Enough in Healthcare AI</a> - why high headline accuracy hides severe per-group recall and false-negative gaps.</li><li><a href="false-positives-vs-false-negatives.html">False Positives vs. False Negatives in Medical Risk Models</a> - why false negatives in underserved groups carry disproportionate clinical harm.</li><li><a href="medical-imaging-representation-gaps.html">Why Medical Imaging Models Fail on Underrepresented Groups</a> - another way a group is under-served by clinical models</li></ul>
-<h3 id="related-projects-in-this-repo">Related Projects in This Repo</h3>
-<ul><li><a href="../index.html#project-readmission"><code>Healthcare Readmission/</code></a> - Audit 06, where prior inpatient visits and diagnosis counts reflect healthcare utilization and access rather than raw disease severity.</li><li><a href="../index.html#project-insurance"><code>Insurance Denial/</code></a> - Audit 04, where insurance coverage decisions dictate which diagnostic tests get performed and recorded in medical datasets.</li></ul>
-<h3 id="further-reading">Further Reading</h3>
+<h2 id="related-projects-in-this-repo">Related Projects in This Repo</h2>
+<ul><li><a href="../audits/healthcare-readmission.html"><code>Healthcare Readmission/</code></a> - Audit 06, where prior inpatient visits and diagnosis counts reflect healthcare utilization and access rather than raw disease severity.</li><li><a href="../audits/insurance-denial.html"><code>Insurance Denial/</code></a> - Audit 04, where insurance coverage decisions dictate which diagnostic tests get performed and recorded in medical datasets.</li></ul>
+<h2 id="further-reading">Further Reading</h2>
 <ul><li><a href="https://doi.org/10.1038/s41591-021-01595-0" target="_blank" rel="noreferrer noopener">Seyyed-Kalantari, L., Zhang, H., McDermott, M.B.A., Chen, I.Y., Ghassemi, M. (2021): Underdiagnosis bias: an underaddressed problem in artificial intelligence for healthcare</a> - landmark study in <em>Nature Medicine</em> demonstrating systematic underdiagnosis bias in medical imaging models across demographic subgroups.</li><li><a href="https://doi.org/10.1126/science.aax2342" target="_blank" rel="noreferrer noopener">Obermeyer, Z., Powers, B., Vogeli, C., Mullainathan, S. (2019): Dissecting racial bias in an algorithm used to manage the health of populations</a> - foundational paper in <em>Science</em> showing how using healthcare costs as a target variable caused algorithms to under-enroll sick Black patients.</li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6594166/" target="_blank" rel="noreferrer noopener">Rajkomar, A., Hardt, M., Howell, M.D., Corrado, G., Chin, M.H. (2018): Ensuring Fairness in Machine Learning to Advance Health Equity</a> - comprehensive framework for identifying and mitigating bias throughout the healthcare ML lifecycle.</li></ul>
 <p><em>Part of <a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noreferrer noopener">The Fair Code Project</a> - exposing and fixing algorithmic bias with real data and open code.</em></p></article>
-  </main>
+  </div>
 
-  <script>
-    (function () {
-      const toggle = document.getElementById('explainerThemeToggle');
-      const html = document.documentElement;
-      const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  <section class="wrap explainer-after" aria-label="Keep reading">
+    <nav class="pager" aria-label="Neighbouring explainers"><a href="obermeyer-cost-proxy.html"><span>Previous explainer</span><strong>The Obermeyer Case: When Cost Becomes a Proxy for Health Need</strong></a><a href="race-correction-clinical-algorithms.html" class="pager-next"><span>Next explainer</span><strong>Race Correction in Clinical Algorithms</strong></a></nav>
+    <div class="explainer-related"><h2>Related explainers</h2><ol class="ex-list"><li><a class="ex-item" href="obermeyer-cost-proxy.html"><span class="n">040</span><h3>The Obermeyer Case: When Cost Becomes a Proxy for Health Need</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>How predicting healthcare spending instead of illness systematically under-refers sicker Black patients.</p></a></li><li><a class="ex-item" href="race-correction-clinical-algorithms.html"><span class="n">042</span><h3>Race Correction in Clinical Algorithms</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>Why race-adjusted clinical formulas bake bias directly into the math.</p></a></li><li><a class="ex-item" href="medical-imaging-representation-gaps.html"><span class="n">039</span><h3>Why Medical Imaging Models Fail on Underrepresented Groups</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>A model trained mostly on one group&#x27;s images has barely seen the others.</p></a></li></ol></div>
+  </section>
+</main>
 
-      function syncTheme() {
-        const current = html.getAttribute('data-theme') || systemPref;
-        toggle.textContent = current === 'light' ? '☾' : '☀';
-        toggle.setAttribute('aria-label', current === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
-        toggle.setAttribute('aria-pressed', current === 'dark' ? 'true' : 'false');
-      }
-
-      syncTheme();
-
-      toggle.addEventListener('click', () => {
-        const current = html.getAttribute('data-theme') || systemPref;
-        const next = current === 'dark' ? 'light' : 'dark';
-        html.setAttribute('data-theme', next);
-        localStorage.setItem('fc-theme', next);
-        syncTheme();
-      });
-    })();
-  </script>
+<footer class="site-footer theme-dark" role="contentinfo">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="foot-claim">Measure the gap.<br>Redact the cause.<br><span class="foot-hl">Measure again.</span></p>
+      <div class="foot-cols">
+        <div>
+          <h2 class="foot-h">Explore</h2>
+          <ul>
+            <li><a href="../audits.html">Audits</a></li>
+            <li><a href="../explainers.html">Explainers</a></li>
+            <li><a href="../profiler.html">Profiler</a></li>
+            <li><a href="../benchmark.html">Benchmark</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Project</h2>
+          <ul>
+            <li><a href="../method.html">Method</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../about.html#roadmap">Roadmap</a></li>
+            <li><a href="../about.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Elsewhere</h2>
+          <ul>
+            <li><a href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer">GitHub <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">Instagram <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/yash-kewlani-7ab090357" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://github.com/yakew7/Fair-Code/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>&copy; 2026 Yash Kewlani. Fair Code is research and educational content, not legal, medical or compliance advice.</p>
+      <p><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">@thefaircodeproject</a></p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/explainer.js" defer></script>
 </body>
 </html>

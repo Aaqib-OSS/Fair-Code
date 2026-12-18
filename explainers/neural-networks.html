@@ -28,70 +28,6 @@
 <meta name="twitter:title" content="Neural Networks · Fair Code">
 <meta name="twitter:description" content="Break down how layered models learn patterns, why they are hard to inspect, and why fairness audits matter even more.">
 <meta name="twitter:image" content="https://www.thefaircode.xyz/assets/og/neural-networks.png">
-
-<link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
-
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='32' y='18' width='13' height='64' fill='%2314171A'/><rect x='32' y='18' width='42' height='13' fill='%2314171A'/><rect x='32' y='44' width='36' height='13' fill='%234F7A5B'/></svg>">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<script>
-  (function () {
-    const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    const saved = localStorage.getItem('fc-theme') || systemPref;
-    document.documentElement.setAttribute('data-theme', saved);
-  })();
-</script>
-<link rel="stylesheet" href="../assets/explainers.css">
-<style>
-  :root {
-    --bg: #f4f1e8;
-    --surface: #ebe7d9;
-    --border: #d9d3c0;
-    --border2: #bdb59c;
-    --accent: #a63a22;
-    --accent3: #2f6b4f;
-    --text: #36321f;
-    --muted: #7d7459;
-    --white: #1d1910;
-    --bias-track-bg: #e2dcc9;
-
-    --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
-    --sans: 'Archivo', 'Helvetica Neue', sans-serif;
-    --mono: 'IBM Plex Mono', 'SF Mono', monospace;
-  }
-
-  html[data-theme="dark"] {
-    --bg: #15130d;
-    --surface: #1c1912;
-    --border: #2e2a1f;
-    --border2: #443e2d;
-    --accent: #cf6f49;
-    --accent3: #79b294;
-    --text: #cfc7b0;
-    --muted: #8d8367;
-    --white: #f1e9d4;
-    --bias-track-bg: #242013;
-  }
-
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: var(--sans);
-    background: var(--bg);
-    color: var(--text);
-    -webkit-font-smoothing: antialiased;
-    transition: background 0.3s, color 0.3s;
-  }
-  a { color: inherit; }
-  ::selection { background: var(--accent); color: var(--bg); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -109,7 +45,7 @@
       "inDefinedTermSet": {
         "@type": "DefinedTermSet",
         "name": "Fair Code Explainers",
-        "url": "https://www.thefaircode.xyz/index.html#explainers"
+        "url": "https://www.thefaircode.xyz/explainers.html"
       },
       "datePublished": "2026-06-04",
       "dateModified": "2026-10-24"
@@ -149,7 +85,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Explainers",
-          "item": "https://www.thefaircode.xyz/index.html#explainers"
+          "item": "https://www.thefaircode.xyz/explainers.html"
         },
         {
           "@type": "ListItem",
@@ -162,54 +98,94 @@
   ]
 }
 </script>
+<link rel="icon" href="../assets/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+<link rel="preload" href="../assets/fonts/BricolageGrotesque-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    var pref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var saved = null;
+    try { saved = localStorage.getItem('fc-theme'); } catch (e) {}
+    d.setAttribute('data-theme', saved || pref);
+  })();
+</script>
+<link rel="stylesheet" href="../assets/site.css">
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
   window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
 </script>
+<script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="84e0aebf-44e1-466e-b2c6-62f75e1c36c7"></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/explainers.css">
 </head>
 <body class="explainer-page">
-  <a class="skip-link" href="#explainer-start">Skip to content</a>
-  <main class="explainer-shell is-ready" data-explainer-shell>
-    <div class="explainer-topbar">
-      <a class="explainer-back" href="../index.html#explainers">← Back to explainers</a>
-      <div class="explainer-topbar-actions">
-        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/neural-networks.md" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
-        <button class="explainer-theme-toggle" id="explainerThemeToggle" aria-label="Toggle theme" aria-pressed="false">☀</button>
-      </div>
+<a class="skip-link" href="#explainer-start">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol><symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.65-.2.65-.46v-1.7c-2.65.58-3.2-1.14-3.2-1.14-.43-1.1-1.06-1.4-1.06-1.4-.87-.6.07-.58.07-.58.96.07 1.47.99 1.47.99.85 1.46 2.24 1.04 2.78.8.09-.62.33-1.04.6-1.28-2.11-.24-4.33-1.06-4.33-4.7 0-1.04.37-1.88.98-2.55-.1-.24-.43-1.21.09-2.52 0 0 .8-.26 2.62.97a9 9 0 0 1 4.76 0c1.82-1.23 2.62-.97 2.62-.97.52 1.31.19 2.28.1 2.52.61.67.98 1.51.98 2.55 0 3.65-2.22 4.46-4.34 4.7.34.3.65.88.65 1.78v2.64c0 .26.16.56.66.46A9.5 9.5 0 0 0 12 2.5Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"/><path d="M15.5 8.5v-2a1.5 1.5 0 0 0-1.5-1.5H6.5A1.5 1.5 0 0 0 5 6.5V14a1.5 1.5 0 0 0 1.5 1.5h2"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></symbol><symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol></svg>
+<header class="site-nav" data-nav>
+  <div class="nav-bar wrap">
+    <a class="brand" href="../index.html" aria-label="Fair Code, home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="26" y="14" width="16" height="72" fill="currentColor"/><rect x="26" y="14" width="52" height="16" fill="currentColor"/><rect x="26" y="44" width="42" height="16" class="mark-bar"/></svg><span class="brand-name">Fair Code</span></a>
+    <nav class="nav-links" aria-label="Primary" id="primaryNav">
+      <ul>
+        <li><a href="../audits.html">Audits</a></li>
+        <li><a href="../explainers.html" aria-current="page">Explainers</a></li>
+        <li><a href="../profiler.html">Profiler</a></li>
+        <li><a href="../benchmark.html">Benchmark</a></li>
+        <li><a href="../method.html">Method</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <a class="nav-gh" href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-github"/></svg><span>GitHub</span></a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="ico ico-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><svg class="ico ico-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
+      <button class="icon-btn nav-burger" type="button" data-nav-toggle aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu"><svg class="ico ico-open" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><svg class="ico ico-close" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
     </div>
+  </div>
+</header>
+<div class="read-progress" aria-hidden="true"><i data-progress></i></div>
 
-    <section class="explainer-hero" id="explainer-start" tabindex="-1">
-      <div class="explainer-kicker">Explainer</div>
+<main>
+  <section class="explainer-hero" id="explainer-start" tabindex="-1">
+    <div class="wrap">
+      <a class="crumb" href="../explainers.html"><svg class="ico ico-back" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg> All explainers</a>
       <h1 class="explainer-headline">Neural Networks</h1>
       <p class="explainer-lede">How complex models can hide simple bias.</p>
-      <p class="explainer-lede">Break down how layered models learn patterns, why they are hard to inspect, and why fairness audits matter even more.</p>
-    </section>
+      <p class="explainer-summary">Break down how layered models learn patterns, why they are hard to inspect, and why fairness audits matter even more.</p>
+      <div class="explainer-meta">
+        <span class="explainer-tags"><a class="tag" href="../explainers.html?tag=explainability">Explainability</a></span>
+        <span class="explainer-facts">6 min read · No. 014 of 114</span>
+        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/neural-networks.md" target="_blank" rel="noopener noreferrer">Edit on GitHub</a>
+      </div>
+    </div>
+  </section>
 
-    <article class="explainer-content"><h2 id="explainer-what-happens-inside-a-neural-network">Explainer: What Happens Inside a Neural Network?</h2>
-<blockquote><p><em>The reason a model can redline a neighborhood, deny a loan, or flag a face - without anyone writing a single rule to do it.</em></p></blockquote>
+  <div class="wrap explainer-layout">
+    <aside class="explainer-toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#the-one-sentence-definition">The One-Sentence Definition</a></li><li><a href="#why-this-matters">Why This Matters</a></li><li><a href="#the-three-part-loop-every-network-runs">The Three-Part Loop Every Network Runs</a></li><li><a href="#part-1-the-forward-pass">Part 1: The Forward Pass</a></li><li><a href="#part-2-computing-loss">Part 2: Computing Loss</a></li><li><a href="#part-3-the-backward-pass-backpropagation">Part 3: The Backward Pass (Backpropagation)</a></li><li><a href="#real-world-proof-hiring-bias">Real-World Proof: Hiring Bias</a></li><li><a href="#detection-code-inspecting-what-a-network-learned">Detection Code: Inspecting What a Network Learned</a></li><li><a href="#the-architecture-in-one-diagram">The Architecture in One Diagram</a></li><li><a href="#the-bigger-picture">The Bigger Picture</a></li><li><a href="#limitations">Limitations</a></li><li><a href="#related-projects-in-this-repo">Related Projects in This Repo</a></li><li><a href="#further-reading">Further Reading</a></li></ol></aside>
+    <article class="explainer-content"><blockquote><p><em>The reason a model can redline a neighborhood, deny a loan, or flag a face - without anyone writing a single rule to do it.</em></p></blockquote>
 <hr>
-<h3 id="the-one-sentence-definition">The One-Sentence Definition</h3>
+<h2 id="the-one-sentence-definition">The One-Sentence Definition</h2>
 <p>A <strong>neural network</strong> is a stack of mathematical layers that repeatedly transforms an input (a resume, a face, a credit application) into a prediction - learning which patterns to amplify and which to ignore by adjusting millions of internal weights during training.</p>
 <hr>
-<h3 id="why-this-matters">Why This Matters</h3>
+<h2 id="why-this-matters">Why This Matters</h2>
 <p>Most people treat neural networks as black boxes. You put data in, a decision comes out, and what happens in between is someone else&#x27;s problem.</p>
 <p>That attitude is how algorithmic bias gets deployed at scale.</p>
 <p>The network doesn&#x27;t discriminate by accident. It discriminates because of what it learned - from data that reflected a stratified world - and understanding <em>how</em> it learns is the only way to understand <em>what</em> it learns. You can&#x27;t audit what you don&#x27;t understand.</p>
 <p>This explainer is not theory. It&#x27;s the mechanics, so you can follow what the models in this repo are actually doing when they deny someone bail or reject a job application.</p>
 <hr>
-<h3 id="the-three-part-loop-every-network-runs">The Three-Part Loop Every Network Runs</h3>
+<h2 id="the-three-part-loop-every-network-runs">The Three-Part Loop Every Network Runs</h2>
 <p>Every neural network - from a two-layer hiring classifier to a billion-parameter language model - runs the same fundamental loop:</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code>Forward pass  →  Compute loss  →  Backward pass (update weights)</code></pre>
 <p>Repeat this thousands of times on your training data, and the network learns. The tragedy is that &quot;learns&quot; means &quot;learns to replicate patterns in the training data&quot; - including patterns that encode race, gender, or class.</p>
 <hr>
-<h3 id="part-1-the-forward-pass">Part 1: The Forward Pass</h3>
+<h2 id="part-1-the-forward-pass">Part 1: The Forward Pass</h2>
 <p>The forward pass is how the network turns an input into a prediction.</p>
-<h4 id="neurons-and-weights">Neurons and Weights</h4>
+<h3 id="neurons-and-weights">Neurons and Weights</h3>
 <p>Each neuron takes a set of inputs, multiplies each by a <strong>weight</strong>, sums them, then passes the result through an <strong>activation function</strong>.</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python">import numpy as np
 
@@ -230,7 +206,7 @@ def relu(z):
     &quot;&quot;&quot;
     return max(0, z)</code></pre>
 <p>The weight is everything. A high weight on <code>zip_code</code> means the network has learned that zip code is predictive - not because zip codes are fair inputs, but because zip codes correlate with whatever outcome existed in the training data, which was shaped by decades of redlining.</p>
-<h4 id="layers">Layers</h4>
+<h3 id="layers">Layers</h3>
 <p>A single neuron can only draw a straight line through the data. Layers stack neurons in sequence, letting each layer learn more abstract representations of the input.</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code>Input Layer        Hidden Layer 1      Hidden Layer 2      Output Layer
 ─────────────      ──────────────      ──────────────      ────────────
@@ -240,7 +216,7 @@ def relu(z):
 [marital_status]</code></pre>
 <p>By the final layer, the network has compressed raw input features into an abstract representation it uses to make the prediction. The problem: that representation can be heavily contaminated by proxy variables without any indication in the output.</p>
 <hr>
-<h3 id="part-2-computing-loss">Part 2: Computing Loss</h3>
+<h2 id="part-2-computing-loss">Part 2: Computing Loss</h2>
 <p>After a forward pass, the network has a prediction. It compares that prediction to the true label using a <strong>loss function</strong>.</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python">def binary_cross_entropy(y_true, y_pred):
     &quot;&quot;&quot;
@@ -264,7 +240,7 @@ loss = binary_cross_entropy(y_true=0, y_pred=0.87)
 # → loss ≈ 2.04  (large - model was badly wrong)</code></pre>
 <p>The network&#x27;s only goal is to minimize this number across all training examples. It has no concept of fairness. It doesn&#x27;t know it&#x27;s making bail decisions. It will learn whatever pattern drives that number down - including racial proxies.</p>
 <hr>
-<h3 id="part-3-the-backward-pass-backpropagation">Part 3: The Backward Pass (Backpropagation)</h3>
+<h2 id="part-3-the-backward-pass-backpropagation">Part 3: The Backward Pass (Backpropagation)</h2>
 <p>This is where the network learns. After computing the loss, it works backwards through every layer, calculating how much each weight contributed to the error and nudging it in the direction that reduces loss.</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python">def gradient_descent_step(weights, gradients, learning_rate=0.01):
     &quot;&quot;&quot;
@@ -274,9 +250,9 @@ loss = binary_cross_entropy(y_true=0, y_pred=0.87)
     return weights - learning_rate * gradients</code></pre>
 <p>Repeat this across thousands of training examples and the weights converge - the network has &quot;learned.&quot; What it&#x27;s actually done is encode statistical patterns from the training data into its weights. If those patterns are biased, the weights are biased. If you then deploy the model, you&#x27;ve deployed the bias.</p>
 <hr>
-<h3 id="real-world-proof-hiring-bias">Real-World Proof: Hiring Bias</h3>
-<p>We tested this directly using the <a href="../index.html#project-hiring">AI Fair Recruitment dataset</a>.</p>
-<h4 id="what-we-did">What We Did</h4>
+<h2 id="real-world-proof-hiring-bias">Real-World Proof: Hiring Bias</h2>
+<p>We tested this directly using the <a href="../audits/ai-hiring.html">AI Fair Recruitment dataset</a>.</p>
+<h3 id="what-we-did">What We Did</h3>
 <p><strong>Step 1 - Biased model (gender + declared proxy <code>Age</code> included):</strong></p>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python">features = [
     &#x27;Gender&#x27;,
@@ -296,13 +272,13 @@ loss = binary_cross_entropy(y_true=0, y_pred=0.87)
     &#x27;Technical_Test_Score&#x27;
 ]</code></pre>
 <p><strong>Result:</strong> the fairness gap closes to <strong>0.16 percentage points</strong>.</p>
-<h4 id="summary">Summary</h4>
+<h3 id="summary">Summary</h3>
 <div class="explainer-table-wrap"><table class="explainer-table"><thead><tr><th scope="col">Approach</th><th scope="col">Fairness Gap</th><th scope="col">Reduction</th></tr></thead><tbody><tr><td>Biased model</td><td>4.03%</td><td>-</td></tr><tr><td>Remove gender only (keep Age)</td><td>0.23%</td><td>94%</td></tr><tr><td>Remove gender + proxy</td><td>0.16%</td><td><strong>96.1%</strong></td></tr></tbody></table></div>
 <p><strong>The network&#x27;s architecture didn&#x27;t change. The training procedure didn&#x27;t change. Only the inputs changed - and the bias disappeared.</strong></p>
 <hr>
-<h3 id="detection-code-inspecting-what-a-network-learned">Detection Code: Inspecting What a Network Learned</h3>
+<h2 id="detection-code-inspecting-what-a-network-learned">Detection Code: Inspecting What a Network Learned</h2>
 <p>Neural networks are not fully interpretable, but you can probe them.</p>
-<h4 id="shap-values-attributing-predictions-to-features">SHAP Values: Attributing Predictions to Features</h4>
+<h3 id="shap-values-attributing-predictions-to-features">SHAP Values: Attributing Predictions to Features</h3>
 <p>SHAP (SHapley Additive exPlanations) decomposes any prediction into a contribution from each input feature.</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python">import shap
 from sklearn.ensemble import RandomForestClassifier
@@ -319,7 +295,7 @@ shap_values = explainer.shap_values(X_test)
 # custody_status contributed +0.19
 # ...</code></pre>
 <p>If a protected attribute or its known proxy appears at the top of the SHAP rankings, the model is using it - regardless of what the feature list says it&#x27;s &quot;supposed&quot; to be doing.</p>
-<h4 id="feature-importance-coarser-but-faster">Feature Importance: Coarser But Faster</h4>
+<h3 id="feature-importance-coarser-but-faster">Feature Importance: Coarser But Faster</h3>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python">import pandas as pd
 
 importances = pd.Series(
@@ -334,7 +310,7 @@ print(importances)
 # ...</code></pre>
 <p>Any feature at the top that you know correlates with a protected attribute is a proxy variable. Remove it and retrain.</p>
 <hr>
-<h3 id="the-architecture-in-one-diagram">The Architecture in One Diagram</h3>
+<h2 id="the-architecture-in-one-diagram">The Architecture in One Diagram</h2>
 <pre tabindex="0" aria-label="Scrollable code block"><code>RAW FEATURES             HIDDEN LAYERS              PREDICTION
 ────────────────         ───────────────────────    ──────────────────────
 age ──────────────┐
@@ -351,47 +327,71 @@ sex ──────────────┘
                          these weights to minimize loss</code></pre>
 <p>The network has no fairness objective. It has one objective: minimize loss on the training set. If the training set encodes historical discrimination, minimizing loss means learning that discrimination.</p>
 <hr>
-<h3 id="the-bigger-picture">The Bigger Picture</h3>
+<h2 id="the-bigger-picture">The Bigger Picture</h2>
 <p>Neural networks are not neutral calculators. They are compression algorithms for historical patterns. Feed them data from a world shaped by redlining, over-policing, occupational segregation, and lending exclusion - and they will compress those patterns into their weights and reproduce them as predictions.</p>
 <p>The architecture is not the problem. The weights are the problem. And the weights are determined by the data.</p>
 <p>This is why the work in this repository matters: not to fix the math, but to fix the inputs. Remove the protected attributes. Audit every remaining feature for correlation with those attributes. Retrain. Measure the gap again.</p>
 <p><strong>A neural network will learn exactly what you teach it. The question is whether you&#x27;re paying attention to what that is.</strong></p>
 <hr>
-<h3 id="limitations">Limitations</h3>
+<h2 id="limitations">Limitations</h2>
 <ol><li><strong>An attribution is not a reason.</strong> SHAP values show how much each input moved one prediction, computed under assumptions about feature independence. Different attribution methods can rank the same features differently, and none proves the network &quot;used&quot; a feature in a causal sense. See <a href="shap-values.html">SHAP Values</a>.</li><li><strong>The weights say nothing about fairness by themselves.</strong> Whether a network treats groups differently is only visible in its outputs by group, so every claim here needs a per-group evaluation with intervals. See <a href="disaggregated-evaluation.html">Disaggregated Evaluation</a>.</li><li><strong>The audit numbers come from one split and one seed.</strong> A different split moves the gaps, and small groups move them most. See <a href="permutation-test-fairness-gaps.html">Permutation Tests for Fairness Gaps</a>.</li><li><strong>Removing the protected attribute does not stop a network learning it.</strong> Any remaining feature correlated with it can carry the same signal. See <a href="proxy-variables.html">Proxy Variables</a>.</li><li><strong>Small tabular data is not what networks are best at.</strong> The audits here are a few thousand to a hundred thousand rows of mixed columns, where simpler models often match a network and are easier to inspect.</li></ol>
 <hr>
-<h3 id="related-projects-in-this-repo">Related Projects in This Repo</h3>
-<ul><li><a href="../index.html#project-hiring"><code>AI Fair Recruitment/</code></a> - Full hiring bias audit: 96.1% gap reduction after removing gender + age proxy</li><li><a href="../index.html#project-credit"><code>German Credit Lending/</code></a> - Lending bias: 73.6% gap reduction after removing age + employment tenure proxy</li><li><a href="../index.html#project-insurance"><code>Insurance Denial/</code></a> - Healthcare bias: 60–72% reduction after removing BMI, smoking status, and diabetes status as proxies</li><li><a href="../index.html#project-benefits"><code>Benefits Denial/</code></a> - Welfare eligibility: 46–88% gap reduction across race, sex, and national origin</li></ul>
+<h2 id="related-projects-in-this-repo">Related Projects in This Repo</h2>
+<ul><li><a href="../audits/ai-hiring.html"><code>AI Fair Recruitment/</code></a> - Full hiring bias audit: 96.1% gap reduction after removing gender + age proxy</li><li><a href="../audits/german-credit.html"><code>German Credit Lending/</code></a> - Lending bias: 73.6% gap reduction after removing age + employment tenure proxy</li><li><a href="../audits/insurance-denial.html"><code>Insurance Denial/</code></a> - Healthcare bias: 60–72% reduction after removing BMI, smoking status, and diabetes status as proxies</li><li><a href="../audits/benefits-denial.html"><code>Benefits Denial/</code></a> - Welfare eligibility: 46–88% gap reduction across race, sex, and national origin</li></ul>
 <hr>
-<h3 id="further-reading">Further Reading</h3>
+<h2 id="further-reading">Further Reading</h2>
 <ul><li><a href="https://www.youtube.com/watch?v=aircAruvnKk" target="_blank" rel="noreferrer noopener">3Blue1Brown: Neural Networks (YouTube, 2017)</a> - the best visual introduction to how networks learn</li><li><a href="https://www.deeplearningbook.org/" target="_blank" rel="noreferrer noopener">Goodfellow, Bengio &amp; Courville: Deep Learning (MIT Press)</a> - the canonical textbook, free online</li><li><a href="https://arxiv.org/abs/1705.07874" target="_blank" rel="noreferrer noopener">Lundberg &amp; Lee: A Unified Approach to Interpreting Model Predictions (NeurIPS, 2017)</a> - the SHAP paper</li><li><a href="https://fairmlbook.org/" target="_blank" rel="noreferrer noopener">Barocas &amp; Hardt: Fairness and Machine Learning</a> - the standard reference for algorithmic fairness</li></ul>
 <hr>
 <p><em>Part of <a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noreferrer noopener">The Fair Code Project</a> - exposing and fixing algorithmic bias with real data and open code.</em></p></article>
-  </main>
+  </div>
 
-  <script>
-    (function () {
-      const toggle = document.getElementById('explainerThemeToggle');
-      const html = document.documentElement;
-      const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  <section class="wrap explainer-after" aria-label="Keep reading">
+    <nav class="pager" aria-label="Neighbouring explainers"><a href="counterfactual-fairness.html"><span>Previous explainer</span><strong>Counterfactual Fairness</strong></a><a href="ai-hallucinations.html" class="pager-next"><span>Next explainer</span><strong>AI Hallucinations</strong></a></nav>
+    <div class="explainer-related"><h2>Related explainers</h2><ol class="ex-list"><li><a class="ex-item" href="ai-hallucinations.html"><span class="n">015</span><h3>AI Hallucinations</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>Confident outputs that are still wrong.</p></a></li><li><a class="ex-item" href="counterfactual-fairness.html"><span class="n">013</span><h3>Counterfactual Fairness</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>Would the outcome change if identity changed?</p></a></li><li><a class="ex-item" href="reinforcement-learning.html"><span class="n">016</span><h3>Reinforcement Learning</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>When reward signals shape real-world policy.</p></a></li></ol></div>
+  </section>
+</main>
 
-      function syncTheme() {
-        const current = html.getAttribute('data-theme') || systemPref;
-        toggle.textContent = current === 'light' ? '☾' : '☀';
-        toggle.setAttribute('aria-label', current === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
-        toggle.setAttribute('aria-pressed', current === 'dark' ? 'true' : 'false');
-      }
-
-      syncTheme();
-
-      toggle.addEventListener('click', () => {
-        const current = html.getAttribute('data-theme') || systemPref;
-        const next = current === 'dark' ? 'light' : 'dark';
-        html.setAttribute('data-theme', next);
-        localStorage.setItem('fc-theme', next);
-        syncTheme();
-      });
-    })();
-  </script>
+<footer class="site-footer theme-dark" role="contentinfo">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="foot-claim">Measure the gap.<br>Redact the cause.<br><span class="foot-hl">Measure again.</span></p>
+      <div class="foot-cols">
+        <div>
+          <h2 class="foot-h">Explore</h2>
+          <ul>
+            <li><a href="../audits.html">Audits</a></li>
+            <li><a href="../explainers.html">Explainers</a></li>
+            <li><a href="../profiler.html">Profiler</a></li>
+            <li><a href="../benchmark.html">Benchmark</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Project</h2>
+          <ul>
+            <li><a href="../method.html">Method</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../about.html#roadmap">Roadmap</a></li>
+            <li><a href="../about.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Elsewhere</h2>
+          <ul>
+            <li><a href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer">GitHub <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">Instagram <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/yash-kewlani-7ab090357" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://github.com/yakew7/Fair-Code/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>&copy; 2026 Yash Kewlani. Fair Code is research and educational content, not legal, medical or compliance advice.</p>
+      <p><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">@thefaircodeproject</a></p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/explainer.js" defer></script>
 </body>
 </html>

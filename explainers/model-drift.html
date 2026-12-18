@@ -28,70 +28,6 @@
 <meta name="twitter:title" content="What Is Model Drift? · Fair Code">
 <meta name="twitter:description" content="Why a fairness gap measured once at launch need not hold later, and how rolling windows, PSI and a change-point test catch drift in the German Credit age gap.">
 <meta name="twitter:image" content="https://www.thefaircode.xyz/assets/og/model-drift.png">
-
-<link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
-
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='32' y='18' width='13' height='64' fill='%2314171A'/><rect x='32' y='18' width='42' height='13' fill='%2314171A'/><rect x='32' y='44' width='36' height='13' fill='%234F7A5B'/></svg>">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<script>
-  (function () {
-    const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    const saved = localStorage.getItem('fc-theme') || systemPref;
-    document.documentElement.setAttribute('data-theme', saved);
-  })();
-</script>
-<link rel="stylesheet" href="../assets/explainers.css">
-<style>
-  :root {
-    --bg: #f4f1e8;
-    --surface: #ebe7d9;
-    --border: #d9d3c0;
-    --border2: #bdb59c;
-    --accent: #a63a22;
-    --accent3: #2f6b4f;
-    --text: #36321f;
-    --muted: #7d7459;
-    --white: #1d1910;
-    --bias-track-bg: #e2dcc9;
-
-    --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
-    --sans: 'Archivo', 'Helvetica Neue', sans-serif;
-    --mono: 'IBM Plex Mono', 'SF Mono', monospace;
-  }
-
-  html[data-theme="dark"] {
-    --bg: #15130d;
-    --surface: #1c1912;
-    --border: #2e2a1f;
-    --border2: #443e2d;
-    --accent: #cf6f49;
-    --accent3: #79b294;
-    --text: #cfc7b0;
-    --muted: #8d8367;
-    --white: #f1e9d4;
-    --bias-track-bg: #242013;
-  }
-
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: var(--sans);
-    background: var(--bg);
-    color: var(--text);
-    -webkit-font-smoothing: antialiased;
-    transition: background 0.3s, color 0.3s;
-  }
-  a { color: inherit; }
-  ::selection { background: var(--accent); color: var(--bg); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -109,7 +45,7 @@
       "inDefinedTermSet": {
         "@type": "DefinedTermSet",
         "name": "Fair Code Explainers",
-        "url": "https://www.thefaircode.xyz/index.html#explainers"
+        "url": "https://www.thefaircode.xyz/explainers.html"
       },
       "datePublished": "2026-07-14",
       "dateModified": "2026-09-24"
@@ -149,7 +85,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Explainers",
-          "item": "https://www.thefaircode.xyz/index.html#explainers"
+          "item": "https://www.thefaircode.xyz/explainers.html"
         },
         {
           "@type": "ListItem",
@@ -162,48 +98,89 @@
   ]
 }
 </script>
+<link rel="icon" href="../assets/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+<link rel="preload" href="../assets/fonts/BricolageGrotesque-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    var pref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var saved = null;
+    try { saved = localStorage.getItem('fc-theme'); } catch (e) {}
+    d.setAttribute('data-theme', saved || pref);
+  })();
+</script>
+<link rel="stylesheet" href="../assets/site.css">
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
   window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
 </script>
+<script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="84e0aebf-44e1-466e-b2c6-62f75e1c36c7"></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/explainers.css">
 </head>
 <body class="explainer-page">
-  <a class="skip-link" href="#explainer-start">Skip to content</a>
-  <main class="explainer-shell is-ready" data-explainer-shell>
-    <div class="explainer-topbar">
-      <a class="explainer-back" href="../index.html#explainers">← Back to explainers</a>
-      <div class="explainer-topbar-actions">
-        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/model-drift.md" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
-        <button class="explainer-theme-toggle" id="explainerThemeToggle" aria-label="Toggle theme" aria-pressed="false">☀</button>
-      </div>
+<a class="skip-link" href="#explainer-start">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol><symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.65-.2.65-.46v-1.7c-2.65.58-3.2-1.14-3.2-1.14-.43-1.1-1.06-1.4-1.06-1.4-.87-.6.07-.58.07-.58.96.07 1.47.99 1.47.99.85 1.46 2.24 1.04 2.78.8.09-.62.33-1.04.6-1.28-2.11-.24-4.33-1.06-4.33-4.7 0-1.04.37-1.88.98-2.55-.1-.24-.43-1.21.09-2.52 0 0 .8-.26 2.62.97a9 9 0 0 1 4.76 0c1.82-1.23 2.62-.97 2.62-.97.52 1.31.19 2.28.1 2.52.61.67.98 1.51.98 2.55 0 3.65-2.22 4.46-4.34 4.7.34.3.65.88.65 1.78v2.64c0 .26.16.56.66.46A9.5 9.5 0 0 0 12 2.5Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"/><path d="M15.5 8.5v-2a1.5 1.5 0 0 0-1.5-1.5H6.5A1.5 1.5 0 0 0 5 6.5V14a1.5 1.5 0 0 0 1.5 1.5h2"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></symbol><symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol></svg>
+<header class="site-nav" data-nav>
+  <div class="nav-bar wrap">
+    <a class="brand" href="../index.html" aria-label="Fair Code, home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="26" y="14" width="16" height="72" fill="currentColor"/><rect x="26" y="14" width="52" height="16" fill="currentColor"/><rect x="26" y="44" width="42" height="16" class="mark-bar"/></svg><span class="brand-name">Fair Code</span></a>
+    <nav class="nav-links" aria-label="Primary" id="primaryNav">
+      <ul>
+        <li><a href="../audits.html">Audits</a></li>
+        <li><a href="../explainers.html" aria-current="page">Explainers</a></li>
+        <li><a href="../profiler.html">Profiler</a></li>
+        <li><a href="../benchmark.html">Benchmark</a></li>
+        <li><a href="../method.html">Method</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <a class="nav-gh" href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-github"/></svg><span>GitHub</span></a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="ico ico-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><svg class="ico ico-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
+      <button class="icon-btn nav-burger" type="button" data-nav-toggle aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu"><svg class="ico ico-open" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><svg class="ico ico-close" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
     </div>
+  </div>
+</header>
+<div class="read-progress" aria-hidden="true"><i data-progress></i></div>
 
-    <section class="explainer-hero" id="explainer-start" tabindex="-1">
-      <div class="explainer-kicker">Explainer</div>
+<main>
+  <section class="explainer-hero" id="explainer-start" tabindex="-1">
+    <div class="wrap">
+      <a class="crumb" href="../explainers.html"><svg class="ico ico-back" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg> All explainers</a>
       <h1 class="explainer-headline">What Is Model Drift?</h1>
       <p class="explainer-lede">A fairness audit is a photograph of a moving room</p>
-      <p class="explainer-lede">Learn why a fairness gap measured once at launch is not guaranteed to hold months later, and how rolling-window monitoring catches the drift a single audit snapshot misses. Re-measures the German Credit Lending age gap across five sequential windows (4.3%-15.1%) with PSI and a Page-Hinkley change-point test as detection code.</p>
-    </section>
+      <p class="explainer-summary">Learn why a fairness gap measured once at launch is not guaranteed to hold months later, and how rolling-window monitoring catches the drift a single audit snapshot misses. Re-measures the German Credit Lending age gap across five sequential windows (4.3%-15.1%) with PSI and a Page-Hinkley change-point test as detection code.</p>
+      <div class="explainer-meta">
+        <span class="explainer-tags"><a class="tag" href="../explainers.html?tag=detection">Detection</a><a class="tag" href="../explainers.html?tag=data">Data bias</a></span>
+        <span class="explainer-facts">7 min read · No. 028 of 114</span>
+        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/model-drift.md" target="_blank" rel="noopener noreferrer">Edit on GitHub</a>
+      </div>
+    </div>
+  </section>
 
+  <div class="wrap explainer-layout">
+    <aside class="explainer-toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#the-one-sentence-definition">The One-Sentence Definition</a></li><li><a href="#why-it-matters">Why It Matters</a></li><li><a href="#how-it-works">How It Works</a></li><li><a href="#concrete-example-german-credit-lending-audit-03">Concrete Example: German Credit Lending - Audit 03</a></li><li><a href="#detection-code">Detection Code</a></li><li><a href="#limitations-and-trade-offs">Limitations and Trade-offs</a></li><li><a href="#related-concepts">Related Concepts</a></li><li><a href="#related-projects-in-this-repo">Related Projects in This Repo</a></li><li><a href="#further-reading">Further Reading</a></li></ol></aside>
     <article class="explainer-content"><blockquote><p><em>A fairness audit is a photograph. Model drift is what happens to the room after the shutter closes.</em></p></blockquote>
-<h3 id="the-one-sentence-definition">The One-Sentence Definition</h3>
+<h2 id="the-one-sentence-definition">The One-Sentence Definition</h2>
 <p><strong>Model drift</strong> is the ongoing process by which a deployed model&#x27;s real-world accuracy and fairness gap change over calendar time, because the population it scores, or the relationship between that population&#x27;s features and outcomes, keeps moving after the model was trained and audited.</p>
-<h3 id="why-it-matters">Why It Matters</h3>
+<h2 id="why-it-matters">Why It Matters</h2>
 <p>Every audit in this repo reports a fairness gap as a single number: run <code>unfair.py</code>, get a gap, run <code>fair.py</code>, get a smaller gap, done. That number is true at the moment it was measured, on the data available at that moment. It says nothing about whether the same gap holds six months later. A benefits-eligibility model, a lending model, or a hiring model that clears a bias audit at launch can drift back into an unfair state purely by sitting still while the world around it keeps changing, with no code change, no retraining event, and no alert, unless someone is deliberately watching for it over time.</p>
 <p>This is the practical, operational side of <a href="distribution-shift.html">What Is Distribution Shift?</a>. That explainer catalogs <em>why</em> a training distribution and a deployment distribution can diverge, covariate shift, label shift, concept drift, as a taxonomy, compared with a single reference snapshot against a single current snapshot. Model drift is what that divergence looks like from inside a production system that has to decide, on an ongoing basis and without a labeled &quot;reference period&quot; handed to it in advance, whether now is the moment performance has degraded enough to act on.</p>
-<h3 id="how-it-works">How It Works</h3>
-<h4 id="two-ways-a-model-can-go-stale">Two Ways a Model Can Go Stale</h4>
+<h2 id="how-it-works">How It Works</h2>
+<h3 id="two-ways-a-model-can-go-stale">Two Ways a Model Can Go Stale</h3>
 <p>A deployed model can drift in two distinct ways, and they call for different fixes:</p>
 <ul><li><strong>Data drift</strong>: the incoming feature distribution <code>P(X)</code> shifts, an applicant pool getting older, an economy sliding into recession, a labour market changing shape, while the model&#x27;s learned relationship between features and outcome would still be valid if the input mix hadn&#x27;t moved.</li><li><strong>Concept drift</strong>: the relationship between features and outcome <code>P(Y|X)</code> itself changes. The same income and debt levels that predicted low default risk in a boom predict something different in a downturn. Input data can look identical while what it <em>means</em> has changed underneath the model.</li></ul>
 <p>Conflating the two leads to the wrong fix: retraining on fresh data corrects data drift but does nothing for concept drift if the fresh data isn&#x27;t representative of the new relationship yet, and vice versa.</p>
-<h4 id="from-a-single-snapshot-to-a-monitoring-problem">From a Single Snapshot to a Monitoring Problem</h4>
+<h3 id="from-a-single-snapshot-to-a-monitoring-problem">From a Single Snapshot to a Monitoring Problem</h3>
 <p>Distribution-shift detection, as covered elsewhere in this repo, compares one reference period against one current period with a KS test or a chi-squared test. That answers &quot;has this specific pair of snapshots diverged,&quot; which is exactly right for a one-time before/after comparison. Model drift monitoring asks a different question: watching a metric across a rolling sequence of windows, when does it become clear that a real, sustained change is underway rather than ordinary noise between two arbitrary snapshots. That calls for two additional tools: the <strong>Population Stability Index (PSI)</strong>, a standard industry metric for how much a single feature&#x27;s distribution has moved between two windows, and a <strong>change-point test</strong> like Page-Hinkley, built to flag the moment a stream of values shifts to a new mean rather than just fluctuating around the old one.</p>
-<h3 id="concrete-example-german-credit-lending-audit-03">Concrete Example: German Credit Lending - Audit 03</h3>
+<h2 id="concrete-example-german-credit-lending-audit-03">Concrete Example: German Credit Lending - Audit 03</h2>
 <p>The German Credit Lending dataset has no timestamp column, it is a static, single-release academic dataset of 1,000 applicants, so there is no genuinely chronological split available. What follows treats row order as a stand-in for arrival order, which is a real limitation named explicitly below, not a claim that this specific file exhibits true calendar drift.</p>
 <p>Splitting the 1,000 rows into five sequential windows of 200 and re-measuring the age-based fairness gap (<code>age &lt; 30</code> vs <code>30+</code>, good-credit rate) in each window shows the gap is not a fixed number:</p>
 <div class="explainer-table-wrap"><table class="explainer-table"><thead><tr><th scope="col">Window</th><th scope="col">Good-credit rate</th><th scope="col">Share under 30</th><th scope="col">Fairness gap (older - younger)</th></tr></thead><tbody><tr><td>1</td><td>71.5%</td><td>33.5%</td><td>4.3%</td></tr><tr><td>2</td><td>74.5%</td><td>40.0%</td><td>11.7%</td></tr><tr><td>3</td><td>65.5%</td><td>38.5%</td><td>13.6%</td></tr><tr><td>4</td><td>69.0%</td><td>38.5%</td><td>15.1%</td></tr><tr><td>5</td><td>69.5%</td><td>35.0%</td><td>10.2%</td></tr></tbody></table></div>
@@ -211,7 +188,7 @@
 <p>Running PSI between the first and last windows on three features gives a concrete read on which ones actually moved:</p>
 <div class="explainer-table-wrap"><table class="explainer-table"><thead><tr><th scope="col">Feature</th><th scope="col">PSI (window 1 vs window 5)</th><th scope="col">Read</th></tr></thead><tbody><tr><td><code>age</code></td><td>0.096</td><td>borderline, just under the conventional 0.10 &quot;no significant shift&quot; cutoff</td></tr><tr><td><code>credit_amount</code></td><td>0.119</td><td>moderate shift</td></tr><tr><td><code>duration</code></td><td>0.045</td><td>no meaningful shift</td></tr></tbody></table></div>
 <p><code>credit_amount</code> is the feature that moved the most between the two windows, ahead of <code>age</code> itself, which is the kind of result a rolling PSI check surfaces and a single covariate-shift test run only once would not necessarily have been pointed at.</p>
-<h3 id="detection-code">Detection Code</h3>
+<h2 id="detection-code">Detection Code</h2>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python">import numpy as np
 import pandas as pd
 
@@ -304,49 +281,73 @@ def rolling_fairness_gap(df, protected_col, label_col, n_windows=5):
 # gaps = rolling_fairness_gap(df, &#x27;is_young&#x27;, &#x27;target&#x27;, n_windows=5)
 # change_point = page_hinkley_test(gaps)
 # psi_age = population_stability_index(df[&#x27;age&#x27;].iloc[:200], df[&#x27;age&#x27;].iloc[800:])</code></pre>
-<h3 id="limitations-and-trade-offs">Limitations and Trade-offs</h3>
-<h4 id="1-row-order-is-not-real-time">1. Row Order Is Not Real Time</h4>
+<h2 id="limitations-and-trade-offs">Limitations and Trade-offs</h2>
+<h3 id="1-row-order-is-not-real-time">1. Row Order Is Not Real Time</h3>
 <p>The concrete example above uses row position as a proxy for arrival order because the dataset carries no timestamp. That is a demonstration of the <em>method</em>, not evidence that this specific 1,000-row academic release drifts in real deployment. Applying this to a real system requires an actual timestamp column; treating an arbitrary static file&#x27;s row order as calendar time is a mistake this explainer is careful not to make more of than the data supports.</p>
-<h4 id="2-data-drift-and-concept-drift-need-different-fixes">2. Data Drift and Concept Drift Need Different Fixes</h4>
+<h3 id="2-data-drift-and-concept-drift-need-different-fixes">2. Data Drift and Concept Drift Need Different Fixes</h3>
 <p>Retraining on fresh data corrects data drift, a changed input mix, but does nothing for concept drift, a changed relationship, and can even make concept drift worse if the fresh data reflects a new but still-discriminatory process. Knowing which one is happening (see distribution-shift.md&#x27;s covariate/label/concept breakdown) has to come before choosing a response, not after.</p>
-<h4 id="3-monitoring-infrastructure-is-the-bottleneck-not-the-math">3. Monitoring Infrastructure Is the Bottleneck, Not the Math</h4>
+<h3 id="3-monitoring-infrastructure-is-the-bottleneck-not-the-math">3. Monitoring Infrastructure Is the Bottleneck, Not the Math</h3>
 <p>PSI and Page-Hinkley are both cheap to compute. The actual obstacle to catching drift in most real deployments is that nobody is running them on a schedule against fresh production data with a maintained reference window. The gap between &quot;drift is mathematically detectable&quot; and &quot;someone is actually watching for it&quot; is where fairness harm accumulates silently.</p>
-<h4 id="4-threshold-choices-are-judgment-calls">4. Threshold Choices Are Judgment Calls</h4>
+<h3 id="4-threshold-choices-are-judgment-calls">4. Threshold Choices Are Judgment Calls</h3>
 <p>PSI&#x27;s 0.1/0.25 cutoffs and Page-Hinkley&#x27;s <code>delta</code>/<code>threshold</code> parameters are conventions, not laws of nature. A threshold tuned to catch subtle drift early will also fire on ordinary sampling noise; a threshold tuned to avoid false alarms will miss slow, gradual drift until it has already caused real harm. There is no setting that is simultaneously most sensitive and least noisy.</p>
-<h4 id="5-small-windows-inflate-both-psi-and-the-fairness-gap">5. Small Windows Inflate Both PSI and the Fairness Gap</h4>
+<h3 id="5-small-windows-inflate-both-psi-and-the-fairness-gap">5. Small Windows Inflate Both PSI and the Fairness Gap</h3>
 <p>With only 200 rows per window here, and a youth subgroup that is a minority of that already-small window, both the PSI values and the fairness gaps above carry real sampling noise. A production system with a much smaller daily volume than this dataset&#x27;s windows would need wider windows or a longer accumulation period before either statistic can be trusted.</p>
-<h3 id="related-concepts">Related Concepts</h3>
+<h2 id="related-concepts">Related Concepts</h2>
 <ul><li><a href="distribution-shift.html">What Is Distribution Shift?</a> - the taxonomy (covariate shift, label shift, concept drift) and the one-shot reference-vs-current statistical tests this explainer&#x27;s rolling, over-time monitoring builds on top of.</li><li><a href="feedback-loop-bias.html">What Is Feedback Loop Bias?</a> - what happens when a drifted model is retrained on its own recent (already-biased) outputs rather than on fresh ground truth, compounding drift across cycles instead of correcting it.</li><li><a href="supervised-learning.html">What Is Supervised Learning?</a> - describes the learned mapping this explainer covers the expiration of, once the population it was trained on stops matching the population it is scoring.</li></ul>
-<h3 id="related-projects-in-this-repo">Related Projects in This Repo</h3>
-<ul><li><a href="../index.html#project-credit"><code>German Credit Lending/</code></a> - the anchor for this explainer: its <code>unfair.py</code> age/employment fairness gap re-measured across five sequential windows instead of one snapshot, and checked with PSI on three features.</li><li><a href="../index.html#project-readmission"><code>Healthcare Readmission/</code></a> - already used by distribution-shift.md as a decade-spanning, multi-hospital dataset; like German Credit Lending above, <code>diabetic_data.csv</code> carries no per-record date, so distribution-shift.md&#x27;s early/late split there is also a row-order (<code>encounter_id</code>) proxy for chronological order, not a genuine calendar-based rolling drift check.</li></ul>
-<h3 id="further-reading">Further Reading</h3>
+<h2 id="related-projects-in-this-repo">Related Projects in This Repo</h2>
+<ul><li><a href="../audits/german-credit.html"><code>German Credit Lending/</code></a> - the anchor for this explainer: its <code>unfair.py</code> age/employment fairness gap re-measured across five sequential windows instead of one snapshot, and checked with PSI on three features.</li><li><a href="../audits/healthcare-readmission.html"><code>Healthcare Readmission/</code></a> - already used by distribution-shift.md as a decade-spanning, multi-hospital dataset; like German Credit Lending above, <code>diabetic_data.csv</code> carries no per-record date, so distribution-shift.md&#x27;s early/late split there is also a row-order (<code>encounter_id</code>) proxy for chronological order, not a genuine calendar-based rolling drift check.</li></ul>
+<h2 id="further-reading">Further Reading</h2>
 <ul><li><a href="https://doi.org/10.1038/s42256-021-00307-0" target="_blank" rel="noreferrer noopener">Roberts et al. (2021): Common Pitfalls and Recommendations for Using Machine Learning to Detect and Prognosticate for COVID-19 Using Chest Radiographs and CT Scans, Nature Machine Intelligence 3, 199-217</a> - a systematic review that screened 2,212 studies down to 61 meeting basic quality criteria, and found none of the resulting models fit for clinical use, in large part because models trained on one hospital&#x27;s scanner and patient population failed to generalise once evaluated outside it.</li><li><a href="https://dl.acm.org/doi/10.1145/2523813" target="_blank" rel="noreferrer noopener">Gama et al. (2014): A Survey on Concept Drift Adaptation, ACM Computing Surveys 46(4)</a> - the standard survey of concept drift detection and adaptation methods, including the change-point approach used above.</li><li><a href="https://www.jstor.org/stable/2333009" target="_blank" rel="noreferrer noopener">Page (1954): Continuous Inspection Schemes, Biometrika 41(1/2)</a> - the original statistical process control paper the Page-Hinkley test is named for.</li></ul>
 <p><em>Part of <a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noreferrer noopener">The Fair Code Project</a> - exposing and fixing algorithmic bias with real data and open code.</em></p></article>
-  </main>
+  </div>
 
-  <script>
-    (function () {
-      const toggle = document.getElementById('explainerThemeToggle');
-      const html = document.documentElement;
-      const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  <section class="wrap explainer-after" aria-label="Keep reading">
+    <nav class="pager" aria-label="Neighbouring explainers"><a href="unsupervised-learning.html"><span>Previous explainer</span><strong>What Is Unsupervised Learning?</strong></a><a href="selection-bias.html" class="pager-next"><span>Next explainer</span><strong>What Is Selection Bias?</strong></a></nav>
+    <div class="explainer-related"><h2>Related explainers</h2><ol class="ex-list"><li><a class="ex-item" href="selection-bias.html"><span class="n">029</span><h3>What Is Selection Bias?</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>A dataset does not remember the people who were turned away before it was collected.</p></a></li><li><a class="ex-item" href="class-imbalance.html"><span class="n">032</span><h3>What Is Class Imbalance?</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>When a 99% accuracy score just means the model ignored the 1% that mattered.</p></a></li><li><a class="ex-item" href="bias-variance-tradeoff.html"><span class="n">033</span><h3>What Is the Bias-Variance Trade-off?</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>Why an overfit model can memorize the majority and fail the minority.</p></a></li></ol></div>
+  </section>
+</main>
 
-      function syncTheme() {
-        const current = html.getAttribute('data-theme') || systemPref;
-        toggle.textContent = current === 'light' ? '☾' : '☀';
-        toggle.setAttribute('aria-label', current === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
-        toggle.setAttribute('aria-pressed', current === 'dark' ? 'true' : 'false');
-      }
-
-      syncTheme();
-
-      toggle.addEventListener('click', () => {
-        const current = html.getAttribute('data-theme') || systemPref;
-        const next = current === 'dark' ? 'light' : 'dark';
-        html.setAttribute('data-theme', next);
-        localStorage.setItem('fc-theme', next);
-        syncTheme();
-      });
-    })();
-  </script>
+<footer class="site-footer theme-dark" role="contentinfo">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="foot-claim">Measure the gap.<br>Redact the cause.<br><span class="foot-hl">Measure again.</span></p>
+      <div class="foot-cols">
+        <div>
+          <h2 class="foot-h">Explore</h2>
+          <ul>
+            <li><a href="../audits.html">Audits</a></li>
+            <li><a href="../explainers.html">Explainers</a></li>
+            <li><a href="../profiler.html">Profiler</a></li>
+            <li><a href="../benchmark.html">Benchmark</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Project</h2>
+          <ul>
+            <li><a href="../method.html">Method</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../about.html#roadmap">Roadmap</a></li>
+            <li><a href="../about.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Elsewhere</h2>
+          <ul>
+            <li><a href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer">GitHub <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">Instagram <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/yash-kewlani-7ab090357" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://github.com/yakew7/Fair-Code/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>&copy; 2026 Yash Kewlani. Fair Code is research and educational content, not legal, medical or compliance advice.</p>
+      <p><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">@thefaircodeproject</a></p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/explainer.js" defer></script>
 </body>
 </html>

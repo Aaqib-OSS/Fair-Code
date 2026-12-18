@@ -28,70 +28,6 @@
 <meta name="twitter:title" content="The Obermeyer Case: Cost as a Proxy for Health Need · Fair Code">
 <meta name="twitter:description" content="The Obermeyer et al. (2019) case: why healthcare cost as a target creates racial bias, and how to audit a model for proxy label bias.">
 <meta name="twitter:image" content="https://www.thefaircode.xyz/assets/og/obermeyer-cost-proxy.png">
-
-<link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
-
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='32' y='18' width='13' height='64' fill='%2314171A'/><rect x='32' y='18' width='42' height='13' fill='%2314171A'/><rect x='32' y='44' width='36' height='13' fill='%234F7A5B'/></svg>">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<script>
-  (function () {
-    const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    const saved = localStorage.getItem('fc-theme') || systemPref;
-    document.documentElement.setAttribute('data-theme', saved);
-  })();
-</script>
-<link rel="stylesheet" href="../assets/explainers.css">
-<style>
-  :root {
-    --bg: #f4f1e8;
-    --surface: #ebe7d9;
-    --border: #d9d3c0;
-    --border2: #bdb59c;
-    --accent: #a63a22;
-    --accent3: #2f6b4f;
-    --text: #36321f;
-    --muted: #7d7459;
-    --white: #1d1910;
-    --bias-track-bg: #e2dcc9;
-
-    --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
-    --sans: 'Archivo', 'Helvetica Neue', sans-serif;
-    --mono: 'IBM Plex Mono', 'SF Mono', monospace;
-  }
-
-  html[data-theme="dark"] {
-    --bg: #15130d;
-    --surface: #1c1912;
-    --border: #2e2a1f;
-    --border2: #443e2d;
-    --accent: #cf6f49;
-    --accent3: #79b294;
-    --text: #cfc7b0;
-    --muted: #8d8367;
-    --white: #f1e9d4;
-    --bias-track-bg: #242013;
-  }
-
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: var(--sans);
-    background: var(--bg);
-    color: var(--text);
-    -webkit-font-smoothing: antialiased;
-    transition: background 0.3s, color 0.3s;
-  }
-  a { color: inherit; }
-  ::selection { background: var(--accent); color: var(--bg); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -109,7 +45,7 @@
       "inDefinedTermSet": {
         "@type": "DefinedTermSet",
         "name": "Fair Code Explainers",
-        "url": "https://www.thefaircode.xyz/index.html#explainers"
+        "url": "https://www.thefaircode.xyz/explainers.html"
       },
       "datePublished": "2026-08-14",
       "dateModified": "2026-08-14"
@@ -149,7 +85,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Explainers",
-          "item": "https://www.thefaircode.xyz/index.html#explainers"
+          "item": "https://www.thefaircode.xyz/explainers.html"
         },
         {
           "@type": "ListItem",
@@ -162,42 +98,83 @@
   ]
 }
 </script>
+<link rel="icon" href="../assets/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+<link rel="preload" href="../assets/fonts/BricolageGrotesque-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    var pref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var saved = null;
+    try { saved = localStorage.getItem('fc-theme'); } catch (e) {}
+    d.setAttribute('data-theme', saved || pref);
+  })();
+</script>
+<link rel="stylesheet" href="../assets/site.css">
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
   window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
 </script>
+<script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="84e0aebf-44e1-466e-b2c6-62f75e1c36c7"></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/explainers.css">
 </head>
 <body class="explainer-page">
-  <a class="skip-link" href="#explainer-start">Skip to content</a>
-  <main class="explainer-shell is-ready" data-explainer-shell>
-    <div class="explainer-topbar">
-      <a class="explainer-back" href="../index.html#explainers">← Back to explainers</a>
-      <div class="explainer-topbar-actions">
-        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/obermeyer-cost-proxy.md" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
-        <button class="explainer-theme-toggle" id="explainerThemeToggle" aria-label="Toggle theme" aria-pressed="false">☀</button>
-      </div>
+<a class="skip-link" href="#explainer-start">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol><symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.65-.2.65-.46v-1.7c-2.65.58-3.2-1.14-3.2-1.14-.43-1.1-1.06-1.4-1.06-1.4-.87-.6.07-.58.07-.58.96.07 1.47.99 1.47.99.85 1.46 2.24 1.04 2.78.8.09-.62.33-1.04.6-1.28-2.11-.24-4.33-1.06-4.33-4.7 0-1.04.37-1.88.98-2.55-.1-.24-.43-1.21.09-2.52 0 0 .8-.26 2.62.97a9 9 0 0 1 4.76 0c1.82-1.23 2.62-.97 2.62-.97.52 1.31.19 2.28.1 2.52.61.67.98 1.51.98 2.55 0 3.65-2.22 4.46-4.34 4.7.34.3.65.88.65 1.78v2.64c0 .26.16.56.66.46A9.5 9.5 0 0 0 12 2.5Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"/><path d="M15.5 8.5v-2a1.5 1.5 0 0 0-1.5-1.5H6.5A1.5 1.5 0 0 0 5 6.5V14a1.5 1.5 0 0 0 1.5 1.5h2"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></symbol><symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol></svg>
+<header class="site-nav" data-nav>
+  <div class="nav-bar wrap">
+    <a class="brand" href="../index.html" aria-label="Fair Code, home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="26" y="14" width="16" height="72" fill="currentColor"/><rect x="26" y="14" width="52" height="16" fill="currentColor"/><rect x="26" y="44" width="42" height="16" class="mark-bar"/></svg><span class="brand-name">Fair Code</span></a>
+    <nav class="nav-links" aria-label="Primary" id="primaryNav">
+      <ul>
+        <li><a href="../audits.html">Audits</a></li>
+        <li><a href="../explainers.html" aria-current="page">Explainers</a></li>
+        <li><a href="../profiler.html">Profiler</a></li>
+        <li><a href="../benchmark.html">Benchmark</a></li>
+        <li><a href="../method.html">Method</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <a class="nav-gh" href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-github"/></svg><span>GitHub</span></a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="ico ico-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><svg class="ico ico-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
+      <button class="icon-btn nav-burger" type="button" data-nav-toggle aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu"><svg class="ico ico-open" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><svg class="ico ico-close" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
     </div>
+  </div>
+</header>
+<div class="read-progress" aria-hidden="true"><i data-progress></i></div>
 
-    <section class="explainer-hero" id="explainer-start" tabindex="-1">
-      <div class="explainer-kicker">Explainer</div>
+<main>
+  <section class="explainer-hero" id="explainer-start" tabindex="-1">
+    <div class="wrap">
+      <a class="crumb" href="../explainers.html"><svg class="ico ico-back" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg> All explainers</a>
       <h1 class="explainer-headline">The Obermeyer Case: Cost as a Proxy for Health Need</h1>
       <p class="explainer-lede">How predicting healthcare spending instead of illness systematically under-refers sicker Black patients.</p>
-      <p class="explainer-lede">Explore the canonical case study of Obermeyer et al. (2019): why using healthcare cost as a target variable creates racial bias, how historical spending disparities corrupt algorithm predictions, and how to audit models for proxy label bias using the Healthcare Readmission audit.</p>
-    </section>
+      <p class="explainer-summary">Explore the canonical case study of Obermeyer et al. (2019): why using healthcare cost as a target variable creates racial bias, how historical spending disparities corrupt algorithm predictions, and how to audit models for proxy label bias using the Healthcare Readmission audit.</p>
+      <div class="explainer-meta">
+        <span class="explainer-tags"><a class="tag" href="../explainers.html?tag=data">Data bias</a><a class="tag" href="../explainers.html?tag=detection">Detection</a><a class="tag" href="../explainers.html?tag=metrics">Metrics</a><a class="tag" href="../explainers.html?tag=healthcare">Healthcare</a><a class="tag" href="../explainers.html?tag=case-study">Case study</a></span>
+        <span class="explainer-facts">7 min read · No. 040 of 114</span>
+        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/obermeyer-cost-proxy.md" target="_blank" rel="noopener noreferrer">Edit on GitHub</a>
+      </div>
+    </div>
+  </section>
 
+  <div class="wrap explainer-layout">
+    <aside class="explainer-toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#the-one-sentence-definition">The One-Sentence Definition</a></li><li><a href="#why-it-matters">Why It Matters</a></li><li><a href="#the-core-concept-how-spending-corrupts-health-risk-scores">The Core Concept: How Spending Corrupts Health Risk Scores</a></li><li><a href="#the-real-world-impact-the-2019-obermeyer-findings">The Real-World Impact: The 2019 Obermeyer Findings</a></li><li><a href="#concrete-example-healthcare-readmission-audit">Concrete Example: Healthcare Readmission Audit</a></li><li><a href="#detection-code">Detection Code</a></li><li><a href="#limitations">Limitations</a></li><li><a href="#related-concepts">Related Concepts</a></li><li><a href="#related-projects-in-this-repo">Related Projects in This Repo</a></li><li><a href="#further-reading">Further Reading</a></li></ol></aside>
     <article class="explainer-content"><blockquote><p><em>A commercial risk-prediction algorithm used on over 200 million people annually assigned White and Black patients the same risk score when they generated the same healthcare costs. But because less money is historically spent on Black patients at the same level of illness, Black patients at that shared score were dramatically sicker. When algorithms mistake medical spending for medical need, systemic inequality becomes automated discrimination.</em></p></blockquote>
-<h3 id="the-one-sentence-definition">The One-Sentence Definition</h3>
+<h2 id="the-one-sentence-definition">The One-Sentence Definition</h2>
 <p><strong>&quot;The Obermeyer Case&quot;</strong> refers to the canonical real-world proxy-label failure identified by Obermeyer et al. (2019), where a commercial healthcare risk algorithm predicted healthcare <em>cost</em> as a stand-in for health <em>need</em> - systematically under-referring sicker Black patients to high-risk care management programs because historical spending on Black patients was lower at every level of illness.</p>
-<h3 id="why-it-matters">Why It Matters</h3>
+<h2 id="why-it-matters">Why It Matters</h2>
 <p>Supervised machine learning models do not optimize for what developers <em>intend</em> them to measure; they optimize strictly for the target label (<code>Y</code>) specified in the training dataset. When developers select a target proxy that is corrupted by systemic disparities - such as medical expenditures, arrest records, or past manager evaluations - the model learns to reproduce those disparities even if all explicit demographic attributes are removed from the feature set.</p>
 <p>In healthcare population management, high-risk care management programs provide extra resources (specialized primary care, dedicated nurse check-ins, and monitoring) to complex patients to prevent emergency hospitalizations. Because financial billing data is clean, standardized, and readily available across electronic health records (EHRs), developers frequently train algorithms to predict future total medical spending as a proxy for future health need.</p>
 <p>However, medical spending is not medical need. Spending reflects health need <strong>filtered through access to care</strong>, insurance coverage, socioeconomic barriers, geographic proximity to health systems, and physician referral patterns. When an algorithm predicts spending, it learns that a patient with fewer recorded medical bills is &quot;lower risk,&quot; mistaking under-utilization and barriers to care for good health.</p>
-<h3 id="the-core-concept-how-spending-corrupts-health-risk-scores">The Core Concept: How Spending Corrupts Health Risk Scores</h3>
+<h2 id="the-core-concept-how-spending-corrupts-health-risk-scores">The Core Concept: How Spending Corrupts Health Risk Scores</h2>
 <p>To understand why proxy label choice corrupts fairness, compare the true clinical target with the proxy target:</p>
 <ul><li>*<em>True Target (<code>Y</em></code>):** Actual health need (e.g., severity of chronic diseases, organ dysfunction, uncontrolled hypertension, risk of emergency complications).</li><li><strong>Proxy Target (<code>Y_cost</code>):</strong> Total annual healthcare expenditures in dollars.</li></ul>
 <p>In a fair system without structural barriers, healthcare spending would be directly proportional to health need (<code>Y_cost</code> proportional to <code>Y*</code>) across all demographic groups. In reality, historical healthcare expenditures exhibit severe racial disparity at equal levels of illness:</p>
@@ -205,12 +182,12 @@
 <p>Because less money is spent caring for Black patients at any given illness level <code>k</code>, an algorithm trained to predict <code>Y_cost</code> learns a biased spending score. When the algorithm ranks patients by predicted risk to enroll the top 3% (or 5%) into specialized care programs:</p>
 <div class="explainer-table-wrap"><table class="explainer-table"><thead><tr><th scope="col">Metric at Shared Enrollment Score Threshold</th><th scope="col">White Patients</th><th scope="col">Black Patients</th><th scope="col">Structural Disparity</th></tr></thead><tbody><tr><td><strong>Predicted Healthcare Cost</strong></td><td>Equal</td><td>Equal</td><td>Algorithm appears calibrated on cost</td></tr><tr><td><strong>Actual Chronic Conditions Count</strong></td><td>Baseline</td><td><strong>~28% Higher</strong></td><td>Black patients are substantially sicker</td></tr><tr><td><strong>Biomedical Biomarkers (e.g., HbA1c, BP)</strong></td><td>Baseline</td><td><strong>Significantly Worse</strong></td><td>Black patients have worse physiological health</td></tr><tr><td><strong>Care Program Auto-Enrollment Rate</strong></td><td>Baseline</td><td><strong>Substantially Reduced</strong></td><td>Sicker Black patients are systematically bypassed</td></tr></tbody></table></div>
 <p>The algorithm is not broken in a mathematical sense - it predicts future spending with high accuracy for both groups. The failure lies in the <strong>semantic gap</strong> between the proxy label (<code>Y_cost</code>) and the human goal (<code>Y*</code>).</p>
-<h3 id="the-real-world-impact-the-2019-obermeyer-findings">The Real-World Impact: The 2019 Obermeyer Findings</h3>
+<h2 id="the-real-world-impact-the-2019-obermeyer-findings">The Real-World Impact: The 2019 Obermeyer Findings</h2>
 <p>In 2019, Ziad Obermeyer, Brian Powers, Christine Vogeli, and Sendhil Mullainathan published their landmark study in <em>Science</em>, auditing a commercial risk-prediction algorithm applied to over 200 million patients annually across major US health systems.</p>
 <p>Key quantitative findings from the study include:</p>
 <ol><li><strong>Illness Disparity at the Threshold:</strong> At the 97th percentile risk threshold - where patients were automatically enrolled in specialized care management - Black patients generated the same predicted cost as White patients, but had <strong>26.3% to 28% more chronic conditions</strong> (such as hypertension, diabetes complications, and heart failure).</li><li><strong>The Re-allocation Effect:</strong> If the algorithm had been retrained to predict actual health status (measured by un-met health needs and active chronic conditions) rather than spending, the proportion of Black patients automatically enrolled in the high-risk care management program would have <strong>more than doubled</strong>, increasing from <strong>17.7% to 46.5%</strong>.</li><li><strong>Disparity Across All Biomarkers:</strong> The disparity persisted across independent physiological measurements not used in the algorithm&#x27;s target, including blood pressure, cholesterol, renal function indicators, and hemoglobin A1c.</li><li><strong>The &quot;Fairness Through Unawareness&quot; Trap:</strong> The algorithm did not use race as an input feature. Removing race did nothing to prevent the bias, because racial disparities in healthcare access were baked directly into the target variable itself.</li></ol>
-<h3 id="concrete-example-healthcare-readmission-audit">Concrete Example: Healthcare Readmission Audit</h3>
-<p>The Obermeyer case study directly mirrors the structural challenges in Fair Code&#x27;s <a href="../index.html#project-readmission"><code>Healthcare Readmission/</code></a> audit (based on the Diabetes 130-US Hospitals dataset with 101,766 records).</p>
+<h2 id="concrete-example-healthcare-readmission-audit">Concrete Example: Healthcare Readmission Audit</h2>
+<p>The Obermeyer case study directly mirrors the structural challenges in Fair Code&#x27;s <a href="../audits/healthcare-readmission.html"><code>Healthcare Readmission/</code></a> audit (based on the Diabetes 130-US Hospitals dataset with 101,766 records).</p>
 <p>In clinical risk modeling, target labels such as 30-day hospital readmission (<code>readmitted = 1</code>) or total inpatient visit counts can suffer from proxy distortion:</p>
 <ul><li>A patient who lives near a tertiary care center and has comprehensive insurance may be readmitted quickly when symptoms recur.</li><li>A patient with severe care access barriers, transportation deficits, or lack of insurance may delay returning to the hospital until emergency status, or may present at a different non-reporting facility.</li></ul>
 <p>In the frozen benchmark results for Audit 06 (<code>paper/results-frozen/summary.csv</code>), baseline models for <code>healthcare_readmission</code> evaluate fairness across race and age:</p>
@@ -219,7 +196,7 @@ healthcare_readmission,baseline,race,demographic_parity_diff,-0.0000858
 healthcare_readmission,baseline,race,equalized_odds_diff,0.0017434
 healthcare_readmission,baseline,race,predictive_parity_diff,0.0336660</code></pre>
 <p>While on-paper demographic parity and equalized odds gaps for race appear small in aggregate baseline benchmarks, aggregate metrics cannot detect whether the target variable itself under-counts true health need in under-resourced subgroups. If the target label only records encounters that resulted in a hospital admission, unrecorded out-of-hospital deterioration creates silent proxy label bias.</p>
-<h3 id="detection-code">Detection Code</h3>
+<h2 id="detection-code">Detection Code</h2>
 <p>The following Python function audits a dataset for Obermeyer-style proxy-label disparity. It evaluates whether patients from different demographic groups at the same predicted risk threshold possess unequal levels of true health need, and calculates the population re-allocation percentage if the target is switched from cost to health status.</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python">import numpy as np
 import pandas as pd
@@ -298,45 +275,69 @@ def audit_proxy_label_disparity(
 #     percentile_threshold=0.97
 # )
 # print(audit_results)</code></pre>
-<h3 id="limitations">Limitations</h3>
-<h4 id="1-true-health-need-is-difficult-to-measure-without-spending">1. &quot;True Health Need&quot; Is Difficult to Measure Without Spending</h4>
+<h2 id="limitations">Limitations</h2>
+<h3 id="1-true-health-need-is-difficult-to-measure-without-spending">1. &quot;True Health Need&quot; Is Difficult to Measure Without Spending</h3>
 <p>Finding a completely un-biased ground truth <code>Y*</code> in medical records is non-trivial. While chronic condition counts and lab biomarkers are far superior to spending, lab testing frequency itself can be subject to access disparities (patients with fewer medical visits have fewer lab records).</p>
-<h4 id="2-financial-constraints-vs-clinical-governance">2. Financial Constraints vs. Clinical Governance</h4>
+<h3 id="2-financial-constraints-vs-clinical-governance">2. Financial Constraints vs. Clinical Governance</h3>
 <p>Healthcare organizations often operate under strict fixed budgets. Finance teams prefer cost-based targets because they directly map to short-term budgetary exposure. Overcoming proxy label bias requires aligning clinical leadership and financial decision-makers on the long-term ROI of preventive health equity.</p>
-<h4 id="3-care-program-outreach-barriers">3. Care Program Outreach Barriers</h4>
+<h3 id="3-care-program-outreach-barriers">3. Care Program Outreach Barriers</h3>
 <p>Simply fixing the algorithm&#x27;s target label to auto-enroll sicker Black patients does not guarantee improved health outcomes if structural barriers (lack of transportation, hourly work inflexibility, or clinical mistrust) prevent enrolled patients from utilizing the care management program. Algorithmic fairness must be paired with operational equity.</p>
-<h3 id="related-concepts">Related Concepts</h3>
+<h2 id="related-concepts">Related Concepts</h2>
 <ul><li><a href="label-bias.html">Label Bias</a> - how historical discrimination in ground-truth target labels corrupts supervised learning models before training starts.</li><li><a href="proxy-variables.html">Proxy Variables</a> - why removing race from input features does not remove demographic bias when input variables correlate with protected attributes.</li><li><a href="accuracy-not-enough-healthcare-ai.html">Why Accuracy Is Not Enough in Healthcare AI</a> - how aggregate performance metrics mask severe subgroup failures in clinical decision support.</li><li><a href="false-positives-vs-false-negatives.html">False Positives vs. False Negatives in Medical Risk Models</a> - understanding the asymmetric clinical costs of missing high-risk patients versus false alarms.</li><li><a href="clinical-score-miscalibration.html">Miscalibration in Clinical Risk Scores Across Groups</a> - why a risk score calibrated to cost produces miscalibrated illness predictions across demographic groups.</li><li><a href="missing-data-bias-ehr.html">Missing Data as Bias in Electronic Health Records</a> - how unobserved lab values and clinical encounters reflect care access rather than low patient risk.</li></ul>
-<h3 id="related-projects-in-this-repo">Related Projects in This Repo</h3>
-<ul><li><a href="../index.html#project-readmission"><code>Healthcare Readmission/</code></a> - Fair Code&#x27;s primary clinical audit analyzing readmission risk predictions, feature importance, and fairness metrics across age, gender, and race.</li><li><a href="../index.html#project-insurance"><code>Insurance Denial/</code></a> - examining how financial decisions and claims approval algorithms interact with patient risk categories.</li><li><a href="../index.html#project-benefits"><code>Benefits Denial/</code></a> - auditing public assistance algorithms where automated eligibility criteria mirror access disparities.</li></ul>
-<h3 id="further-reading">Further Reading</h3>
+<h2 id="related-projects-in-this-repo">Related Projects in This Repo</h2>
+<ul><li><a href="../audits/healthcare-readmission.html"><code>Healthcare Readmission/</code></a> - Fair Code&#x27;s primary clinical audit analyzing readmission risk predictions, feature importance, and fairness metrics across age, gender, and race.</li><li><a href="../audits/insurance-denial.html"><code>Insurance Denial/</code></a> - examining how financial decisions and claims approval algorithms interact with patient risk categories.</li><li><a href="../audits/benefits-denial.html"><code>Benefits Denial/</code></a> - auditing public assistance algorithms where automated eligibility criteria mirror access disparities.</li></ul>
+<h2 id="further-reading">Further Reading</h2>
 <ul><li><a href="https://www.science.org/doi/10.1126/science.aax2342" target="_blank" rel="noreferrer noopener">Obermeyer, Z., Powers, B., Vogeli, C., Mullainathan, S. (2019): Dissecting racial bias in an algorithm used to manage the health of populations</a> - the seminal <em>Science</em> paper establishing the canonical case study of proxy label bias in commercial health algorithms.</li><li><a href="https://www.nber.org/papers/w27111" target="_blank" rel="noreferrer noopener">Rambachan, A., Kleinberg, J., Ludwig, J., Mullainathan, S. (2020): An Economic Approach to Regulating Algorithms</a> - NBER Working Paper detailing economic and statistical frameworks for algorithmic bias and proxy targets.</li><li><a href="https://www.science.org/doi/10.1126/science.aaz3873" target="_blank" rel="noreferrer noopener">Benjamin, R. (2019): Assessing risk, automating racism</a> - <em>Science</em> commentary discussing the societal implications of automating historical resource allocation patterns in public health.</li></ul>
 <p><em>Part of <a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noreferrer noopener">The Fair Code Project</a> - exposing and fixing algorithmic bias with real data and open code.</em></p></article>
-  </main>
+  </div>
 
-  <script>
-    (function () {
-      const toggle = document.getElementById('explainerThemeToggle');
-      const html = document.documentElement;
-      const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  <section class="wrap explainer-after" aria-label="Keep reading">
+    <nav class="pager" aria-label="Neighbouring explainers"><a href="medical-imaging-representation-gaps.html"><span>Previous explainer</span><strong>Why Medical Imaging Models Fail on Underrepresented Groups</strong></a><a href="underdiagnosis-bias.html" class="pager-next"><span>Next explainer</span><strong>Underdiagnosis Bias in Healthcare AI</strong></a></nav>
+    <div class="explainer-related"><h2>Related explainers</h2><ol class="ex-list"><li><a class="ex-item" href="underdiagnosis-bias.html"><span class="n">041</span><h3>Underdiagnosis Bias in Healthcare AI</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>When the label itself is sicker for one group.</p></a></li><li><a class="ex-item" href="race-correction-clinical-algorithms.html"><span class="n">042</span><h3>Race Correction in Clinical Algorithms</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>Why race-adjusted clinical formulas bake bias directly into the math.</p></a></li><li><a class="ex-item" href="medical-imaging-representation-gaps.html"><span class="n">039</span><h3>Why Medical Imaging Models Fail on Underrepresented Groups</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>A model trained mostly on one group&#x27;s images has barely seen the others.</p></a></li></ol></div>
+  </section>
+</main>
 
-      function syncTheme() {
-        const current = html.getAttribute('data-theme') || systemPref;
-        toggle.textContent = current === 'light' ? '☾' : '☀';
-        toggle.setAttribute('aria-label', current === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
-        toggle.setAttribute('aria-pressed', current === 'dark' ? 'true' : 'false');
-      }
-
-      syncTheme();
-
-      toggle.addEventListener('click', () => {
-        const current = html.getAttribute('data-theme') || systemPref;
-        const next = current === 'dark' ? 'light' : 'dark';
-        html.setAttribute('data-theme', next);
-        localStorage.setItem('fc-theme', next);
-        syncTheme();
-      });
-    })();
-  </script>
+<footer class="site-footer theme-dark" role="contentinfo">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="foot-claim">Measure the gap.<br>Redact the cause.<br><span class="foot-hl">Measure again.</span></p>
+      <div class="foot-cols">
+        <div>
+          <h2 class="foot-h">Explore</h2>
+          <ul>
+            <li><a href="../audits.html">Audits</a></li>
+            <li><a href="../explainers.html">Explainers</a></li>
+            <li><a href="../profiler.html">Profiler</a></li>
+            <li><a href="../benchmark.html">Benchmark</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Project</h2>
+          <ul>
+            <li><a href="../method.html">Method</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../about.html#roadmap">Roadmap</a></li>
+            <li><a href="../about.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Elsewhere</h2>
+          <ul>
+            <li><a href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer">GitHub <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">Instagram <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/yash-kewlani-7ab090357" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://github.com/yakew7/Fair-Code/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>&copy; 2026 Yash Kewlani. Fair Code is research and educational content, not legal, medical or compliance advice.</p>
+      <p><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">@thefaircodeproject</a></p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/explainer.js" defer></script>
 </body>
 </html>

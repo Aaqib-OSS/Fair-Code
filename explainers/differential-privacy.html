@@ -28,70 +28,6 @@
 <meta name="twitter:title" content="Differential Privacy and Its Tension With Fairness · Fair Code">
 <meta name="twitter:description" content="How DP-SGD clipping and noise degrade accuracy for minority subgroups, so adding privacy to a bias-mitigation pipeline is not free. Includes a runnable toy.">
 <meta name="twitter:image" content="https://www.thefaircode.xyz/assets/og/differential-privacy.png">
-
-<link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
-
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='32' y='18' width='13' height='64' fill='%2314171A'/><rect x='32' y='18' width='42' height='13' fill='%2314171A'/><rect x='32' y='44' width='36' height='13' fill='%234F7A5B'/></svg>">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<script>
-  (function () {
-    const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    const saved = localStorage.getItem('fc-theme') || systemPref;
-    document.documentElement.setAttribute('data-theme', saved);
-  })();
-</script>
-<link rel="stylesheet" href="../assets/explainers.css">
-<style>
-  :root {
-    --bg: #f4f1e8;
-    --surface: #ebe7d9;
-    --border: #d9d3c0;
-    --border2: #bdb59c;
-    --accent: #a63a22;
-    --accent3: #2f6b4f;
-    --text: #36321f;
-    --muted: #7d7459;
-    --white: #1d1910;
-    --bias-track-bg: #e2dcc9;
-
-    --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
-    --sans: 'Archivo', 'Helvetica Neue', sans-serif;
-    --mono: 'IBM Plex Mono', 'SF Mono', monospace;
-  }
-
-  html[data-theme="dark"] {
-    --bg: #15130d;
-    --surface: #1c1912;
-    --border: #2e2a1f;
-    --border2: #443e2d;
-    --accent: #cf6f49;
-    --accent3: #79b294;
-    --text: #cfc7b0;
-    --muted: #8d8367;
-    --white: #f1e9d4;
-    --bias-track-bg: #242013;
-  }
-
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: var(--sans);
-    background: var(--bg);
-    color: var(--text);
-    -webkit-font-smoothing: antialiased;
-    transition: background 0.3s, color 0.3s;
-  }
-  a { color: inherit; }
-  ::selection { background: var(--accent); color: var(--bg); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -109,7 +45,7 @@
       "inDefinedTermSet": {
         "@type": "DefinedTermSet",
         "name": "Fair Code Explainers",
-        "url": "https://www.thefaircode.xyz/index.html#explainers"
+        "url": "https://www.thefaircode.xyz/explainers.html"
       },
       "datePublished": "2026-09-09",
       "dateModified": "2026-10-24"
@@ -149,7 +85,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Explainers",
-          "item": "https://www.thefaircode.xyz/index.html#explainers"
+          "item": "https://www.thefaircode.xyz/explainers.html"
         },
         {
           "@type": "ListItem",
@@ -162,44 +98,84 @@
   ]
 }
 </script>
+<link rel="icon" href="../assets/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+<link rel="preload" href="../assets/fonts/BricolageGrotesque-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    var pref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var saved = null;
+    try { saved = localStorage.getItem('fc-theme'); } catch (e) {}
+    d.setAttribute('data-theme', saved || pref);
+  })();
+</script>
+<link rel="stylesheet" href="../assets/site.css">
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
   window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
 </script>
+<script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="84e0aebf-44e1-466e-b2c6-62f75e1c36c7"></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/explainers.css">
 </head>
 <body class="explainer-page">
-  <a class="skip-link" href="#explainer-start">Skip to content</a>
-  <main class="explainer-shell is-ready" data-explainer-shell>
-    <div class="explainer-topbar">
-      <a class="explainer-back" href="../index.html#explainers">← Back to explainers</a>
-      <div class="explainer-topbar-actions">
-        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/differential-privacy.md" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
-        <button class="explainer-theme-toggle" id="explainerThemeToggle" aria-label="Toggle theme" aria-pressed="false">☀</button>
-      </div>
+<a class="skip-link" href="#explainer-start">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol><symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.65-.2.65-.46v-1.7c-2.65.58-3.2-1.14-3.2-1.14-.43-1.1-1.06-1.4-1.06-1.4-.87-.6.07-.58.07-.58.96.07 1.47.99 1.47.99.85 1.46 2.24 1.04 2.78.8.09-.62.33-1.04.6-1.28-2.11-.24-4.33-1.06-4.33-4.7 0-1.04.37-1.88.98-2.55-.1-.24-.43-1.21.09-2.52 0 0 .8-.26 2.62.97a9 9 0 0 1 4.76 0c1.82-1.23 2.62-.97 2.62-.97.52 1.31.19 2.28.1 2.52.61.67.98 1.51.98 2.55 0 3.65-2.22 4.46-4.34 4.7.34.3.65.88.65 1.78v2.64c0 .26.16.56.66.46A9.5 9.5 0 0 0 12 2.5Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"/><path d="M15.5 8.5v-2a1.5 1.5 0 0 0-1.5-1.5H6.5A1.5 1.5 0 0 0 5 6.5V14a1.5 1.5 0 0 0 1.5 1.5h2"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></symbol><symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol></svg>
+<header class="site-nav" data-nav>
+  <div class="nav-bar wrap">
+    <a class="brand" href="../index.html" aria-label="Fair Code, home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="26" y="14" width="16" height="72" fill="currentColor"/><rect x="26" y="14" width="52" height="16" fill="currentColor"/><rect x="26" y="44" width="42" height="16" class="mark-bar"/></svg><span class="brand-name">Fair Code</span></a>
+    <nav class="nav-links" aria-label="Primary" id="primaryNav">
+      <ul>
+        <li><a href="../audits.html">Audits</a></li>
+        <li><a href="../explainers.html" aria-current="page">Explainers</a></li>
+        <li><a href="../profiler.html">Profiler</a></li>
+        <li><a href="../benchmark.html">Benchmark</a></li>
+        <li><a href="../method.html">Method</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <a class="nav-gh" href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-github"/></svg><span>GitHub</span></a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="ico ico-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><svg class="ico ico-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
+      <button class="icon-btn nav-burger" type="button" data-nav-toggle aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu"><svg class="ico ico-open" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><svg class="ico ico-close" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
     </div>
+  </div>
+</header>
+<div class="read-progress" aria-hidden="true"><i data-progress></i></div>
 
-    <section class="explainer-hero" id="explainer-start" tabindex="-1">
-      <div class="explainer-kicker">Explainer</div>
+<main>
+  <section class="explainer-hero" id="explainer-start" tabindex="-1">
+    <div class="wrap">
+      <a class="crumb" href="../explainers.html"><svg class="ico ico-back" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg> All explainers</a>
       <h1 class="explainer-headline">Differential Privacy and Its Tension With Fairness</h1>
       <p class="explainer-lede">The accuracy cost of a privacy guarantee falls hardest on underrepresented groups.</p>
-      <p class="explainer-lede">Learn how DP-SGD&#x27;s gradient clipping and noise addition disproportionately degrade accuracy for minority subgroups, so adding a privacy guarantee to a bias-mitigation pipeline is not free. Illustrative example from Bagdasaryan, Poursaeed and Shmatikov (NeurIPS 2019), plus a runnable DP-SGD noise-injection toy; this repo trains no DP model, so no frozen numbers are quoted.</p>
-    </section>
+      <p class="explainer-summary">Learn how DP-SGD&#x27;s gradient clipping and noise addition disproportionately degrade accuracy for minority subgroups, so adding a privacy guarantee to a bias-mitigation pipeline is not free. Illustrative example from Bagdasaryan, Poursaeed and Shmatikov (NeurIPS 2019), plus a runnable DP-SGD noise-injection toy; this repo trains no DP model, so no frozen numbers are quoted.</p>
+      <div class="explainer-meta">
+        <span class="explainer-tags"><a class="tag" href="../explainers.html?tag=data">Data bias</a><a class="tag" href="../explainers.html?tag=metrics">Metrics</a></span>
+        <span class="explainer-facts">9 min read · No. 060 of 114</span>
+        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/differential-privacy.md" target="_blank" rel="noopener noreferrer">Edit on GitHub</a>
+      </div>
+    </div>
+  </section>
 
-    <article class="explainer-content"><h2 id="what-is-differential-privacy-and-its-tension-with-fairness">What Is Differential Privacy (and Its Tension With Fairness)?</h2>
-<blockquote><p><em>Differential privacy adds calibrated noise during training so no single person&#x27;s data changes the model much. That protection is not free, and it is not evenly distributed: the accuracy it costs falls hardest on exactly the underrepresented groups a fairness audit is trying to protect.</em></p></blockquote>
-<h3 id="the-one-sentence-definition">The One-Sentence Definition</h3>
+  <div class="wrap explainer-layout">
+    <aside class="explainer-toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#the-one-sentence-definition">The One-Sentence Definition</a></li><li><a href="#why-it-matters">Why It Matters</a></li><li><a href="#how-it-works">How It Works</a></li><li><a href="#illustration-from-the-literature-not-a-fair-code-run">Illustration From the Literature (not a Fair Code run)</a></li><li><a href="#concrete-example-benefits-denial">Concrete Example: Benefits Denial</a></li><li><a href="#detection-code">Detection Code</a></li><li><a href="#limitations-and-trade-offs">Limitations and Trade-offs</a></li><li><a href="#related-concepts">Related Concepts</a></li><li><a href="#related-projects-in-this-repo">Related Projects in This Repo</a></li><li><a href="#further-reading">Further Reading</a></li></ol></aside>
+    <article class="explainer-content"><blockquote><p><em>Differential privacy adds calibrated noise during training so no single person&#x27;s data changes the model much. That protection is not free, and it is not evenly distributed: the accuracy it costs falls hardest on exactly the underrepresented groups a fairness audit is trying to protect.</em></p></blockquote>
+<h2 id="the-one-sentence-definition">The One-Sentence Definition</h2>
 <p><strong>Differential privacy (DP)</strong> is a formal guarantee that the output of an analysis (here, a trained model) is almost unchanged whether or not any one individual&#x27;s record was included, achieved during training by clipping each example&#x27;s gradient contribution and adding random noise, with the strength of the guarantee set by a privacy budget <strong>epsilon</strong> (smaller epsilon = more noise = stronger privacy).</p>
-<h3 id="why-it-matters">Why It Matters</h3>
+<h2 id="why-it-matters">Why It Matters</h2>
 <p>A bias-mitigation pipeline and a privacy requirement are often imposed on the same model by different stakeholders - a fairness team and a data-protection officer - who assume the two goals compose for free. They do not.</p>
 <p>The standard training algorithm for a DP model, <strong>DP-SGD</strong>, does two things to every gradient step: it <strong>clips</strong> each per-example gradient to a fixed norm, and it <strong>adds Gaussian noise</strong> proportional to that norm. Both operations interact badly with class imbalance:</p>
 <ul><li>Underrepresented groups tend to be the ones a model has not yet fit well, so their examples produce <strong>large gradients</strong> - the ones clipping cuts down the most. The majority&#x27;s already-small gradients pass through nearly untouched.</li><li>The noise is added to the batch-averaged gradient regardless of composition. A signal that is a small fraction of the batch (the minority&#x27;s contribution) is <strong>drowned by the noise</strong> at a lower epsilon than the majority&#x27;s signal is.</li></ul>
 <p>The result, documented by Bagdasaryan, Poursaeed and Shmatikov (2019), is that the accuracy drop from adding DP is &quot;not borne equally&quot;: it is substantially larger for underrepresented classes and subgroups, and <strong>if the original model was already unfair, DP makes it more unfair</strong>. This is the same shape as <a href="fairness-accuracy-tradeoff.html">the fairness-accuracy trade-off</a> - closing one gap opens another - except the axis being traded against fairness is privacy, not overall accuracy.</p>
-<h3 id="how-it-works">How It Works</h3>
+<h2 id="how-it-works">How It Works</h2>
 <p>DP-SGD replaces the plain gradient step with:</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code>1. compute per-example gradients g_i for the minibatch
 2. clip:   g_i  &lt;-  g_i / max(1, ||g_i|| / C)          # cap the L2 norm at C
@@ -209,13 +185,13 @@
 <p>Why this is disparate:</p>
 <ul><li><strong>Clipping is a per-example ceiling.</strong> An example the model already predicts well has a small gradient and is unaffected. An example the model gets wrong - disproportionately from a group with little training data - has a large gradient that gets scaled down, so its correction is weakened. Over many steps the majority keeps learning at full strength while the minority&#x27;s updates are throttled.</li><li><strong>Noise has a fixed scale but the useful signal does not.</strong> In a batch that is 90% majority, the minority&#x27;s contribution to the summed gradient is roughly a tenth of the total before noise. The noise term <code>N(0, sigma^2 C^2)</code> is the same size either way, so it overwhelms the minority direction while the majority direction still stands out. As <code>sigma</code> rises (epsilon falls), the minority signal disappears first.</li></ul>
 <p>A minimal way to see the mechanism: train a logistic model with DP-SGD on data where 10% of rows follow a different feature-to-label rule than the other 90%, and read out accuracy per group as <code>sigma</code> increases. The majority accuracy holds; the minority accuracy falls faster and further. The Detection Code section gives a runnable version.</p>
-<h3 id="illustration-from-the-literature-not-a-fair-code-run">Illustration From the Literature (not a Fair Code run)</h3>
+<h2 id="illustration-from-the-literature-not-a-fair-code-run">Illustration From the Literature (not a Fair Code run)</h2>
 <p><strong>This repo&#x27;s benchmark harness does not train any DP model</strong> - there is no <code>epsilon</code> in <code>faircode/strategies.py</code> and no DP row in <code>results/</code>. Every number in this section is from the published study below, quoted so the pattern is concrete, not reproduced here.</p>
 <p>Bagdasaryan et al. (2019), <em>Differential Privacy Has Disparate Impact on Model Accuracy</em> (NeurIPS 2019), trained the same models with and without DP-SGD across several tasks:</p>
 <ul><li>A <strong>gender-classification model</strong> on facial images: adding DP reduced accuracy far more for darker-skinned faces (an underrepresented group in the training set) than for lighter-skinned faces, widening an accuracy gap that already existed in the non-private model.</li><li>A <strong>sentiment-analysis model</strong> on tweets: DP reduced accuracy more on text written in African-American English than on the majority dialect.</li><li>Across tasks, the finding held: &quot;the reduction in accuracy incurred by deep learning models with differential privacy disproportionately impacts underrepresented subgroups,&quot; and the effect grows as epsilon shrinks. Their summary of the mechanism is that <strong>the gradient clipping and noise addition of DP-SGD &quot;disproportionately affect&quot; the subgroups whose gradients are largest and whose share of the data is smallest</strong> - i.e. &quot;the poor get poorer.&quot;</li></ul>
 <p>The relevance to this repo: every audit here is built around a protected group that is, in its dataset, the smaller or worse-served one (younger applicants, minority defendants, one insurance tier). Those are precisely the groups DP-SGD costs the most accuracy. &quot;We added a privacy guarantee&quot; is therefore not evidence of &quot;we did not make the fairness gap worse&quot; - it needs its own per-group check.</p>
-<h3 id="concrete-example-benefits-denial">Concrete Example: Benefits Denial</h3>
-<p>The literature finding is about deep models on skewed image and text data. Does it show up in one of this repo&#x27;s audits? <a href="../index.html#project-benefits">Benefits Denial</a>: a logistic regression on the audit&#x27;s five core columns (sex and race are not inputs), trained with the DP-SGD recipe above, with the benchmark&#x27;s split. The noise multiplier is the only thing that changes; no privacy accountant is run, so no epsilon is claimed for any row.</p>
+<h2 id="concrete-example-benefits-denial">Concrete Example: Benefits Denial</h2>
+<p>The literature finding is about deep models on skewed image and text data. Does it show up in one of this repo&#x27;s audits? <a href="../audits/benefits-denial.html">Benefits Denial</a>: a logistic regression on the audit&#x27;s five core columns (sex and race are not inputs), trained with the DP-SGD recipe above, with the benchmark&#x27;s split. The noise multiplier is the only thing that changes; no privacy accountant is run, so no epsilon is claimed for any row.</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python"># runnable
 import numpy as np
 from faircode.benchmark import load_audit        # same loader, encoding and split as the benchmark harness
@@ -276,7 +252,7 @@ test rows: 4360 men, 2153 women, 294 women aged 55 or over</code></pre>
 <p>What the run shows:</p>
 <ul><li><strong>For most of the sweep nothing happens.</strong> Up to a noise multiplier of 32 the accuracy of men and women moves by less than a point, and the sex parity gap stays near -0.05. The model has six parameters and 26,000 training rows, so the summed gradient of a batch of 256 swamps the noise.</li><li><strong>When the noise finally matters, it costs both groups.</strong> At 128, overall accuracy falls from 0.811 to 0.742, men from 0.767 to 0.704 and women from 0.900 to 0.818, a slightly larger drop for women (8.2 points against 6.3), and the parity gap barely moves (-0.0531 to -0.0541).</li><li><strong>The narrowest group moves most, from very few rows.</strong> Women aged 55 or over (294 test rows) fall from 0.896 to 0.800 at 128, 9.6 points, but a group that size has an interval of several points either way.</li></ul>
 <p>So here the disparate effect reported by Bagdasaryan and colleagues is not visible for sex. That is a statement about a small linear model on a large tabular audit, not about deep models: it is the regime where the noise is small relative to the signal, and the minority is not a distinct sub-population that the model needs separate parameters for. It is also why the synthetic example below, where the minority follows a different rule, is built the way it is.</p>
-<h3 id="detection-code">Detection Code</h3>
+<h2 id="detection-code">Detection Code</h2>
 <p>A self-contained, dependency-light DP-SGD toy: per-example gradient clipping plus Gaussian noise on a logistic model, with a per-group accuracy readout, run across a sweep of noise multipliers. It is illustrative - it shows the <em>mechanism</em>, not a calibrated epsilon.</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python">import numpy as np
 
@@ -346,48 +322,72 @@ def sweep(seeds=range(6)):
 # The majority column stays roughly flat as sigma grows; the minority column
 # and the gap move against the minority. Swap in a real dataset + a privacy
 # accountant (e.g. Opacus, tensorflow-privacy) to attach an epsilon to each row.</code></pre>
-<h3 id="limitations-and-trade-offs">Limitations and Trade-offs</h3>
-<h4 id="1-epsilon-has-no-universally-correct-value">1. Epsilon has no universally correct value</h4>
+<h2 id="limitations-and-trade-offs">Limitations and Trade-offs</h2>
+<h3 id="1-epsilon-has-no-universally-correct-value">1. Epsilon has no universally correct value</h3>
 <p>There is no threshold at which a model is &quot;private enough&quot;. Deployed systems have used epsilon from below 1 (strong) to over 10 (weak); the choice trades re-identification risk against utility and against the fairness cost described here, and it is a policy decision, not a statistical one - the same shape as choosing a fairness metric.</p>
-<h4 id="2-dp-protects-against-a-specific-threat-not-against-bias">2. DP protects against a specific threat, not against bias</h4>
+<h3 id="2-dp-protects-against-a-specific-threat-not-against-bias">2. DP protects against a specific threat, not against bias</h3>
 <p>The DP guarantee is about <strong>membership inference and individual re-identification</strong>: an attacker cannot tell whether a particular person was in the training set. It says nothing about whether the labels are biased, whether the sampling was biased, or whether the model discriminates. A perfectly private model can be perfectly unfair. DP and fairness are orthogonal guarantees that happen to interfere.</p>
-<h4 id="3-the-disparate-impact-can-sometimes-be-mitigated-at-a-cost">3. The disparate impact can sometimes be mitigated, at a cost</h4>
+<h3 id="3-the-disparate-impact-can-sometimes-be-mitigated-at-a-cost">3. The disparate impact can sometimes be mitigated, at a cost</h3>
 <p>Per-group clipping norms, adaptive clipping, or fair-DP training objectives can reduce the gap DP-SGD opens, but they add hyperparameters, can weaken the privacy accounting, and are not standard in off-the-shelf DP training libraries. Assume the vanilla DP-SGD behavior unless a mitigation is explicitly in place and measured.</p>
-<h4 id="4-the-toy-here-is-a-mechanism-demo-not-a-calibrated-result">4. The toy here is a mechanism demo, not a calibrated result</h4>
+<h3 id="4-the-toy-here-is-a-mechanism-demo-not-a-calibrated-result">4. The toy here is a mechanism demo, not a calibrated result</h3>
 <p>The Detection Code has no privacy accountant, so its <code>sigma</code> values do not map to a real epsilon, and its synthetic data exaggerates the minority&#x27;s distinctness for clarity. Treat it as an illustration of <em>why</em> the effect happens; for a real number, run DP-SGD with an accountant on a real dataset and measure per-group accuracy directly.</p>
-<h3 id="related-concepts">Related Concepts</h3>
+<h2 id="related-concepts">Related Concepts</h2>
 <ul><li><a href="fairness-accuracy-tradeoff.html">What Is the Fairness-Accuracy Trade-off?</a> - the same &quot;closing one gap opens another&quot; structure, with accuracy rather than privacy on the other axis.</li><li><a href="class-imbalance.html">What Is Class Imbalance?</a> - why an underrepresented group&#x27;s signal is a small share of each batch, the property DP-SGD&#x27;s noise exploits.</li><li><a href="mitigation-strategies.html">Mitigation Strategies</a> - this repo&#x27;s five bias-mitigation strategies, none of which is DP; adding DP on top would need its own per-group evaluation.</li><li>Membership inference - the attack DP is designed to prevent: given a trained model, deciding whether a specific record was in its training set. DP bounds how well any such attack can do.</li><li><a href="underdiagnosis-bias.html">What Is Underdiagnosis Bias?</a> - another case where a technique aimed at one problem quietly worsens per-group outcomes.</li><li><a href="bias-variance-tradeoff.html">What Is the Bias-Variance Trade-off?</a> - noise added for privacy shifts the same trade-off for small groups</li></ul>
-<h3 id="related-projects-in-this-repo">Related Projects in This Repo</h3>
-<ul><li><a href="../index.html#project-readmission"><code>Healthcare Readmission/</code></a> - a clinical model where a real deployment would plausibly face a patient-privacy requirement; the smallest race and age subgroups are the ones DP-SGD would cost the most.</li><li><a href="../index.html#project-credit"><code>German Credit Lending/</code></a> - younger applicants are the protected, smaller group; a DP-trained credit model would degrade for them fastest as epsilon tightens.</li></ul>
-<h3 id="further-reading">Further Reading</h3>
+<h2 id="related-projects-in-this-repo">Related Projects in This Repo</h2>
+<ul><li><a href="../audits/healthcare-readmission.html"><code>Healthcare Readmission/</code></a> - a clinical model where a real deployment would plausibly face a patient-privacy requirement; the smallest race and age subgroups are the ones DP-SGD would cost the most.</li><li><a href="../audits/german-credit.html"><code>German Credit Lending/</code></a> - younger applicants are the protected, smaller group; a DP-trained credit model would degrade for them fastest as epsilon tightens.</li></ul>
+<h2 id="further-reading">Further Reading</h2>
 <ul><li><a href="https://arxiv.org/abs/1905.12101" target="_blank" rel="noreferrer noopener">Bagdasaryan, E., Poursaeed, O., Shmatikov, V. (2019): Differential Privacy Has Disparate Impact on Model Accuracy, <em>Advances in Neural Information Processing Systems 32 (NeurIPS 2019)</em></a> - the paper this explainer&#x27;s central claim comes from; shows the DP accuracy cost is larger for underrepresented subgroups across image, text, and tabular tasks.</li><li><a href="https://arxiv.org/abs/1607.00133" target="_blank" rel="noreferrer noopener">Abadi, M. et al. (2016): Deep Learning with Differential Privacy, <em>ACM CCS 2016</em></a> - the original DP-SGD algorithm (per-example clipping + Gaussian noise + moments accountant).</li><li><a href="https://www.cis.upenn.edu/~aaroth/Papers/privacybook.pdf" target="_blank" rel="noreferrer noopener">Dwork, C., Roth, A. (2014): The Algorithmic Foundations of Differential Privacy, <em>Foundations and Trends in Theoretical Computer Science</em>, 9(3-4)</a> - the standard reference for the epsilon definition and its properties.</li><li><a href="https://arxiv.org/abs/1907.00212" target="_blank" rel="noreferrer noopener">Cummings, R., Gupta, V., Kimpara, D., Morgenstern, J. (2019): On the Compatibility of Privacy and Fairness, <em>FairUMAP 2019</em></a> - a formal look at when the two guarantees can and cannot be satisfied together.</li></ul>
 <hr>
 <p><em>Part of <a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noreferrer noopener">The Fair Code Project</a> - exposing and fixing algorithmic bias with real data and open code.</em></p></article>
-  </main>
+  </div>
 
-  <script>
-    (function () {
-      const toggle = document.getElementById('explainerThemeToggle');
-      const html = document.documentElement;
-      const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  <section class="wrap explainer-after" aria-label="Keep reading">
+    <nav class="pager" aria-label="Neighbouring explainers"><a href="subgroup-fairness.html"><span>Previous explainer</span><strong>What Is Subgroup Fairness (and Fairness Gerrymandering)?</strong></a><a href="reject-option-classification.html" class="pager-next"><span>Next explainer</span><strong>What Is Reject Option Classification?</strong></a></nav>
+    <div class="explainer-related"><h2>Related explainers</h2><ol class="ex-list"><li><a class="ex-item" href="simpsons-paradox.html"><span class="n">057</span><h3>What Is Simpson&#x27;s Paradox in Fairness Audits?</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>A gap that shows up in the aggregate can shrink, vanish, or reverse once you disaggregate.</p></a></li><li><a class="ex-item" href="distributionally-robust-optimization.html"><span class="n">064</span><h3>Distributionally Robust Optimization (DRO) for Fairness</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>Hedge against the worst group instead of constraining one metric.</p></a></li><li><a class="ex-item" href="fairness-accuracy-tradeoff.html"><span class="n">055</span><h3>What Is the Fairness-Accuracy Trade-off?</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>Closing a fairness gap is rarely free, and the cost isn&#x27;t always the same size.</p></a></li></ol></div>
+  </section>
+</main>
 
-      function syncTheme() {
-        const current = html.getAttribute('data-theme') || systemPref;
-        toggle.textContent = current === 'light' ? '☾' : '☀';
-        toggle.setAttribute('aria-label', current === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
-        toggle.setAttribute('aria-pressed', current === 'dark' ? 'true' : 'false');
-      }
-
-      syncTheme();
-
-      toggle.addEventListener('click', () => {
-        const current = html.getAttribute('data-theme') || systemPref;
-        const next = current === 'dark' ? 'light' : 'dark';
-        html.setAttribute('data-theme', next);
-        localStorage.setItem('fc-theme', next);
-        syncTheme();
-      });
-    })();
-  </script>
+<footer class="site-footer theme-dark" role="contentinfo">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="foot-claim">Measure the gap.<br>Redact the cause.<br><span class="foot-hl">Measure again.</span></p>
+      <div class="foot-cols">
+        <div>
+          <h2 class="foot-h">Explore</h2>
+          <ul>
+            <li><a href="../audits.html">Audits</a></li>
+            <li><a href="../explainers.html">Explainers</a></li>
+            <li><a href="../profiler.html">Profiler</a></li>
+            <li><a href="../benchmark.html">Benchmark</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Project</h2>
+          <ul>
+            <li><a href="../method.html">Method</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../about.html#roadmap">Roadmap</a></li>
+            <li><a href="../about.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Elsewhere</h2>
+          <ul>
+            <li><a href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer">GitHub <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">Instagram <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/yash-kewlani-7ab090357" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://github.com/yakew7/Fair-Code/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>&copy; 2026 Yash Kewlani. Fair Code is research and educational content, not legal, medical or compliance advice.</p>
+      <p><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">@thefaircodeproject</a></p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/explainer.js" defer></script>
 </body>
 </html>

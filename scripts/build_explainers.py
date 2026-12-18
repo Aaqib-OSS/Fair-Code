@@ -24,6 +24,11 @@ from html import escape as _escape
 from html import unescape as unescape_html
 from pathlib import Path
 
+try:  # run as `python3 scripts/build_explainers.py` or imported as `scripts.build_explainers`
+    import site_layout
+except ImportError:  # pragma: no cover
+    from scripts import site_layout
+
 ROOT = Path(__file__).resolve().parent.parent
 EXPLAINERS_DIR = ROOT / "explainers"
 DATA_JSON = ROOT / "assets" / "explainers-data.json"
@@ -46,14 +51,15 @@ SITE_URL = "https://www.thefaircode.xyz"
 REPO_URL = "https://github.com/yakew7/Fair-Code"
 
 
+# Audit folder name -> the slug of its page under audits/ (assets/audits-data.json).
 PROJECT_ANCHORS = {
-    "COMPAS": "project-compas",
-    "AI Fair Recruitment": "project-hiring",
-    "German Credit Lending": "project-credit",
-    "Insurance Denial": "project-insurance",
-    "Benefits Denial": "project-benefits",
-    "Healthcare Readmission": "project-readmission",
-    "Tenant Screening": "project-tenant",
+    "COMPAS": "compas",
+    "AI Fair Recruitment": "ai-hiring",
+    "German Credit Lending": "german-credit",
+    "Insurance Denial": "insurance-denial",
+    "Benefits Denial": "benefits-denial",
+    "Healthcare Readmission": "healthcare-readmission",
+    "Tenant Screening": "tenant-screening",
 }
 
 
@@ -93,8 +99,8 @@ def resolve_link_target(url, known_slugs):
         return f"{base_without_ext}.html{suffix}"
 
     if clean_path in PROJECT_ANCHORS or basename in PROJECT_ANCHORS:
-        anchor = PROJECT_ANCHORS.get(clean_path) or PROJECT_ANCHORS.get(basename)
-        return f"../index.html#{anchor}{suffix}"
+        audit_slug = PROJECT_ANCHORS.get(clean_path) or PROJECT_ANCHORS.get(basename)
+        return f"../audits/{audit_slug}.html{suffix}"
 
     if re.search(r"\.md$", basename, flags=re.IGNORECASE):
         return f"{base_without_ext}.html{suffix}"
@@ -347,128 +353,46 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
 <meta name="twitter:title" content="{title} · Fair Code">
 <meta name="twitter:description" content="{meta_description}">
 <meta name="twitter:image" content="{og_image}">
-
-<link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
-
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='32' y='18' width='13' height='64' fill='%2314171A'/><rect x='32' y='18' width='42' height='13' fill='%2314171A'/><rect x='32' y='44' width='36' height='13' fill='%234F7A5B'/></svg>">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<script>
-  (function () {{
-    const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    const saved = localStorage.getItem('fc-theme') || systemPref;
-    document.documentElement.setAttribute('data-theme', saved);
-  }})();
-</script>
-<link rel="stylesheet" href="../assets/explainers.css">
-<style>
-  :root {{
-    --bg: #f4f1e8;
-    --surface: #ebe7d9;
-    --border: #d9d3c0;
-    --border2: #bdb59c;
-    --accent: #a63a22;
-    --accent3: #2f6b4f;
-    --text: #36321f;
-    --muted: #7d7459;
-    --white: #1d1910;
-    --bias-track-bg: #e2dcc9;
-
-    --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
-    --sans: 'Archivo', 'Helvetica Neue', sans-serif;
-    --mono: 'IBM Plex Mono', 'SF Mono', monospace;
-  }}
-
-  html[data-theme="dark"] {{
-    --bg: #15130d;
-    --surface: #1c1912;
-    --border: #2e2a1f;
-    --border2: #443e2d;
-    --accent: #cf6f49;
-    --accent3: #79b294;
-    --text: #cfc7b0;
-    --muted: #8d8367;
-    --white: #f1e9d4;
-    --bias-track-bg: #242013;
-  }}
-
-  * {{ box-sizing: border-box; }}
-  body {{
-    margin: 0;
-    font-family: var(--sans);
-    background: var(--bg);
-    color: var(--text);
-    -webkit-font-smoothing: antialiased;
-    transition: background 0.3s, color 0.3s;
-  }}
-  a {{ color: inherit; }}
-  ::selection {{ background: var(--accent); color: var(--bg); }}
-  :focus-visible {{ outline: 2px solid var(--accent); outline-offset: 3px; }}
-</style>
 <script type="application/ld+json">
 {jsonld}
 </script>
-<script>
-  window.va = window.va || function () {{ (window.vaq = window.vaq || []).push(arguments); }};
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
-  window.si = window.si || function () {{ (window.siq = window.siq || []).push(arguments); }};
-</script>
-<script defer src="/_vercel/speed-insights/script.js"></script>
-<script defer src="https://cloud.umami.is/script.js" data-website-id="84e0aebf-44e1-466e-b2c6-62f75e1c36c7"></script>
+{head_common}
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/explainers.css">
 </head>
 <body class="explainer-page">
-  <a class="skip-link" href="#explainer-start">Skip to content</a>
-  <main class="explainer-shell is-ready" data-explainer-shell>
-    <div class="explainer-topbar">
-      <a class="explainer-back" href="../index.html#explainers">← Back to explainers</a>
-      <div class="explainer-topbar-actions">
-        <a class="explainer-source" href="{source_url}" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
-        <button class="explainer-theme-toggle" id="explainerThemeToggle" aria-label="Toggle theme" aria-pressed="false">☀</button>
-      </div>
-    </div>
+<a class="skip-link" href="#explainer-start">Skip to content</a>
+{nav}
+<div class="read-progress" aria-hidden="true"><i data-progress></i></div>
 
-    <section class="explainer-hero" id="explainer-start" tabindex="-1">
-      <div class="explainer-kicker">Explainer</div>
+<main>
+  <section class="explainer-hero" id="explainer-start" tabindex="-1">
+    <div class="wrap">
+      <a class="crumb" href="../explainers.html">{back_icon} All explainers</a>
       <h1 class="explainer-headline">{title}</h1>
       <p class="explainer-lede">{subtitle}</p>
-      <p class="explainer-lede">{summary}</p>
-    </section>
+      <p class="explainer-summary">{summary}</p>
+      <div class="explainer-meta">
+        <span class="explainer-tags">{tag_links}</span>
+        <span class="explainer-facts">{reading_time} min read · No. {number} of {total}</span>
+        <a class="explainer-source" href="{source_url}" target="_blank" rel="noopener noreferrer">Edit on GitHub</a>
+      </div>
+    </div>
+  </section>
 
+  <div class="wrap explainer-layout">
+    {toc}
     <article class="explainer-content">{content}</article>
-  </main>
+  </div>
 
-  <script>
-    (function () {{
-      const toggle = document.getElementById('explainerThemeToggle');
-      const html = document.documentElement;
-      const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  <section class="wrap explainer-after" aria-label="Keep reading">
+    <nav class="pager" aria-label="Neighbouring explainers">{pager}</nav>
+    {related}
+  </section>
+</main>
 
-      function syncTheme() {{
-        const current = html.getAttribute('data-theme') || systemPref;
-        toggle.textContent = current === 'light' ? '☾' : '☀';
-        toggle.setAttribute('aria-label', current === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
-        toggle.setAttribute('aria-pressed', current === 'dark' ? 'true' : 'false');
-      }}
-
-      syncTheme();
-
-      toggle.addEventListener('click', () => {{
-        const current = html.getAttribute('data-theme') || systemPref;
-        const next = current === 'dark' ? 'light' : 'dark';
-        html.setAttribute('data-theme', next);
-        localStorage.setItem('fc-theme', next);
-        syncTheme();
-      }});
-    }})();
-  </script>
+{footer}
+<script src="../assets/explainer.js" defer></script>
 </body>
 </html>
 """
@@ -534,7 +458,7 @@ def build_jsonld(entry, canonical, markdown_text="", dates=None):
         "inDefinedTermSet": {
             "@type": "DefinedTermSet",
             "name": "Fair Code Explainers",
-            "url": f"{SITE_URL}/index.html#explainers",
+            "url": f"{SITE_URL}/explainers.html",
         },
     }
     if dates:
@@ -555,7 +479,7 @@ def build_jsonld(entry, canonical, markdown_text="", dates=None):
         "@type": "BreadcrumbList",
         "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Fair Code", "item": f"{SITE_URL}/"},
-            {"@type": "ListItem", "position": 2, "name": "Explainers", "item": f"{SITE_URL}/index.html#explainers"},
+            {"@type": "ListItem", "position": 2, "name": "Explainers", "item": f"{SITE_URL}/explainers.html"},
             {"@type": "ListItem", "position": 3, "name": entry["title"], "item": canonical},
         ],
     }
@@ -600,16 +524,119 @@ def meta_description(entry):
 
 
 
-def build_page(entry, known_slugs):
+TAG_LABELS = {
+    "detection": "Detection",
+    "metrics": "Metrics",
+    "data": "Data bias",
+    "explainability": "Explainability",
+    "healthcare": "Healthcare",
+    "case-study": "Case study",
+}
+
+
+def tag_label(tag):
+    return TAG_LABELS.get(tag, tag.replace("-", " ").capitalize())
+
+
+def reading_minutes(content_html):
+    """Minutes to read the rendered article: prose at ~230 words a minute, code at about a third of that."""
+    code_words = 0
+    for block in re.findall(r"<pre\b.*?</pre>", content_html, flags=re.DOTALL):
+        code_words += len(re.sub(r"<[^>]+>", " ", block).split())
+    prose = re.sub(r"<pre\b.*?</pre>", " ", content_html, flags=re.DOTALL)
+    prose_words = len(unescape_html(re.sub(r"<[^>]+>", " ", prose)).split())
+    return max(1, round((prose_words + code_words / 3) / 230))
+
+
+def build_toc(content_html):
+    """An 'On this page' list from the article's section headings: the shallowest heading level that
+    appears at least three times (empty when no level does). Explainers that start with a `#` title
+    render their sections as h3, the rest as h2, so the level is detected, not assumed."""
+    for level in (2, 3):
+        heads = re.findall(rf'<h{level} id="([^"]+)">(.*?)</h{level}>', content_html, flags=re.DOTALL)
+        if len(heads) >= 3:
+            items = "".join(f'<li><a href="#{hid}">{text}</a></li>' for hid, text in heads)
+            return f'<aside class="explainer-toc" aria-label="On this page"><p class="toc-h">On this page</p><ol>{items}</ol></aside>'
+    return ""
+
+
+def starts_with_title(content_html):
+    """True when the markdown opens with its own `# Title` line: the only h2 and the first block. The page
+    hero already shows the title."""
+    return content_html.startswith("<h2 ") and content_html.count("<h2 ") == 1
+
+
+def normalize_headings(content_html):
+    """Keeps the page outline valid: the hero owns the h1, so the article must start at h2.
+
+    render_markdown() offsets every markdown heading by one (a `#` becomes h2), which leaves two shapes
+    that skip a level under the hero's h1: an explainer that opens with its own `# Title` (the repeated
+    title is dropped, since the hero shows it, and its `##` sections are lifted to h2), and one whose
+    sections are written as `##` (h3). Both are lifted so the shallowest heading is h2."""
+    if starts_with_title(content_html):
+        content_html = re.sub(r'^<h2 id="[^"]*">.*?</h2>\n?', "", content_html, count=1, flags=re.DOTALL)
+    levels = [int(level) for level in re.findall(r'<h([2-6]) id="', content_html)]
+    if levels and min(levels) > 2:
+        shift = min(levels) - 2
+        content_html = re.sub(
+            r"<(/?)h([2-6])(?=[ >])", lambda m: f"<{m.group(1)}h{max(2, int(m.group(2)) - shift)}", content_html
+        )
+    return content_html
+
+
+def related_entries(entry, entries, limit=3):
+    """Explainers that share the most tags with this one, nearest in the list first. Deterministic."""
+    here = next((i for i, other in enumerate(entries) if other["slug"] == entry["slug"]), 0)
+    mine = set(entry["tags"])
+    scored = [
+        (-len(mine & set(other["tags"])), abs(i - here), other)
+        for i, other in enumerate(entries)
+        if other["slug"] != entry["slug"] and mine & set(other["tags"])
+    ]
+    scored.sort(key=lambda row: (row[0], row[1], row[2]["slug"]))
+    return [row[2] for row in scored[:limit]]
+
+
+def build_pager(entry, entries):
+    here = next((i for i, other in enumerate(entries) if other["slug"] == entry["slug"]), 0)
+    cells = []
+    if here > 0:
+        prev = entries[here - 1]
+        cells.append(f'<a href="{escape_html(prev["slug"])}.html"><span>Previous explainer</span><strong>{escape_html(prev["title"])}</strong></a>')
+    if here < len(entries) - 1:
+        nxt = entries[here + 1]
+        cells.append(f'<a href="{escape_html(nxt["slug"])}.html" class="pager-next"><span>Next explainer</span><strong>{escape_html(nxt["title"])}</strong></a>')
+    return "".join(cells)
+
+
+def build_related(entry, entries):
+    rows = related_entries(entry, entries)
+    if not rows:
+        return ""
+    index_of = {other["slug"]: i + 1 for i, other in enumerate(entries)}
+    items = "".join(
+        f'<li><a class="ex-item" href="{escape_html(r["slug"])}.html"><span class="n">{index_of[r["slug"]]:03d}</span>'
+        f'<h3>{escape_html(r["title"])}</h3>{site_layout.icon("arrow-up-right")}<p>{escape_html(r["subtitle"])}</p></a></li>'
+        for r in rows
+    )
+    return f'<div class="explainer-related"><h2>Related explainers</h2><ol class="ex-list">{items}</ol></div>'
+
+
+def build_page(entry, known_slugs, entries=None):
     slug = entry["slug"]
+    entries = entries or [entry]
     md_path = EXPLAINERS_DIR / f"{slug}.md"
     markdown_text = md_path.read_text(encoding="utf-8")
-    content_html = render_markdown(markdown_text, known_slugs)
+    content_html = normalize_headings(render_markdown(markdown_text, known_slugs))
     canonical = f"{SITE_URL}/explainers/{slug}.html"
     dates = {
         "published": _git_first_commit(f"explainers/{slug}.md"),
         "modified": _git_lastmod(f"explainers/{slug}.md"),
     }
+    number = next((i + 1 for i, other in enumerate(entries) if other["slug"] == slug), 1)
+    tag_links = "".join(
+        f'<a class="tag" href="../explainers.html?tag={escape_html(tag)}">{escape_html(tag_label(tag))}</a>' for tag in entry["tags"]
+    )
 
     return PAGE_TEMPLATE.format(
         title=escape_html(seo_title(entry)),
@@ -622,6 +649,17 @@ def build_page(entry, known_slugs):
         og_image=f"{SITE_URL}/assets/og/{slug}.png",
         og_image_light=f"{SITE_URL}/assets/og-light/{slug}.png",
         jsonld=build_jsonld(entry, canonical, markdown_text, dates),
+        head_common=site_layout.head_common("../"),
+        nav=site_layout.nav("../", "explainers"),
+        footer=site_layout.footer("../"),
+        back_icon=site_layout.icon("arrow-right", "ico ico-back"),
+        tag_links=tag_links,
+        reading_time=reading_minutes(content_html),
+        number=f"{number:03d}",
+        total=len(entries),
+        toc=build_toc(content_html),
+        pager=build_pager(entry, entries),
+        related=build_related(entry, entries),
     )
 
 
@@ -652,11 +690,18 @@ def _git_first_commit(relpath: str) -> str | None:
     return last if re.match(r"^\d{4}-\d{2}-\d{2}$", last) else None
 
 
+# Pages listed after the home page, the audit index and the audit pages (the order of <url> entries in sitemap.xml).
+SITE_PAGES_AFTER = ["explainers.html", "method.html", "about.html", "profiler.html", "benchmark.html"]
+
+
 def build_sitemap(entries):
     # (public URL, repo file whose commit date drives <lastmod>)
-    items = [(f"{SITE_URL}/", "index.html"),
-             (f"{SITE_URL}/profiler.html", "profiler.html"),
-             (f"{SITE_URL}/benchmark.html", "benchmark.html")]
+    items = [(f"{SITE_URL}/", "index.html"), (f"{SITE_URL}/audits.html", "audits.html")]
+    audits_json = ROOT / "assets" / "audits-data.json"
+    if audits_json.exists():
+        for audit in json.loads(audits_json.read_text(encoding="utf-8")):
+            items.append((f"{SITE_URL}/audits/{audit['slug']}.html", f"audits/{audit['slug']}.html"))
+    items += [(f"{SITE_URL}/{page}", page) for page in SITE_PAGES_AFTER]
     items += [(f"{SITE_URL}/explainers/{e['slug']}.html",
                f"explainers/{e['slug']}.md") for e in entries]
     rows = []
@@ -807,7 +852,7 @@ def main():
             + ". Run scripts/generate_og_images.py first."
         )
     for entry in entries:
-        page_html = build_page(entry, known_slugs)
+        page_html = build_page(entry, known_slugs, entries)
         out_path = EXPLAINERS_DIR / f"{entry['slug']}.html"
         out_path.write_text(page_html, encoding="utf-8")
 

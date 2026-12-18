@@ -28,70 +28,6 @@
 <meta name="twitter:title" content="Label Bias · Fair Code">
 <meta name="twitter:description" content="Explore how historical decisions, biased raters, and unequal reporting can corrupt your labels before training even starts.">
 <meta name="twitter:image" content="https://www.thefaircode.xyz/assets/og/label-bias.png">
-
-<link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
-
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='32' y='18' width='13' height='64' fill='%2314171A'/><rect x='32' y='18' width='42' height='13' fill='%2314171A'/><rect x='32' y='44' width='36' height='13' fill='%234F7A5B'/></svg>">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<script>
-  (function () {
-    const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    const saved = localStorage.getItem('fc-theme') || systemPref;
-    document.documentElement.setAttribute('data-theme', saved);
-  })();
-</script>
-<link rel="stylesheet" href="../assets/explainers.css">
-<style>
-  :root {
-    --bg: #f4f1e8;
-    --surface: #ebe7d9;
-    --border: #d9d3c0;
-    --border2: #bdb59c;
-    --accent: #a63a22;
-    --accent3: #2f6b4f;
-    --text: #36321f;
-    --muted: #7d7459;
-    --white: #1d1910;
-    --bias-track-bg: #e2dcc9;
-
-    --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
-    --sans: 'Archivo', 'Helvetica Neue', sans-serif;
-    --mono: 'IBM Plex Mono', 'SF Mono', monospace;
-  }
-
-  html[data-theme="dark"] {
-    --bg: #15130d;
-    --surface: #1c1912;
-    --border: #2e2a1f;
-    --border2: #443e2d;
-    --accent: #cf6f49;
-    --accent3: #79b294;
-    --text: #cfc7b0;
-    --muted: #8d8367;
-    --white: #f1e9d4;
-    --bias-track-bg: #242013;
-  }
-
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: var(--sans);
-    background: var(--bg);
-    color: var(--text);
-    -webkit-font-smoothing: antialiased;
-    transition: background 0.3s, color 0.3s;
-  }
-  a { color: inherit; }
-  ::selection { background: var(--accent); color: var(--bg); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -109,7 +45,7 @@
       "inDefinedTermSet": {
         "@type": "DefinedTermSet",
         "name": "Fair Code Explainers",
-        "url": "https://www.thefaircode.xyz/index.html#explainers"
+        "url": "https://www.thefaircode.xyz/explainers.html"
       },
       "datePublished": "2026-05-31",
       "dateModified": "2026-10-24"
@@ -149,7 +85,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Explainers",
-          "item": "https://www.thefaircode.xyz/index.html#explainers"
+          "item": "https://www.thefaircode.xyz/explainers.html"
         },
         {
           "@type": "ListItem",
@@ -162,48 +98,88 @@
   ]
 }
 </script>
+<link rel="icon" href="../assets/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+<link rel="preload" href="../assets/fonts/BricolageGrotesque-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    var pref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var saved = null;
+    try { saved = localStorage.getItem('fc-theme'); } catch (e) {}
+    d.setAttribute('data-theme', saved || pref);
+  })();
+</script>
+<link rel="stylesheet" href="../assets/site.css">
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
   window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
 </script>
+<script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="84e0aebf-44e1-466e-b2c6-62f75e1c36c7"></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/explainers.css">
 </head>
 <body class="explainer-page">
-  <a class="skip-link" href="#explainer-start">Skip to content</a>
-  <main class="explainer-shell is-ready" data-explainer-shell>
-    <div class="explainer-topbar">
-      <a class="explainer-back" href="../index.html#explainers">← Back to explainers</a>
-      <div class="explainer-topbar-actions">
-        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/label-bias.md" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
-        <button class="explainer-theme-toggle" id="explainerThemeToggle" aria-label="Toggle theme" aria-pressed="false">☀</button>
-      </div>
+<a class="skip-link" href="#explainer-start">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol><symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.65-.2.65-.46v-1.7c-2.65.58-3.2-1.14-3.2-1.14-.43-1.1-1.06-1.4-1.06-1.4-.87-.6.07-.58.07-.58.96.07 1.47.99 1.47.99.85 1.46 2.24 1.04 2.78.8.09-.62.33-1.04.6-1.28-2.11-.24-4.33-1.06-4.33-4.7 0-1.04.37-1.88.98-2.55-.1-.24-.43-1.21.09-2.52 0 0 .8-.26 2.62.97a9 9 0 0 1 4.76 0c1.82-1.23 2.62-.97 2.62-.97.52 1.31.19 2.28.1 2.52.61.67.98 1.51.98 2.55 0 3.65-2.22 4.46-4.34 4.7.34.3.65.88.65 1.78v2.64c0 .26.16.56.66.46A9.5 9.5 0 0 0 12 2.5Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"/><path d="M15.5 8.5v-2a1.5 1.5 0 0 0-1.5-1.5H6.5A1.5 1.5 0 0 0 5 6.5V14a1.5 1.5 0 0 0 1.5 1.5h2"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></symbol><symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol></svg>
+<header class="site-nav" data-nav>
+  <div class="nav-bar wrap">
+    <a class="brand" href="../index.html" aria-label="Fair Code, home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="26" y="14" width="16" height="72" fill="currentColor"/><rect x="26" y="14" width="52" height="16" fill="currentColor"/><rect x="26" y="44" width="42" height="16" class="mark-bar"/></svg><span class="brand-name">Fair Code</span></a>
+    <nav class="nav-links" aria-label="Primary" id="primaryNav">
+      <ul>
+        <li><a href="../audits.html">Audits</a></li>
+        <li><a href="../explainers.html" aria-current="page">Explainers</a></li>
+        <li><a href="../profiler.html">Profiler</a></li>
+        <li><a href="../benchmark.html">Benchmark</a></li>
+        <li><a href="../method.html">Method</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <a class="nav-gh" href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-github"/></svg><span>GitHub</span></a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="ico ico-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><svg class="ico ico-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
+      <button class="icon-btn nav-burger" type="button" data-nav-toggle aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu"><svg class="ico ico-open" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><svg class="ico ico-close" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
     </div>
+  </div>
+</header>
+<div class="read-progress" aria-hidden="true"><i data-progress></i></div>
 
-    <section class="explainer-hero" id="explainer-start" tabindex="-1">
-      <div class="explainer-kicker">Explainer</div>
+<main>
+  <section class="explainer-hero" id="explainer-start" tabindex="-1">
+    <div class="wrap">
+      <a class="crumb" href="../explainers.html"><svg class="ico ico-back" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg> All explainers</a>
       <h1 class="explainer-headline">Label Bias</h1>
       <p class="explainer-lede">When the target itself is already skewed.</p>
-      <p class="explainer-lede">Explore how historical decisions, biased raters, and unequal reporting can corrupt your labels before training even starts.</p>
-    </section>
+      <p class="explainer-summary">Explore how historical decisions, biased raters, and unequal reporting can corrupt your labels before training even starts.</p>
+      <div class="explainer-meta">
+        <span class="explainer-tags"><a class="tag" href="../explainers.html?tag=data">Data bias</a></span>
+        <span class="explainer-facts">10 min read · No. 011 of 114</span>
+        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/label-bias.md" target="_blank" rel="noopener noreferrer">Edit on GitHub</a>
+      </div>
+    </div>
+  </section>
 
-    <article class="explainer-content"><h2 id="explainer-what-is-label-bias">Explainer: What is Label Bias?</h2>
-<blockquote><p><em>The training data your model learned from was itself a record of human prejudice. Garbage in, discrimination out - and the model has no idea.</em></p></blockquote>
+  <div class="wrap explainer-layout">
+    <aside class="explainer-toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#the-one-sentence-definition">The One-Sentence Definition</a></li><li><a href="#why-this-matters">Why This Matters</a></li><li><a href="#concrete-example-hiring-decisions">Concrete Example: Hiring Decisions</a></li><li><a href="#why-it-s-so-hard-to-detect">Why It&#x27;s So Hard to Detect</a></li><li><a href="#how-to-detect-it-in-practice">How to Detect It in Practice</a></li><li><a href="#the-difference-between-label-bias-and-model-bias">The Difference Between Label Bias and Model Bias</a></li><li><a href="#mitigation-strategies">Mitigation Strategies</a></li><li><a href="#limitations-trade-offs">Limitations / Trade-offs</a></li><li><a href="#the-bigger-picture">The Bigger Picture</a></li><li><a href="#related-concepts">Related Concepts</a></li><li><a href="#related-projects-in-this-repo">Related Projects in This Repo</a></li><li><a href="#further-reading">Further Reading</a></li></ol></aside>
+    <article class="explainer-content"><blockquote><p><em>The training data your model learned from was itself a record of human prejudice. Garbage in, discrimination out - and the model has no idea.</em></p></blockquote>
 <hr>
-<h3 id="the-one-sentence-definition">The One-Sentence Definition</h3>
+<h2 id="the-one-sentence-definition">The One-Sentence Definition</h2>
 <p><strong>Label Bias</strong> is a form of historical bias that occurs when the ground-truth labels used to train a model reflect past human discrimination rather than actual merit, risk, or outcome - causing the model to learn and perpetuate that discrimination as if it were objective fact.</p>
 <hr>
-<h3 id="why-this-matters">Why This Matters</h3>
+<h2 id="why-this-matters">Why This Matters</h2>
 <p>Every supervised learning model learns to predict a label. The quiet assumption is that the label is correct. In practice, labels in real-world datasets are often human decisions - hiring outcomes, parole approvals, loan denials, performance ratings - recorded by people operating inside systems that were already discriminatory.</p>
 <p>When a model trains on those labels, it doesn&#x27;t just learn patterns. It learns to reproduce the prejudice baked into every <code>0</code> and <code>1</code>.</p>
 <p>This is what makes label bias fundamentally different from every other bias discussed in this repo:</p>
 <ul><li><strong>Proxy variables</strong> are a problem in the features. Label bias is a problem in the target.</li><li><strong>Sampling bias</strong> is a problem in who is represented. Label bias is a problem in whether the labels were fair in the first place.</li><li><strong>Feedback loop bias</strong> is label bias that compounds across retraining cycles.</li></ul>
 <p>You cannot detect label bias by looking at your data pipeline. The data pipeline is clean. The labels were just wrong to begin with - and you likely have no ground truth to compare them against.</p>
 <hr>
-<h3 id="concrete-example-hiring-decisions">Concrete Example: Hiring Decisions</h3>
+<h2 id="concrete-example-hiring-decisions">Concrete Example: Hiring Decisions</h2>
 <p>Imagine a company builds a resume-screening model trained on ten years of its own hiring data. The dataset has 50,000 applicants, features like education, experience, and technical scores, and a binary label: <code>hired = 1</code>.</p>
 <p>The model trains, achieves 89% accuracy on a holdout set, passes the Four-Fifths Rule (Disparate Impact Ratio = 0.84), and ships.</p>
 <p>The problem: over those ten years, the company&#x27;s hiring managers disproportionately rejected women for senior roles - not because women were less qualified, but because of documented managerial bias. That pattern is now encoded in the label column.</p>
@@ -251,14 +227,14 @@ print(rates)
 # but because it faithfully learned from biased labels.</code></pre>
 <p>The model was never told about gender-based bias. It discovered the pattern in the <code>hired</code> column and replicated it. Accuracy is high. The damage is invisible to standard evaluation.</p>
 <hr>
-<h3 id="why-it-s-so-hard-to-detect">Why It&#x27;s So Hard to Detect</h3>
+<h2 id="why-it-s-so-hard-to-detect">Why It&#x27;s So Hard to Detect</h2>
 <p>Most fairness checks - Disparate Impact, Equalized Odds, Demographic Parity - are comparisons between model predictions and ground-truth labels. Label bias breaks this test design at the root, because the ground-truth labels are the problem.</p>
 <p>Consider the COMPAS audit in this repo. Black defendants are flagged as high-risk at dramatically higher rates than White defendants. One interpretation: the model is biased. Another, harder interpretation: the model learned from recidivism labels that were themselves shaped by over-policing, prosecution rate disparities, and sentencing gaps. A model trained to predict reoffending - using labels derived from who <em>got arrested again</em> - is training on a variable that reflects policing decisions as much as defendant behaviour.</p>
 <p>No standard bias audit can distinguish between &quot;the model is wrong&quot; and &quot;the labels were wrong.&quot; You need external ground truth to do that, and in most deployment domains, none exists.</p>
 <hr>
-<h3 id="how-to-detect-it-in-practice">How to Detect It in Practice</h3>
+<h2 id="how-to-detect-it-in-practice">How to Detect It in Practice</h2>
 <p>There is no single metric for label bias. Detection requires a combination of approaches.</p>
-<h4 id="1-label-distribution-audit">1. Label distribution audit</h4>
+<h3 id="1-label-distribution-audit">1. Label distribution audit</h3>
 <p>Start by checking whether positive labels are distributed equally across protected groups, conditional on merit-based features. If two groups with equivalent qualifications receive different label rates, the labels may be biased.</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python">import pandas as pd
 
@@ -290,7 +266,7 @@ def label_bias_audit(df, label_col, group_col, feature_cols, n_bins=4):
     print(result)
     print(&quot;\nIf rates differ substantially within the same row, investigate label quality.&quot;)
     return result</code></pre>
-<h4 id="2-consistency-test">2. Consistency test</h4>
+<h3 id="2-consistency-test">2. Consistency test</h3>
 <p>Within the same merit tier, the label rate should be roughly equal across groups. If it is not - if highly-qualified members of one group received <code>0</code> labels at higher rates - that is a signal of label bias.</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python"># Apply it to the hiring simulation above
 label_bias_audit(
@@ -308,7 +284,7 @@ label_bias_audit(
 # 2               0.645   0.750   ← gap persists even at high merit: 10.5pp
 # 3               0.770   0.865   ← top tier: 9.5pp gap - flags label bias</code></pre>
 <p>A consistent gap that does not shrink as merit rises - exactly where it should disappear if the labels reflected merit alone - is a strong label-bias signal.</p>
-<h4 id="3-counterfactual-label-audit">3. Counterfactual label audit</h4>
+<h3 id="3-counterfactual-label-audit">3. Counterfactual label audit</h3>
 <p>Where records exist for both groups with matched features, compare label rates directly. This is the methodological approach used in audit studies - the &quot;matched resume&quot; experiments in hiring research - and it can be replicated computationally on historical datasets via propensity score matching.</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python">from sklearn.linear_model import LogisticRegression
 import numpy as np
@@ -354,16 +330,16 @@ def propensity_matched_label_audit(df, label_col, group_col, feature_cols, prote
     print(f&quot;Gap after matching:             {abs(protected_rate - reference_rate):.3f}&quot;)
     print(&quot;If gap persists after matching on merit features, label bias is likely.&quot;)</code></pre>
 <hr>
-<h3 id="the-difference-between-label-bias-and-model-bias">The Difference Between Label Bias and Model Bias</h3>
+<h2 id="the-difference-between-label-bias-and-model-bias">The Difference Between Label Bias and Model Bias</h2>
 <p>This distinction matters when deciding how to fix the problem.</p>
 <div class="explainer-table-wrap"><table class="explainer-table"><thead><tr><th scope="col"></th><th scope="col"><strong>Model Bias</strong></th><th scope="col"><strong>Label Bias</strong></th></tr></thead><tbody><tr><td><strong>Source</strong></td><td>Features or training process</td><td>Ground-truth labels</td></tr><tr><td><strong>Location</strong></td><td>In the feature matrix or model weights</td><td>In the target column</td></tr><tr><td><strong>Detection</strong></td><td>Standard fairness metrics (DI ratio, Equalized Odds)</td><td>Conditional label distribution audits</td></tr><tr><td><strong>Fix</strong></td><td>Drop proxy variables, re-train, apply constraints</td><td>Relabel data, collect new labels, apply label-noise correction</td></tr><tr><td><strong>Detectable without external ground truth?</strong></td><td>Yes</td><td>Often no</td></tr></tbody></table></div>
 <p>A model can be perfectly calibrated and still perpetuate label bias. It learned exactly what it was taught.</p>
 <hr>
-<h3 id="mitigation-strategies">Mitigation Strategies</h3>
+<h2 id="mitigation-strategies">Mitigation Strategies</h2>
 <p>Label bias cannot be fixed by removing a column. The contamination is in the target variable. Mitigation requires intervening at the label level.</p>
-<h4 id="1-relabeling-by-audited-human-review">1. Relabeling by audited human review</h4>
+<h3 id="1-relabeling-by-audited-human-review">1. Relabeling by audited human review</h3>
 <p>The most direct approach: convene a structured review of a sample of labels, specifically looking for cases where a protected-group member received a negative label despite strong merit signals. This is expensive and impractical at scale, but it is the only way to produce genuinely clean labels.</p>
-<h4 id="2-learning-with-noisy-labels">2. Learning with noisy labels</h4>
+<h3 id="2-learning-with-noisy-labels">2. Learning with noisy labels</h3>
 <p>If you believe labels are biased but cannot relabel, noise-robust training methods can reduce the model&#x27;s tendency to fit the biased signal. The key assumption: label errors are not random - they are correlated with the protected attribute.</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python"># Conceptual example: downweight training examples where label is
 # suspected to be biased (low merit, wrong-group negative outcome)
@@ -400,10 +376,10 @@ weights = compute_sample_weights(
 
 model = RandomForestClassifier(n_estimators=100, random_state=42)
 model.fit(X_train, y_train, sample_weight=weights[X_train.index])</code></pre>
-<h4 id="3-outcome-based-labels-where-possible">3. Outcome-based labels where possible</h4>
+<h3 id="3-outcome-based-labels-where-possible">3. Outcome-based labels where possible</h3>
 <p>Where the label captures a <em>decision</em> (hired, approved, denied), consider replacing it with an <em>outcome</em> if one exists - actual job performance, actual loan repayment, actual recidivism. Decisions are biased by the decision-maker. Outcomes are closer to ground truth.</p>
 <p>This is not always available (historical data may not include follow-up) and has its own complications (outcomes also reflect systemic inequities), but it is a stronger label where it exists.</p>
-<h4 id="4-fairness-constraints-at-training-time">4. Fairness constraints at training time</h4>
+<h3 id="4-fairness-constraints-at-training-time">4. Fairness constraints at training time</h3>
 <p>If you cannot fix the labels, you can constrain the model to ignore the discriminatory signal in them. Fairlearn&#x27;s <code>ExponentiatedGradient</code> and <code>GridSearch</code> reducers can enforce Demographic Parity or Equalized Odds constraints regardless of what is in the label column - effectively refusing to learn the biased pattern even when it is present.</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python">from fairlearn.reductions import ExponentiatedGradient, DemographicParity
 from sklearn.ensemble import RandomForestClassifier
@@ -419,67 +395,91 @@ mitigator.fit(
 )</code></pre>
 <p>This does not remove the label bias - it overrides it. The model learns a different mapping that satisfies the fairness constraint even though the labels were discriminatory.</p>
 <hr>
-<h3 id="limitations-trade-offs">Limitations / Trade-offs</h3>
-<h4 id="you-often-can-t-prove-it-without-external-ground-truth">You often can&#x27;t prove it without external ground truth</h4>
+<h2 id="limitations-trade-offs">Limitations / Trade-offs</h2>
+<h3 id="you-often-can-t-prove-it-without-external-ground-truth">You often can&#x27;t prove it without external ground truth</h3>
 <p>The conditional label distribution test is suggestive, not conclusive. A gap in label rates within a merit tier could reflect label bias, or it could reflect a legitimate merit signal not captured in your features. Distinguishing the two requires either external validation data or a randomised audit study - both of which are rarely available in production settings.</p>
-<h4 id="fixing-labels-can-introduce-new-errors">Fixing labels can introduce new errors</h4>
+<h3 id="fixing-labels-can-introduce-new-errors">Fixing labels can introduce new errors</h3>
 <p>Relabeling historical data changes the ground truth that future models train on. Done without rigorous methodology, it can overcorrect, replacing one form of bias with another. Label corrections must be documented, versioned, and audited independently.</p>
-<h4 id="fairness-constraints-trade-accuracy-for-parity">Fairness constraints trade accuracy for parity</h4>
+<h3 id="fairness-constraints-trade-accuracy-for-parity">Fairness constraints trade accuracy for parity</h3>
 <p>Applying Demographic Parity or Equalized Odds constraints during training forces the model away from the labels - which means worse predictive accuracy on the (biased) test set. This is the right trade-off when the test labels are themselves biased, but it appears as an accuracy regression if evaluated naively. See the <a href="fairness-metric-conflicts.html">fairness metric conflicts explainer</a>.</p>
-<h4 id="it-compounds-with-feedback-loops">It compounds with feedback loops</h4>
+<h3 id="it-compounds-with-feedback-loops">It compounds with feedback loops</h3>
 <p>Label bias is the starting condition for feedback loop bias. A model trained on biased labels generates biased predictions. Those predictions become the next generation of &quot;ground truth&quot; labels when the system is retrained. Each cycle amplifies the initial distortion. See the <a href="feedback-loop-bias.html">feedback loop bias explainer</a>.</p>
 <hr>
-<h3 id="the-bigger-picture">The Bigger Picture</h3>
+<h2 id="the-bigger-picture">The Bigger Picture</h2>
 <p>Label bias forces an uncomfortable question: if the training data records what humans decided, and humans decided in discriminatory ways, is a model trained on that data learning job-relevant patterns - or is it learning to replicate discrimination at scale?</p>
 <p>The answer is usually both. The model learns real signal <em>and</em> discriminatory signal because both are present in the labels. Standard evaluation cannot distinguish them because it uses the same labels as the ground truth.</p>
 <p>This is why label bias is particularly dangerous in high-stakes domains: criminal justice, hiring, lending, healthcare. These are exactly the domains where historical records exist at scale, where AI adoption is fastest, and where the decisions have the largest impact on people&#x27;s lives. They are also the domains where historical discrimination was most systematic - and therefore most thoroughly documented in the label column.</p>
 <p><strong>Auditing for label bias requires going beyond the model. It requires asking whether the target variable you trained on was ever a legitimate measure of what you claim to predict - or whether it was always a record of what biased humans decided.</strong></p>
 <hr>
-<h3 id="related-concepts">Related Concepts</h3>
-<h4 id="feedback-loop-bias">Feedback Loop Bias</h4>
+<h2 id="related-concepts">Related Concepts</h2>
+<h3 id="feedback-loop-bias">Feedback Loop Bias</h3>
 <p>Label bias is the seed that feedback loops grow from. When biased predictions are harvested as new training labels, the distortion in the original label column compounds across retraining cycles. See the <a href="feedback-loop-bias.html">feedback loop bias explainer</a>.</p>
-<h4 id="proxy-variables">Proxy Variables</h4>
+<h3 id="proxy-variables">Proxy Variables</h3>
 <p>Label bias and proxy variables can interact. If a proxy variable correlates with the protected attribute, and the labels are biased, the proxy becomes a conduit that carries both the proxy bias <em>and</em> the label bias into the model simultaneously. See the <a href="proxy-variables.html">proxy variables explainer</a>.</p>
-<h4 id="sampling-bias">Sampling Bias</h4>
+<h3 id="sampling-bias">Sampling Bias</h3>
 <p>Sampling bias determines who is in the training data. Label bias determines whether their outcomes were recorded fairly. Both are required for the training data to be trustworthy. See the <a href="sampling-bias.html">sampling bias explainer</a>.</p>
-<h4 id="disparate-treatment">Disparate Treatment</h4>
+<h3 id="disparate-treatment">Disparate Treatment</h3>
 <p>Disparate Treatment occurs when a protected attribute is used directly in the decision. Label bias is more subtle: the protected attribute may never appear in the model, but the labels it learned from were shaped by human actors who did consider it. See the <a href="disparate-treatment.html">disparate treatment explainer</a>.</p>
-<h4 id="fairness-metric-conflicts">Fairness Metric Conflicts</h4>
+<h3 id="fairness-metric-conflicts">Fairness Metric Conflicts</h3>
 <p>Any fairness constraint applied to correct for label bias will trade off against accuracy on the biased labels. This apparent trade-off is a feature, not a bug - but it registers as an accuracy drop in standard evaluation. See the <a href="fairness-metric-conflicts.html">fairness metric conflicts explainer</a>.</p>
 <ul><li><a href="ai-objectivity-myth.html">The Biggest Myth About AI Objectivity</a> - why a model trained on human decisions is not objective</li><li><a href="data-leakage.html">What Is Data Leakage?</a> - information the model should not have at prediction time</li><li><a href="obermeyer-cost-proxy.html">The Obermeyer Case</a> - a label that measures spending, not illness</li><li><a href="position-bias-and-click-models.html">How Does Position Bias Distort What a Ranking Learns?</a> - separating position from relevance in click data</li></ul>
 <hr>
-<h3 id="related-projects-in-this-repo">Related Projects in This Repo</h3>
-<ul><li><a href="../index.html#project-compas"><code>COMPAS/</code></a> - recidivism labels derived from re-arrest data, which reflects policing decisions as much as defendant behaviour. The most direct worked example of label bias in this repo.</li><li><a href="../index.html#project-hiring"><code>AI Fair Recruitment/</code></a> - hiring labels generated by human managers whose decisions carried gender and age bias. The biased model (DI ratio 0.620, across all three Gender groups) learns from those labels without any explicit demographic input.</li><li><a href="../index.html#project-benefits"><code>Benefits Denial/</code></a> - income labels from 1994 Census data, a period when structural discrimination in wages and labour access was undocumented and unmitigated. The label column records outcomes, not potential.</li></ul>
+<h2 id="related-projects-in-this-repo">Related Projects in This Repo</h2>
+<ul><li><a href="../audits/compas.html"><code>COMPAS/</code></a> - recidivism labels derived from re-arrest data, which reflects policing decisions as much as defendant behaviour. The most direct worked example of label bias in this repo.</li><li><a href="../audits/ai-hiring.html"><code>AI Fair Recruitment/</code></a> - hiring labels generated by human managers whose decisions carried gender and age bias. The biased model (DI ratio 0.620, across all three Gender groups) learns from those labels without any explicit demographic input.</li><li><a href="../audits/benefits-denial.html"><code>Benefits Denial/</code></a> - income labels from 1994 Census data, a period when structural discrimination in wages and labour access was undocumented and unmitigated. The label column records outcomes, not potential.</li></ul>
 <hr>
-<h3 id="further-reading">Further Reading</h3>
+<h2 id="further-reading">Further Reading</h2>
 <ul><li><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2477899" target="_blank" rel="noreferrer noopener">Barocas &amp; Selbst (2016): <em>Big Data&#x27;s Disparate Impact</em>, 104 Calif. L. Rev. 671</a> - Section III covers biased training labels as a mechanism of algorithmic discrimination</li><li><a href="https://arxiv.org/abs/1802.04422" target="_blank" rel="noreferrer noopener">Friedler et al. (2019): <em>A Comparative Study of Fairness-Enhancing Interventions in Machine Learning</em></a> - empirical comparison of pre-, in-, and post-processing mitigation strategies, including label noise correction</li><li><a href="https://arxiv.org/abs/1912.05511" target="_blank" rel="noreferrer noopener">Jacobs &amp; Wallach (2021): <em>Measurement and Fairness</em>, FAccT 2021</a> - the definitive paper on the gap between what ML labels purport to measure and what they actually encode</li><li><a href="https://www.science.org/doi/10.1126/science.aax2342" target="_blank" rel="noreferrer noopener">Obermeyer et al. (2019): <em>Dissecting Racial Bias in an Algorithm Used to Manage the Health of Populations</em>, Science</a> - landmark audit showing a healthcare algorithm that used healthcare cost as a proxy for health need; the label itself (cost) was biased because Black patients had less access to care at equal health levels</li></ul>
 <hr>
 <p><em>Part of <a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noreferrer noopener">The Fair Code Project</a> - exposing and fixing algorithmic bias with real data and open code.</em></p></article>
-  </main>
+  </div>
 
-  <script>
-    (function () {
-      const toggle = document.getElementById('explainerThemeToggle');
-      const html = document.documentElement;
-      const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  <section class="wrap explainer-after" aria-label="Keep reading">
+    <nav class="pager" aria-label="Neighbouring explainers"><a href="feedback-loop-bias.html"><span>Previous explainer</span><strong>Feedback Loop Bias</strong></a><a href="individual-fairness.html" class="pager-next"><span>Next explainer</span><strong>Individual Fairness</strong></a></nav>
+    <div class="explainer-related"><h2>Related explainers</h2><ol class="ex-list"><li><a class="ex-item" href="feedback-loop-bias.html"><span class="n">010</span><h3>Feedback Loop Bias</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>Bias that gets stronger after deployment.</p></a></li><li><a class="ex-item" href="reinforcement-learning.html"><span class="n">016</span><h3>Reinforcement Learning</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>When reward signals shape real-world policy.</p></a></li><li><a class="ex-item" href="proxy-entanglement.html"><span class="n">017</span><h3>Proxy Entanglement</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>When proxies form clusters instead of single features.</p></a></li></ol></div>
+  </section>
+</main>
 
-      function syncTheme() {
-        const current = html.getAttribute('data-theme') || systemPref;
-        toggle.textContent = current === 'light' ? '☾' : '☀';
-        toggle.setAttribute('aria-label', current === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
-        toggle.setAttribute('aria-pressed', current === 'dark' ? 'true' : 'false');
-      }
-
-      syncTheme();
-
-      toggle.addEventListener('click', () => {
-        const current = html.getAttribute('data-theme') || systemPref;
-        const next = current === 'dark' ? 'light' : 'dark';
-        html.setAttribute('data-theme', next);
-        localStorage.setItem('fc-theme', next);
-        syncTheme();
-      });
-    })();
-  </script>
+<footer class="site-footer theme-dark" role="contentinfo">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="foot-claim">Measure the gap.<br>Redact the cause.<br><span class="foot-hl">Measure again.</span></p>
+      <div class="foot-cols">
+        <div>
+          <h2 class="foot-h">Explore</h2>
+          <ul>
+            <li><a href="../audits.html">Audits</a></li>
+            <li><a href="../explainers.html">Explainers</a></li>
+            <li><a href="../profiler.html">Profiler</a></li>
+            <li><a href="../benchmark.html">Benchmark</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Project</h2>
+          <ul>
+            <li><a href="../method.html">Method</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../about.html#roadmap">Roadmap</a></li>
+            <li><a href="../about.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Elsewhere</h2>
+          <ul>
+            <li><a href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer">GitHub <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">Instagram <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/yash-kewlani-7ab090357" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://github.com/yakew7/Fair-Code/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>&copy; 2026 Yash Kewlani. Fair Code is research and educational content, not legal, medical or compliance advice.</p>
+      <p><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">@thefaircodeproject</a></p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/explainer.js" defer></script>
 </body>
 </html>

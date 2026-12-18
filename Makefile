@@ -5,7 +5,7 @@
 .DEFAULT_GOAL := help
 PY := python3
 
-.PHONY: help setup test test-fast test-browser setup-browser coverage coverage-fast key-fold key-fold-check build-explainers favicons fix-explainer-count external-links external-links-ignores traction-live contributors-commits contributors-pending metrics-row doctor lint audits check
+.PHONY: help setup test test-fast test-browser setup-browser coverage coverage-fast key-fold key-fold-check build-explainers build-site favicons fix-explainer-count external-links external-links-ignores traction-live contributors-commits contributors-pending metrics-row doctor lint audits check
 
 help:  ## Show the available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | \
@@ -50,9 +50,13 @@ key-fold:  ## Regenerate the JS case-folding table (KEY_FOLD) from this machine'
 key-fold-check:  ## Verify KEY_FOLD against Python for every code point both runtimes assign (reports what it could not compare)
 	$(PY) scripts/generate_key_fold.py --check
 
-build-explainers:  ## Regenerate explainer pages, data.js, sitemap, and OG images (dark + light)
+build-explainers:  ## Regenerate explainer pages, data.js, sitemap, the site shell (nav, footer, explainer lists, audit pages) and OG images (dark + light)
 	$(PY) scripts/build_explainers.py
+	$(PY) scripts/build_site.py
 	$(PY) scripts/generate_og_images.py
+
+build-site:  ## Re-sync the shared nav/footer and the data-driven site sections (audit pages, ledger, explainer lists)
+	$(PY) scripts/build_site.py
 
 favicons:  ## Regenerate favicon.ico/PNGs and apple-touch-icon.png from logo.svg
 	$(PY) scripts/generate_favicons.py

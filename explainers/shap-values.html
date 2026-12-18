@@ -28,70 +28,6 @@
 <meta name="twitter:title" content="SHAP Values · Fair Code">
 <meta name="twitter:description" content="Use SHAP to trace which inputs pushed a prediction up or down, and where explanation can still be misleading.">
 <meta name="twitter:image" content="https://www.thefaircode.xyz/assets/og/shap-values.png">
-
-<link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
-
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='32' y='18' width='13' height='64' fill='%2314171A'/><rect x='32' y='18' width='42' height='13' fill='%2314171A'/><rect x='32' y='44' width='36' height='13' fill='%234F7A5B'/></svg>">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<script>
-  (function () {
-    const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    const saved = localStorage.getItem('fc-theme') || systemPref;
-    document.documentElement.setAttribute('data-theme', saved);
-  })();
-</script>
-<link rel="stylesheet" href="../assets/explainers.css">
-<style>
-  :root {
-    --bg: #f4f1e8;
-    --surface: #ebe7d9;
-    --border: #d9d3c0;
-    --border2: #bdb59c;
-    --accent: #a63a22;
-    --accent3: #2f6b4f;
-    --text: #36321f;
-    --muted: #7d7459;
-    --white: #1d1910;
-    --bias-track-bg: #e2dcc9;
-
-    --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
-    --sans: 'Archivo', 'Helvetica Neue', sans-serif;
-    --mono: 'IBM Plex Mono', 'SF Mono', monospace;
-  }
-
-  html[data-theme="dark"] {
-    --bg: #15130d;
-    --surface: #1c1912;
-    --border: #2e2a1f;
-    --border2: #443e2d;
-    --accent: #cf6f49;
-    --accent3: #79b294;
-    --text: #cfc7b0;
-    --muted: #8d8367;
-    --white: #f1e9d4;
-    --bias-track-bg: #242013;
-  }
-
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: var(--sans);
-    background: var(--bg);
-    color: var(--text);
-    -webkit-font-smoothing: antialiased;
-    transition: background 0.3s, color 0.3s;
-  }
-  a { color: inherit; }
-  ::selection { background: var(--accent); color: var(--bg); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -109,7 +45,7 @@
       "inDefinedTermSet": {
         "@type": "DefinedTermSet",
         "name": "Fair Code Explainers",
-        "url": "https://www.thefaircode.xyz/index.html#explainers"
+        "url": "https://www.thefaircode.xyz/explainers.html"
       },
       "datePublished": "2026-05-19",
       "dateModified": "2026-10-24"
@@ -149,7 +85,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Explainers",
-          "item": "https://www.thefaircode.xyz/index.html#explainers"
+          "item": "https://www.thefaircode.xyz/explainers.html"
         },
         {
           "@type": "ListItem",
@@ -162,56 +98,96 @@
   ]
 }
 </script>
+<link rel="icon" href="../assets/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+<link rel="preload" href="../assets/fonts/BricolageGrotesque-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    var pref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var saved = null;
+    try { saved = localStorage.getItem('fc-theme'); } catch (e) {}
+    d.setAttribute('data-theme', saved || pref);
+  })();
+</script>
+<link rel="stylesheet" href="../assets/site.css">
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
   window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
 </script>
+<script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="84e0aebf-44e1-466e-b2c6-62f75e1c36c7"></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/explainers.css">
 </head>
 <body class="explainer-page">
-  <a class="skip-link" href="#explainer-start">Skip to content</a>
-  <main class="explainer-shell is-ready" data-explainer-shell>
-    <div class="explainer-topbar">
-      <a class="explainer-back" href="../index.html#explainers">← Back to explainers</a>
-      <div class="explainer-topbar-actions">
-        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/shap-values.md" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
-        <button class="explainer-theme-toggle" id="explainerThemeToggle" aria-label="Toggle theme" aria-pressed="false">☀</button>
-      </div>
+<a class="skip-link" href="#explainer-start">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol><symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.65-.2.65-.46v-1.7c-2.65.58-3.2-1.14-3.2-1.14-.43-1.1-1.06-1.4-1.06-1.4-.87-.6.07-.58.07-.58.96.07 1.47.99 1.47.99.85 1.46 2.24 1.04 2.78.8.09-.62.33-1.04.6-1.28-2.11-.24-4.33-1.06-4.33-4.7 0-1.04.37-1.88.98-2.55-.1-.24-.43-1.21.09-2.52 0 0 .8-.26 2.62.97a9 9 0 0 1 4.76 0c1.82-1.23 2.62-.97 2.62-.97.52 1.31.19 2.28.1 2.52.61.67.98 1.51.98 2.55 0 3.65-2.22 4.46-4.34 4.7.34.3.65.88.65 1.78v2.64c0 .26.16.56.66.46A9.5 9.5 0 0 0 12 2.5Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"/><path d="M15.5 8.5v-2a1.5 1.5 0 0 0-1.5-1.5H6.5A1.5 1.5 0 0 0 5 6.5V14a1.5 1.5 0 0 0 1.5 1.5h2"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></symbol><symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol></svg>
+<header class="site-nav" data-nav>
+  <div class="nav-bar wrap">
+    <a class="brand" href="../index.html" aria-label="Fair Code, home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="26" y="14" width="16" height="72" fill="currentColor"/><rect x="26" y="14" width="52" height="16" fill="currentColor"/><rect x="26" y="44" width="42" height="16" class="mark-bar"/></svg><span class="brand-name">Fair Code</span></a>
+    <nav class="nav-links" aria-label="Primary" id="primaryNav">
+      <ul>
+        <li><a href="../audits.html">Audits</a></li>
+        <li><a href="../explainers.html" aria-current="page">Explainers</a></li>
+        <li><a href="../profiler.html">Profiler</a></li>
+        <li><a href="../benchmark.html">Benchmark</a></li>
+        <li><a href="../method.html">Method</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <a class="nav-gh" href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-github"/></svg><span>GitHub</span></a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="ico ico-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><svg class="ico ico-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
+      <button class="icon-btn nav-burger" type="button" data-nav-toggle aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu"><svg class="ico ico-open" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><svg class="ico ico-close" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
     </div>
+  </div>
+</header>
+<div class="read-progress" aria-hidden="true"><i data-progress></i></div>
 
-    <section class="explainer-hero" id="explainer-start" tabindex="-1">
-      <div class="explainer-kicker">Explainer</div>
+<main>
+  <section class="explainer-hero" id="explainer-start" tabindex="-1">
+    <div class="wrap">
+      <a class="crumb" href="../explainers.html"><svg class="ico ico-back" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg> All explainers</a>
       <h1 class="explainer-headline">SHAP Values</h1>
       <p class="explainer-lede">Explain model decisions feature by feature.</p>
-      <p class="explainer-lede">Use SHAP to trace which inputs pushed a prediction up or down, and where explanation can still be misleading.</p>
-    </section>
+      <p class="explainer-summary">Use SHAP to trace which inputs pushed a prediction up or down, and where explanation can still be misleading.</p>
+      <div class="explainer-meta">
+        <span class="explainer-tags"><a class="tag" href="../explainers.html?tag=explainability">Explainability</a></span>
+        <span class="explainer-facts">5 min read · No. 004 of 114</span>
+        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/shap-values.md" target="_blank" rel="noopener noreferrer">Edit on GitHub</a>
+      </div>
+    </div>
+  </section>
 
-    <article class="explainer-content"><h2 id="explainer-what-are-shap-values">Explainer: What Are SHAP Values?</h2>
-<blockquote><p><em>The reason &quot;the model said so&quot; is not an explanation - and what to do instead.</em></p></blockquote>
+  <div class="wrap explainer-layout">
+    <aside class="explainer-toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#the-one-sentence-definition">The One-Sentence Definition</a></li><li><a href="#why-this-matters">Why This Matters</a></li><li><a href="#the-intuition-fair-credit-attribution">The Intuition: Fair Credit Attribution</a></li><li><a href="#real-world-proof-compas-analysis">Real-World Proof: COMPAS Analysis</a></li><li><a href="#detection-code-how-to-use-shap-in-practice">Detection Code: How to Use SHAP in Practice</a></li><li><a href="#shap-vs-other-explainability-methods">SHAP vs Other Explainability Methods</a></li><li><a href="#limitations">Limitations</a></li><li><a href="#the-bigger-picture">The Bigger Picture</a></li><li><a href="#related-concepts">Related Concepts</a></li><li><a href="#related-projects-in-this-repo">Related Projects in This Repo</a></li><li><a href="#further-reading">Further Reading</a></li></ol></aside>
+    <article class="explainer-content"><blockquote><p><em>The reason &quot;the model said so&quot; is not an explanation - and what to do instead.</em></p></blockquote>
 <hr>
-<h3 id="the-one-sentence-definition">The One-Sentence Definition</h3>
+<h2 id="the-one-sentence-definition">The One-Sentence Definition</h2>
 <p><strong>SHAP values</strong> (SHapley Additive exPlanations) are a method for explaining individual predictions made by any machine learning model - they tell you exactly how much each feature contributed to a specific output, in a unit you can reason about.</p>
 <hr>
-<h3 id="why-this-matters">Why This Matters</h3>
+<h2 id="why-this-matters">Why This Matters</h2>
 <p>Most AI systems deployed in high-stakes domains - criminal justice, hiring, lending, healthcare - are black boxes. They produce a score or a decision, and they don&#x27;t explain why. This is not just an inconvenience. It is a fairness problem.</p>
 <p>If you cannot inspect how a model arrived at a decision, you cannot:</p>
 <ul><li>Detect whether a protected attribute or proxy variable drove the outcome</li><li>Challenge a decision that affected you</li><li>Comply with regulations that require explainability (GDPR Article 22, EEOC, ECOA)</li><li>Audit the system for bias before deployment</li></ul>
 <p>SHAP values make the black box transparent. They are grounded in cooperative game theory - specifically, Shapley values - which provide a mathematically principled way to attribute credit (or blame) across features. Unlike simpler techniques, SHAP values are consistent, locally accurate, and model-agnostic.</p>
 <hr>
-<h3 id="the-intuition-fair-credit-attribution">The Intuition: Fair Credit Attribution</h3>
+<h2 id="the-intuition-fair-credit-attribution">The Intuition: Fair Credit Attribution</h2>
 <p>Imagine three people - Alice, Bob, and Carol - collaborate on a project that earns $300,000. Who gets credit for what? The Shapley value from game theory answers this by asking: <em>on average, across every possible ordering in which these people could join the project, how much does each person&#x27;s addition increase the outcome?</em></p>
 <p>SHAP applies this same logic to features. For a single prediction:</p>
 <ul><li>Your model outputs a score of 0.82 (high recidivism risk)</li><li>SHAP asks: across all possible subsets of features, how much does each feature shift the prediction away from the average?</li><li>The result is a signed contribution value for every feature - positive means it pushed the prediction up, negative means it pushed it down</li></ul>
 <p><strong>The key property:</strong> the SHAP values for all features sum exactly to the difference between the model&#x27;s prediction and the global average prediction.</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code>model_output = base_value + shap(age) + shap(custody_status) + shap(race) + ...</code></pre>
 <hr>
-<h3 id="real-world-proof-compas-analysis">Real-World Proof: COMPAS Analysis</h3>
+<h2 id="real-world-proof-compas-analysis">Real-World Proof: COMPAS Analysis</h2>
 <p>We applied SHAP to the <a href="https://github.com/propublica/compas-analysis" target="_blank" rel="noreferrer noopener">ProPublica COMPAS dataset</a> to inspect what the biased model was actually using.</p>
-<h4 id="setup">Setup</h4>
+<h3 id="setup">Setup</h3>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python">import shap
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
@@ -235,7 +211,7 @@ model.fit(X_train, y_train)
 # Compute SHAP values (index [:, :, 1] selects the &quot;high risk&quot; class)
 explainer = shap.TreeExplainer(model)
 shap_values = explainer.shap_values(X_test)[:, :, 1]</code></pre>
-<h4 id="what-shap-revealed">What SHAP Revealed</h4>
+<h3 id="what-shap-revealed">What SHAP Revealed</h3>
 <p><strong>Actual output</strong> (mean absolute SHAP value per feature, this repo&#x27;s <code>COMPAS/compas-scores-raw.csv</code>):</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code>--- MEAN ABSOLUTE SHAP VALUES (biased model) ---
 
@@ -248,7 +224,7 @@ CustodyStatus_Probation     0.0165   (proxy)
 MaritalStatus_Divorced      0.0126</code></pre>
 <p><strong>The model&#x27;s single largest driver was race.</strong> <code>MaritalStatus_Single</code> was the second largest; <code>CustodyStatus_Probation</code> - a proxy for race - ranks fourth. Race alone accounted for roughly 48% of the top-5 features&#x27; combined influence (and roughly 42% of all features&#x27; combined influence).</p>
 <p>Without SHAP, you would not know this. The model&#x27;s accuracy numbers alone tell you nothing about which features drove individual predictions.</p>
-<h4 id="after-the-fix-fair-model-shap">After the Fix - Fair Model SHAP</h4>
+<h3 id="after-the-fix-fair-model-shap">After the Fix - Fair Model SHAP</h3>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python"># Fair feature set (race + proxy removed)
 X_fair = pd.get_dummies(df[[&#x27;Sex_Code_Text&#x27;, &#x27;MaritalStatus&#x27;]])
 X_train_fair, X_test_fair, y_train_fair, y_test_fair = train_test_split(
@@ -268,10 +244,10 @@ MaritalStatus_Married       0.0270
 MaritalStatus_Divorced      0.0195</code></pre>
 <p>Race is gone from the feature set. The model now distributes influence across legitimate remaining features. SHAP confirms the fix worked - not just at the aggregate fairness gap level, but at the level of individual decision logic.</p>
 <hr>
-<h3 id="detection-code-how-to-use-shap-in-practice">Detection Code: How to Use SHAP in Practice</h3>
-<h4 id="installation">Installation</h4>
+<h2 id="detection-code-how-to-use-shap-in-practice">Detection Code: How to Use SHAP in Practice</h2>
+<h3 id="installation">Installation</h3>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-bash">pip install shap</code></pre>
-<h4 id="for-tree-models-random-forest-xgboost-lightgbm">For Tree Models (Random Forest, XGBoost, LightGBM)</h4>
+<h3 id="for-tree-models-random-forest-xgboost-lightgbm">For Tree Models (Random Forest, XGBoost, LightGBM)</h3>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python">import shap
 
 # TreeExplainer is fast and exact for tree-based models
@@ -280,11 +256,11 @@ shap_values = explainer.shap_values(X_test)
 
 # shap_values shape: [n_samples, n_features] for binary classification (class 1)
 # For multi-class: list of arrays, one per class</code></pre>
-<h4 id="for-any-model-model-agnostic">For Any Model (Model-Agnostic)</h4>
+<h3 id="for-any-model-model-agnostic">For Any Model (Model-Agnostic)</h3>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python"># KernelExplainer works with any model; slower but universal
 explainer = shap.KernelExplainer(model.predict_proba, shap.sample(X_train, 100))
 shap_values = explainer.shap_values(X_test[:10])</code></pre>
-<h4 id="explaining-a-single-prediction">Explaining a Single Prediction</h4>
+<h3 id="explaining-a-single-prediction">Explaining a Single Prediction</h3>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python">def explain_decision(model, explainer, X_test, sample_idx):
     &quot;&quot;&quot;
     Return a sorted explanation for one prediction.
@@ -303,7 +279,7 @@ shap_values = explainer.shap_values(X_test[:10])</code></pre>
 
 # Actual output for test row 0 (a real high-risk COMPAS prediction):
 # [(&#x27;MaritalStatus_Single&#x27;, -0.122), (&#x27;race_binary&#x27;, +0.104), (&#x27;MaritalStatus_Significant Other&#x27;, +0.027), ...]</code></pre>
-<h4 id="bias-audit-using-shap">Bias Audit Using SHAP</h4>
+<h3 id="bias-audit-using-shap">Bias Audit Using SHAP</h3>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python">import numpy as np
 
 def shap_bias_audit(shap_values, feature_names, protected_features):
@@ -336,56 +312,80 @@ CustodyStatus_Probation       0.016462 PROTECTED OR PROXY
  MaritalStatus_Divorced       0.012589
     Sex_Code_Text_Male        0.006635</code></pre>
 <hr>
-<h3 id="shap-vs-other-explainability-methods">SHAP vs Other Explainability Methods</h3>
+<h2 id="shap-vs-other-explainability-methods">SHAP vs Other Explainability Methods</h2>
 <div class="explainer-table-wrap"><table class="explainer-table"><thead><tr><th scope="col">Method</th><th scope="col">Scope</th><th scope="col">Consistency</th><th scope="col">Model-Agnostic</th><th scope="col">Speed</th></tr></thead><tbody><tr><td><strong>SHAP</strong></td><td>Local + Global</td><td>✓ Mathematically guaranteed</td><td>✓ Yes</td><td>Medium–Fast</td></tr><tr><td>LIME</td><td>Local only</td><td>✗ Approximate</td><td>✓ Yes</td><td>Slow</td></tr><tr><td>Feature Importance (Gini)</td><td>Global only</td><td>✗ Biased toward high-cardinality</td><td>✗ Tree models only</td><td>Fast</td></tr><tr><td>Permutation Importance</td><td>Global only</td><td>Reasonable</td><td>✓ Yes</td><td>Medium</td></tr></tbody></table></div>
 <p>SHAP is the only method that is <strong>locally accurate</strong> (values sum exactly to the prediction), <strong>consistent</strong> (if a feature matters more, its SHAP value will be higher), and <strong>unified</strong> across model types. For fairness auditing specifically, local accuracy is essential - you need to know what drove <em>this specific decision</em>, not just what matters on average.</p>
 <hr>
-<h3 id="limitations">Limitations</h3>
+<h2 id="limitations">Limitations</h2>
 <p><strong>1. SHAP values explain the model, not the world.</strong> If your model is trained on biased data, SHAP will faithfully explain the biased decision. High SHAP for a legitimate feature doesn&#x27;t mean the feature is fair - it means the model used it heavily. Use SHAP alongside the proxy variable audit, not instead of it.</p>
 <p><strong>2. Correlation is not causation.</strong> SHAP measures how much each feature shifted the prediction. It does not tell you whether that feature <em>should</em> shift the prediction. A model can assign high SHAP to zip code without zip code being a valid criterion for the decision.</p>
 <p><strong>3. Computational cost at scale.</strong> KernelExplainer is slow for large datasets. TreeExplainer is fast for tree-based models, but SHAP for deep neural networks (DeepExplainer, GradientExplainer) is approximate and can be expensive.</p>
 <p><strong>4. SHAP values can mislead with correlated features.</strong> When two features are highly correlated (like <code>age</code> and <code>employment_tenure</code>), SHAP distributes the shared contribution between them in ways that can understate either feature&#x27;s individual influence. This is one more reason to run proxy variable detection <em>before</em> computing SHAP - so you already know which features are collinear.</p>
 <hr>
-<h3 id="the-bigger-picture">The Bigger Picture</h3>
+<h2 id="the-bigger-picture">The Bigger Picture</h2>
 <p>Explainability is not a nice-to-have. It is the mechanism by which accountability becomes possible. A person denied a loan, flagged as high-risk in a courtroom, or rejected by a hiring algorithm has a legitimate interest in knowing why. A company deploying these systems has a legal and ethical obligation to be able to answer that question.</p>
 <p>SHAP values do not fix bias. Removing protected attributes and proxy variables fixes bias. What SHAP does is make the model&#x27;s reasoning visible - so you can catch problems before deployment, explain decisions to the people affected by them, and demonstrate to auditors and regulators that the system is operating as intended.</p>
 <p>The pipeline is not complete until you can explain every decision the model makes.</p>
 <hr>
-<h3 id="related-concepts">Related Concepts</h3>
+<h2 id="related-concepts">Related Concepts</h2>
 <ul><li><a href="lime.html">What Is LIME?</a> - a local surrogate compared with exact attributions</li></ul>
 <hr>
-<h3 id="related-projects-in-this-repo">Related Projects in This Repo</h3>
-<ul><li><a href="../index.html#project-compas"><code>COMPAS/</code></a> - The biased and fair models where SHAP reveals race as the top driver</li><li><a href="../index.html#project-hiring"><code>AI Fair Recruitment/</code></a> - Gender + age influence exposed via feature attribution</li><li><a href="../index.html#project-credit"><code>German Credit Lending/</code></a> - Age and tenure SHAP contributions before and after mitigation</li><li><a href="proxy-variables.html"><code>explainers/proxy-variables.md</code></a> - What proxy variables are and how to detect them</li><li><a href="sampling-bias.html"><code>explainers/sampling-bias.md</code></a> - Why your training data may not represent the people your model affects</li></ul>
+<h2 id="related-projects-in-this-repo">Related Projects in This Repo</h2>
+<ul><li><a href="../audits/compas.html"><code>COMPAS/</code></a> - The biased and fair models where SHAP reveals race as the top driver</li><li><a href="../audits/ai-hiring.html"><code>AI Fair Recruitment/</code></a> - Gender + age influence exposed via feature attribution</li><li><a href="../audits/german-credit.html"><code>German Credit Lending/</code></a> - Age and tenure SHAP contributions before and after mitigation</li><li><a href="proxy-variables.html"><code>explainers/proxy-variables.md</code></a> - What proxy variables are and how to detect them</li><li><a href="sampling-bias.html"><code>explainers/sampling-bias.md</code></a> - Why your training data may not represent the people your model affects</li></ul>
 <hr>
-<h3 id="further-reading">Further Reading</h3>
+<h2 id="further-reading">Further Reading</h2>
 <ul><li><a href="https://arxiv.org/abs/1705.07874" target="_blank" rel="noreferrer noopener">Lundberg &amp; Lee: A Unified Approach to Interpreting Model Predictions (NeurIPS 2017)</a> - the original SHAP paper</li><li><a href="https://shap.readthedocs.io/" target="_blank" rel="noreferrer noopener">SHAP Documentation and Examples</a></li><li><a href="https://fairmlbook.org/" target="_blank" rel="noreferrer noopener">Barocas &amp; Hardt: Fairness and Machine Learning</a> - Chapter 6 covers interpretability in the context of fairness</li></ul>
 <hr>
 <p><em>Part of <a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noreferrer noopener">The Fair Code Project</a> - exposing and fixing algorithmic bias with real data and open code.</em></p></article>
-  </main>
+  </div>
 
-  <script>
-    (function () {
-      const toggle = document.getElementById('explainerThemeToggle');
-      const html = document.documentElement;
-      const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  <section class="wrap explainer-after" aria-label="Keep reading">
+    <nav class="pager" aria-label="Neighbouring explainers"><a href="sampling-bias.html"><span>Previous explainer</span><strong>Sampling Bias</strong></a><a href="disparate-impact.html" class="pager-next"><span>Next explainer</span><strong>Disparate Impact</strong></a></nav>
+    <div class="explainer-related"><h2>Related explainers</h2><ol class="ex-list"><li><a class="ex-item" href="proxy-variables.html"><span class="n">001</span><h3>Proxy Variables</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>Why removing race alone does not remove bias.</p></a></li><li><a class="ex-item" href="counterfactual-fairness.html"><span class="n">013</span><h3>Counterfactual Fairness</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>Would the outcome change if identity changed?</p></a></li><li><a class="ex-item" href="neural-networks.html"><span class="n">014</span><h3>Neural Networks</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>How complex models can hide simple bias.</p></a></li></ol></div>
+  </section>
+</main>
 
-      function syncTheme() {
-        const current = html.getAttribute('data-theme') || systemPref;
-        toggle.textContent = current === 'light' ? '☾' : '☀';
-        toggle.setAttribute('aria-label', current === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
-        toggle.setAttribute('aria-pressed', current === 'dark' ? 'true' : 'false');
-      }
-
-      syncTheme();
-
-      toggle.addEventListener('click', () => {
-        const current = html.getAttribute('data-theme') || systemPref;
-        const next = current === 'dark' ? 'light' : 'dark';
-        html.setAttribute('data-theme', next);
-        localStorage.setItem('fc-theme', next);
-        syncTheme();
-      });
-    })();
-  </script>
+<footer class="site-footer theme-dark" role="contentinfo">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="foot-claim">Measure the gap.<br>Redact the cause.<br><span class="foot-hl">Measure again.</span></p>
+      <div class="foot-cols">
+        <div>
+          <h2 class="foot-h">Explore</h2>
+          <ul>
+            <li><a href="../audits.html">Audits</a></li>
+            <li><a href="../explainers.html">Explainers</a></li>
+            <li><a href="../profiler.html">Profiler</a></li>
+            <li><a href="../benchmark.html">Benchmark</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Project</h2>
+          <ul>
+            <li><a href="../method.html">Method</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../about.html#roadmap">Roadmap</a></li>
+            <li><a href="../about.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Elsewhere</h2>
+          <ul>
+            <li><a href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer">GitHub <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">Instagram <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/yash-kewlani-7ab090357" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://github.com/yakew7/Fair-Code/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>&copy; 2026 Yash Kewlani. Fair Code is research and educational content, not legal, medical or compliance advice.</p>
+      <p><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">@thefaircodeproject</a></p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/explainer.js" defer></script>
 </body>
 </html>

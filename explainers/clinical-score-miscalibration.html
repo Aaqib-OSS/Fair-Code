@@ -28,70 +28,6 @@
 <meta name="twitter:title" content="Miscalibration in Clinical Risk Scores Across Groups · Fair Code">
 <meta name="twitter:description" content="Why a clinical risk score calibrated on average can be miscalibrated for one patient group, with reliability diagrams and per-group calibration slope code.">
 <meta name="twitter:image" content="https://www.thefaircode.xyz/assets/og/clinical-score-miscalibration.png">
-
-<link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
-
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='32' y='18' width='13' height='64' fill='%2314171A'/><rect x='32' y='18' width='42' height='13' fill='%2314171A'/><rect x='32' y='44' width='36' height='13' fill='%234F7A5B'/></svg>">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<script>
-  (function () {
-    const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    const saved = localStorage.getItem('fc-theme') || systemPref;
-    document.documentElement.setAttribute('data-theme', saved);
-  })();
-</script>
-<link rel="stylesheet" href="../assets/explainers.css">
-<style>
-  :root {
-    --bg: #f4f1e8;
-    --surface: #ebe7d9;
-    --border: #d9d3c0;
-    --border2: #bdb59c;
-    --accent: #a63a22;
-    --accent3: #2f6b4f;
-    --text: #36321f;
-    --muted: #7d7459;
-    --white: #1d1910;
-    --bias-track-bg: #e2dcc9;
-
-    --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
-    --sans: 'Archivo', 'Helvetica Neue', sans-serif;
-    --mono: 'IBM Plex Mono', 'SF Mono', monospace;
-  }
-
-  html[data-theme="dark"] {
-    --bg: #15130d;
-    --surface: #1c1912;
-    --border: #2e2a1f;
-    --border2: #443e2d;
-    --accent: #cf6f49;
-    --accent3: #79b294;
-    --text: #cfc7b0;
-    --muted: #8d8367;
-    --white: #f1e9d4;
-    --bias-track-bg: #242013;
-  }
-
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: var(--sans);
-    background: var(--bg);
-    color: var(--text);
-    -webkit-font-smoothing: antialiased;
-    transition: background 0.3s, color 0.3s;
-  }
-  a { color: inherit; }
-  ::selection { background: var(--accent); color: var(--bg); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -109,7 +45,7 @@
       "inDefinedTermSet": {
         "@type": "DefinedTermSet",
         "name": "Fair Code Explainers",
-        "url": "https://www.thefaircode.xyz/index.html#explainers"
+        "url": "https://www.thefaircode.xyz/explainers.html"
       },
       "datePublished": "2026-08-12",
       "dateModified": "2026-08-12"
@@ -149,7 +85,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Explainers",
-          "item": "https://www.thefaircode.xyz/index.html#explainers"
+          "item": "https://www.thefaircode.xyz/explainers.html"
         },
         {
           "@type": "ListItem",
@@ -162,48 +98,89 @@
   ]
 }
 </script>
+<link rel="icon" href="../assets/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+<link rel="preload" href="../assets/fonts/BricolageGrotesque-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    var pref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var saved = null;
+    try { saved = localStorage.getItem('fc-theme'); } catch (e) {}
+    d.setAttribute('data-theme', saved || pref);
+  })();
+</script>
+<link rel="stylesheet" href="../assets/site.css">
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
   window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
 </script>
+<script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="84e0aebf-44e1-466e-b2c6-62f75e1c36c7"></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/explainers.css">
 </head>
 <body class="explainer-page">
-  <a class="skip-link" href="#explainer-start">Skip to content</a>
-  <main class="explainer-shell is-ready" data-explainer-shell>
-    <div class="explainer-topbar">
-      <a class="explainer-back" href="../index.html#explainers">← Back to explainers</a>
-      <div class="explainer-topbar-actions">
-        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/clinical-score-miscalibration.md" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
-        <button class="explainer-theme-toggle" id="explainerThemeToggle" aria-label="Toggle theme" aria-pressed="false">☀</button>
-      </div>
+<a class="skip-link" href="#explainer-start">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol><symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.65-.2.65-.46v-1.7c-2.65.58-3.2-1.14-3.2-1.14-.43-1.1-1.06-1.4-1.06-1.4-.87-.6.07-.58.07-.58.96.07 1.47.99 1.47.99.85 1.46 2.24 1.04 2.78.8.09-.62.33-1.04.6-1.28-2.11-.24-4.33-1.06-4.33-4.7 0-1.04.37-1.88.98-2.55-.1-.24-.43-1.21.09-2.52 0 0 .8-.26 2.62.97a9 9 0 0 1 4.76 0c1.82-1.23 2.62-.97 2.62-.97.52 1.31.19 2.28.1 2.52.61.67.98 1.51.98 2.55 0 3.65-2.22 4.46-4.34 4.7.34.3.65.88.65 1.78v2.64c0 .26.16.56.66.46A9.5 9.5 0 0 0 12 2.5Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"/><path d="M15.5 8.5v-2a1.5 1.5 0 0 0-1.5-1.5H6.5A1.5 1.5 0 0 0 5 6.5V14a1.5 1.5 0 0 0 1.5 1.5h2"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></symbol><symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol></svg>
+<header class="site-nav" data-nav>
+  <div class="nav-bar wrap">
+    <a class="brand" href="../index.html" aria-label="Fair Code, home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="26" y="14" width="16" height="72" fill="currentColor"/><rect x="26" y="14" width="52" height="16" fill="currentColor"/><rect x="26" y="44" width="42" height="16" class="mark-bar"/></svg><span class="brand-name">Fair Code</span></a>
+    <nav class="nav-links" aria-label="Primary" id="primaryNav">
+      <ul>
+        <li><a href="../audits.html">Audits</a></li>
+        <li><a href="../explainers.html" aria-current="page">Explainers</a></li>
+        <li><a href="../profiler.html">Profiler</a></li>
+        <li><a href="../benchmark.html">Benchmark</a></li>
+        <li><a href="../method.html">Method</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <a class="nav-gh" href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-github"/></svg><span>GitHub</span></a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="ico ico-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><svg class="ico ico-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
+      <button class="icon-btn nav-burger" type="button" data-nav-toggle aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu"><svg class="ico ico-open" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><svg class="ico ico-close" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
     </div>
+  </div>
+</header>
+<div class="read-progress" aria-hidden="true"><i data-progress></i></div>
 
-    <section class="explainer-hero" id="explainer-start" tabindex="-1">
-      <div class="explainer-kicker">Explainer</div>
+<main>
+  <section class="explainer-hero" id="explainer-start" tabindex="-1">
+    <div class="wrap">
+      <a class="crumb" href="../explainers.html"><svg class="ico ico-back" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg> All explainers</a>
       <h1 class="explainer-headline">Miscalibration in Clinical Risk Scores Across Groups</h1>
       <p class="explainer-lede">The same risk score can mean a different real-world risk depending on the patient&#x27;s group.</p>
-      <p class="explainer-lede">Learn why a clinical risk score that is well-calibrated on average can still be miscalibrated for a specific patient group, so identical scores carry different real-world stakes. Covers reliability diagrams, calibration slope and intercept per group, why a shared score can be calibrated to the wrong target (as in Obermeyer et al. 2019), and why small subgroups make high-risk calibration hardest to verify. Anchored to the Healthcare Readmission audit with per-group reliability and calibration-slope detection code.</p>
-    </section>
+      <p class="explainer-summary">Learn why a clinical risk score that is well-calibrated on average can still be miscalibrated for a specific patient group, so identical scores carry different real-world stakes. Covers reliability diagrams, calibration slope and intercept per group, why a shared score can be calibrated to the wrong target (as in Obermeyer et al. 2019), and why small subgroups make high-risk calibration hardest to verify. Anchored to the Healthcare Readmission audit with per-group reliability and calibration-slope detection code.</p>
+      <div class="explainer-meta">
+        <span class="explainer-tags"><a class="tag" href="../explainers.html?tag=metrics">Metrics</a><a class="tag" href="../explainers.html?tag=detection">Detection</a><a class="tag" href="../explainers.html?tag=healthcare">Healthcare</a></span>
+        <span class="explainer-facts">8 min read · No. 037 of 114</span>
+        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/clinical-score-miscalibration.md" target="_blank" rel="noopener noreferrer">Edit on GitHub</a>
+      </div>
+    </div>
+  </section>
 
+  <div class="wrap explainer-layout">
+    <aside class="explainer-toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#the-one-sentence-definition">The One-Sentence Definition</a></li><li><a href="#why-it-matters">Why It Matters</a></li><li><a href="#core-concept-why-averaging-hides-this">Core Concept: Why Averaging Hides This</a></li><li><a href="#concrete-example-healthcare-readmission-audit-06">Concrete Example: Healthcare Readmission - Audit 06</a></li><li><a href="#detection-code">Detection Code</a></li><li><a href="#limitations">Limitations</a></li><li><a href="#related-concepts">Related Concepts</a></li><li><a href="#related-projects-in-this-repo">Related Projects in This Repo</a></li><li><a href="#further-reading">Further Reading</a></li></ol></aside>
     <article class="explainer-content"><blockquote><p><em>A &quot;20% risk of readmission&quot; score is not a fact about the patient - it is a claim about how often people who get this score actually come back. If that claim only holds for the majority of patients the model was trained on, the same number can be a fair warning for one group and a false reassurance for another.</em></p></blockquote>
-<h3 id="the-one-sentence-definition">The One-Sentence Definition</h3>
+<h2 id="the-one-sentence-definition">The One-Sentence Definition</h2>
 <p><strong>Miscalibration across groups</strong> means a clinical risk score that is well-calibrated overall - its &quot;X% risk&quot; predictions match real-world outcome rates on average - can still be wrong in opposite directions for different patient groups, so the same score corresponds to a different real-world risk depending on who receives it.</p>
-<h3 id="why-it-matters">Why It Matters</h3>
+<h2 id="why-it-matters">Why It Matters</h2>
 <p>A calibration curve (or reliability diagram) checks whether a model&#x27;s predicted probabilities track reality: among every patient scored &quot;30% risk,&quot; roughly 30% should actually experience the outcome. Most clinical validation studies stop at this single, aggregate curve, and a model can pass it easily - because the curve is an average across the whole population, and a large majority group&#x27;s good calibration can offset a smaller group&#x27;s bad calibration without moving the overall line.</p>
 <p>That average hides the question a fairness audit actually needs answered: is the score equally trustworthy <em>within</em> every group at the point clinicians act on it? A well-calibrated-on-average sepsis or readmission score can systematically overestimate risk for one group and underestimate it for another. Overestimation wastes clinical attention and can justify more aggressive, costly intervention than a patient needs. Underestimation is worse: a patient who is quietly higher-risk than their score suggests gets triaged as routine, and nobody notices until the outcome the score was supposed to predict has already happened.</p>
 <p>This is different from the accuracy or demographic-parity gaps covered elsewhere in this repo. A model can have identical accuracy and an identical positive-prediction rate across two groups and still be miscalibrated for one of them, because calibration is about what a given score <em>means</em>, not about how often the model fires or how often it is right on average. See <a href="calibration.html">Calibration</a> for the general definition and the COMPAS case where calibration and equalized odds are shown to be mutually exclusive when base rates differ - the same mathematics applies here, it just shows up in a risk score instead of a recidivism tool.</p>
-<h3 id="core-concept-why-averaging-hides-this">Core Concept: Why Averaging Hides This</h3>
+<h2 id="core-concept-why-averaging-hides-this">Core Concept: Why Averaging Hides This</h2>
 <p>Reliability diagrams bin predictions (for example 0-10%, 10-20%, 20-30%, ...) and compare the mean predicted probability in each bin to the actual outcome rate of the patients in it. Two numbers usually summarize the curve:</p>
 <ul><li><strong>Calibration intercept</strong> - whether predictions are systematically too high or too low overall (an intercept away from 0 means the whole curve is shifted).</li><li><strong>Calibration slope</strong> - whether the model&#x27;s predictions are too extreme or too flat (a slope below 1 means high scores are overconfident and low scores are under-confident; the reverse for a slope above 1).</li></ul>
 <p>A single aggregate reliability diagram computes both numbers once, over everyone. Split the same predictions by group and each group gets its own intercept and slope - and there is no mathematical reason for those to match, especially when a training population is dominated by one group. A model trained mostly on one group&#x27;s outcome patterns will fit that group&#x27;s slope and intercept well; a smaller subgroup&#x27;s curve can bend away from the diagonal in either direction while the pooled curve still looks fine, because its errors are outnumbered in the average.</p>
 <p>This is exactly what happened in Obermeyer et al.&#x27;s widely cited 2019 audit of a commercial population-health algorithm used on millions of US patients: the tool predicted <em>future healthcare cost</em> as a proxy for <em>future health need</em>, and it was well-calibrated for that proxy. But at any shared predicted-cost score, Black patients were on average sicker than White patients (more chronic conditions, worse lab values) - because less money had historically been spent on their care for reasons unrelated to how sick they were. The score was calibrated to cost. It was silently miscalibrated to health.</p>
 <p>A revised-calculator study of cardiovascular risk scores found the same shape of problem in a different tool: Yadlowsky et al. (2018) re-evaluated the widely used Pooled Cohort Equations for predicting atherosclerotic cardiovascular disease and found the equations overestimated risk in some race/sex/age strata and underestimated it in others, at the exact score thresholds that trigger a statin prescription - meaning the calculator&#x27;s single validated &quot;well-calibrated&quot; reputation was hiding threshold-level miscalibration for the specific groups clinicians use it to make prescribing decisions about.</p>
-<h3 id="concrete-example-healthcare-readmission-audit-06">Concrete Example: Healthcare Readmission - Audit 06</h3>
+<h2 id="concrete-example-healthcare-readmission-audit-06">Concrete Example: Healthcare Readmission - Audit 06</h2>
 <p>Audit 06 predicts 30-day hospital readmission from the Diabetes 130-US Hospitals dataset. Running a reliability check (illustrative code below, not <code>unfair.py</code>/<code>fair.py</code> and not a published Audit 06 result - this doesn&#x27;t touch any frozen file) against the same dataset by race shows why a single dataset can tell two different calibration stories depending on where you look:</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-text">Caucasian (n=15,247)
   predicted 0-10%:  mean predicted 7.8%  | actual rate  8.1%   (n=6,008)
@@ -215,7 +192,7 @@ African American (n=3,815)
   predicted 10-20%: mean predicted 13.3% | actual rate 12.3%   (n=2,190)
   predicted 20%+:   mean predicted 23.8% | actual rate 23.4%   (n=128)</code></pre>
 <p>In the two lower bins - which hold the vast majority of both groups - calibration is close for both races, within a point or two either way. That is a genuinely reassuring result, and it would be dishonest to manufacture a bigger gap than the data shows. But look at the group sizes in the highest-risk bin: 363 Caucasian patients versus only 128 African American patients, a quarter of the sample the calibration claim for that bin actually rests on. That bin is exactly where a clinician would want the score to be most trustworthy - it is the group flagged as highest risk - and it is exactly where this dataset gives the least statistical power to confirm it. A model can look calibrated for a small subgroup&#x27;s high-risk bin purely because there were too few patients in it to detect a real gap, not because the gap isn&#x27;t there. This is the practical failure mode: it is not that the score is visibly wrong, it is that there usually isn&#x27;t enough data in the group and bin that matter most to know.</p>
-<h3 id="detection-code">Detection Code</h3>
+<h2 id="detection-code">Detection Code</h2>
 <p>Computes a per-group reliability table and a calibration slope/intercept summary, so a subgroup that is systematically over- or under-scored cannot hide inside a model that looks calibrated on average.</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python">import numpy as np
 import pandas as pd
@@ -286,47 +263,71 @@ def calibration_slope_intercept(y_true, y_prob, group, min_group_size=50):
 # Usage example
 # table = reliability_table(readmission_df[&quot;readmitted&quot;], readmission_df[&quot;predicted_prob&quot;], readmission_df[&quot;race&quot;])
 # summary = calibration_slope_intercept(readmission_df[&quot;readmitted&quot;], readmission_df[&quot;predicted_prob&quot;], readmission_df[&quot;race&quot;])</code></pre>
-<h3 id="limitations">Limitations</h3>
-<h4 id="1-calibration-and-equalized-error-rates-cannot-both-hold-when-base-rates-differ">1. Calibration and equalized error rates cannot both hold when base rates differ</h4>
+<h2 id="limitations">Limitations</h2>
+<h3 id="1-calibration-and-equalized-error-rates-cannot-both-hold-when-base-rates-differ">1. Calibration and equalized error rates cannot both hold when base rates differ</h3>
 <p>Chouldechova (2017) proved that if two groups have different base rates for the outcome, a score cannot simultaneously be calibrated for both groups <em>and</em> have equal false-positive and false-negative rates between them. Fixing calibration can widen an error-rate gap, and vice versa - see <a href="fairness-metric-conflicts.html">Fairness Metric Conflicts</a>. There is no calibration fix that avoids this trade-off; there is only a documented choice of which property to prioritize.</p>
-<h4 id="2-bin-choice-changes-what-a-reliability-diagram-shows">2. Bin choice changes what a reliability diagram shows</h4>
+<h3 id="2-bin-choice-changes-what-a-reliability-diagram-shows">2. Bin choice changes what a reliability diagram shows</h3>
 <p>Coarse bins (as used above) can average away a miscalibration that only appears in a narrow score range; very fine bins fragment small groups until every bucket is too small to trust (see Limitation 3). Report the bin width used and check that the finding is stable across a couple of reasonable choices before treating it as real.</p>
-<h4 id="3-small-subgroups-produce-unreliable-calibration-slopes">3. Small subgroups produce unreliable calibration slopes</h4>
+<h3 id="3-small-subgroups-produce-unreliable-calibration-slopes">3. Small subgroups produce unreliable calibration slopes</h3>
 <p>A calibration slope or a reliability bucket fit on a few dozen events has a wide confidence interval - the Healthcare Readmission example above is a direct illustration of this, not a hypothetical caveat. Always report the bucket or group size next to the number, and treat a clean-looking calibration curve on a small group as inconclusive, not as proof of fairness.</p>
-<h4 id="4-calibration-to-a-proxy-target-is-not-calibration-to-the-target-that-matters">4. Calibration to a proxy target is not calibration to the target that matters</h4>
+<h3 id="4-calibration-to-a-proxy-target-is-not-calibration-to-the-target-that-matters">4. Calibration to a proxy target is not calibration to the target that matters</h3>
 <p>A score can be perfectly calibrated to whatever label it was trained on and still be the wrong label to calibrate to, exactly as in the Obermeyer case where the model was calibrated to healthcare cost rather than health need. Checking calibration says nothing about whether the outcome variable itself was a fair choice - that is a separate question, addressed in <a href="label-bias.html">Label Bias</a>.</p>
-<h3 id="related-concepts">Related Concepts</h3>
+<h2 id="related-concepts">Related Concepts</h2>
 <ul><li><a href="calibration.html">Calibration</a> - the general definition, the COMPAS calibration-vs-equalized-odds trade-off, and the Chouldechova (2017) impossibility result this explainer builds on.</li><li><a href="confusion-matrix.html">Confusion Matrix</a> - the true/false positive and negative counts that a reliability diagram&#x27;s bins are built from at any given threshold.</li><li><a href="accuracy-not-enough-healthcare-ai.html">Why Accuracy Is Not Enough in Healthcare AI</a> - the companion failure mode: a model can hit identical per-group accuracy while missing far more true cases in one group, the same way it can hit identical per-group calibration while over- or under-stating risk for one group.</li><li><a href="label-bias.html">Label Bias</a> - what happens when the target a score is calibrated to (cost, an arrest, a diagnosis) is itself a biased proxy for the outcome that actually matters.</li></ul>
-<h3 id="related-projects-in-this-repo">Related Projects in This Repo</h3>
-<ul><li><a href="../index.html#project-readmission"><code>Healthcare Readmission/</code></a> - the dataset behind the reliability table above; its highest-risk bucket is exactly the small-subgroup calibration trap this explainer describes.</li><li><a href="../index.html#project-insurance"><code>Insurance Denial/</code></a> - a second health-adjacent audit where a risk score&#x27;s per-group trustworthiness, not just its accuracy, decides who is over- or under-flagged for a costly claim review.</li></ul>
-<h3 id="further-reading">Further Reading</h3>
+<h2 id="related-projects-in-this-repo">Related Projects in This Repo</h2>
+<ul><li><a href="../audits/healthcare-readmission.html"><code>Healthcare Readmission/</code></a> - the dataset behind the reliability table above; its highest-risk bucket is exactly the small-subgroup calibration trap this explainer describes.</li><li><a href="../audits/insurance-denial.html"><code>Insurance Denial/</code></a> - a second health-adjacent audit where a risk score&#x27;s per-group trustworthiness, not just its accuracy, decides who is over- or under-flagged for a costly claim review.</li></ul>
+<h2 id="further-reading">Further Reading</h2>
 <ul><li><a href="https://www.science.org/doi/10.1126/science.aax2342" target="_blank" rel="noreferrer noopener">Obermeyer, Z., Powers, B., Vogeli, C., Mullainathan, S. (2019): Dissecting racial bias in an algorithm used to manage the health of populations</a> - a risk score well-calibrated to its training target (cost) that was silently miscalibrated to the target that mattered (health need) across race.</li><li><a href="https://www.acpjournals.org/doi/10.7326/M17-3011" target="_blank" rel="noreferrer noopener">Yadlowsky, S., Hayward, R.A., Sussman, J.B., McClelland, R.L., Min, Y.I., Basu, S. (2018): Clinical Implications of Revised Pooled Cohort Equations for Estimating Atherosclerotic Cardiovascular Disease Risk</a> - a widely used cardiovascular risk calculator shown to over- and under-estimate risk in different demographic strata at the exact thresholds used to decide statin prescriptions.</li><li><a href="https://www.jclinepi.com/article/S0895-4356(15" target="_blank" rel="noreferrer noopener">Van Calster, B., Nieboer, D., Vergouwe, Y., De Cock, B., Pencina, M.J., Steyerberg, E.W. (2016): A calibration hierarchy for risk models was defined: from utopia to empirical data</a>00512-7/fulltext) - the formal definitions behind calibration-in-the-large, calibration slope, and the finer hierarchy of calibration this explainer&#x27;s detection code implements a slice of.</li></ul>
 <p><em>Part of <a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noreferrer noopener">The Fair Code Project</a> - exposing and fixing algorithmic bias with real data and open code.</em></p></article>
-  </main>
+  </div>
 
-  <script>
-    (function () {
-      const toggle = document.getElementById('explainerThemeToggle');
-      const html = document.documentElement;
-      const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  <section class="wrap explainer-after" aria-label="Keep reading">
+    <nav class="pager" aria-label="Neighbouring explainers"><a href="accuracy-not-enough-healthcare-ai.html"><span>Previous explainer</span><strong>Why Accuracy Is Not Enough in Healthcare AI</strong></a><a href="missing-data-bias-ehr.html" class="pager-next"><span>Next explainer</span><strong>Missing Data as Bias in Electronic Health Records</strong></a></nav>
+    <div class="explainer-related"><h2>Related explainers</h2><ol class="ex-list"><li><a class="ex-item" href="accuracy-not-enough-healthcare-ai.html"><span class="n">036</span><h3>Why Accuracy Is Not Enough in Healthcare AI</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>A 95% accurate model can still miss the sickest patients in one group.</p></a></li><li><a class="ex-item" href="obermeyer-cost-proxy.html"><span class="n">040</span><h3>The Obermeyer Case: When Cost Becomes a Proxy for Health Need</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>How predicting healthcare spending instead of illness systematically under-refers sicker Black patients.</p></a></li><li><a class="ex-item" href="underdiagnosis-bias.html"><span class="n">041</span><h3>Underdiagnosis Bias in Healthcare AI</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>When the label itself is sicker for one group.</p></a></li></ol></div>
+  </section>
+</main>
 
-      function syncTheme() {
-        const current = html.getAttribute('data-theme') || systemPref;
-        toggle.textContent = current === 'light' ? '☾' : '☀';
-        toggle.setAttribute('aria-label', current === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
-        toggle.setAttribute('aria-pressed', current === 'dark' ? 'true' : 'false');
-      }
-
-      syncTheme();
-
-      toggle.addEventListener('click', () => {
-        const current = html.getAttribute('data-theme') || systemPref;
-        const next = current === 'dark' ? 'light' : 'dark';
-        html.setAttribute('data-theme', next);
-        localStorage.setItem('fc-theme', next);
-        syncTheme();
-      });
-    })();
-  </script>
+<footer class="site-footer theme-dark" role="contentinfo">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="foot-claim">Measure the gap.<br>Redact the cause.<br><span class="foot-hl">Measure again.</span></p>
+      <div class="foot-cols">
+        <div>
+          <h2 class="foot-h">Explore</h2>
+          <ul>
+            <li><a href="../audits.html">Audits</a></li>
+            <li><a href="../explainers.html">Explainers</a></li>
+            <li><a href="../profiler.html">Profiler</a></li>
+            <li><a href="../benchmark.html">Benchmark</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Project</h2>
+          <ul>
+            <li><a href="../method.html">Method</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../about.html#roadmap">Roadmap</a></li>
+            <li><a href="../about.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Elsewhere</h2>
+          <ul>
+            <li><a href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer">GitHub <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">Instagram <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/yash-kewlani-7ab090357" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://github.com/yakew7/Fair-Code/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>&copy; 2026 Yash Kewlani. Fair Code is research and educational content, not legal, medical or compliance advice.</p>
+      <p><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">@thefaircodeproject</a></p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/explainer.js" defer></script>
 </body>
 </html>

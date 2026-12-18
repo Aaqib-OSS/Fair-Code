@@ -28,70 +28,6 @@
 <meta name="twitter:title" content="How AI Detects Patterns · Fair Code">
 <meta name="twitter:description" content="Learn how a Random Forest finds patterns through splits, tree aggregation, and feature importance.">
 <meta name="twitter:image" content="https://www.thefaircode.xyz/assets/og/how-ai-detects-patterns.png">
-
-<link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
-
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='32' y='18' width='13' height='64' fill='%2314171A'/><rect x='32' y='18' width='42' height='13' fill='%2314171A'/><rect x='32' y='44' width='36' height='13' fill='%234F7A5B'/></svg>">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<script>
-  (function () {
-    const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    const saved = localStorage.getItem('fc-theme') || systemPref;
-    document.documentElement.setAttribute('data-theme', saved);
-  })();
-</script>
-<link rel="stylesheet" href="../assets/explainers.css">
-<style>
-  :root {
-    --bg: #f4f1e8;
-    --surface: #ebe7d9;
-    --border: #d9d3c0;
-    --border2: #bdb59c;
-    --accent: #a63a22;
-    --accent3: #2f6b4f;
-    --text: #36321f;
-    --muted: #7d7459;
-    --white: #1d1910;
-    --bias-track-bg: #e2dcc9;
-
-    --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
-    --sans: 'Archivo', 'Helvetica Neue', sans-serif;
-    --mono: 'IBM Plex Mono', 'SF Mono', monospace;
-  }
-
-  html[data-theme="dark"] {
-    --bg: #15130d;
-    --surface: #1c1912;
-    --border: #2e2a1f;
-    --border2: #443e2d;
-    --accent: #cf6f49;
-    --accent3: #79b294;
-    --text: #cfc7b0;
-    --muted: #8d8367;
-    --white: #f1e9d4;
-    --bias-track-bg: #242013;
-  }
-
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: var(--sans);
-    background: var(--bg);
-    color: var(--text);
-    -webkit-font-smoothing: antialiased;
-    transition: background 0.3s, color 0.3s;
-  }
-  a { color: inherit; }
-  ::selection { background: var(--accent); color: var(--bg); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -109,7 +45,7 @@
       "inDefinedTermSet": {
         "@type": "DefinedTermSet",
         "name": "Fair Code Explainers",
-        "url": "https://www.thefaircode.xyz/index.html#explainers"
+        "url": "https://www.thefaircode.xyz/explainers.html"
       },
       "datePublished": "2026-06-12",
       "dateModified": "2026-10-24"
@@ -149,7 +85,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Explainers",
-          "item": "https://www.thefaircode.xyz/index.html#explainers"
+          "item": "https://www.thefaircode.xyz/explainers.html"
         },
         {
           "@type": "ListItem",
@@ -162,47 +98,88 @@
   ]
 }
 </script>
+<link rel="icon" href="../assets/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+<link rel="preload" href="../assets/fonts/BricolageGrotesque-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    var pref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var saved = null;
+    try { saved = localStorage.getItem('fc-theme'); } catch (e) {}
+    d.setAttribute('data-theme', saved || pref);
+  })();
+</script>
+<link rel="stylesheet" href="../assets/site.css">
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
   window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
 </script>
+<script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="84e0aebf-44e1-466e-b2c6-62f75e1c36c7"></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/explainers.css">
 </head>
 <body class="explainer-page">
-  <a class="skip-link" href="#explainer-start">Skip to content</a>
-  <main class="explainer-shell is-ready" data-explainer-shell>
-    <div class="explainer-topbar">
-      <a class="explainer-back" href="../index.html#explainers">← Back to explainers</a>
-      <div class="explainer-topbar-actions">
-        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/how-ai-detects-patterns.md" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
-        <button class="explainer-theme-toggle" id="explainerThemeToggle" aria-label="Toggle theme" aria-pressed="false">☀</button>
-      </div>
+<a class="skip-link" href="#explainer-start">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol><symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.65-.2.65-.46v-1.7c-2.65.58-3.2-1.14-3.2-1.14-.43-1.1-1.06-1.4-1.06-1.4-.87-.6.07-.58.07-.58.96.07 1.47.99 1.47.99.85 1.46 2.24 1.04 2.78.8.09-.62.33-1.04.6-1.28-2.11-.24-4.33-1.06-4.33-4.7 0-1.04.37-1.88.98-2.55-.1-.24-.43-1.21.09-2.52 0 0 .8-.26 2.62.97a9 9 0 0 1 4.76 0c1.82-1.23 2.62-.97 2.62-.97.52 1.31.19 2.28.1 2.52.61.67.98 1.51.98 2.55 0 3.65-2.22 4.46-4.34 4.7.34.3.65.88.65 1.78v2.64c0 .26.16.56.66.46A9.5 9.5 0 0 0 12 2.5Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"/><path d="M15.5 8.5v-2a1.5 1.5 0 0 0-1.5-1.5H6.5A1.5 1.5 0 0 0 5 6.5V14a1.5 1.5 0 0 0 1.5 1.5h2"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></symbol><symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol></svg>
+<header class="site-nav" data-nav>
+  <div class="nav-bar wrap">
+    <a class="brand" href="../index.html" aria-label="Fair Code, home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="26" y="14" width="16" height="72" fill="currentColor"/><rect x="26" y="14" width="52" height="16" fill="currentColor"/><rect x="26" y="44" width="42" height="16" class="mark-bar"/></svg><span class="brand-name">Fair Code</span></a>
+    <nav class="nav-links" aria-label="Primary" id="primaryNav">
+      <ul>
+        <li><a href="../audits.html">Audits</a></li>
+        <li><a href="../explainers.html" aria-current="page">Explainers</a></li>
+        <li><a href="../profiler.html">Profiler</a></li>
+        <li><a href="../benchmark.html">Benchmark</a></li>
+        <li><a href="../method.html">Method</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <a class="nav-gh" href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-github"/></svg><span>GitHub</span></a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="ico ico-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><svg class="ico ico-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
+      <button class="icon-btn nav-burger" type="button" data-nav-toggle aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu"><svg class="ico ico-open" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><svg class="ico ico-close" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
     </div>
+  </div>
+</header>
+<div class="read-progress" aria-hidden="true"><i data-progress></i></div>
 
-    <section class="explainer-hero" id="explainer-start" tabindex="-1">
-      <div class="explainer-kicker">Explainer</div>
+<main>
+  <section class="explainer-hero" id="explainer-start" tabindex="-1">
+    <div class="wrap">
+      <a class="crumb" href="../explainers.html"><svg class="ico ico-back" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg> All explainers</a>
       <h1 class="explainer-headline">How AI Detects Patterns</h1>
       <p class="explainer-lede">A model can&#x27;t tell a cause from a proxy</p>
-      <p class="explainer-lede">Learn how a Random Forest finds patterns through splits, tree aggregation, and feature importance. See why a high importance score means reliance, not justification.</p>
-    </section>
+      <p class="explainer-summary">Learn how a Random Forest finds patterns through splits, tree aggregation, and feature importance. See why a high importance score means reliance, not justification.</p>
+      <div class="explainer-meta">
+        <span class="explainer-tags"><a class="tag" href="../explainers.html?tag=explainability">Explainability</a></span>
+        <span class="explainer-facts">6 min read · No. 020 of 114</span>
+        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/how-ai-detects-patterns.md" target="_blank" rel="noopener noreferrer">Edit on GitHub</a>
+      </div>
+    </div>
+  </section>
 
+  <div class="wrap explainer-layout">
+    <aside class="explainer-toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#the-one-sentence-definition">The One-Sentence Definition</a></li><li><a href="#why-it-matters">Why It Matters</a></li><li><a href="#how-the-pattern-search-works">How the Pattern Search Works</a></li><li><a href="#concrete-example-compas-audit-01">Concrete Example: COMPAS - Audit 01</a></li><li><a href="#detection-code">Detection Code</a></li><li><a href="#limitations-and-trade-offs">Limitations and Trade-offs</a></li><li><a href="#related-concepts">Related Concepts</a></li><li><a href="#related-projects-in-this-repo">Related Projects in This Repo</a></li><li><a href="#further-reading">Further Reading</a></li></ol></aside>
     <article class="explainer-content"><blockquote><p><em>A model doesn&#x27;t know what a &quot;pattern&quot; is - it only knows which numbers tend to move together, and it will use any number that moves together with the target, including the ones that encode race, sex, or age.</em></p></blockquote>
-<h3 id="the-one-sentence-definition">The One-Sentence Definition</h3>
+<h2 id="the-one-sentence-definition">The One-Sentence Definition</h2>
 <p><strong>Pattern detection</strong> in machine learning is the process by which a model finds statistical correlations between input features and an outcome, weighting and combining those correlations to produce a prediction - with no built-in distinction between a causal pattern and a discriminatory one.</p>
-<h3 id="why-it-matters">Why It Matters</h3>
+<h2 id="why-it-matters">Why It Matters</h2>
 <p>Every audit in this repo runs on the same underlying mechanism: a Random Forest Classifier finds patterns in <code>unfair.py</code> and the exact same patterns, minus a few columns, in <code>fair.py</code>. The gap between those two runs is the entire story of algorithmic bias. In hiring, lending, healthcare, and criminal justice, the &quot;pattern&quot; the model found was often a historical record of who got hired, approved, treated, or detained - not a measure of who deserved to be.</p>
 <p>The non-obvious part is this: pattern detection has no concept of &quot;should.&quot; A Random Forest does not know that <code>CustodyStatus</code> reflects decades of over-policing rather than individual criminality. It only knows that <code>CustodyStatus</code> and <code>race</code> move together, and that both move together with the recidivism label. From the model&#x27;s point of view, a proxy and a cause look identical - both are just columns with high feature importance.</p>
-<h3 id="how-the-pattern-search-works">How the Pattern Search Works</h3>
+<h2 id="how-the-pattern-search-works">How the Pattern Search Works</h2>
 <p>A Random Forest Classifier - the model used across every audit in this repo - detects patterns through three mechanisms working together.</p>
-<h4 id="1-splitting-on-feature-thresholds">1. Splitting on feature thresholds</h4>
+<h3 id="1-splitting-on-feature-thresholds">1. Splitting on feature thresholds</h3>
 <p>Each decision tree in the forest repeatedly asks yes/no questions about feature values: &quot;Is <code>employment</code> ≥ 7 years?&quot;, &quot;Is <code>payer_code</code> == Medicaid?&quot;. A split is chosen because it best separates the training examples by outcome. The tree does not ask whether the split is <em>fair</em> - only whether it is <em>informative</em>.</p>
-<h4 id="2-aggregating-across-many-trees">2. Aggregating across many trees</h4>
+<h3 id="2-aggregating-across-many-trees">2. Aggregating across many trees</h3>
 <p>A single tree overfits to noise. A forest of 100 trees (<code>n_estimators=100</code>, as used throughout this repo), each trained on a random subset of data and features, averages out that noise. What survives the averaging are the patterns that are <em>consistently</em> useful - which includes consistent societal patterns, not just consistent physical ones.</p>
-<h4 id="3-ranking-features-by-importance">3. Ranking features by importance</h4>
+<h3 id="3-ranking-features-by-importance">3. Ranking features by importance</h3>
 <p>After training, each feature gets an importance score based on how much it improved splits across the forest. In the COMPAS audit, <code>race_binary</code> scores highly - not because the model was told it matters, but because it correlated with the recidivism label in the training data. <code>CustodyStatus</code>, despite also correlating with race (see <a href="confounding-variable.html">confounding-variable.md</a>), ends up with much lower importance here - a reminder that &quot;correlates with a protected attribute&quot; and &quot;is highly ranked by this particular model&quot; are different claims.</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python"># Feature importance after training on COMPAS data (importances summed
 # back to their source column, since pd.get_dummies() one-hot-encodes
@@ -215,7 +192,7 @@ print(importances.sort_values(ascending=False).head())
 # CustodyStatus    0.0517
 # Sex_Code_Text    0.0391</code></pre>
 <p>A high importance score tells you the model relied on that feature. It does not tell you <em>why</em> the feature and the outcome are correlated - that requires the proxy analysis covered in <a href="proxy-variables.html">proxy-variables.md</a>.</p>
-<h3 id="concrete-example-compas-audit-01">Concrete Example: COMPAS - Audit 01</h3>
+<h2 id="concrete-example-compas-audit-01">Concrete Example: COMPAS - Audit 01</h2>
 <p>The COMPAS dataset gives a Random Forest two protected-adjacent features: <code>race</code> and <code>CustodyStatus</code>. Trained on these alongside other inputs, the model produces an 87.16% high-risk flag rate for Black defendants versus 0.40% for White defendants - an 86.77% fairness gap.</p>
 <p>The pattern the model found was real, in the sense that it exists in the data. Black defendants in this dataset genuinely were flagged at higher rates historically. But the pattern is not a measure of who is more likely to reoffend - it is a measure of who was more likely to be <em>flagged</em> by a system already shaped by over-policing.</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python"># unfair.py pattern: race_binary and CustodyStatus both carry signal
@@ -225,7 +202,7 @@ X = pd.get_dummies(df[[&#x27;Sex_Code_Text&#x27;, &#x27;MaritalStatus&#x27;, &#x
 model = RandomForestClassifier(n_estimators=100, random_state=42)
 model.fit(X_train, y_train)</code></pre>
 <p>When <code>race_binary</code> is dropped and <code>CustodyStatus</code> is kept, the gap falls from 86.77pp to 18.38pp - a ~79% reduction from dropping race alone, not &quot;barely moves.&quot; Only when both <code>race_binary</code> and <code>CustodyStatus</code> are removed does the gap fall further to 15.69%, an 82% reduction overall from the original 86.77pp. <code>CustodyStatus</code>&#x27;s own marginal contribution beyond race is therefore only about 2.7 percentage points - it does not &quot;reconstruct&quot; the racial gap on its own, despite correlating with race (see <a href="confounding-variable.html">confounding-variable.md</a> for how that correlation still matters even at low feature importance).</p>
-<h3 id="detection-code">Detection Code</h3>
+<h2 id="detection-code">Detection Code</h2>
 <p>The following functions inspect what patterns a trained model relied on, and flag features whose importance may be inflated by correlation with a protected attribute.</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python">import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
@@ -280,48 +257,72 @@ def flag_correlated_patterns(df, protected_attr, candidate_features, threshold=0
 # Usage example
 # importances = get_pattern_reliance(model, X_train.columns)
 # flags = flag_correlated_patterns(df, &quot;race&quot;, [&quot;CustodyStatus&quot;, &quot;Sex_Code_Text&quot;])</code></pre>
-<h3 id="limitations-and-trade-offs">Limitations and Trade-offs</h3>
-<h4 id="1-importance-scores-show-reliance-not-causation">1. Importance scores show reliance, not causation</h4>
+<h2 id="limitations-and-trade-offs">Limitations and Trade-offs</h2>
+<h3 id="1-importance-scores-show-reliance-not-causation">1. Importance scores show reliance, not causation</h3>
 <p>A high feature importance score means the model used that feature heavily. It does not mean the feature <em>causes</em> the outcome. <code>CustodyStatus</code> and recidivism are correlated through a shared history of policing patterns, not through a direct causal link from custody status to future behavior. Distinguishing correlation from causation requires domain knowledge the model does not have.</p>
-<h4 id="2-removing-high-importance-features-can-shift-the-pattern-elsewhere">2. Removing high-importance features can shift the pattern elsewhere</h4>
+<h3 id="2-removing-high-importance-features-can-shift-the-pattern-elsewhere">2. Removing high-importance features can shift the pattern elsewhere</h3>
 <p>When a strongly relied-upon feature is dropped, the forest does not simply &quot;give up&quot; on the pattern - it redistributes importance to whatever remaining features are next most useful for the split, whether or not those features are the ones a human would expect. In the COMPAS audit, dropping <code>race_binary</code> redistributes most of its importance to <code>MaritalStatus</code>, not to <code>CustodyStatus</code> - importance redistribution follows whatever correlational structure the remaining features happen to have, not necessarily the feature an auditor most suspects. Pattern detection at the feature level must be paired with cluster-level analysis (see <a href="proxy-entanglement.html">proxy-entanglement.md</a>).</p>
-<h4 id="3-small-subgroups-produce-unstable-importance-estimates">3. Small subgroups produce unstable importance estimates</h4>
+<h3 id="3-small-subgroups-produce-unstable-importance-estimates">3. Small subgroups produce unstable importance estimates</h3>
 <p>In datasets with small demographic subgroups - such as the Asian and Hispanic groups in the Healthcare Readmission audit - feature importance and correlation statistics are sensitive to sample size. A pattern that looks strong in a subgroup of a few hundred records may not replicate at scale, and a pattern that looks weak may simply be underpowered.</p>
-<h4 id="4-pattern-detection-cannot-tell-you-which-patterns-are-legitimate">4. Pattern detection cannot tell you which patterns are legitimate</h4>
+<h3 id="4-pattern-detection-cannot-tell-you-which-patterns-are-legitimate">4. Pattern detection cannot tell you which patterns are legitimate</h3>
 <p>A Random Forest treats <code>education.num</code> and <code>relationship</code> identically: both are columns with non-zero importance. Whether <code>education.num</code> is a legitimate signal for income prediction and <code>relationship</code> is an illegitimate proxy for sex is a question the algorithm has no way to answer. That judgment has to come from the proxy analysis step, performed by a human, before training.</p>
-<h3 id="related-concepts">Related Concepts</h3>
+<h2 id="related-concepts">Related Concepts</h2>
 <ul><li><a href="proxy-variables.html">What Is a Proxy Variable?</a> - explains why patterns the model detects can carry protected-class signal even when the protected column itself is removed.</li><li><a href="neural-networks.html">What Happens Inside a Neural Network?</a> - covers pattern detection in a different model family, where patterns are encoded as learned weights rather than tree splits.</li><li><a href="shap-values.html">What Are SHAP Values?</a> - a more granular way to inspect which patterns drove a single prediction, not just the model as a whole.</li><li><a href="proxy-entanglement.html">What Is Proxy Entanglement?</a> - what happens when a detected pattern is spread across multiple correlated features instead of concentrated in one.</li><li><a href="unsupervised-learning.html">What Is Unsupervised Learning?</a> - clustering as pattern detection</li></ul>
-<h3 id="related-projects-in-this-repo">Related Projects in This Repo</h3>
-<ul><li><a href="../index.html#project-compas"><code>COMPAS/</code></a> - the clearest example of a model detecting a pattern (race-correlated custody history) that mirrors a discriminatory outcome rather than a behavioral one.</li><li><a href="../index.html#project-readmission"><code>Healthcare Readmission/</code></a> - shows pattern detection across an entangled cluster of administrative features, where no single feature&#x27;s importance score tells the full story.</li><li><a href="../index.html#project-hiring"><code>AI Fair Recruitment/</code></a> - shows a clean before/after where the patterns driving 96.1% of the fairness gap were concentrated in just two features (<code>gender</code>, <code>age</code>).</li></ul>
-<h3 id="further-reading">Further Reading</h3>
+<h2 id="related-projects-in-this-repo">Related Projects in This Repo</h2>
+<ul><li><a href="../audits/compas.html"><code>COMPAS/</code></a> - the clearest example of a model detecting a pattern (race-correlated custody history) that mirrors a discriminatory outcome rather than a behavioral one.</li><li><a href="../audits/healthcare-readmission.html"><code>Healthcare Readmission/</code></a> - shows pattern detection across an entangled cluster of administrative features, where no single feature&#x27;s importance score tells the full story.</li><li><a href="../audits/ai-hiring.html"><code>AI Fair Recruitment/</code></a> - shows a clean before/after where the patterns driving 96.1% of the fairness gap were concentrated in just two features (<code>gender</code>, <code>age</code>).</li></ul>
+<h2 id="further-reading">Further Reading</h2>
 <ul><li><a href="https://link.springer.com/article/10.1023/A:1010933404324" target="_blank" rel="noreferrer noopener">Breiman (2001): Random Forests, <em>Machine Learning</em> 45(1)</a> - the original paper describing how random forests aggregate split-based pattern detection across trees.</li><li><a href="https://arxiv.org/abs/1705.07874" target="_blank" rel="noreferrer noopener">Lundberg &amp; Lee (2017): A Unified Approach to Interpreting Model Predictions, <em>NeurIPS</em></a> - formal grounding for SHAP, the standard tool for inspecting which patterns a model used on a per-prediction basis.</li><li><a href="https://fairmlbook.org" target="_blank" rel="noreferrer noopener">Barocas, Hardt &amp; Narayanan: <em>Fairness and Machine Learning</em></a> - chapter on classification covers the gap between statistical pattern detection and causal or normative justification.</li></ul>
 <hr>
 <p><em>Part of <a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noreferrer noopener">The Fair Code Project</a> - exposing and fixing algorithmic bias with real data and open code.</em></p></article>
-  </main>
+  </div>
 
-  <script>
-    (function () {
-      const toggle = document.getElementById('explainerThemeToggle');
-      const html = document.documentElement;
-      const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  <section class="wrap explainer-after" aria-label="Keep reading">
+    <nav class="pager" aria-label="Neighbouring explainers"><a href="data-leakage.html"><span>Previous explainer</span><strong>What Is Data Leakage?</strong></a><a href="distribution-shift.html" class="pager-next"><span>Next explainer</span><strong>Distribution Shift</strong></a></nav>
+    <div class="explainer-related"><h2>Related explainers</h2><ol class="ex-list"><li><a class="ex-item" href="ai-objectivity-myth.html"><span class="n">022</span><h3>The Biggest Myth About AI Objectivity</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>&quot;It&#x27;s just math&quot; is not a defense</p></a></li><li><a class="ex-item" href="ml-bias.html"><span class="n">018</span><h3>What Is Machine Learning Bias?</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>Four entry points. One pipeline. Measurable everywhere.</p></a></li><li><a class="ex-item" href="proxy-entanglement.html"><span class="n">017</span><h3>Proxy Entanglement</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>When proxies form clusters instead of single features.</p></a></li></ol></div>
+  </section>
+</main>
 
-      function syncTheme() {
-        const current = html.getAttribute('data-theme') || systemPref;
-        toggle.textContent = current === 'light' ? '☾' : '☀';
-        toggle.setAttribute('aria-label', current === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
-        toggle.setAttribute('aria-pressed', current === 'dark' ? 'true' : 'false');
-      }
-
-      syncTheme();
-
-      toggle.addEventListener('click', () => {
-        const current = html.getAttribute('data-theme') || systemPref;
-        const next = current === 'dark' ? 'light' : 'dark';
-        html.setAttribute('data-theme', next);
-        localStorage.setItem('fc-theme', next);
-        syncTheme();
-      });
-    })();
-  </script>
+<footer class="site-footer theme-dark" role="contentinfo">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="foot-claim">Measure the gap.<br>Redact the cause.<br><span class="foot-hl">Measure again.</span></p>
+      <div class="foot-cols">
+        <div>
+          <h2 class="foot-h">Explore</h2>
+          <ul>
+            <li><a href="../audits.html">Audits</a></li>
+            <li><a href="../explainers.html">Explainers</a></li>
+            <li><a href="../profiler.html">Profiler</a></li>
+            <li><a href="../benchmark.html">Benchmark</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Project</h2>
+          <ul>
+            <li><a href="../method.html">Method</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../about.html#roadmap">Roadmap</a></li>
+            <li><a href="../about.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Elsewhere</h2>
+          <ul>
+            <li><a href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer">GitHub <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">Instagram <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/yash-kewlani-7ab090357" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://github.com/yakew7/Fair-Code/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>&copy; 2026 Yash Kewlani. Fair Code is research and educational content, not legal, medical or compliance advice.</p>
+      <p><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">@thefaircodeproject</a></p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/explainer.js" defer></script>
 </body>
 </html>

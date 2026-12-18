@@ -28,70 +28,6 @@
 <meta name="twitter:title" content="Proxy Entanglement · Fair Code">
 <meta name="twitter:description" content="Explore how correlated proxy bundles can keep bias alive even after individual features are removed.">
 <meta name="twitter:image" content="https://www.thefaircode.xyz/assets/og/proxy-entanglement.png">
-
-<link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
-
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='32' y='18' width='13' height='64' fill='%2314171A'/><rect x='32' y='18' width='42' height='13' fill='%2314171A'/><rect x='32' y='44' width='36' height='13' fill='%234F7A5B'/></svg>">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<script>
-  (function () {
-    const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    const saved = localStorage.getItem('fc-theme') || systemPref;
-    document.documentElement.setAttribute('data-theme', saved);
-  })();
-</script>
-<link rel="stylesheet" href="../assets/explainers.css">
-<style>
-  :root {
-    --bg: #f4f1e8;
-    --surface: #ebe7d9;
-    --border: #d9d3c0;
-    --border2: #bdb59c;
-    --accent: #a63a22;
-    --accent3: #2f6b4f;
-    --text: #36321f;
-    --muted: #7d7459;
-    --white: #1d1910;
-    --bias-track-bg: #e2dcc9;
-
-    --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
-    --sans: 'Archivo', 'Helvetica Neue', sans-serif;
-    --mono: 'IBM Plex Mono', 'SF Mono', monospace;
-  }
-
-  html[data-theme="dark"] {
-    --bg: #15130d;
-    --surface: #1c1912;
-    --border: #2e2a1f;
-    --border2: #443e2d;
-    --accent: #cf6f49;
-    --accent3: #79b294;
-    --text: #cfc7b0;
-    --muted: #8d8367;
-    --white: #f1e9d4;
-    --bias-track-bg: #242013;
-  }
-
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: var(--sans);
-    background: var(--bg);
-    color: var(--text);
-    -webkit-font-smoothing: antialiased;
-    transition: background 0.3s, color 0.3s;
-  }
-  a { color: inherit; }
-  ::selection { background: var(--accent); color: var(--bg); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -109,7 +45,7 @@
       "inDefinedTermSet": {
         "@type": "DefinedTermSet",
         "name": "Fair Code Explainers",
-        "url": "https://www.thefaircode.xyz/index.html#explainers"
+        "url": "https://www.thefaircode.xyz/explainers.html"
       },
       "datePublished": "2026-06-09",
       "dateModified": "2026-10-23"
@@ -149,7 +85,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Explainers",
-          "item": "https://www.thefaircode.xyz/index.html#explainers"
+          "item": "https://www.thefaircode.xyz/explainers.html"
         },
         {
           "@type": "ListItem",
@@ -162,54 +98,94 @@
   ]
 }
 </script>
+<link rel="icon" href="../assets/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+<link rel="preload" href="../assets/fonts/BricolageGrotesque-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    var pref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var saved = null;
+    try { saved = localStorage.getItem('fc-theme'); } catch (e) {}
+    d.setAttribute('data-theme', saved || pref);
+  })();
+</script>
+<link rel="stylesheet" href="../assets/site.css">
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
   window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
 </script>
+<script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="84e0aebf-44e1-466e-b2c6-62f75e1c36c7"></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/explainers.css">
 </head>
 <body class="explainer-page">
-  <a class="skip-link" href="#explainer-start">Skip to content</a>
-  <main class="explainer-shell is-ready" data-explainer-shell>
-    <div class="explainer-topbar">
-      <a class="explainer-back" href="../index.html#explainers">← Back to explainers</a>
-      <div class="explainer-topbar-actions">
-        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/proxy-entanglement.md" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
-        <button class="explainer-theme-toggle" id="explainerThemeToggle" aria-label="Toggle theme" aria-pressed="false">☀</button>
-      </div>
+<a class="skip-link" href="#explainer-start">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol><symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.65-.2.65-.46v-1.7c-2.65.58-3.2-1.14-3.2-1.14-.43-1.1-1.06-1.4-1.06-1.4-.87-.6.07-.58.07-.58.96.07 1.47.99 1.47.99.85 1.46 2.24 1.04 2.78.8.09-.62.33-1.04.6-1.28-2.11-.24-4.33-1.06-4.33-4.7 0-1.04.37-1.88.98-2.55-.1-.24-.43-1.21.09-2.52 0 0 .8-.26 2.62.97a9 9 0 0 1 4.76 0c1.82-1.23 2.62-.97 2.62-.97.52 1.31.19 2.28.1 2.52.61.67.98 1.51.98 2.55 0 3.65-2.22 4.46-4.34 4.7.34.3.65.88.65 1.78v2.64c0 .26.16.56.66.46A9.5 9.5 0 0 0 12 2.5Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"/><path d="M15.5 8.5v-2a1.5 1.5 0 0 0-1.5-1.5H6.5A1.5 1.5 0 0 0 5 6.5V14a1.5 1.5 0 0 0 1.5 1.5h2"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></symbol><symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol></svg>
+<header class="site-nav" data-nav>
+  <div class="nav-bar wrap">
+    <a class="brand" href="../index.html" aria-label="Fair Code, home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="26" y="14" width="16" height="72" fill="currentColor"/><rect x="26" y="14" width="52" height="16" fill="currentColor"/><rect x="26" y="44" width="42" height="16" class="mark-bar"/></svg><span class="brand-name">Fair Code</span></a>
+    <nav class="nav-links" aria-label="Primary" id="primaryNav">
+      <ul>
+        <li><a href="../audits.html">Audits</a></li>
+        <li><a href="../explainers.html" aria-current="page">Explainers</a></li>
+        <li><a href="../profiler.html">Profiler</a></li>
+        <li><a href="../benchmark.html">Benchmark</a></li>
+        <li><a href="../method.html">Method</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <a class="nav-gh" href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-github"/></svg><span>GitHub</span></a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="ico ico-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><svg class="ico ico-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
+      <button class="icon-btn nav-burger" type="button" data-nav-toggle aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu"><svg class="ico ico-open" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><svg class="ico ico-close" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
     </div>
+  </div>
+</header>
+<div class="read-progress" aria-hidden="true"><i data-progress></i></div>
 
-    <section class="explainer-hero" id="explainer-start" tabindex="-1">
-      <div class="explainer-kicker">Explainer</div>
+<main>
+  <section class="explainer-hero" id="explainer-start" tabindex="-1">
+    <div class="wrap">
+      <a class="crumb" href="../explainers.html"><svg class="ico ico-back" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg> All explainers</a>
       <h1 class="explainer-headline">Proxy Entanglement</h1>
       <p class="explainer-lede">When proxies form clusters instead of single features.</p>
-      <p class="explainer-lede">Explore how correlated proxy bundles can keep bias alive even after individual features are removed.</p>
-    </section>
+      <p class="explainer-summary">Explore how correlated proxy bundles can keep bias alive even after individual features are removed.</p>
+      <div class="explainer-meta">
+        <span class="explainer-tags"><a class="tag" href="../explainers.html?tag=detection">Detection</a><a class="tag" href="../explainers.html?tag=data">Data bias</a><a class="tag" href="../explainers.html?tag=explainability">Explainability</a></span>
+        <span class="explainer-facts">7 min read · No. 017 of 114</span>
+        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/proxy-entanglement.md" target="_blank" rel="noopener noreferrer">Edit on GitHub</a>
+      </div>
+    </div>
+  </section>
 
-    <article class="explainer-content"><h2 id="explainer-proxy-entanglement">Explainer: Proxy Entanglement</h2>
-<blockquote><p><em>When multiple proxy variables encode the same protected attribute through independent causal paths, removing them one at a time guarantees the bias survives - because each variable acts as a redundant channel for the same signal.</em></p></blockquote>
+  <div class="wrap explainer-layout">
+    <aside class="explainer-toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#the-one-sentence-definition">The One-Sentence Definition</a></li><li><a href="#why-it-matters">Why It Matters</a></li><li><a href="#real-world-case-healthcare-readmission-audit-06">Real-World Case: Healthcare Readmission - Audit 06</a></li><li><a href="#detection-code">Detection Code</a></li><li><a href="#limitations-and-trade-offs">Limitations and Trade-offs</a></li><li><a href="#related-concepts">Related Concepts</a></li><li><a href="#related-projects-in-this-repo">Related Projects in This Repo</a></li><li><a href="#further-reading">Further Reading</a></li></ol></aside>
+    <article class="explainer-content"><blockquote><p><em>When multiple proxy variables encode the same protected attribute through independent causal paths, removing them one at a time guarantees the bias survives - because each variable acts as a redundant channel for the same signal.</em></p></blockquote>
 <hr>
-<h3 id="the-one-sentence-definition">The One-Sentence Definition</h3>
+<h2 id="the-one-sentence-definition">The One-Sentence Definition</h2>
 <p><strong>Proxy entanglement</strong> occurs when two or more features are individually correlated with a protected attribute <em>and</em> also correlated with each other, forming a reinforcing cluster that reconstructs the protected signal even after each variable is removed in isolation.</p>
 <hr>
-<h3 id="why-it-matters">Why It Matters</h3>
+<h2 id="why-it-matters">Why It Matters</h2>
 <p>The standard mitigation playbook says: identify proxy variables, then remove them. That works when proxies are independent - when each one carries a distinct slice of the protected signal and dropping it cuts that slice out cleanly.</p>
 <p>Proxy entanglement breaks that assumption. When proxies are entangled - when <code>feature A</code>, <code>feature B</code>, and <code>feature C</code> all carry the same protected signal <em>and</em> all correlate with each other - removing any single one still leaves the full signal alive in the others. Worse, a model that loses one entangled proxy can partially <em>reconstruct</em> it from the remaining ones, because the remaining features already encode much of the same information.</p>
 <p>This is not a theoretical edge case. It is the default condition in datasets built on structural inequalities. Insurance access, discharge destination, specialty of the treating clinician, and prior hospitalisation don&#x27;t each carry an independent slice of a patient&#x27;s race and income - they carry <em>overlapping</em> slices, shaped by the same upstream structural inequalities in the US healthcare system. Removing <code>payer_code</code> still leaves race encoded in <code>discharge_disposition_id</code>. Removing both still leaves it partially encoded in <code>medical_specialty</code> and <code>number_inpatient</code>. All four variables originate from the same causal root: unequal access to care.</p>
 <p>High-stakes systems that stop at one-variable-at-a-time removal will report a reduction in the fairness gap while leaving most of the bias mechanism intact.</p>
 <hr>
-<h3 id="real-world-case-healthcare-readmission-audit-06">Real-World Case: Healthcare Readmission - Audit 06</h3>
+<h2 id="real-world-case-healthcare-readmission-audit-06">Real-World Case: Healthcare Readmission - Audit 06</h2>
 <p>The sharpest illustration of proxy entanglement in this repository is the <code>Healthcare Readmission</code> audit - the most structurally complex of all seven audits.</p>
 <p>The dataset is <code>diabetic_data.csv</code>, drawn from 130 US hospitals between 1999 and 2008 (101,766 records). The model predicts whether a diabetic patient will be readmitted within 30 days and flags them as high clinical risk - a decision that directly affects discharge planning, post-acute care allocation, and follow-up resource assignment.</p>
 <p>The protected attributes are race, gender, and age. The biased model (<code>unfair.py</code>) trained directly on all three alongside the full feature set, producing these gaps:</p>
 <div class="explainer-table-wrap"><table class="explainer-table"><thead><tr><th scope="col">Group</th><th scope="col">High-Risk Flag Rate</th></tr></thead><tbody><tr><td>Caucasian / Asian</td><td>0.25%</td></tr><tr><td>Other minorities</td><td>0.17%</td></tr><tr><td><strong>Fairness Gap (Race)</strong></td><td><strong>0.08%</strong></td></tr></tbody></table></div>
 <div class="explainer-table-wrap"><table class="explainer-table"><thead><tr><th scope="col">Group</th><th scope="col">High-Risk Flag Rate</th></tr></thead><tbody><tr><td>Under 70</td><td>0.36%</td></tr><tr><td>70+ (elderly)</td><td>0.08%</td></tr><tr><td><strong>Fairness Gap (Age)</strong></td><td><strong>0.28%</strong></td></tr></tbody></table></div>
 <p>Removing race and age alone is not enough. Four proxy variables - <code>payer_code</code>, <code>discharge_disposition_id</code>, <code>medical_specialty</code>, and <code>number_inpatient</code> - form an entangled cluster, each encoding race and income through a different administrative channel, all tracing back to the same structural cause.</p>
-<h4 id="the-entanglement-structure">The Entanglement Structure</h4>
+<h3 id="the-entanglement-structure">The Entanglement Structure</h3>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python"># Each proxy correlates with race through a different administrative pathway
 
 # Proxy 1: payer_code → insurance type → encodes income + race
@@ -228,7 +204,7 @@ print(df.groupby(&#x27;race&#x27;)[&#x27;number_inpatient&#x27;].mean().round(3)
 # AfricanAmerican: 0.70  vs  Asian: 0.48</code></pre>
 <p>All three proxies are correlated with race. But they are also correlated with <em>each other</em>, because they share a common upstream cause: patients who lack adequate insurance (payer code) are also less likely to be discharged to a skilled nursing facility (discharge disposition) and more likely to have fragmented prior inpatient histories (number inpatient) - not because of clinical severity, but because structural access barriers affect all three at once.</p>
 <p>A model that loses <code>payer_code</code> can partially reconstruct the insurance-access signal from <code>discharge_disposition_id</code>, because both measure the same underlying constraint. That is entanglement: the proxies are not independent channels. They are redundant encodings of the same latent variable - structural inequality.</p>
-<h4 id="the-fix-remove-the-entire-cluster">The Fix: Remove the Entire Cluster</h4>
+<h3 id="the-fix-remove-the-entire-cluster">The Fix: Remove the Entire Cluster</h3>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python"># THE FIX: Clinical signals from this admission only.
 # All entangled proxies removed as a block.
 features = [
@@ -260,7 +236,7 @@ features = [
 <blockquote><p><strong>Key insight:</strong> <code>payer_code</code>, <code>discharge_disposition_id</code>, <code>medical_specialty</code>, and <code>number_inpatient</code> are not four independent proxies. They are four administrative measurements of the same underlying structural gap in US healthcare access. The causal direction matters: lower insurance coverage creates both restricted discharge destinations and fragmented inpatient histories. The patient does not bring the disparity - the system creates it, and then measures it four times. Removing only one measurement while leaving the others is not mitigation; it is relabelling.</p></blockquote>
 <p>📓 <strong><a href="../notebooks/06_healthcare_readmission_bias_audit.ipynb">Full notebook walkthrough →</a></strong></p>
 <hr>
-<h3 id="detection-code">Detection Code</h3>
+<h2 id="detection-code">Detection Code</h2>
 <p>The key to detecting entanglement is to measure not just each proxy&#x27;s correlation with the protected attribute, but the cross-correlations <em>between</em> the proxies themselves. A cluster of features that are (1) each correlated with the protected attribute and (2) also correlated with each other is an entangled cluster and must be removed as a block.</p>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python">import pandas as pd
 import numpy as np
@@ -342,51 +318,75 @@ def detect_proxy_entanglement(df, protected_col, candidate_proxies, p_threshold=
 #       · number_inpatient
 #       · medical_specialty</code></pre>
 <hr>
-<h3 id="limitations-and-trade-offs">Limitations and Trade-offs</h3>
-<h4 id="1-entanglement-detection-does-not-identify-the-causal-root">1. Entanglement Detection Does Not Identify the Causal Root</h4>
+<h2 id="limitations-and-trade-offs">Limitations and Trade-offs</h2>
+<h3 id="1-entanglement-detection-does-not-identify-the-causal-root">1. Entanglement Detection Does Not Identify the Causal Root</h3>
 <p>The detection code above tells you that a cluster of features is entangled and correlated with a protected attribute. It does not tell you <em>why</em> - what the upstream structural cause is. Two auditors looking at the same entangled cluster could reasonably disagree about whether the shared cause is insurance access, geography, or historical under-investment in infrastructure. The statistical test is agnostic to causality. Human domain knowledge is required to interpret the cluster and construct the correct narrative for the key insight section.</p>
-<h4 id="2-removing-an-entangled-cluster-removes-legitimate-signal-too">2. Removing an Entangled Cluster Removes Legitimate Signal Too</h4>
+<h3 id="2-removing-an-entangled-cluster-removes-legitimate-signal-too">2. Removing an Entangled Cluster Removes Legitimate Signal Too</h3>
 <p>The proxies in an entangled cluster are often administratively meaningful features that the model would legitimately use in a world without structural inequality. <code>payer_code</code> <em>does</em> carry information about care coordination. <code>discharge_disposition_id</code> <em>does</em> predict readmission risk - partially because patients discharged to SNFs receive better monitoring. Removing the entire cluster trades fairness for some loss in predictive accuracy. That trade-off is explicit and intentional in Fair Code&#x27;s methodology, but it is a real trade-off that practitioners must defend.</p>
-<h4 id="3-entanglement-threshold-is-sensitive-to-base-rates">3. Entanglement Threshold Is Sensitive to Base Rates</h4>
+<h3 id="3-entanglement-threshold-is-sensitive-to-base-rates">3. Entanglement Threshold Is Sensitive to Base Rates</h3>
 <p>In large datasets (100K+ records), chi-squared tests become extremely sensitive. Two features that are weakly associated may still return <code>p &lt; 0.05</code> because the sample size gives the test enormous power to detect trivial correlations. In audit 06, with 101,766 records, virtually every pair of features will be statistically correlated. The practical threshold for calling something an entangled proxy should combine statistical significance with a minimum effect size - for example, requiring that the Cramér&#x27;s V association coefficient exceed 0.10 in addition to passing the chi-squared test.</p>
-<h4 id="4-proxy-entanglement-is-not-the-same-as-multicollinearity">4. Proxy Entanglement Is Not the Same as Multicollinearity</h4>
+<h3 id="4-proxy-entanglement-is-not-the-same-as-multicollinearity">4. Proxy Entanglement Is Not the Same as Multicollinearity</h3>
 <p>Multicollinearity is a model-training problem: when two features are highly correlated, coefficient estimates become unstable. Proxy entanglement is a fairness problem: when features encode a protected attribute through redundant channels, removing one leaves the others. These are related but not identical. A model can have severe proxy entanglement without suffering from multicollinearity (if the correlations are moderate rather than near-perfect), and it can suffer from multicollinearity without any fairness implication.</p>
 <hr>
-<h3 id="related-concepts">Related Concepts</h3>
+<h2 id="related-concepts">Related Concepts</h2>
 <ul><li><a href="proxy-variables.html">Proxy Variables</a> - The foundation: what a proxy variable is and why removing the protected attribute alone is insufficient. Proxy entanglement is the extension of this problem to clusters.</li><li><a href="counterfactual-fairness.html">Counterfactual Fairness</a> - An entangled proxy cluster is especially hard to reason about counterfactually, because the protected attribute flows into the prediction through multiple correlated paths simultaneously.</li><li><a href="label-bias.html">Label Bias</a> - Entangled proxies often arise because training labels were generated by human decisions that were themselves made with knowledge of the protected attribute - the entanglement is inherited from the decision-making process, not just the feature set.</li><li><a href="feedback-loop-bias.html">Feedback Loop Bias</a> - When a model trained on an entangled proxy cluster is redeployed and its predictions become new training labels, the entangled signal gets reinforced across cycles.</li><li><a href="fair-representation-learning.html">Fair Representation Learning</a> - removing the directions that carry a cluster of proxies</li></ul>
 <hr>
-<h3 id="related-projects-in-this-repo">Related Projects in This Repo</h3>
-<ul><li><a href="../index.html#project-readmission"><code>Healthcare Readmission/</code></a> - The audit where <code>payer_code</code>, <code>discharge_disposition_id</code>, <code>medical_specialty</code>, and <code>number_inpatient</code> form an entangled cluster, all encoding the same structural inequality in US healthcare access through independent administrative columns.</li></ul>
+<h2 id="related-projects-in-this-repo">Related Projects in This Repo</h2>
+<ul><li><a href="../audits/healthcare-readmission.html"><code>Healthcare Readmission/</code></a> - The audit where <code>payer_code</code>, <code>discharge_disposition_id</code>, <code>medical_specialty</code>, and <code>number_inpatient</code> form an entangled cluster, all encoding the same structural inequality in US healthcare access through independent administrative columns.</li></ul>
 <hr>
-<h3 id="further-reading">Further Reading</h3>
+<h2 id="further-reading">Further Reading</h2>
 <ul><li><a href="https://www.science.org/doi/10.1126/science.aax2342" target="_blank" rel="noreferrer noopener">Obermeyer et al. (2019): Dissecting Racial Bias in an Algorithm Used to Manage the Health of Populations</a> - The landmark <em>Science</em> paper demonstrating that a commercial healthcare algorithm used healthcare cost as a proxy for health need, producing severe racial bias because cost and need are structurally decoupled by race.</li><li><a href="https://arxiv.org/abs/1907.06430" target="_blank" rel="noreferrer noopener">Chiappa &amp; Isaac (2019): A Causal Bayesian Networks Viewpoint on Fairness</a> - Formalizes the causal structure behind proxy entanglement: when multiple observed features share a latent common cause that is the protected attribute, standard covariate adjustment fails.</li><li><a href="https://arxiv.org/abs/1706.02744" target="_blank" rel="noreferrer noopener">Kilbertus et al. (2017): Avoiding Discrimination Through Causal Reasoning</a> - Introduces the concept of resolving variables and unresolved discrimination, directly relevant to understanding when a cluster of correlated proxies shares a causal path through a protected attribute.</li></ul>
 <hr>
 <p><em>Part of <a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noreferrer noopener">The Fair Code Project</a> - exposing and fixing algorithmic bias with real data and open code.</em></p></article>
-  </main>
+  </div>
 
-  <script>
-    (function () {
-      const toggle = document.getElementById('explainerThemeToggle');
-      const html = document.documentElement;
-      const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  <section class="wrap explainer-after" aria-label="Keep reading">
+    <nav class="pager" aria-label="Neighbouring explainers"><a href="reinforcement-learning.html"><span>Previous explainer</span><strong>Reinforcement Learning</strong></a><a href="ml-bias.html" class="pager-next"><span>Next explainer</span><strong>What Is Machine Learning Bias?</strong></a></nav>
+    <div class="explainer-related"><h2>Related explainers</h2><ol class="ex-list"><li><a class="ex-item" href="ml-bias.html"><span class="n">018</span><h3>What Is Machine Learning Bias?</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>Four entry points. One pipeline. Measurable everywhere.</p></a></li><li><a class="ex-item" href="bias-variance-tradeoff.html"><span class="n">033</span><h3>What Is the Bias-Variance Trade-off?</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>Why an overfit model can memorize the majority and fail the minority.</p></a></li><li><a class="ex-item" href="proxy-variables.html"><span class="n">001</span><h3>Proxy Variables</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>Why removing race alone does not remove bias.</p></a></li></ol></div>
+  </section>
+</main>
 
-      function syncTheme() {
-        const current = html.getAttribute('data-theme') || systemPref;
-        toggle.textContent = current === 'light' ? '☾' : '☀';
-        toggle.setAttribute('aria-label', current === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
-        toggle.setAttribute('aria-pressed', current === 'dark' ? 'true' : 'false');
-      }
-
-      syncTheme();
-
-      toggle.addEventListener('click', () => {
-        const current = html.getAttribute('data-theme') || systemPref;
-        const next = current === 'dark' ? 'light' : 'dark';
-        html.setAttribute('data-theme', next);
-        localStorage.setItem('fc-theme', next);
-        syncTheme();
-      });
-    })();
-  </script>
+<footer class="site-footer theme-dark" role="contentinfo">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="foot-claim">Measure the gap.<br>Redact the cause.<br><span class="foot-hl">Measure again.</span></p>
+      <div class="foot-cols">
+        <div>
+          <h2 class="foot-h">Explore</h2>
+          <ul>
+            <li><a href="../audits.html">Audits</a></li>
+            <li><a href="../explainers.html">Explainers</a></li>
+            <li><a href="../profiler.html">Profiler</a></li>
+            <li><a href="../benchmark.html">Benchmark</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Project</h2>
+          <ul>
+            <li><a href="../method.html">Method</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../about.html#roadmap">Roadmap</a></li>
+            <li><a href="../about.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Elsewhere</h2>
+          <ul>
+            <li><a href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer">GitHub <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">Instagram <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/yash-kewlani-7ab090357" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://github.com/yakew7/Fair-Code/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>&copy; 2026 Yash Kewlani. Fair Code is research and educational content, not legal, medical or compliance advice.</p>
+      <p><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">@thefaircodeproject</a></p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/explainer.js" defer></script>
 </body>
 </html>

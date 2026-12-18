@@ -28,70 +28,6 @@
 <meta name="twitter:title" content="Disparate Treatment · Fair Code">
 <meta name="twitter:description" content="Look at the difference between explicitly using protected attributes and indirectly encoding them through features.">
 <meta name="twitter:image" content="https://www.thefaircode.xyz/assets/og/disparate-treatment.png">
-
-<link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
-
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='32' y='18' width='13' height='64' fill='%2314171A'/><rect x='32' y='18' width='42' height='13' fill='%2314171A'/><rect x='32' y='44' width='36' height='13' fill='%234F7A5B'/></svg>">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<script>
-  (function () {
-    const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    const saved = localStorage.getItem('fc-theme') || systemPref;
-    document.documentElement.setAttribute('data-theme', saved);
-  })();
-</script>
-<link rel="stylesheet" href="../assets/explainers.css">
-<style>
-  :root {
-    --bg: #f4f1e8;
-    --surface: #ebe7d9;
-    --border: #d9d3c0;
-    --border2: #bdb59c;
-    --accent: #a63a22;
-    --accent3: #2f6b4f;
-    --text: #36321f;
-    --muted: #7d7459;
-    --white: #1d1910;
-    --bias-track-bg: #e2dcc9;
-
-    --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
-    --sans: 'Archivo', 'Helvetica Neue', sans-serif;
-    --mono: 'IBM Plex Mono', 'SF Mono', monospace;
-  }
-
-  html[data-theme="dark"] {
-    --bg: #15130d;
-    --surface: #1c1912;
-    --border: #2e2a1f;
-    --border2: #443e2d;
-    --accent: #cf6f49;
-    --accent3: #79b294;
-    --text: #cfc7b0;
-    --muted: #8d8367;
-    --white: #f1e9d4;
-    --bias-track-bg: #242013;
-  }
-
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: var(--sans);
-    background: var(--bg);
-    color: var(--text);
-    -webkit-font-smoothing: antialiased;
-    transition: background 0.3s, color 0.3s;
-  }
-  a { color: inherit; }
-  ::selection { background: var(--accent); color: var(--bg); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -109,7 +45,7 @@
       "inDefinedTermSet": {
         "@type": "DefinedTermSet",
         "name": "Fair Code Explainers",
-        "url": "https://www.thefaircode.xyz/index.html#explainers"
+        "url": "https://www.thefaircode.xyz/explainers.html"
       },
       "datePublished": "2026-05-29",
       "dateModified": "2026-10-24"
@@ -149,7 +85,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Explainers",
-          "item": "https://www.thefaircode.xyz/index.html#explainers"
+          "item": "https://www.thefaircode.xyz/explainers.html"
         },
         {
           "@type": "ListItem",
@@ -162,54 +98,94 @@
   ]
 }
 </script>
+<link rel="icon" href="../assets/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+<link rel="preload" href="../assets/fonts/BricolageGrotesque-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    var pref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var saved = null;
+    try { saved = localStorage.getItem('fc-theme'); } catch (e) {}
+    d.setAttribute('data-theme', saved || pref);
+  })();
+</script>
+<link rel="stylesheet" href="../assets/site.css">
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
   window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
 </script>
+<script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="84e0aebf-44e1-466e-b2c6-62f75e1c36c7"></script>
+<link rel="stylesheet" href="../assets/page.css">
+<link rel="stylesheet" href="../assets/explainers.css">
 </head>
 <body class="explainer-page">
-  <a class="skip-link" href="#explainer-start">Skip to content</a>
-  <main class="explainer-shell is-ready" data-explainer-shell>
-    <div class="explainer-topbar">
-      <a class="explainer-back" href="../index.html#explainers">← Back to explainers</a>
-      <div class="explainer-topbar-actions">
-        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/disparate-treatment.md" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
-        <button class="explainer-theme-toggle" id="explainerThemeToggle" aria-label="Toggle theme" aria-pressed="false">☀</button>
-      </div>
+<a class="skip-link" href="#explainer-start">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol><symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.65-.2.65-.46v-1.7c-2.65.58-3.2-1.14-3.2-1.14-.43-1.1-1.06-1.4-1.06-1.4-.87-.6.07-.58.07-.58.96.07 1.47.99 1.47.99.85 1.46 2.24 1.04 2.78.8.09-.62.33-1.04.6-1.28-2.11-.24-4.33-1.06-4.33-4.7 0-1.04.37-1.88.98-2.55-.1-.24-.43-1.21.09-2.52 0 0 .8-.26 2.62.97a9 9 0 0 1 4.76 0c1.82-1.23 2.62-.97 2.62-.97.52 1.31.19 2.28.1 2.52.61.67.98 1.51.98 2.55 0 3.65-2.22 4.46-4.34 4.7.34.3.65.88.65 1.78v2.64c0 .26.16.56.66.46A9.5 9.5 0 0 0 12 2.5Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"/><path d="M15.5 8.5v-2a1.5 1.5 0 0 0-1.5-1.5H6.5A1.5 1.5 0 0 0 5 6.5V14a1.5 1.5 0 0 0 1.5 1.5h2"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></symbol><symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol></svg>
+<header class="site-nav" data-nav>
+  <div class="nav-bar wrap">
+    <a class="brand" href="../index.html" aria-label="Fair Code, home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="26" y="14" width="16" height="72" fill="currentColor"/><rect x="26" y="14" width="52" height="16" fill="currentColor"/><rect x="26" y="44" width="42" height="16" class="mark-bar"/></svg><span class="brand-name">Fair Code</span></a>
+    <nav class="nav-links" aria-label="Primary" id="primaryNav">
+      <ul>
+        <li><a href="../audits.html">Audits</a></li>
+        <li><a href="../explainers.html" aria-current="page">Explainers</a></li>
+        <li><a href="../profiler.html">Profiler</a></li>
+        <li><a href="../benchmark.html">Benchmark</a></li>
+        <li><a href="../method.html">Method</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <a class="nav-gh" href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-github"/></svg><span>GitHub</span></a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="ico ico-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><svg class="ico ico-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
+      <button class="icon-btn nav-burger" type="button" data-nav-toggle aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu"><svg class="ico ico-open" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><svg class="ico ico-close" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
     </div>
+  </div>
+</header>
+<div class="read-progress" aria-hidden="true"><i data-progress></i></div>
 
-    <section class="explainer-hero" id="explainer-start" tabindex="-1">
-      <div class="explainer-kicker">Explainer</div>
+<main>
+  <section class="explainer-hero" id="explainer-start" tabindex="-1">
+    <div class="wrap">
+      <a class="crumb" href="../explainers.html"><svg class="ico ico-back" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg> All explainers</a>
       <h1 class="explainer-headline">Disparate Treatment</h1>
       <p class="explainer-lede">Direct discrimination instead of proxy discrimination.</p>
-      <p class="explainer-lede">Look at the difference between explicitly using protected attributes and indirectly encoding them through features.</p>
-    </section>
+      <p class="explainer-summary">Look at the difference between explicitly using protected attributes and indirectly encoding them through features.</p>
+      <div class="explainer-meta">
+        <span class="explainer-tags"><a class="tag" href="../explainers.html?tag=metrics">Metrics</a><a class="tag" href="../explainers.html?tag=detection">Detection</a></span>
+        <span class="explainer-facts">8 min read · No. 006 of 114</span>
+        <a class="explainer-source" href="https://github.com/yakew7/Fair-Code/blob/main/explainers/disparate-treatment.md" target="_blank" rel="noopener noreferrer">Edit on GitHub</a>
+      </div>
+    </div>
+  </section>
 
-    <article class="explainer-content"><h2 id="explainer-what-is-disparate-treatment">Explainer: What is Disparate Treatment?</h2>
-<blockquote><p><em>Disparate impact is accidental discrimination. Disparate treatment is deliberate - and the law treats them very differently.</em></p></blockquote>
+  <div class="wrap explainer-layout">
+    <aside class="explainer-toc" aria-label="On this page"><p class="toc-h">On this page</p><ol><li><a href="#the-one-sentence-definition">The One-Sentence Definition</a></li><li><a href="#why-this-matters">Why This Matters</a></li><li><a href="#disparate-treatment-vs-disparate-impact-the-distinction-that-matters">Disparate Treatment vs Disparate Impact - The Distinction That Matters</a></li><li><a href="#real-world-proof-every-unfair-py-in-this-repo">Real-World Proof: Every <code>unfair.py</code> in This Repo</a></li><li><a href="#detection-code">Detection Code</a></li><li><a href="#the-proxy-problem-indirect-disparate-treatment">The Proxy Problem: Indirect Disparate Treatment</a></li><li><a href="#limitations">Limitations</a></li><li><a href="#related-concepts">Related Concepts</a></li><li><a href="#related-projects-in-this-repo">Related Projects in This Repo</a></li><li><a href="#further-reading">Further Reading</a></li></ol></aside>
+    <article class="explainer-content"><blockquote><p><em>Disparate impact is accidental discrimination. Disparate treatment is deliberate - and the law treats them very differently.</em></p></blockquote>
 <hr>
-<h3 id="the-one-sentence-definition">The One-Sentence Definition</h3>
+<h2 id="the-one-sentence-definition">The One-Sentence Definition</h2>
 <p><strong>Disparate treatment</strong> is intentional discrimination: a decision-making process that treats an individual differently because of a protected characteristic (race, gender, age, religion, national origin, etc.) - regardless of whether that characteristic is named explicitly or encoded through a feature that serves as a stand-in for it.</p>
 <hr>
-<h3 id="why-this-matters">Why This Matters</h3>
+<h2 id="why-this-matters">Why This Matters</h2>
 <p>Most algorithmic fairness work focuses on disparate impact - unequal outcomes produced by a model that never explicitly uses a protected attribute. Disparate treatment is the other half of discrimination law, and it is the half that is harder to escape in court.</p>
 <p>Where disparate impact asks <em>&quot;did outcomes differ across groups?&quot;</em>, disparate treatment asks <em>&quot;was the protected attribute a factor in the decision?&quot;</em> A model that directly includes <code>Gender</code>, <code>Race</code>, or <code>Age</code> as input features is, by definition, engaging in disparate treatment - even if the resulting outcome gap is small. The intent is embedded in the design.</p>
 <p>This matters in practice because:</p>
 <ul><li>Including a protected attribute as a model feature is <em>per se</em> disparate treatment under Title VII, the Equal Credit Opportunity Act (ECOA), and the Fair Housing Act - regardless of whether you can measure a downstream gap</li><li>Courts distinguish between the two doctrines sharply: disparate impact claims require statistical evidence of outcome disparity; disparate treatment claims require evidence that the protected characteristic was <em>used</em>, not just that outcomes differed</li><li>Every biased model in this repo was first trained with protected attributes included - that is, every <code>unfair.py</code> script is a disparate treatment example before it becomes a disparate impact one</li></ul>
 <hr>
-<h3 id="disparate-treatment-vs-disparate-impact-the-distinction-that-matters">Disparate Treatment vs Disparate Impact - The Distinction That Matters</h3>
+<h2 id="disparate-treatment-vs-disparate-impact-the-distinction-that-matters">Disparate Treatment vs Disparate Impact - The Distinction That Matters</h2>
 <p>These two doctrines are often confused. They are different legal claims with different burdens of proof and different fixes.</p>
 <div class="explainer-table-wrap"><table class="explainer-table"><thead><tr><th scope="col"></th><th scope="col">Disparate Treatment</th><th scope="col">Disparate Impact</th></tr></thead><tbody><tr><td><strong>Definition</strong></td><td>Protected attribute was used as a factor in the decision</td><td>Neutral process produces unequal outcomes across groups</td></tr><tr><td><strong>Intent required?</strong></td><td>Yes - the attribute must have been used, deliberately or by design</td><td>No - no intent required; the outcome gap is the evidence</td></tr><tr><td><strong>Legal standard</strong></td><td>Title VII §703(a) - treating someone differently <em>because of</em> race, sex, etc.</td><td>Title VII §703(k) - neutral practice with unjustified disparate effect</td></tr><tr><td><strong>Proof</strong></td><td>Show the attribute was an input or a determinative factor</td><td>Show the statistical outcome gap (four-fifths rule, etc.)</td></tr><tr><td><strong>Defence</strong></td><td>Bona Fide Occupational Qualification (BFOQ) - narrow, rarely succeeds</td><td>Business necessity + job-relatedness</td></tr><tr><td><strong>Algorithmic form</strong></td><td>Protected attribute or known proxy included as a model feature</td><td>Protected attribute excluded but proxies remain; outcome gap persists</td></tr><tr><td><strong>Fix</strong></td><td>Remove the protected attribute from the feature set</td><td>Remove the protected attribute <em>and</em> its proxy variables</td></tr><tr><td><strong>Metric</strong></td><td>Feature presence audit - is it in the model at all?</td><td>Disparate impact ratio, demographic parity gap</td></tr></tbody></table></div>
 <p>The critical asymmetry: you can have disparate treatment <em>without</em> disparate impact (the attribute is used but outcomes happen to be equal), and disparate impact <em>without</em> disparate treatment (no protected attribute was used but proxies recreated the gap). In practice, disparate treatment usually produces disparate impact - but the legal exposure exists independently.</p>
 <hr>
-<h3 id="real-world-proof-every-unfair-py-in-this-repo">Real-World Proof: Every <code>unfair.py</code> in This Repo</h3>
+<h2 id="real-world-proof-every-unfair-py-in-this-repo">Real-World Proof: Every <code>unfair.py</code> in This Repo</h2>
 <p>Every biased model in this repo is a disparate treatment example. The protected attribute is a direct model input. The outcome gap is the downstream disparate impact. They are the same model - looked at through two different legal lenses.</p>
-<h4 id="compas-unfair-py">COMPAS - <code>unfair.py</code></h4>
+<h3 id="compas-unfair-py">COMPAS - <code>unfair.py</code></h3>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python"># DISPARATE TREATMENT: Race is a direct model feature
 # (compas-scores-raw.csv has no raw `race` column - `race_binary` is
 # derived from the real `Ethnic_Code_Text` column, exactly as unfair.py does)
@@ -221,19 +197,19 @@ X = pd.get_dummies(df[[
     &#x27;MaritalStatus&#x27;
 ]])</code></pre>
 <p>Race is an explicit input. The model is permitted to use race as a predictive signal. That is disparate treatment. The resulting 86.77pp gap between Black and White defendants is the disparate impact it produces.</p>
-<h4 id="ai-fair-recruitment-unfair-py">AI Fair Recruitment - <code>unfair.py</code></h4>
+<h3 id="ai-fair-recruitment-unfair-py">AI Fair Recruitment - <code>unfair.py</code></h3>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python"># DISPARATE TREATMENT: Gender and Age are direct model features
 features = [&#x27;Gender&#x27;, &#x27;Age&#x27;, &#x27;Experience_Years&#x27;, &#x27;Technical_Test_Score&#x27;]</code></pre>
 <p><code>Gender</code> is a direct input. <code>Age</code> is both an input and a proxy for gender (women in the dataset more often have career gaps, so age encodes gender signal twice over - once directly, once through correlation). The model was <em>designed</em> to see these attributes. The 4.03pp hire rate gap (21.62% vs 17.59%) is the disparate impact.</p>
-<h4 id="the-fix-what-removing-disparate-treatment-looks-like">The Fix - What Removing Disparate Treatment Looks Like</h4>
+<h3 id="the-fix-what-removing-disparate-treatment-looks-like">The Fix - What Removing Disparate Treatment Looks Like</h3>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python"># fair.py: protected attribute and its proxy removed
 features = [&#x27;Experience_Years&#x27;, &#x27;Technical_Test_Score&#x27;]
 # Gender removed ✓  - eliminates disparate treatment
 # Age removed ✓     - eliminates proxy-based disparate treatment</code></pre>
 <p>Removing the protected attribute ends the disparate treatment. Whether it also ends the disparate impact depends on whether proxies remain - which is why proxy variable analysis is a required step in every audit. See <a href="proxy-variables.html"><code>proxy-variables.md</code></a>.</p>
 <hr>
-<h3 id="detection-code">Detection Code</h3>
-<h4 id="audit-whether-protected-attributes-are-in-the-feature-set">Audit whether protected attributes are in the feature set</h4>
+<h2 id="detection-code">Detection Code</h2>
+<h3 id="audit-whether-protected-attributes-are-in-the-feature-set">Audit whether protected attributes are in the feature set</h3>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python">import pandas as pd
 
 # Standard protected attributes under US federal law
@@ -285,7 +261,7 @@ features_fair = [&#x27;Experience_Years&#x27;, &#x27;Technical_Test_Score&#x27;]
 disparate_treatment_audit(features_fair)
 # ✓ No protected attributes detected in feature set.
 #   Run a proxy variable audit next - see proxy-variables.md</code></pre>
-<h4 id="check-a-trained-sklearn-model-s-feature-list">Check a trained sklearn model&#x27;s feature list</h4>
+<h3 id="check-a-trained-sklearn-model-s-feature-list">Check a trained sklearn model&#x27;s feature list</h3>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python">from sklearn.pipeline import Pipeline
 
 def audit_sklearn_model(model, feature_names, protected=PROTECTED_ATTRIBUTES):
@@ -319,7 +295,7 @@ model = RandomForestClassifier(n_estimators=100, random_state=42)
 model.fit(X_train, y_train)
 
 audit_sklearn_model(model, feature_cols)</code></pre>
-<h4 id="the-full-two-stage-check-treatment-impact">The full two-stage check: treatment → impact</h4>
+<h3 id="the-full-two-stage-check-treatment-impact">The full two-stage check: treatment → impact</h3>
 <pre tabindex="0" aria-label="Scrollable code block"><code class="language-python">def full_discrimination_audit(feature_columns, y_true, y_pred, group_series):
     &quot;&quot;&quot;
     Stage 1: Disparate treatment - are protected attributes in the feature set?
@@ -343,7 +319,7 @@ audit_sklearn_model(model, feature_cols)</code></pre>
 
     return {&#x27;disparate_treatment&#x27;: flagged, &#x27;di_ratio&#x27;: round(ratio, 3), &#x27;passes_eeoc&#x27;: passes}</code></pre>
 <hr>
-<h3 id="the-proxy-problem-indirect-disparate-treatment">The Proxy Problem: Indirect Disparate Treatment</h3>
+<h2 id="the-proxy-problem-indirect-disparate-treatment">The Proxy Problem: Indirect Disparate Treatment</h2>
 <p>Removing the protected attribute stops <em>direct</em> disparate treatment. It does not stop <em>indirect</em> disparate treatment - where a correlated feature serves as a stand-in for the protected attribute the model is no longer permitted to see.</p>
 <p>Courts have recognised this. In <em>Watson v. Fort Worth Bank &amp; Trust</em> (1988), the Supreme Court held that facially neutral criteria that serve as proxies for protected characteristics can constitute disparate treatment - not just disparate impact - when the intent to use them as substitutes can be shown.</p>
 <p>In algorithmic systems, proving intent is difficult. But the structure of indirect disparate treatment is mechanical and detectable:</p>
@@ -370,52 +346,76 @@ df[&#x27;is_young&#x27;] = (df[&#x27;age&#x27;] &lt; 30).astype(int)
 proxy_treatment_check(df, feature_col=&#x27;employment&#x27;, protected_col=&#x27;is_young&#x27;)</code></pre>
 <p>If a feature is significantly correlated with the protected attribute <em>and</em> you knowingly include it in the model, the case for indirect disparate treatment strengthens. The safest position is to document the decision either way. See <a href="proxy-variables.html"><code>proxy-variables.md</code></a> for the full proxy detection methodology.</p>
 <hr>
-<h3 id="limitations">Limitations</h3>
+<h2 id="limitations">Limitations</h2>
 <p><strong>Intent is legally required but technically invisible.</strong> Disparate treatment doctrine requires that the protected characteristic was <em>used</em> as a factor - which in ML terms means it was in the feature set, or a proxy was included with knowledge of its correlation. A model that produces equal outcomes using race as a feature technically engaged in disparate treatment even though the outcome was fair. The law cares about the process, not just the result.</p>
 <p><strong>The BFOQ defence is narrower than most employers assume.</strong> The Bona Fide Occupational Qualification exception - which allows using a protected attribute if it is genuinely necessary for the job - is extremely narrow under Title VII. Sex is permissible as a criterion for a role in a women&#x27;s shelter. Age is permissible for an airline pilot under FAA safety rules. Race is almost never a permissible BFOQ. Do not rely on BFOQ as a general defence for including protected attributes in a model.</p>
 <p><strong>Removing protected attributes does not eliminate all legal exposure.</strong> A model with no protected attributes in its feature set can still produce a disparate impact ratio that fails the four-fifths rule - because proxy variables remain. Clearing the disparate treatment audit is the first step, not the last. Always follow it with a disparate impact audit and a proxy variable check.</p>
 <p><strong>Intersectionality is not captured by single-attribute audits.</strong> Auditing for <code>Gender</code> alone and <code>Race</code> alone can both pass while a model systematically discriminates against Black women specifically. Run the feature audit and the impact audit across all relevant intersecting combinations where sample sizes allow.</p>
 <hr>
-<h3 id="related-concepts">Related Concepts</h3>
-<h4 id="disparate-impact">Disparate Impact</h4>
+<h2 id="related-concepts">Related Concepts</h2>
+<h3 id="disparate-impact">Disparate Impact</h3>
 <p>Disparate impact is the outcome-based counterpart - a facially neutral process that produces unequal results across groups. You can have one without the other, but in practice biased models produce both. The fix for disparate treatment (remove the attribute) is necessary but not sufficient to fix disparate impact. See <a href="disparate-impact.html"><code>disparate-impact.md</code></a>.</p>
-<h4 id="proxy-variables">Proxy Variables</h4>
+<h3 id="proxy-variables">Proxy Variables</h3>
 <p>The mechanism by which disparate treatment persists after the protected attribute is removed. If you drop <code>Gender</code> but keep <code>Age</code> - which correlates with gender in the dataset - the model reconstructs gender signal from age. That is proxy-based disparate treatment. See <a href="proxy-variables.html"><code>proxy-variables.md</code></a>.</p>
-<h4 id="demographic-parity">Demographic Parity</h4>
+<h3 id="demographic-parity">Demographic Parity</h3>
 <p>The fairness metric that directly measures the downstream outcome of disparate treatment: equal positive prediction rates across groups. A model free of disparate treatment may still fail demographic parity if proxies remain. See <a href="demographic-parity.html"><code>demographic-parity.md</code></a>.</p>
 <hr>
-<h3 id="related-projects-in-this-repo">Related Projects in This Repo</h3>
-<ul><li><a href="../index.html#project-hiring"><code>AI Fair Recruitment/</code></a> - <code>unfair.py</code> includes <code>Gender</code> and <code>Age</code> directly; <code>fair.py</code> removes both. The cleanest before/after disparate treatment example in the repo.</li><li><a href="../index.html#project-compas"><code>COMPAS/</code></a> - <code>unfair.py</code> includes <code>race</code> and <code>CustodyStatus</code> (a race proxy) directly. Removing both in <code>fair.py</code> ends both the disparate treatment and reduces the disparate impact gap from 86.77pp to 15.69pp.</li><li><a href="../index.html#project-credit"><code>German Credit Lending/</code></a> - <code>unfair.py</code> includes <code>age</code> and <code>employment</code> (an age proxy). The proxy relationship is documented in the notebook.</li><li><a href="disparate-impact.html"><code>explainers/disparate-impact.md</code></a> - the outcome-based counterpart; the four-fifths rule and how it is measured</li><li><a href="proxy-variables.html"><code>explainers/proxy-variables.md</code></a> - how indirect disparate treatment survives attribute removal and how to detect it</li><li><a href="demographic-parity.html"><code>explainers/demographic-parity.md</code></a> - the downstream metric that disparate treatment violations typically produce</li></ul>
+<h2 id="related-projects-in-this-repo">Related Projects in This Repo</h2>
+<ul><li><a href="../audits/ai-hiring.html"><code>AI Fair Recruitment/</code></a> - <code>unfair.py</code> includes <code>Gender</code> and <code>Age</code> directly; <code>fair.py</code> removes both. The cleanest before/after disparate treatment example in the repo.</li><li><a href="../audits/compas.html"><code>COMPAS/</code></a> - <code>unfair.py</code> includes <code>race</code> and <code>CustodyStatus</code> (a race proxy) directly. Removing both in <code>fair.py</code> ends both the disparate treatment and reduces the disparate impact gap from 86.77pp to 15.69pp.</li><li><a href="../audits/german-credit.html"><code>German Credit Lending/</code></a> - <code>unfair.py</code> includes <code>age</code> and <code>employment</code> (an age proxy). The proxy relationship is documented in the notebook.</li><li><a href="disparate-impact.html"><code>explainers/disparate-impact.md</code></a> - the outcome-based counterpart; the four-fifths rule and how it is measured</li><li><a href="proxy-variables.html"><code>explainers/proxy-variables.md</code></a> - how indirect disparate treatment survives attribute removal and how to detect it</li><li><a href="demographic-parity.html"><code>explainers/demographic-parity.md</code></a> - the downstream metric that disparate treatment violations typically produce</li></ul>
 <hr>
-<h3 id="further-reading">Further Reading</h3>
+<h2 id="further-reading">Further Reading</h2>
 <ul><li><a href="https://www.eeoc.gov/statutes/title-vii-civil-rights-act-1964" target="_blank" rel="noreferrer noopener">Title VII of the Civil Rights Act of 1964, 42 U.S.C. §2000e-2</a> - the statutory basis for both disparate treatment and disparate impact doctrine</li><li><a href="https://supreme.justia.com/cases/federal/us/411/792/" target="_blank" rel="noreferrer noopener"><em>McDonnell Douglas Corp. v. Green</em>, 411 U.S. 792 (1973)</a> - the Supreme Court case establishing the burden-shifting framework for disparate treatment claims</li><li><a href="https://supreme.justia.com/cases/federal/us/487/977/" target="_blank" rel="noreferrer noopener"><em>Watson v. Fort Worth Bank &amp; Trust</em>, 487 U.S. 977 (1988)</a> - extended disparate impact analysis to subjective criteria; relevant to proxy-based indirect treatment</li><li><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2477899" target="_blank" rel="noreferrer noopener">Barocas &amp; Selbst (2016): <em>Big Data&#x27;s Disparate Impact</em>, 104 Calif. L. Rev. 671</a> - the definitive law review article mapping both doctrines onto algorithmic decision-making</li><li><a href="https://www.eeoc.gov/prohibited-employment-policiespractices" target="_blank" rel="noreferrer noopener">EEOC: Prohibited Employment Policies/Practices</a> - plain-language EEOC guidance distinguishing disparate treatment from disparate impact in employment contexts</li></ul>
 <hr>
 <p><em>Part of <a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noreferrer noopener">The Fair Code Project</a> - exposing and fixing algorithmic bias with real data and open code.</em></p></article>
-  </main>
+  </div>
 
-  <script>
-    (function () {
-      const toggle = document.getElementById('explainerThemeToggle');
-      const html = document.documentElement;
-      const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  <section class="wrap explainer-after" aria-label="Keep reading">
+    <nav class="pager" aria-label="Neighbouring explainers"><a href="disparate-impact.html"><span>Previous explainer</span><strong>Disparate Impact</strong></a><a href="fairness-metric-conflicts.html" class="pager-next"><span>Next explainer</span><strong>Fairness Metric Conflicts</strong></a></nav>
+    <div class="explainer-related"><h2>Related explainers</h2><ol class="ex-list"><li><a class="ex-item" href="predictive-parity.html"><span class="n">024</span><h3>Predictive Parity</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>Equally trustworthy is not the same as equally fair</p></a></li><li><a class="ex-item" href="false-positives-vs-false-negatives.html"><span class="n">025</span><h3>False Positives vs. False Negatives in Medical Risk Models</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>When a missed high-risk flag costs more than a false alarm</p></a></li><li><a class="ex-item" href="automation-bias.html"><span class="n">030</span><h3>What Is Automation Bias?</h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg><p>When humans defer to algorithms, bias gets automated too.</p></a></li></ol></div>
+  </section>
+</main>
 
-      function syncTheme() {
-        const current = html.getAttribute('data-theme') || systemPref;
-        toggle.textContent = current === 'light' ? '☾' : '☀';
-        toggle.setAttribute('aria-label', current === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
-        toggle.setAttribute('aria-pressed', current === 'dark' ? 'true' : 'false');
-      }
-
-      syncTheme();
-
-      toggle.addEventListener('click', () => {
-        const current = html.getAttribute('data-theme') || systemPref;
-        const next = current === 'dark' ? 'light' : 'dark';
-        html.setAttribute('data-theme', next);
-        localStorage.setItem('fc-theme', next);
-        syncTheme();
-      });
-    })();
-  </script>
+<footer class="site-footer theme-dark" role="contentinfo">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="foot-claim">Measure the gap.<br>Redact the cause.<br><span class="foot-hl">Measure again.</span></p>
+      <div class="foot-cols">
+        <div>
+          <h2 class="foot-h">Explore</h2>
+          <ul>
+            <li><a href="../audits.html">Audits</a></li>
+            <li><a href="../explainers.html">Explainers</a></li>
+            <li><a href="../profiler.html">Profiler</a></li>
+            <li><a href="../benchmark.html">Benchmark</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Project</h2>
+          <ul>
+            <li><a href="../method.html">Method</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../about.html#roadmap">Roadmap</a></li>
+            <li><a href="../about.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Elsewhere</h2>
+          <ul>
+            <li><a href="https://github.com/yakew7/Fair-Code" target="_blank" rel="noopener noreferrer">GitHub <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">Instagram <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/yash-kewlani-7ab090357" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+            <li><a href="https://github.com/yakew7/Fair-Code/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License <svg class="ico ico-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>&copy; 2026 Yash Kewlani. Fair Code is research and educational content, not legal, medical or compliance advice.</p>
+      <p><a href="https://instagram.com/thefaircodeproject" target="_blank" rel="noopener noreferrer">@thefaircodeproject</a></p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/explainer.js" defer></script>
 </body>
 </html>
