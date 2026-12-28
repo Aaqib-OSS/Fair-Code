@@ -38,12 +38,12 @@ from datetime import date, timedelta
 from pathlib import Path
 
 if __package__:                         # imported as scripts.<name> (tests, python -m) or run as a script (scripts/ is sys.path[0])
-    from .ghcall import closed_issue_count, closed_issue_counts, run_gh
+    from .ghcall import set_metrics_timezone, closed_issue_count, closed_issue_counts, run_gh
 else:
     import os as _os
     import sys as _sys
     _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
-    from ghcall import closed_issue_count, closed_issue_counts, run_gh
+    from ghcall import set_metrics_timezone, closed_issue_count, closed_issue_counts, run_gh
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO = "yakew7/Fair-Code"
@@ -323,10 +323,16 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--live", action="store_true", help="also compare live figures, including Issues Closed for the latest METRICS week (needs gh)")
     parser.add_argument("--live-data", metavar="FILE", help="GitHub's figures, including issues_closed, as JSON instead of asking gh (implies --live)")
+    parser.add_argument("--tz", metavar="ZONE", help="timezone whose midnights separate the days of the weekly issue counts (default UTC, or FAIRCODE_METRICS_TZ; #1413)")
     parser.add_argument("--skip-figure", action="append", default=[], choices=sorted(LIVE_FIGURES), metavar="NAME",
                         help="leave a figure out of the live comparison (repeatable): issues_closed on a push run, where the "
                              "issues the pushed commits close have not been closed yet")
     args = parser.parse_args(argv or [])
+    if args.tz:
+        try:
+            set_metrics_timezone(args.tz)
+        except ValueError as error:
+            parser.error(str(error))
     problems = check()
     for note in weekly_row_findings(collect()[2]["METRICS.md"])[1]:     # informational: a skipped week may be intended (#1411)
         print(f"note: {note}", file=sys.stderr)

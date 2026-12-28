@@ -196,7 +196,7 @@ Weekly snapshot of project health. Updated every Friday.
 - Countries = unique countries visiting the live website ([thefaircode.xyz](https://www.thefaircode.xyz)), via site analytics - not the social-views figure above
 - Contributors = external contributors only (excluding Yash), via GitHub's contributors API
 - Watching = GitHub repo watchers/subscribers, via GitHub's repo API
-- Issues closed = issues merged or resolved that week, not total open
+- Issues closed = issues merged or resolved that week, not total open; a week runs Monday to Sunday and its days are UTC dates (`--tz ZONE` or `FAIRCODE_METRICS_TZ` on `draft_metrics_row.py` and `check_traction.py` change that, #1413)
 - Code audits = cumulative total published in repo
 - Explainers = cumulative total in `explainers/`
 

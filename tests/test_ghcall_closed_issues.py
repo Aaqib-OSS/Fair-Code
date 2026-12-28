@@ -174,3 +174,66 @@ def test_a_failed_list_falls_back_to_each_ranges_search_and_no_ranges_ask_nothin
     counts, notes = ghcall.closed_issue_counts([("2026-12-07", "2026-12-13")], "o/r", Runner([None], searched=search(9)))
     assert counts == {("2026-12-07", "2026-12-13"): 9} and notes == []
     assert ghcall.closed_issue_counts([], "o/r", lambda command: pytest.fail("no ranges")) == ({}, [])
+
+
+def stamped(*stamps):
+    nodes = [{"number": i, "title": f"t{i}", "closedAt": stamp, "updatedAt": stamp} for i, stamp in enumerate(stamps, 1)]
+    return json.dumps({"data": {"repository": {"issues": {"nodes": nodes, "pageInfo": {"hasNextPage": False, "endCursor": None}}}}})
+
+
+LATE_SUNDAY = "2026-11-22T20:30:00Z"      # Sunday 23:30 UTC+3, but Monday 02:00 in India (UTC+5:30)
+
+
+def test_the_default_zone_is_utc_and_an_issue_closed_at_midnight_edges_lands_by_the_utc_date(monkeypatch):
+    # #1413: nothing said which timezone the weeks use
+    monkeypatch.setattr(ghcall, "METRICS_TZ", "UTC")
+    assert ghcall.local_day("2026-11-22T23:59:59Z") == "2026-11-22" and ghcall.local_day("2026-11-23T00:00:00Z") == "2026-11-23"
+    runner = Runner([stamped("2026-11-22T23:59:59Z", "2026-11-23T00:00:00Z")], searched=search(2))
+    assert ghcall.closed_issue_count("2026-11-16", "2026-11-22", "o/r", runner)[0] == 1
+    assert ghcall.closed_issue_count("2026-11-23", "2026-11-29", "o/r", Runner([stamped("2026-11-22T23:59:59Z", "2026-11-23T00:00:00Z")], searched=search(1)))[0] == 1
+
+
+def test_a_local_zone_moves_the_edge_so_the_late_sunday_close_stays_in_its_week(monkeypatch):
+    monkeypatch.setattr(ghcall, "METRICS_TZ", "UTC")
+    assert ghcall.local_day("2026-11-22T20:30:00Z") == "2026-11-22"
+    ghcall.set_metrics_timezone("Asia/Kolkata")
+    try:
+        assert ghcall.local_day("2026-11-22T20:30:00Z") == "2026-11-23"          # 02:00 Monday there: next week
+        assert ghcall.closed_issue_count("2026-11-23", "2026-11-29", "o/r", Runner([stamped("2026-11-22T20:30:00Z")], searched=search(0)))[0] == 1
+        ghcall.set_metrics_timezone("America/Los_Angeles")
+        assert ghcall.local_day("2026-11-23T03:00:00Z") == "2026-11-22"           # Sunday evening there: the previous week
+        assert ghcall.closed_issue_count("2026-11-16", "2026-11-22", "o/r", Runner([stamped("2026-11-23T03:00:00Z")], searched=search(0)))[0] == 1
+    finally:
+        ghcall.METRICS_TZ = "UTC"
+
+
+def test_an_unknown_zone_is_refused_and_leaves_the_setting_alone(monkeypatch):
+    monkeypatch.setattr(ghcall, "METRICS_TZ", "UTC")
+    with pytest.raises(ValueError, match="unknown timezone 'Mars/Olympus'"):
+        ghcall.set_metrics_timezone("Mars/Olympus")
+    assert ghcall.METRICS_TZ == "UTC" and ghcall.local_day("") == ""
+
+
+def test_the_walk_does_not_stop_early_for_a_zone_ahead_of_utc(monkeypatch):
+    # an issue updated Sunday 23:00 UTC is already Monday in India: the page ending there must still be followed for a week starting Monday
+    monkeypatch.setattr(ghcall, "METRICS_TZ", "UTC")
+    ghcall.set_metrics_timezone("Asia/Kolkata")
+    try:
+        first = json.dumps({"data": {"repository": {"issues": {"nodes": [{"number": 2, "title": "b", "closedAt": "2026-11-23T08:00:00Z",
+                            "updatedAt": "2026-11-22T20:00:00Z"}], "pageInfo": {"hasNextPage": True, "endCursor": "A"}}}}})
+        second = stamped("2026-11-22T19:00:00Z")                                 # Monday 00:30 in India
+        runner = Runner([first, second], searched=search(0))
+        assert ghcall.closed_issue_count("2026-11-23", "2026-11-29", "o/r", runner)[0] == 2
+        assert len([c for c in runner.commands if "graphql" in c]) == 2
+    finally:
+        ghcall.METRICS_TZ = "UTC"
+
+
+def test_the_two_commands_take_a_tz_option_and_reject_an_unknown_zone(monkeypatch, capsys):
+    metrics = importlib.import_module("scripts.draft_metrics_row")
+    traction = importlib.import_module("scripts.check_traction")
+    monkeypatch.setattr(ghcall, "METRICS_TZ", "UTC")
+    for module in (metrics, traction):
+        with pytest.raises(SystemExit) as stopped:
+            module.main(["--tz", "Nowhere/Land"])
+        assert stopped.value.code == 2 and "unknown timezone 'Nowhere/Land'" in capsys.readouterr().err

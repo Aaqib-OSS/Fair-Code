@@ -36,12 +36,12 @@ import sys
 from pathlib import Path
 
 if __package__:                         # imported as scripts.<name> (tests, python -m) or run as a script (scripts/ is sys.path[0])
-    from .ghcall import closed_issue_count, closed_issues, issue_states
+    from .ghcall import set_metrics_timezone, closed_issue_count, closed_issues, issue_states
 else:
     import os as _os
     import sys as _sys
     _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
-    from ghcall import closed_issue_count, closed_issues, issue_states
+    from ghcall import set_metrics_timezone, closed_issue_count, closed_issues, issue_states
 
 ROOT = Path(__file__).resolve().parent.parent
 HEADER = "| Week | Stars | Forks | Watching | Contributors | Social Views | Countries | Issues Closed | Code Audits |"
@@ -410,9 +410,15 @@ def main(argv=None) -> int:
     parser.add_argument("--fill-gap", action="store_true",
                         help="when the new row is more than one week after the newest, also add a row for each skipped week "
                              "(the newest row's cells carried over, the issues closed counted over that week)")
+    parser.add_argument("--tz", metavar="ZONE", help="timezone whose midnights separate the days of the weekly issue counts (default UTC, or FAIRCODE_METRICS_TZ; #1413)")
     parser.add_argument("--apply", action="store_true",
                         help="also write the row and the figures into METRICS.md, README.md and ROADMAP.md (next to --file)")
     args = parser.parse_args(argv)
+    if args.tz:
+        try:
+            set_metrics_timezone(args.tz)
+        except ValueError as error:
+            parser.error(str(error))
     day = args.date or datetime.date.today()
     if args.row is not None:
         return refresh_row(args)

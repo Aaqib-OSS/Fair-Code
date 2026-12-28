@@ -47,10 +47,44 @@ def run_gh(command: list[str], timeout: float | None = None, **kwargs) -> subpro
 SEARCH_DISAGREEMENT = 3      # the search and the issue list may differ by this many before a note says so (#1394)
 
 
+import datetime as _datetime
+
+METRICS_TZ = os.getenv("FAIRCODE_METRICS_TZ") or "UTC"     # the timezone whose midnights separate the weekly figures' days (#1413)
+
+
+def set_metrics_timezone(name: str) -> None:
+    """Use `name` (an IANA zone such as Asia/Kolkata) for the days of the weekly counts; ValueError for an unknown zone."""
+    global METRICS_TZ
+    from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+    try:
+        ZoneInfo(name)
+    except (ZoneInfoNotFoundError, ValueError, OSError):
+        raise ValueError(f"unknown timezone {name!r} (use an IANA name such as UTC or Asia/Kolkata)") from None
+    METRICS_TZ = name
+
+
+def local_day(timestamp: str) -> str:
+    """The ISO date of an ISO-8601 GitHub timestamp (`2026-12-13T06:33:45Z`) in METRICS_TZ, so an issue closed late on a Sunday in India is that
+    Sunday's, not Monday's in UTC (#1413). An empty timestamp gives an empty string."""
+    if not timestamp:
+        return ""
+    from zoneinfo import ZoneInfo
+    moment = _datetime.datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
+    return moment.astimezone(ZoneInfo(METRICS_TZ)).date().isoformat()
+
+
 ISSUES_QUERY = ("query($owner:String!,$name:String!,$after:String){repository(owner:$owner,name:$name){"
                 "issues(states:CLOSED,first:100,after:$after,orderBy:{field:UPDATED_AT,direction:DESC}){"
                 "nodes{number title closedAt updatedAt} pageInfo{hasNextPage endCursor}}}}")
 MAX_ISSUE_PAGES = 60         # 6,000 issues updated since the start: far more than any week
+
+
+def _before(timestamp: str, start: str) -> bool:
+    """True when the whole of `timestamp`'s UTC day is more than a day before `start`: nothing closed after it can still fall on `start`."""
+    if not timestamp:
+        return True
+    day = _datetime.date.fromisoformat(timestamp[:10])
+    return day < _datetime.date.fromisoformat(start) - _datetime.timedelta(days=1)
 
 
 def closed_issues(start: str, end: str | None, repo: str, runner=None) -> list[dict] | None:
@@ -75,11 +109,12 @@ def closed_issues(start: str, end: str | None, repo: str, runner=None) -> list[d
         if page is None:
             return None
         nodes += page["nodes"]
-        if not page["pageInfo"]["hasNextPage"] or not page["nodes"] or (page["nodes"][-1]["updatedAt"] or "")[:10] < start:
+        # the last node's update day, taken a day earlier in UTC so a zone ahead of UTC cannot stop the walk one page early
+        if not page["pageInfo"]["hasNextPage"] or not page["nodes"] or _before(page["nodes"][-1]["updatedAt"], start):
             break
         after = page["pageInfo"]["endCursor"]
     chosen = [{"number": n.get("number"), "title": n.get("title"), "closedAt": n["closedAt"]} for n in nodes
-              if (n["closedAt"] or "")[:10] >= start and (end is None or (n["closedAt"] or "")[:10] <= end)]
+              if local_day(n["closedAt"]) >= start and (end is None or local_day(n["closedAt"]) <= end)]
     return sorted(chosen, key=lambda item: item["number"] or 0)
 
 
@@ -115,7 +150,7 @@ def closed_issue_counts(ranges: list[tuple[str, str | None]], repo: str, runner=
     counts: dict[tuple, int | None] = {}
     notes: list[str] = []
     for start, end in ranges:
-        from_list = None if listed is None else sum(1 for item in listed if item["closedAt"][:10] >= start and (end is None or item["closedAt"][:10] <= end))
+        from_list = None if listed is None else sum(1 for item in listed if local_day(item["closedAt"]) >= start and (end is None or local_day(item["closedAt"]) <= end))
         searched = _count_from_search(start, end, repo, runner)
         if from_list is None:
             counts[(start, end)] = searched
