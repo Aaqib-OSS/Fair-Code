@@ -3,7 +3,16 @@ import importlib
 import os
 import sys
 
+import pytest
+
 script = importlib.import_module("scripts.check_environment")
+REAL_GH_PROBLEM = script.gh_problem
+
+
+@pytest.fixture(autouse=True)
+def gh_is_fine(monkeypatch):
+    """main() checks the GitHub CLI (#1412); a test that does not care must not run `gh auth status` against the network."""
+    monkeypatch.setattr(script, "gh_problem", lambda: None)
 
 
 def _site(tmp_path):
@@ -207,3 +216,38 @@ def test_main_prints_the_outdated_warning_with_the_fix_and_keeps_the_exit_code(t
     assert "warning: pytest 7.4 is installed, pyproject.toml asks for >=8.0." in out and 'pip install -e ".[test]"' in out
     monkeypatch.setattr(script.importlib.metadata, "version", lambda dist: "8.1")
     assert script.main() == 0 and "warning:" not in capsys.readouterr().out
+
+
+def _done(code):
+    import subprocess
+    return subprocess.CompletedProcess([], code, "", "")
+
+
+def test_gh_problem_tells_missing_signed_out_and_fine_apart():
+    # #1412: a green lint may not have run the gh-backed checks
+    assert REAL_GH_PROBLEM(which=lambda name: None) == "gh is not installed (not on PATH)"
+    seen = []
+    assert REAL_GH_PROBLEM(which=lambda name: "/usr/bin/gh", run=lambda cmd: seen.append(cmd) or _done(1)) == "gh is not signed in (`gh auth status` failed)"
+    assert seen == [["gh", "auth", "status"]]
+    assert REAL_GH_PROBLEM(which=lambda name: "/usr/bin/gh", run=lambda cmd: _done(0)) is None
+
+
+def test_main_names_the_skipped_checks_and_the_fix_and_keeps_the_exit_code(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(script, "search_directories", lambda: [(tmp_path, "site-packages")])
+    monkeypatch.setattr(script.importlib.metadata, "version", lambda dist: "99999.0")
+    monkeypatch.setattr(script, "gh_problem", lambda: "gh is not installed (not on PATH)")
+    assert script.main() == 0
+    out = capsys.readouterr().out
+    assert "warning: gh is not installed (not on PATH), so these checks are skipped" in out
+    assert "check_issue_refs.py" in out and "check_contributors.py" in out and "check_traction.py --live" in out and "gh auth login" in out
+    monkeypatch.setattr(script, "gh_problem", lambda: None)
+    assert script.main() == 0 and "warning:" not in capsys.readouterr().out
+
+
+def test_the_gh_call_goes_through_ghcall_so_it_has_a_timeout(monkeypatch):
+    import importlib
+    ghcall = importlib.import_module("scripts.ghcall")
+    seen = []
+    monkeypatch.setattr(ghcall, "run_gh", lambda command, **kw: seen.append(command) or _done(0))
+    monkeypatch.setattr(script.shutil, "which", lambda name: "/usr/bin/gh")
+    assert REAL_GH_PROBLEM() is None and seen == [["gh", "auth", "status"]]

@@ -16,6 +16,8 @@ It also warns, without ever changing the exit code, when a package of the `test`
 `make test-fast` runs in one process, and without pytest-timeout a hung test is never stopped and pytest warns about the `timeout`
 option in pyproject.toml; any other missing package makes the tests that import it fail. An installed one older than the extra's `>=` minimum is reported too (#1371). The fix it prints is `python3 -m pip install -e ".[test]"`.
 
+It also warns, without changing the exit code, when `gh` is missing or signed out (#1412), naming the `make lint` checks that are skipped without it.
+
 Exit code: 0 = nothing shadows the standard library (or --warn-only), 1 = at least one module does.
 """
 from __future__ import annotations
@@ -24,6 +26,7 @@ import argparse
 import importlib.metadata
 import os
 import re
+import shutil
 import site
 import sys
 import sysconfig
@@ -158,6 +161,31 @@ def missing_test_packages(declared: list[str] | None = None, version=None) -> li
     return missing
 
 
+GH_SKIPPED_CHECKS = ("check_issue_refs.py (issue numbers in the docs)", "check_contributors.py (CONTRIBUTORS.md against the merged pull requests)",
+                     "check_traction.py --live (the figures against GitHub)")
+
+
+def gh_problem(which=None, run=None) -> str | None:
+    """Why the GitHub CLI cannot be used, or None when it can (#1412): `gh` is not on PATH, or `gh auth status` fails. Several `make lint`
+    checks skip with a note in that case, so a green lint may not have run them. The call has the ghcall timeout."""
+    if (which or shutil.which)("gh") is None:
+        return "gh is not installed (not on PATH)"
+    if run is None:
+        if __package__:
+            from .ghcall import run_gh as run
+        else:
+            from ghcall import run_gh as run
+    done = run(["gh", "auth", "status"])
+    return None if done.returncode == 0 else "gh is not signed in (`gh auth status` failed)"
+
+
+def warn_about_gh() -> None:
+    problem = gh_problem()
+    if problem:
+        print(f"warning: {problem}, so these checks are skipped or cannot compare with GitHub: " + "; ".join(GH_SKIPPED_CHECKS) + ".")
+        print("  fix: install the GitHub CLI and run `gh auth login`   (a warning only; it does not change the exit code)")
+
+
 def warn_about_test_plugins() -> None:
     missing = missing_test_packages()
     for dist, effect in missing:
@@ -172,6 +200,7 @@ def warn_about_test_plugins() -> None:
 def main(argv: list[str] | None = None) -> int:
     code = check_shadowing(argv)
     warn_about_test_plugins()
+    warn_about_gh()
     return code
 
 
