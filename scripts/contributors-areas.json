@@ -140,6 +140,10 @@
     {
       "match": "Makefile",
       "area": "Contributor tooling & docs"
+    },
+    {
+      "match": ".html",
+      "area": "Website & explainer build"
     }
   ],
   "default_ok": [
@@ -158,7 +162,9 @@
     "SECURITY.md",
     "pyproject.toml",
     "requirements-lock.txt",
-    "requirements.txt"
+    "requirements.txt",
+    ".impeccable",
+    "PRODUCT.md"
   ],
   "keep": {}
 }
