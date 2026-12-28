@@ -455,3 +455,57 @@ def test_main_counts_this_week_and_the_previous_one_in_one_prefetch(tmp_path, mo
     assert check.main(["--live"]) == 0
     assert walks == [[("2026-10-19", "2026-10-25"), ("2026-10-12", "2026-10-18")]]            # both weeks, one walk
     assert check.PREFETCHED[("2026-10-12", "2026-10-18")] == 123
+
+
+def _rows(*weeks):
+    head = "| Week | Stars | Forks | Watching | Contributors | Social Views | Countries | Issues Closed | Code Audits |\n|---|--:|--:|--:|--:|--:|--:|--:|--:|\n"
+    return head + "".join(f"| {w} | 51 | 63 | 8 | 54 | 30K+ total | 20 | 28 | 7 total |\n" for w in weeks)
+
+
+def test_consecutive_rows_have_no_findings_and_a_baseline_suffix_is_accepted():
+    # #1411: W49 was missing and nothing noticed until a later sweep
+    assert check.weekly_row_findings(_rows("2026-W26 (baseline)", "2026-W27", "2026-W28")) == ([], [])
+    assert check.weekly_row_findings("no table") == ([], []) and check.weekly_row_findings(_rows("2026-W40")) == ([], [])
+
+
+def test_a_recent_gap_is_a_note_across_a_year_boundary_and_names_every_skipped_week():
+    errors, notes = check.weekly_row_findings(_rows("2026-W51", "2026-W53", "2027-W03"))
+    assert errors == [] and len(notes) == 2
+    assert "no weekly row for 2026-W52 (between 2026-W51 and 2026-W53)" in notes[0]
+    assert "no weekly row for 2027-W01, 2027-W02 (between 2026-W53 and 2027-W03)" in notes[1] and "or say in a note why there is none" in notes[1]
+
+
+def test_a_duplicate_week_and_a_row_out_of_order_are_errors():
+    errors, notes = check.weekly_row_findings(_rows("2026-W40", "2026-W41", "2026-W41", "2026-W43", "2026-W42"))
+    assert errors == ["METRICS.md: the weekly row 2026-W41 appears twice",
+                      "METRICS.md: the weekly row 2026-W42 comes after 2026-W43; the rows must be in week order"]
+    assert len(notes) == 1 and "2026-W42" in notes[0]                                  # W41 to W43 is a gap too
+
+
+def test_old_history_is_not_nagged_about_and_only_the_newest_rows_get_gap_notes():
+    old = _rows("2026-W01", "2026-W05", *[f"2026-W{n:02d}" for n in range(10, 20)])
+    errors, notes = check.weekly_row_findings(old)
+    assert errors == [] and notes == []                                               # the W01 to W05 and W05 to W10 gaps are old
+    recent = _rows(*[f"2026-W{n:02d}" for n in range(10, 18)], "2026-W19")
+    assert len(check.weekly_row_findings(recent)[1]) == 1
+
+
+def _metrics_with(*weeks):
+    return METRICS.split("| Week")[0] + _rows(*weeks)
+
+
+def test_check_fails_for_a_duplicate_week_but_not_for_a_gap(tmp_path):
+    _site(tmp_path, metrics=_metrics_with("2026-W41", "2026-W41"))
+    assert any("the weekly row 2026-W41 appears twice" in problem for problem in check.check(tmp_path))
+    _site(tmp_path, metrics=_metrics_with("2026-W41", "2026-W44"))
+    assert not any("weekly row" in problem for problem in check.check(tmp_path))                 # a gap is a note, never a failure
+
+
+def test_main_prints_a_gap_as_a_note_on_stderr_and_still_exits_0(tmp_path, monkeypatch, capsys):
+    _site(tmp_path, metrics=_metrics_with("2026-W41", "2026-W44"))
+    original_check, original_collect = check.check, check.collect
+    monkeypatch.setattr(check, "check", lambda root=tmp_path: original_check(root))
+    monkeypatch.setattr(check, "collect", lambda root=tmp_path: original_collect(root))
+    assert check.main([]) == 0
+    captured = capsys.readouterr()
+    assert "note: METRICS.md: no weekly row for 2026-W42, 2026-W43" in captured.err and "agree across README.md" in captured.out

@@ -207,6 +207,39 @@ def iso_week_bounds(week: str) -> tuple[str, str]:
     return monday.isoformat(), sunday.isoformat()
 
 
+GAP_NOTE_ROWS = 8       # a skipped week is noted only when the row after it is among the newest this many rows (#1411)
+
+
+def weekly_row_findings(text: str) -> tuple[list[str], list[str]]:
+    """(errors, notes) about the order of the weekly METRICS rows (#1411): a duplicated week or a row out of order is an error; a week with no
+    row between two of the newest rows is a note, since a week without a sweep may be intended."""
+    weeks = [re.match(r"\d{4}-W\d+", cells[0]).group(0) for cells in ([_clean(c) for c in line.strip().strip("|").split("|")]
+                                                                      for line in text.splitlines() if re.match(r"\|\s*\d{4}-W\d+", line))
+             if cells]                                      # a label may carry a suffix such as `2026-W26 (baseline)`
+    errors, notes = [], []
+    mondays = []
+    for week in weeks:
+        try:
+            mondays.append(date.fromisoformat(iso_week_bounds(week)[0]))
+        except ValueError as exc:
+            errors.append(str(exc))
+            mondays.append(None)
+    for index in range(1, len(weeks)):
+        before, now = mondays[index - 1], mondays[index]
+        if before is None or now is None:
+            continue
+        if now == before:
+            errors.append(f"METRICS.md: the weekly row {weeks[index]} appears twice")
+        elif now < before:
+            errors.append(f"METRICS.md: the weekly row {weeks[index]} comes after {weeks[index - 1]}; the rows must be in week order")
+        elif (now - before).days > 7 and index >= len(weeks) - GAP_NOTE_ROWS:        # old history is not nagged about
+            skipped = [(before + timedelta(weeks=n)).isocalendar() for n in range(1, (now - before).days // 7)]
+            names = ", ".join(f"{year}-W{week:02d}" for year, week, _ in skipped)
+            notes.append(f"METRICS.md: no weekly row for {names} (between {weeks[index - 1]} and {weeks[index]}); "
+                         "add a row for it (`draft_metrics_row.py --fill-gap` does that for weeks skipped before a new row) or say in a note why there is none")
+    return errors, notes
+
+
 def completed_items(text: str) -> tuple[int | None, int | None]:
     """(claimed, counted) for the README's "Show N completed items" section; None if not found."""
     m = re.search(r"Show (\d+) completed items", text)
@@ -240,6 +273,7 @@ def check(root: Path = ROOT) -> list[str]:
         if len({value for _, value in seen}) > 1:
             detail = "; ".join(f"{where} says {value}" for where, value in seen)
             problems.append(f"{figure} disagree: {detail}")
+    problems += weekly_row_findings(texts["METRICS.md"])[0]
     claimed, counted = completed_items(texts["README.md"])
     if claimed is None:
         problems.append("README.md: no 'Show N completed items' summary found")
@@ -294,6 +328,8 @@ def main(argv=None) -> int:
                              "issues the pushed commits close have not been closed yet")
     args = parser.parse_args(argv or [])
     problems = check()
+    for note in weekly_row_findings(collect()[2]["METRICS.md"])[1]:     # informational: a skipped week may be intended (#1411)
+        print(f"note: {note}", file=sys.stderr)
     if args.live or args.live_data:
         observations, _, texts = collect()
         observations = [o for o in observations if o[0] not in args.skip_figure]       # also skips the issue search (#1324)
