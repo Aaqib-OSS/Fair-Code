@@ -36,12 +36,12 @@ import sys
 from pathlib import Path
 
 if __package__:                         # imported as scripts.<name> (tests, python -m) or run as a script (scripts/ is sys.path[0])
-    from .ghcall import closed_issue_count, closed_issues, run_gh
+    from .ghcall import closed_issue_count, closed_issues, issue_states
 else:
     import os as _os
     import sys as _sys
     _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
-    from ghcall import closed_issue_count, closed_issues, run_gh
+    from ghcall import closed_issue_count, closed_issues, issue_states
 
 ROOT = Path(__file__).resolve().parent.parent
 HEADER = "| Week | Stars | Forks | Watching | Contributors | Social Views | Countries | Issues Closed | Code Audits |"
@@ -284,41 +284,19 @@ def fetch_closed_issues(since: datetime.date, repo: str) -> list[dict] | None:
 
 
 def fetch_open_among(numbers, repo: str) -> int | None:
-    """How many of the issues `numbers` are still open (an already closed one is in the closed count), or None on failure."""
-    total = 0
-    for number in sorted(numbers):
-        done = run_gh(["gh", "api", f"repos/{repo}/issues/{number}", "--jq", ".state"])
-        if done.returncode != 0:
-            return None
-        total += done.stdout.strip() == "open"
-    return total
+    """How many of the issues `numbers` are still open (an already closed one is in the closed count), or None on failure. One query for
+    all of them (#1405)."""
+    states = issue_states(numbers, repo)
+    return None if states is None else sum(1 for info in states.values() if info["state"] == "OPEN")
+
 
 def fetch_open_issues(numbers, repo: str) -> list[dict] | None:
-    """Fetch the number and title of issues that are still open, or None on failure."""
-    issues = []
+    """The number and title of those of `numbers` that are still open, by number, or None on failure (one query, #1405)."""
+    states = issue_states(numbers, repo)
+    if states is None:
+        return None
+    return [{"number": number, "title": info["title"]} for number, info in sorted(states.items()) if info["state"] == "OPEN"]
 
-    for number in sorted(numbers):
-        done = run_gh([
-            "gh", "api",
-            f"repos/{repo}/issues/{number}",
-            "--jq", "{number: .number, title: .title, state: .state}"
-        ])
-
-        if done.returncode != 0:
-            return None
-
-        try:
-            issue = json.loads(done.stdout)
-        except json.JSONDecodeError:
-            return None
-
-        if issue.get("state") == "open":
-            issues.append({
-                "number": issue["number"],
-                "title": issue["title"]
-            })
-
-    return issues
 
 MAX_WEEKS_BACK = 4      # --row refuses an older week unless --force-current-figures is given (#1368)
 

@@ -1,5 +1,4 @@
 """scripts/draft_metrics_row.py prints the next METRICS.md weekly row from GitHub's figures (#1242)."""
-import subprocess
 import datetime
 import importlib
 import json
@@ -80,37 +79,14 @@ def test_pending_closes_are_added_to_the_issues_closed_cell(tmp_path, capsys):
 
 
 def test_open_issues_are_counted_and_a_closed_one_is_not(monkeypatch):
-    
-    from types import SimpleNamespace
-
-    issues = {
-        1: {"number": 1, "title": "First issue", "state": "open"},
-        2: {"number": 2, "title": "Second issue", "state": "closed"},
-        3: {"number": 3, "title": "Third issue", "state": "open"}
-    }
-
-    def fake_run(command, **kwargs):
-        number = int(command[2].rsplit("/", 1)[1])
-
-        return SimpleNamespace(
-            returncode=0,
-            stdout=json.dumps(issues[number])
-        )
-
-    monkeypatch.setattr(subprocess, "run", fake_run)
-
-    result = script.fetch_open_issues({1, 2, 3}, "o/r")
-
-    assert result == [
-        {"number": 1, "title": "First issue"},
-        {"number": 3, "title": "Third issue"}
-    ]
-    states = {1: "open", 2: "closed", 3: "open"}
-    monkeypatch.setattr(subprocess, "run", lambda command, **kw: SimpleNamespace(
-        returncode=0, stdout=states[int(command[2].rsplit("/", 1)[1])] + "\n"))
+    states = {1: {"state": "OPEN", "title": "First issue"}, 2: {"state": "CLOSED", "title": "Second issue"}, 3: {"state": "OPEN", "title": "Third issue"}}
+    asked = []
+    monkeypatch.setattr(script, "issue_states", lambda numbers, repo: asked.append((sorted(numbers), repo)) or states)
+    assert script.fetch_open_issues({1, 2, 3}, "o/r") == [{"number": 1, "title": "First issue"}, {"number": 3, "title": "Third issue"}]
     assert script.fetch_open_among({1, 2, 3}, "o/r") == 2
-    monkeypatch.setattr(subprocess, "run", lambda command, **kw: SimpleNamespace(returncode=1, stdout=""))
-    assert script.fetch_open_among({1}, "o/r") is None
+    assert asked == [([1, 2, 3], "o/r")] * 2                                    # one query for all the numbers each time (#1405)
+    monkeypatch.setattr(script, "issue_states", lambda numbers, repo: None)
+    assert script.fetch_open_among({1}, "o/r") is None and script.fetch_open_issues({1}, "o/r") is None
 
 
 def test_pending_closes_online_uses_the_local_commit_closes(monkeypatch, tmp_path, capsys):

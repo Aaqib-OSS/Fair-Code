@@ -115,3 +115,32 @@ def closed_issue_count(start: str, end: str | None, repo: str, runner=None) -> t
     if searched is not None and abs(searched - listed) > SEARCH_DISAGREEMENT:
         return listed, f"note: the search API counts {searched} issues closed from {start}" + (f" to {end}" if end else "") + f", the issue list {listed}; using the list"
     return listed, None
+
+
+ISSUE_STATE_CHUNK = 50       # issues asked about in one GraphQL query (#1405)
+
+
+def issue_states(numbers, repo: str, runner=None) -> dict[int, dict] | None:
+    """`{number: {"state": "OPEN" or "CLOSED", "title": ...}}` for the issue `numbers` from one GraphQL query per ISSUE_STATE_CHUNK of them (an
+    alias per number) instead of one call per issue (#1405). A number that is not an issue (a pull request or nothing) is left out. None when
+    a call cannot be read; a partial-error answer (gh exits 1 for the unresolved numbers) is read as long as it carries `data`."""
+    import json
+    runner = runner or run_gh
+    owner, _, name = repo.partition("/")
+    wanted = sorted(set(numbers))
+    found: dict[int, dict] = {}
+    for start in range(0, len(wanted), ISSUE_STATE_CHUNK):
+        chunk = wanted[start:start + ISSUE_STATE_CHUNK]
+        fields = " ".join(f"i{n}: issue(number: {n}) {{ number title state }}" for n in chunk)
+        done = runner(["gh", "api", "graphql", "-f", f"query=query($owner:String!,$name:String!){{repository(owner:$owner,name:$name){{{fields}}}}}",
+                       "-F", f"owner={owner}", "-F", f"name={name}"])
+        try:
+            repository = json.loads(done.stdout)["data"]["repository"]
+        except (ValueError, KeyError, TypeError):
+            return None
+        if not isinstance(repository, dict):
+            return None
+        for node in repository.values():
+            if isinstance(node, dict) and "number" in node:
+                found[node["number"]] = {"state": node["state"], "title": node["title"]}
+    return found

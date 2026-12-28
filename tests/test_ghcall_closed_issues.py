@@ -3,6 +3,8 @@ import importlib
 import json
 import subprocess
 
+import pytest
+
 
 ghcall = importlib.import_module("scripts.ghcall")
 
@@ -99,3 +101,49 @@ def test_the_count_is_the_length_of_the_same_list_and_a_failed_call_is_none():
     items = [(n, f"t{n}", "2026-11-17") for n in range(5)]
     assert ghcall.closed_issue_count("2026-11-16", "2026-11-22", "o/r", Runner([page_with_titles(*items)], searched=search(5))) == (5, None)
     assert ghcall.closed_issues("2026-11-16", None, "o/r", Runner([None])) is None
+
+
+def states_reply(states):
+    """A GraphQL answer for `{number: "OPEN" | "CLOSED" | None}`; None is a number that is not an issue."""
+    repo = {f"i{n}": ({"number": n, "title": f"t{n}", "state": state} if state else None) for n, state in states.items()}
+    return json.dumps({"data": {"repository": repo}})
+
+
+def asked_numbers(command):
+    import re
+    return [int(n) for n in re.findall(r"i(\d+): issue", command[4])]
+
+
+def test_one_query_with_an_alias_per_number_answers_for_all_of_them():
+    # #1405: eleven closes made eleven sequential gh calls
+    seen = []
+
+    def runner(command):
+        seen.append(command)
+        return subprocess.CompletedProcess(command, 0, states_reply({1393: "CLOSED", 1394: "OPEN"}), "")
+
+    found = ghcall.issue_states({1394, 1393}, "o/r", runner)
+    assert found == {1393: {"state": "CLOSED", "title": "t1393"}, 1394: {"state": "OPEN", "title": "t1394"}}
+    assert len(seen) == 1 and asked_numbers(seen[0]) == [1393, 1394] and "owner=o" in seen[0] and "name=r" in seen[0]
+
+
+def test_a_number_that_is_not_an_issue_is_left_out_and_a_partial_error_answer_is_still_read():
+    answer = {"data": {"repository": {"i7": {"number": 7, "title": "t7", "state": "OPEN"}, "i8": None}},
+              "errors": [{"message": "Could not resolve to an Issue with the number of 8."}]}
+    runner = lambda command: subprocess.CompletedProcess(command, 1, json.dumps(answer), "")        # gh exits 1 for the unresolved number
+    assert ghcall.issue_states([7, 8], "o/r", runner) == {7: {"state": "OPEN", "title": "t7"}}
+
+
+def test_the_numbers_are_asked_in_chunks_and_a_failure_is_none(monkeypatch):
+    monkeypatch.setattr(ghcall, "ISSUE_STATE_CHUNK", 2)
+    calls = []
+
+    def runner(command):
+        calls.append(asked_numbers(command))
+        return subprocess.CompletedProcess(command, 0, states_reply({n: "OPEN" for n in asked_numbers(command)}), "")
+
+    assert sorted(ghcall.issue_states(range(1, 6), "o/r", runner)) == [1, 2, 3, 4, 5]
+    assert calls == [[1, 2], [3, 4], [5]]
+    assert ghcall.issue_states([1], "o/r", lambda command: subprocess.CompletedProcess(command, 1, "", "boom")) is None
+    assert ghcall.issue_states([1], "o/r", lambda command: subprocess.CompletedProcess(command, 0, json.dumps({"data": None}), "")) is None
+    assert ghcall.issue_states([], "o/r", lambda command: pytest.fail("nothing to ask")) == {}

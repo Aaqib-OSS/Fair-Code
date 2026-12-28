@@ -134,7 +134,8 @@ def test_every_wrapper_module_calls_gh_through_the_timeout_helper(module):
     paths = [Path(module.__file__)] + ([Path(module.__file__).with_name("contributors_github.py")]
                                        if module.__name__.endswith("check_contributors") else [])
     source = "\n".join(path.read_text(encoding="utf-8") for path in paths)
-    assert "run_gh" in source
+    # draft_metrics_row.py now asks GitHub only through the ghcall helpers that use run_gh (#1394, #1404, #1405)
+    assert "run_gh" in source or "closed_issue" in source or "issue_states" in source
     assert 'subprocess.run(["gh"' not in source
 
 
