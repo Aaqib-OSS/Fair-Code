@@ -4,6 +4,7 @@ import http.server
 import importlib
 import io
 import json
+import os
 import threading
 import urllib.error
 
@@ -144,7 +145,26 @@ def test_missing_doi_is_broken_when_resolver_returns_404(monkeypatch):
     )
 
 
-def test_a_name_that_does_not_resolve_is_broken_and_a_refused_connection_is_unknown():
+def _fail_every_request_with(monkeypatch, error):
+    """Make each request raise `error` and fail the test if anything reaches the real network stack (#1409)."""
+    def refuse(request, timeout=None, context=None):
+        raise error
+    monkeypatch.setattr(script.urllib.request, "urlopen", refuse)
+    monkeypatch.setattr(script.socket, "getaddrinfo", lambda *a, **kw: pytest.fail("the real resolver was asked"))
+
+
+def test_a_name_that_does_not_resolve_is_broken_and_a_refused_connection_is_unknown(monkeypatch):
+    # #1409: this test asked the real resolver and took 30 s in a sandbox; the failures are injected now, as the neighbouring tests do
+    _fail_every_request_with(monkeypatch, script.urllib.error.URLError(script.socket.gaierror(-2, "Name or service not known")))
+    assert script.check_url("http://this-host-does-not-exist.invalid/page", timeout=5)[0] == "broken"
+    _fail_every_request_with(monkeypatch, script.urllib.error.URLError(ConnectionRefusedError(61, "Connection refused")))
+    assert script.check_url("http://127.0.0.1:9/", timeout=5)[0] == "unknown"
+    _fail_every_request_with(monkeypatch, TimeoutError("timed out"))
+    assert script.check_url("http://slow.example/", timeout=5)[0] == "unknown"
+
+
+@pytest.mark.skipif(not os.environ.get("FAIRCODE_NETWORK_TESTS"), reason="asks the real resolver; set FAIRCODE_NETWORK_TESTS=1 to run it")
+def test_the_real_resolver_agrees_with_the_injected_classification():
     assert script.check_url("http://this-host-does-not-exist.invalid/page", timeout=5)[0] == "broken"
     assert script.check_url("http://127.0.0.1:9/", timeout=5)[0] == "unknown"
 
