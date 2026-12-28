@@ -77,7 +77,7 @@ if __package__:                         # imported as scripts.<name> (tests, pyt
     from .contributors_entries import unmapped_authors as _unmapped_authors
     from .contributors_github import (  # noqa: F401
         TRAILER, add_details, fetch_commit_data, fetch_pr_details, fetch_prs, git_authors, run_pending, snapshot_time, fetch_pr_files, account_exists)
-    from .contributors_mark import mark_deleted, remaining_links, run_mark_deleted, unlink_pull_requests  # noqa: F401
+    from .contributors_mark import mark_deleted, remaining_links, run_mark_deleted, save, unlink_pull_requests  # noqa: F401
     from .contributors_write import (  # noqa: F401
         AREA_RULES, DEFAULT_AREA, add_identity_rows, area_candidates, SNAPSHOT_LINE, SUMMARY_HEADING, add_stub, area_names, area_rule_problems,
         choose_areas, exception_suggestions, explain_area, fix_document, run_explain, foreign_commit_authors, load_area_rules, load_default_ok,
@@ -93,7 +93,7 @@ else:
     from contributors_entries import unmapped_authors as _unmapped_authors
     from contributors_github import (  # noqa: F401
         TRAILER, add_details, fetch_commit_data, fetch_pr_details, fetch_prs, git_authors, run_pending, snapshot_time, fetch_pr_files, account_exists)
-    from contributors_mark import mark_deleted, remaining_links, run_mark_deleted, unlink_pull_requests  # noqa: F401
+    from contributors_mark import mark_deleted, remaining_links, run_mark_deleted, save, unlink_pull_requests  # noqa: F401
     from contributors_write import (  # noqa: F401
         AREA_RULES, DEFAULT_AREA, add_identity_rows, area_candidates, SNAPSHOT_LINE, SUMMARY_HEADING, add_stub, area_names, area_rule_problems,
         choose_areas, exception_suggestions, explain_area, fix_document, run_explain, foreign_commit_authors, load_area_rules, load_default_ok,
@@ -199,8 +199,8 @@ def run_stub(args, text: str, prs: list[dict], fetch_details=None) -> int:
             note = (f"{', '.join(missing)} {'is' if len(missing) == 1 else 'are'} not in the contributors API yet, so "
                     f"{'their commit count is' if len(missing) == 1 else 'their commit counts are'} still the PR-count "
                     "placeholder; run --fix --commits later")
-    args.file.write_text(fix_document(stubbed, prs, newest, commit_counts), encoding="utf-8")
-    print(f"added {'a stub entry' if len(logins) == 1 else 'stub entries'} for {', '.join(logins)} and moved the snapshot to "
+    written = save(args, text, fix_document(stubbed, prs, newest, commit_counts))      # --dry-run prints the diff instead (#1407)
+    print(f"{'added' if written else 'would add'} {'a stub entry' if len(logins) == 1 else 'stub entries'} for {', '.join(logins)} and moved the snapshot to "
           f"PR #{newest}; replace the TODO sentence{'s' if len(logins) > 1 else ''}; {note}")
     if identity_notes:
         print("added to the Git identity map: " + "; ".join(identity_notes))
@@ -299,6 +299,7 @@ def main(argv=None) -> int:
     parser.add_argument("--json", action="store_true", help="with --pending: print a JSON list of {login, prs, first_merged, has_entry} instead of text")
     parser.add_argument("--json-out", type=Path, metavar="FILE", help="with --pending: also write the JSON list to FILE from the same data, whatever is printed")
     parser.add_argument("--mark-deleted", metavar="LOGIN", nargs="+", help="mark these contributors' entries and area rows as (account deleted); refuses an account that still exists unless --force")
+    parser.add_argument("--dry-run", action="store_true", help="with --stub or --mark-deleted: print the diff of CONTRIBUTORS.md instead of writing it")
     parser.add_argument("--force", action="store_true", help="with --mark-deleted: mark an account that still answers on GitHub")
     parser.add_argument("--explain-area", metavar="PATH", nargs="*", help="print the Contributions by area row each changed path maps to, and why; reads only")
     parser.add_argument("--pr", type=int, metavar="N", help="with --explain-area: also explain the files of pull request N and the row --stub would choose for its author (needs gh, or --prs data with files)")
@@ -310,6 +311,8 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     if (args.json or args.json_out) and not args.pending:
         parser.error("--json and --json-out only go with --pending")
+    if args.dry_run and not (args.stub or args.mark_deleted):
+        parser.error("--dry-run only goes with --stub or --mark-deleted")
     if args.pr is not None and args.explain_area is None:
         parser.error("--pr only goes with --explain-area")
 

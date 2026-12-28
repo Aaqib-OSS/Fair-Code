@@ -6,6 +6,7 @@ needed (#1367); `--mark-deleted LOGIN [LOGIN ...]` makes the edits.
 """
 from __future__ import annotations
 
+import difflib
 import re
 from pathlib import Path
 
@@ -13,6 +14,17 @@ if __package__:
     from .contributors_entries import parse
 else:
     from contributors_entries import parse
+
+
+def save(args, before: str, after: str) -> bool:
+    """Write `after` to `args.file`, or with `--dry-run` print the unified diff from `before` and write nothing (#1407). True when written."""
+    if getattr(args, "dry_run", False):
+        name = args.file.name
+        print("".join(difflib.unified_diff(before.splitlines(True), after.splitlines(True), f"a/{name}", f"b/{name}")), end="")
+        print("dry run: nothing was written")
+        return False
+    args.file.write_text(after, encoding="utf-8")
+    return True
 
 
 def mark_deleted(text: str, login: str) -> tuple[str, int]:
@@ -82,6 +94,7 @@ def run_mark_deleted(args, text: str, exists) -> int:
     unless `--force`) so nothing is written when one is refused, then write the file once. `exists(login)` is
     contributors_github.account_exists."""
     logins = list(dict.fromkeys(args.mark_deleted))
+    original = text
     for login in logins:
         if exists(login) is True and not args.force:
             print(f"error: {login} still exists on GitHub (gh api users/{login} answers); nothing marked (--force to mark it anyway)")
@@ -96,8 +109,8 @@ def run_mark_deleted(args, text: str, exists) -> int:
     except ValueError as error:
         print(f"error: {error}; nothing marked")
         return 1
-    args.file.write_text(text, encoding="utf-8")
-    print("marked as deleted accounts: " + ", ".join(done))
+    written = save(args, original, text)
+    print(("marked as deleted accounts: " if written else "would mark as deleted accounts: ") + ", ".join(done))
     for login in logins:
         left = remaining_links(args.file.parent, login, unlinked[login])
         if left:
