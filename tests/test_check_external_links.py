@@ -936,7 +936,7 @@ def test_list_ignores_shows_cited_file_counts(tmp_path, monkeypatch, capsys):
 
 def _host_run(monkeypatch, answers):
     monkeypatch.setattr(script, "check_url", lambda url, timeout, **kw: answers[url])
-    return script.run({url: ["a.md"] for url in answers}, today=TODAY)
+    return script.run({url: ["a.md"] for url in answers}, today=TODAY, host_wide_pause=0)
 
 
 def test_a_host_where_most_links_fail_the_same_way_is_unknown_not_hundreds_of_broken_links(monkeypatch):
@@ -946,7 +946,7 @@ def test_a_host_where_most_links_fail_the_same_way_is_unknown_not_hundreds_of_br
     report = _host_run(monkeypatch, answers)
     assert [i["url"] for i in report["broken"]] == ["https://other.example/dead"]                 # a one-link host stays a real finding
     assert len(report["unknown"]) == 9 and all(i["detail"] == "host-wide failure (9 of 12 links), likely rate limiting (404)" for i in report["unknown"])
-    assert report["host_wide"] == [{"host": "github.com", "failed": 9, "total": 12, "detail": "404"}]
+    assert report["host_wide"] == [{"host": "github.com", "failed": 9, "total": 12, "detail": "404", "retried": 9, "recovered": 0}]
     assert script.report_needs_issue(report) is True                                              # only because of the real dead link
 
 
@@ -971,8 +971,52 @@ def test_the_text_report_and_the_issue_body_name_the_host_wide_failures(monkeypa
     answers = {f"https://github.com/x/p{i}": ("broken", "404") for i in range(10)}
     report = _host_run(monkeypatch, answers)
     text = script.render(report)
-    assert "Host-wide failures" in text and "github.com: 10 of 10 links answered 404" in text and "0 broken" in text
+    assert "Host-wide failures" in text and "github.com: 10 of 10 links answered 404; asked again, 0 of 10 answered this time" in text and "0 broken" in text
     body = script.render_issue_body(report)
-    assert "github.com (10 of 10 answered 404)" in body and "rerun before trusting them" in body
+    assert "github.com (10 of 10 answered 404, 0 of 10 recovered on the retry)" in body and "rerun before trusting them" in body
     assert script.report_needs_issue(report) is False                                              # nothing broken is left to open an issue for
     assert "Host-wide" not in script.render(_host_run(monkeypatch, {"https://ok.example/a": ("ok", "200")}))
+
+
+def test_the_links_of_a_host_wide_failure_are_asked_again_after_the_pause_and_the_recovered_ones_leave_the_failure(monkeypatch):
+    # #1406: a rate limit usually clears, so the same links answer on a second try
+    first = {f"https://rl.example/p{i}": ("broken", "404") for i in range(12)}
+    second = {url: ("ok", "200") if number < 8 else ("broken", "404") for number, url in enumerate(first)}
+    calls, slept = [], []
+    monkeypatch.setattr(script, "check_url", lambda url, timeout, **kw: calls.append(url) or (second if calls.count(url) > 1 else first)[url])
+    monkeypatch.setattr(script.time, "sleep", slept.append)
+    report = script.run({url: ["a.md"] for url in first}, today=TODAY, host_wide_pause=3.5)
+    assert slept == [3.5] and len(calls) == 12 + 12                                              # one pause, then each of the twelve once more
+    assert len(report["ok"]) == 8 and len(report["unknown"]) == 4 and report["broken"] == []
+    assert all(i["detail"].startswith("host-wide failure (12 of 12 links)") for i in report["unknown"])
+    assert report["host_wide"][0]["retried"] == 12 and report["host_wide"][0]["recovered"] == 8
+    assert "asked again, 8 of 12 answered this time" in script.render(report) and "8 of 12 recovered on the retry" in script.render_issue_body(report)
+
+
+def test_a_link_that_now_answers_differently_goes_to_that_answer_and_no_pause_without_a_host_wide_failure(monkeypatch):
+    answers = {f"https://rl.example/p{i}": ("broken", "404") for i in range(10)}
+    later = dict(answers) | {"https://rl.example/p0": ("moved", "https://rl.example/new"), "https://rl.example/p1": ("broken", "410"),
+                             "https://rl.example/p2": ("unknown", "429")}
+    seen = []
+    monkeypatch.setattr(script, "check_url", lambda url, timeout, **kw: seen.append(url) or (later if seen.count(url) > 1 else answers)[url])
+    slept = []
+    monkeypatch.setattr(script.time, "sleep", slept.append)
+    report = script.run({url: ["a.md"] for url in answers}, today=TODAY, host_wide_pause=1)
+    assert [i["url"] for i in report["moved"]] == ["https://rl.example/p0"] and [i["url"] for i in report["broken"]] == ["https://rl.example/p1"]
+    assert sum(1 for i in report["unknown"] if i["detail"].startswith("host-wide")) == 7 and any(i["detail"] == "429" for i in report["unknown"])
+    slept.clear()
+    ok = {f"https://fine.example/p{i}": ("ok", "200") for i in range(12)}
+    monkeypatch.setattr(script, "check_url", lambda url, timeout, **kw: ok[url])
+    assert script.run({u: ["a.md"] for u in ok}, today=TODAY, host_wide_pause=1)["host_wide"] == [] and slept == []
+
+
+def test_the_pause_can_be_set_on_the_command_line_and_is_zero_safe(tmp_path, monkeypatch, capsys):
+    seen = []
+    monkeypatch.setattr(script, "run", lambda urls, *a, **kw: seen.append(kw.get("host_wide_pause")) or {
+        "checked": 0, "ok": [], "moved": [], "broken": [], "unknown": [], "checked_by_hand": [], "ignored": [], "stale_ignored": [],
+        "expired_ignored": [], "host_wide": []})
+    doc = tmp_path / "doc.md"
+    doc.write_text("no links here\n", encoding="utf-8")
+    assert script.main([str(doc), "--host-wide-pause", "2.5", "--ignore-file", str(tmp_path / "none.txt")]) == 0
+    assert script.main([str(doc), "--ignore-file", str(tmp_path / "none.txt")]) == 0
+    assert seen == [2.5, script.HOST_WIDE_PAUSE]

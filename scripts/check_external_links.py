@@ -62,6 +62,9 @@ MOVED_STATUSES = {301, 308}
 RETRY_STATUSES = {429, 500, 502, 503, 504}
 RETRY_DELAY = 2.0          # seconds before the one retry of a transient answer (#1231)
 RETRY_AFTER_CAP = 10.0     # a longer Retry-After is not waited for
+HOST_WIDE_MIN_LINKS = 10      # a host needs this many checked links before a failure of most of them is called host-wide (#1396)
+HOST_WIDE_SHARE = 0.5         # ... and more than this share of its links must have failed with the same answer
+HOST_WIDE_PAUSE = 10.0        # seconds to wait before the links of a host-wide failure are tried again, one at a time (#1406)
 PER_HOST_REQUESTS = 2      # concurrent requests to one host
 IGNORE_FILE = ROOT / "scripts" / "external-links-ignore.txt"
 
@@ -459,7 +462,7 @@ def _check_doi(doi: str, timeout: float) -> tuple[str, str]:
 def run(urls: dict[str, list[str]], limit: int | None = None, workers: int = 8, timeout: float = 15.0,
         ignore: dict[str, str] | None = None, per_host: int | None = None, retry_delay: float | None = None,
         checked: dict[str, tuple[datetime.date, str]] | None = None, today: datetime.date | None = None,
-        ignore_until: dict[str, datetime.date] | None = None) -> dict:
+        ignore_until: dict[str, datetime.date] | None = None, host_wide_pause: float = HOST_WIDE_PAUSE) -> dict:
     ignore = ignore or {}
     checked = checked or {}
     today = today or datetime.date.today()
@@ -501,14 +504,14 @@ def run(urls: dict[str, list[str]], limit: int | None = None, workers: int = 8, 
                 continue                    # opened by hand recently: not listed as unverified (#1337)
             results[kind].append(item)
     host_wide = separate_host_wide_failures(results)
+    retry_host_wide(results, host_wide, lambda url: check_url(url, timeout, **({} if retry_delay is None else {"retry_delay": retry_delay})),
+                    host_wide_pause)
     stale_ignored += [{"url": "checked:" + url, "reason": reason} for url, (_, reason) in sorted(checked.items()) if url not in urls_all]
     return {"checked": len(items), **{kind: results[kind] for kind in results},
             "ignored": ignored, "stale_ignored": stale_ignored, "expired_ignored": expired_ignored,
             "host_wide": host_wide}
 
 
-HOST_WIDE_MIN_LINKS = 10      # a host needs this many checked links before a failure of most of them is called host-wide (#1396)
-HOST_WIDE_SHARE = 0.5         # ... and more than this share of its links must have failed with the same answer
 
 
 def separate_host_wide_failures(results: dict) -> list[dict]:
@@ -535,6 +538,25 @@ def separate_host_wide_failures(results: dict) -> list[dict]:
             results["unknown"].append({**item, "detail": label})
         found.append({"host": host, "failed": count, "total": total, "detail": detail})
     return found
+
+
+def retry_host_wide(results: dict, host_wide: list[dict], check, pause: float, sleep=None) -> None:
+    """Ask again, one link at a time after `pause` seconds, for each link `separate_host_wide_failures` moved to unknown (#1406): a rate limit
+    usually clears, so the links that answer now go back to ok, moved or broken by their new answer, and only the ones that still fail keep the
+    `host-wide failure` label. Each record of `host_wide` gets `retried` and `recovered`; `results` is changed in place. `check(url)` is check_url."""
+    for record in host_wide:
+        suspects = [item for item in results["unknown"] if item["detail"].startswith("host-wide failure")
+                    and urllib.parse.urlsplit(item["url"]).netloc.lower() == record["host"]]
+        if pause > 0:
+            (sleep or time.sleep)(pause)
+        record["retried"], record["recovered"] = len(suspects), 0
+        for item in suspects:
+            kind, detail = check(item["url"])
+            if kind == "broken" and detail == record["detail"]:
+                continue                                  # still failing the same way: stays unknown with the host-wide label
+            results["unknown"].remove(item)
+            results[kind].append({**item, "detail": detail})
+            record["recovered"] += 1
 
 
 def expiring_soon(report: dict) -> list[dict]:
@@ -574,7 +596,8 @@ def render(report: dict) -> str:
         lines += [f"  {item['url']}  ({item['reason']})" for item in report["ignored"]]
     if report.get("host_wide"):
         lines += ["", "Host-wide failures (most links to the host failed alike, so they are listed as unknown, not broken; check the network or rate limit and rerun):"]
-        lines += [f"  {item['host']}: {item['failed']} of {item['total']} links answered {item['detail']}" for item in report["host_wide"]]
+        lines += [f"  {item['host']}: {item['failed']} of {item['total']} links answered {item['detail']}"
+                   + (f"; asked again, {item['recovered']} of {item['retried']} answered this time" if "retried" in item else "") for item in report["host_wide"]]
     if report.get("expired_ignored"):
         lines += ["", "Expired ignore entries (their until: date has passed, so the link was requested again; renew or remove the line):"]
         lines += [f"  {item['until']}  {item['url']}  ({item['reason']})" for item in report["expired_ignored"]]
@@ -609,7 +632,8 @@ def render_issue_body(report: dict) -> str:
         lines += [f"- {item['url']} (in {', '.join('`' + path + '`' for path in item['files'][:5])})" for item in unverified]
     if report.get("host_wide"):
         lines += ["", "Host-wide failures, listed as unknown and not as broken (most links to the host failed alike, likely rate limiting; rerun before trusting them): "
-                  + "; ".join(f"{item['host']} ({item['failed']} of {item['total']} answered {item['detail']})" for item in report["host_wide"])]
+                  + "; ".join(f"{item['host']} ({item['failed']} of {item['total']} answered {item['detail']}"
+                              + (f", {item['recovered']} of {item['retried']} recovered on the retry" if "retried" in item else "") + ")" for item in report["host_wide"])]
     if report.get("expired_ignored"):
         lines += ["", f"{len(report['expired_ignored'])} ignore-list entr{'y has' if len(report['expired_ignored']) == 1 else 'ies have'} "
                       "expired (the `until:` date has passed, so the link was checked again this week; renew the date or remove the line):", ""]
@@ -709,6 +733,8 @@ def main(argv=None) -> int:
                         help="with --fix-moved: run scripts/build_explainers.py when an explainer was rewritten, so the generated files match")
     parser.add_argument("--json", action="store_true", help="print the report as JSON")
     parser.add_argument("--fail-on-broken", action="store_true", help="exit 1 when a link is broken (off by default)")
+    parser.add_argument("--host-wide-pause", type=float, default=HOST_WIDE_PAUSE, metavar="SECONDS",
+                        help=f"wait this long before asking again for the links of a host that mostly failed (default {HOST_WIDE_PAUSE:g})")
     parser.add_argument("--mark-checked", metavar="URL", help="write a `checked:` line for a link you opened in a browser; needs --reason")
     parser.add_argument("--list-ignores", action="store_true", help="print every ignore and checked entry with its date, days left and cited-file count, then exit (no link is requested)")
     parser.add_argument("--renew-ignore", metavar="KEY", help="move the until: date of this ignore entry (a URL or host:name) to --until")
@@ -748,7 +774,7 @@ def main(argv=None) -> int:
     report = run(collect_urls(args.paths or default_paths(), () if args.check_local else SKIP_HOSTS), args.limit,
                  timeout=args.timeout, ignore=load_ignore_list(args.ignore_file), per_host=args.per_host,
                  retry_delay=args.retry_delay, checked=load_checked_list(args.ignore_file),
-                 ignore_until=load_ignore_until(args.ignore_file))
+                 ignore_until=load_ignore_until(args.ignore_file), host_wide_pause=args.host_wide_pause)
     print(json.dumps(report, indent=2) if args.json else render(report))
     if args.fix_moved:
         count, files = fix_moved(report)
