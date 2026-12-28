@@ -80,3 +80,22 @@ def test_the_default_runner_is_run_gh_so_every_call_has_a_timeout(monkeypatch):
     seen = []
     monkeypatch.setattr(ghcall, "run_gh", lambda command: seen.append(command) or subprocess.CompletedProcess(command, 1, "", ""))
     assert ghcall.closed_issue_count("2026-11-16", "2026-11-22", "o/r") == (None, None) and len(seen) == 2
+
+
+def page_with_titles(*items):
+    nodes = [{"number": n, "title": t, "closedAt": f"{day}T10:00:00Z", "updatedAt": f"{day}T10:00:00Z"} for n, t, day in items]
+    return json.dumps({"data": {"repository": {"issues": {"nodes": nodes, "pageInfo": {"hasNextPage": False, "endCursor": None}}}}})
+
+
+def test_closed_issues_returns_number_title_and_day_in_the_range_oldest_number_first():
+    # #1404: the sweep note and the count must come from one list
+    runner = Runner([page_with_titles((1400, "newer", "2026-11-22"), (1390, "older", "2026-11-17"), (1380, "before", "2026-11-10"))])
+    listed = ghcall.closed_issues("2026-11-16", "2026-11-22", "o/r", runner)
+    assert [(i["number"], i["title"]) for i in listed] == [(1390, "older"), (1400, "newer")]
+    assert listed[0]["closedAt"] == "2026-11-17T10:00:00Z"
+
+
+def test_the_count_is_the_length_of_the_same_list_and_a_failed_call_is_none():
+    items = [(n, f"t{n}", "2026-11-17") for n in range(5)]
+    assert ghcall.closed_issue_count("2026-11-16", "2026-11-22", "o/r", Runner([page_with_titles(*items)], searched=search(5))) == (5, None)
+    assert ghcall.closed_issues("2026-11-16", None, "o/r", Runner([None])) is None

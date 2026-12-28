@@ -115,13 +115,15 @@ def test_fetch_issues_closed_counts_through_the_shared_helper_and_prints_its_not
     assert metrics.fetch_issues_closed(datetime.date(2026, 10, 26), "o/r") is None
 
 
-def test_fetch_closed_issues_lists_number_and_title(monkeypatch):
+def test_fetch_closed_issues_lists_number_and_title_from_the_shared_issue_list(monkeypatch):
+    # #1404: the sweep note used a search again; it now lists the issues the Issues Closed count is made of
     import datetime
-    issues = [{"number": 3, "title": "a"}]
-    fake = install(monkeypatch, metrics, {"issue list": (0, json.dumps(issues))})
-    assert metrics.fetch_closed_issues(datetime.date(2026, 10, 26), "o/r") == issues
-    assert "closed:>=2026-10-26" in " ".join(fake.commands[0]) and "number,title" in fake.commands[0]
-    install(monkeypatch, metrics, {"issue list": (1, "")})
+    seen = []
+    listed = [{"number": 3, "title": "a", "closedAt": "2026-10-27T10:00:00Z"}, {"number": 5, "title": "b", "closedAt": "2026-10-28T10:00:00Z"}]
+    monkeypatch.setattr(metrics, "closed_issues", lambda start, end, repo: seen.append((start, end, repo)) or listed)
+    assert metrics.fetch_closed_issues(datetime.date(2026, 10, 26), "o/r") == [{"number": 3, "title": "a"}, {"number": 5, "title": "b"}]
+    assert seen == [("2026-10-26", None, "o/r")]
+    monkeypatch.setattr(metrics, "closed_issues", lambda start, end, repo: None)
     assert metrics.fetch_closed_issues(datetime.date(2026, 10, 26), "o/r") is None
 
 

@@ -36,12 +36,12 @@ import sys
 from pathlib import Path
 
 if __package__:                         # imported as scripts.<name> (tests, python -m) or run as a script (scripts/ is sys.path[0])
-    from .ghcall import closed_issue_count, run_gh
+    from .ghcall import closed_issue_count, closed_issues, run_gh
 else:
     import os as _os
     import sys as _sys
     _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
-    from ghcall import closed_issue_count, run_gh
+    from ghcall import closed_issue_count, closed_issues, run_gh
 
 ROOT = Path(__file__).resolve().parent.parent
 HEADER = "| Week | Stars | Forks | Watching | Contributors | Social Views | Countries | Issues Closed | Code Audits |"
@@ -277,9 +277,10 @@ def draft_note(
 
 
 def fetch_closed_issues(since: datetime.date, repo: str) -> list[dict] | None:
-    done = run_gh(["gh", "issue", "list", "--repo", repo, "--state", "closed", "--limit", "500", "--search",
-                   f"closed:>={since.isoformat()}", "--json", "number,title"])
-    return json.loads(done.stdout) if done.returncode == 0 and done.stdout.strip() else None
+    """`{number, title}` of the issues closed since `since`, from the same issue list the Issues Closed count uses (#1404), so the sweep note
+    and the row cannot name different sets."""
+    listed = closed_issues(since.isoformat(), None, repo)
+    return None if listed is None else [{"number": item["number"], "title": item["title"]} for item in listed]
 
 
 def fetch_open_among(numbers, repo: str) -> int | None:

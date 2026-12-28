@@ -49,17 +49,19 @@ SEARCH_DISAGREEMENT = 3      # the search and the issue list may differ by this 
 
 ISSUES_QUERY = ("query($owner:String!,$name:String!,$after:String){repository(owner:$owner,name:$name){"
                 "issues(states:CLOSED,first:100,after:$after,orderBy:{field:UPDATED_AT,direction:DESC}){"
-                "nodes{closedAt updatedAt} pageInfo{hasNextPage endCursor}}}}")
+                "nodes{number title closedAt updatedAt} pageInfo{hasNextPage endCursor}}}}")
 MAX_ISSUE_PAGES = 60         # 6,000 issues updated since the start: far more than any week
 
 
-def _count_from_list(start: str, end: str | None, repo: str, runner) -> int | None:
-    """Issues (not pull requests) whose `closedAt` day is in [start, end] (no upper bound with end None), counted from the closed issues
-    ordered by update time through GraphQL, which is complete and immediate (the REST issue list answered nothing and the search is
-    stale). It stops at the first page that ends before `start`: an issue is never updated before it is closed. None when a call fails."""
+def closed_issues(start: str, end: str | None, repo: str, runner=None) -> list[dict] | None:
+    """The issues (not pull requests) whose `closedAt` day is in [start, end] (no upper bound with end None) as `{number, title, closedAt}`,
+    oldest number first, from the closed issues ordered by update time through GraphQL: complete and immediate, where the REST issue list
+    answered nothing and the search is stale (#1394). It stops at the first page that ends before `start`, since an issue is never updated
+    before it is closed. None when a call fails. The weekly counts and the sweep note both use it, so they cannot disagree (#1404)."""
     import json
+    runner = runner or run_gh
     owner, _, name = repo.partition("/")
-    days: list[str] = []
+    nodes: list[dict] = []
     after = None
     for _ in range(MAX_ISSUE_PAGES):
         command = ["gh", "api", "graphql", "-f", f"query={ISSUES_QUERY}", "-F", f"owner={owner}", "-F", f"name={name}"]
@@ -72,12 +74,19 @@ def _count_from_list(start: str, end: str | None, repo: str, runner) -> int | No
             page = None
         if page is None:
             return None
-        nodes = page["nodes"]
-        days += [(node["closedAt"] or "")[:10] for node in nodes]
-        if not page["pageInfo"]["hasNextPage"] or not nodes or (nodes[-1]["updatedAt"] or "")[:10] < start:
+        nodes += page["nodes"]
+        if not page["pageInfo"]["hasNextPage"] or not page["nodes"] or (page["nodes"][-1]["updatedAt"] or "")[:10] < start:
             break
         after = page["pageInfo"]["endCursor"]
-    return sum(1 for day in days if day >= start and (end is None or day <= end))
+    chosen = [{"number": n.get("number"), "title": n.get("title"), "closedAt": n["closedAt"]} for n in nodes
+              if (n["closedAt"] or "")[:10] >= start and (end is None or (n["closedAt"] or "")[:10] <= end)]
+    return sorted(chosen, key=lambda item: item["number"] or 0)
+
+
+def _count_from_list(start: str, end: str | None, repo: str, runner) -> int | None:
+    """How many `closed_issues` there are in the range, or None when the list cannot be read."""
+    listed = closed_issues(start, end, repo, runner)
+    return None if listed is None else len(listed)
 
 
 def _count_from_search(start: str, end: str | None, repo: str, runner) -> int | None:
