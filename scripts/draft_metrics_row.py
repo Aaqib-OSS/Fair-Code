@@ -86,10 +86,24 @@ def skipped_weeks(newest: str, week: str) -> list[str]:
     return [iso_week(first + datetime.timedelta(weeks=n)) for n in range(1, (last - first).days // 7)]
 
 
+CARRIED_MARK = "*"
+LEGEND = "- A figure marked `*` is carried over from the previous row: GitHub cannot give past stars, forks, watching or contributors (#1414)"
+
+
 def gap_rows(previous: list[str], weeks: list[str], count_for) -> list[str]:
-    """One row per skipped week: the newest row's cells carried over (GitHub cannot give past stars, forks, watching or contributors) and
-    `count_for(week)` as that week's Issues Closed (#1401)."""
-    return ["| " + " | ".join([week, *previous[1:7], str(count_for(week)), previous[8]]) + " |" for week in weeks]
+    """One row per skipped week: the newest row's stars, forks, watching and contributors carried over (GitHub cannot give past values) and marked
+    with `*` so nobody reads them as measured (#1414), the other hand-written cells as they are, and `count_for(week)` as that week's Issues
+    Closed, which is counted and not marked (#1401). A figure that is already marked is not marked twice."""
+    carried = [cell.rstrip(CARRIED_MARK) + CARRIED_MARK for cell in previous[1:5]]
+    return ["| " + " | ".join([week, *carried, *previous[5:7], str(count_for(week)), previous[8]]) + " |" for week in weeks]
+
+
+def ensure_legend(text: str) -> str:
+    """Add the line explaining the `*` mark to the METRICS legend (after the `Issues closed =` bullet) when it is not there yet."""
+    if LEGEND in text:
+        return text
+    found = re.search(r"^- Issues closed = [^\n]*$", text, re.MULTILINE)
+    return text[:found.end()] + "\n" + LEGEND + text[found.end():] if found else text
 
 
 def find_row(text: str, week: str) -> list[str]:
@@ -204,7 +218,7 @@ def apply_figures(root: Path, live: dict, row: str, replace: bool = False, befor
         metrics = metrics[:rows[-1].start()] + row + metrics[rows[-1].end():]
     else:
         metrics = metrics[:rows[-1].end()] + "".join("\n" + extra for extra in before or []) + "\n" + row + metrics[rows[-1].end():]
-    texts["METRICS.md"] = metrics
+    texts["METRICS.md"] = ensure_legend(metrics) if before else metrics         # rows with a `*` need their legend (#1414)
 
     changed = []
     for name, text in texts.items():
@@ -241,10 +255,10 @@ def draft_note(
 
     moves = []
     for name, cell, now in (
-        ("stars", previous[1], live["stars"]),
-        ("forks", previous[2], live["forks"]),
-        ("watching", previous[3], live["watching"]),
-        ("contributors", previous[4], live["contributors"])
+        ("stars", previous[1].rstrip(CARRIED_MARK), live["stars"]),
+        ("forks", previous[2].rstrip(CARRIED_MARK), live["forks"]),
+        ("watching", previous[3].rstrip(CARRIED_MARK), live["watching"]),
+        ("contributors", previous[4].rstrip(CARRIED_MARK), live["contributors"])
     ):
         moves.append(
             f"{name} `{cell} → {now}`"

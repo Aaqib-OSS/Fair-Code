@@ -509,3 +509,12 @@ def test_main_prints_a_gap_as_a_note_on_stderr_and_still_exits_0(tmp_path, monke
     assert check.main([]) == 0
     captured = capsys.readouterr()
     assert "note: METRICS.md: no weekly row for 2026-W42, 2026-W43" in captured.err and "agree across README.md" in captured.out
+
+
+def test_a_carried_over_figure_with_a_star_in_the_newest_row_is_compared_as_its_number(tmp_path):
+    # #1414: a row added with --fill-gap marks the figures it carries over; the check must not read `51*` as a different figure
+    marked = METRICS.replace("| 2026-W43 | 51 | 63 | 8 | 54 |", "| 2026-W43 | 51* | 63* | 8* | 54* |")
+    _site(tmp_path, metrics=marked)
+    assert check.check(tmp_path) == []
+    found, _ = check.metrics_observations(marked)
+    assert ("stars", "METRICS.md (latest weekly row, 2026-W43)", "51") in found

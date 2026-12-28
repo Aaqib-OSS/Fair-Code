@@ -435,7 +435,7 @@ def test_skipped_weeks_lists_the_weeks_between_two_rows_including_across_a_year(
 def test_gap_rows_carry_the_newest_rows_cells_and_use_the_count_for_each_week():
     previous = script.latest_row(METRICS)
     rows = script.gap_rows(previous, ["2026-W44", "2026-W45"], {"2026-W44": 7, "2026-W45": 9}.get)
-    assert rows == ["| 2026-W44 | 53 | 64 | 8 | 55 | 30K+ total | 20 | 7 | 7 total |", "| 2026-W45 | 53 | 64 | 8 | 55 | 30K+ total | 20 | 9 | 7 total |"]
+    assert rows == ["| 2026-W44 | 53* | 64* | 8* | 55* | 30K+ total | 20 | 7 | 7 total |", "| 2026-W45 | 53* | 64* | 8* | 55* | 30K+ total | 20 | 9 | 7 total |"]
 
 
 def _gap_args(tmp_path, *extra, issues=None):
@@ -455,7 +455,7 @@ def test_a_gap_is_noted_on_stderr_and_filled_only_with_the_flag(tmp_path, capsys
     site, args = _gap_args(tmp_path / "b", "--fill-gap", issues={"2026-W44": 4, "2026-W45": 6})
     assert script.main(args) == 0
     out = capsys.readouterr().out.strip().splitlines()
-    assert out == ["| 2026-W44 | 53 | 64 | 8 | 55 | 30K+ total | 20 | 4 | 7 total |", "| 2026-W45 | 53 | 64 | 8 | 55 | 30K+ total | 20 | 6 | 7 total |",
+    assert out == ["| 2026-W44 | 53* | 64* | 8* | 55* | 30K+ total | 20 | 4 | 7 total |", "| 2026-W45 | 53* | 64* | 8* | 55* | 30K+ total | 20 | 6 | 7 total |",
                    "| 2026-W46 | 54 | 67 | 8 | 58 | 30K+ total | 20 | 12 | 7 total |"]
 
 
@@ -479,3 +479,31 @@ def test_no_note_without_a_gap_and_none_with_update_and_a_missing_count_is_an_er
     monkeypatch.setattr(script, "fetch_issues_closed", lambda since, repo, until=None: None)
     assert script.main(["--file", str(site / "METRICS.md"), "--live-data", str(live), "--date", "2026-11-12", "--fill-gap"]) == 1
     assert "could not count the issues closed in 2026-W44" in capsys.readouterr().err
+
+
+def test_carried_figures_are_marked_and_a_marked_figure_is_not_marked_twice():
+    # #1414: a row added by --fill-gap looked like a measurement
+    previous = ["2026-W44", "53*", "64*", "8*", "55*", "30K+ total", "20", "7", "7 total"]
+    assert script.gap_rows(previous, ["2026-W45"], lambda week: 3) == ["| 2026-W45 | 53* | 64* | 8* | 55* | 30K+ total | 20 | 3 | 7 total |"]
+    plain = script.gap_rows(script.latest_row(METRICS), ["2026-W44"], lambda week: 5)[0]
+    assert "| 2026-W44 | 53* | 64* | 8* | 55* |" in plain and "| 5 | 7 total |" in plain          # the counted issues closed is not marked
+
+
+def test_the_note_and_the_next_row_read_a_marked_row_as_numbers():
+    previous = ["2026-W44", "53*", "64*", "8*", "55*", "30K+ total", "20", "7", "7 total"]
+    note = script.draft_note("2026-W46", datetime.date(2026, 11, 9), previous, LIVE, [], [])
+    assert "stars `53 → 54`" in note and "forks `64 → 67`" in note and "*" not in note.split("Figures:")[1]
+    row = script.build_row(previous, LIVE, datetime.date(2026, 11, 12))
+    assert row == "| 2026-W46 | 54 | 67 | 8 | 58 | 30K+ total | 20 | 12 | 7 total |"                # a real row after a filled one has no mark
+
+
+def test_apply_adds_the_legend_once_when_it_writes_marked_rows(tmp_path, capsys):
+    site = _site(tmp_path)
+    (site / "METRICS.md").write_text((site / "METRICS.md").read_text(encoding="utf-8") + "\n- Issues closed = issues resolved that week\n", encoding="utf-8")
+    live = tmp_path / "live.json"
+    live.write_text(json.dumps({**LIVE, "gap_issues_closed": {"2026-W44": 4, "2026-W45": 6}}), encoding="utf-8")
+    args = ["--file", str(site / "METRICS.md"), "--live-data", str(live), "--date", "2026-11-12", "--fill-gap", "--apply"]
+    assert script.main(args) == 0
+    text = (site / "METRICS.md").read_text(encoding="utf-8")
+    assert text.count(script.LEGEND) == 1 and "- Issues closed = issues resolved that week\n" + script.LEGEND in text
+    assert script.ensure_legend(text) == text and script.ensure_legend("no bullet here") == "no bullet here"

@@ -131,7 +131,7 @@ def metrics_observations(text: str) -> tuple[list[Observation], list[str]]:
         week = cells[0]
         for idx, figure in METRICS_ROW_COLUMNS.items():
             if idx < len(cells) and cells[idx] not in ("-", ""):
-                found.append((figure, f"METRICS.md (latest weekly row, {week})", cells[idx]))
+                found.append((figure, f"METRICS.md (latest weekly row, {week})", cells[idx].rstrip("*")))      # `75*` is a carried-over figure (#1414)
     return found, problems
 
 
