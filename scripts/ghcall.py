@@ -103,18 +103,36 @@ def _count_from_search(start: str, end: str | None, repo: str, runner) -> int | 
     return found["total_count"]
 
 
+def closed_issue_counts(ranges: list[tuple[str, str | None]], repo: str, runner=None) -> tuple[dict[tuple, int | None], list[str]]:
+    """`({range: count}, notes)` for several (start, end) ISO date ranges from ONE walk of the closed issues, down to the earliest start (#1410):
+    the weekly check needs this week and the previous one, and two walks fetched the same first pages twice. Each count is as in
+    `closed_issue_count`; a range the list cannot answer falls back to the search, and a disagreement of more than SEARCH_DISAGREEMENT between
+    the two is a note. A count is None when neither could be read."""
+    runner = runner or run_gh
+    if not ranges:
+        return {}, []
+    listed = closed_issues(min(start for start, _ in ranges), None, repo, runner)
+    counts: dict[tuple, int | None] = {}
+    notes: list[str] = []
+    for start, end in ranges:
+        from_list = None if listed is None else sum(1 for item in listed if item["closedAt"][:10] >= start and (end is None or item["closedAt"][:10] <= end))
+        searched = _count_from_search(start, end, repo, runner)
+        if from_list is None:
+            counts[(start, end)] = searched
+            continue
+        counts[(start, end)] = from_list
+        if searched is not None and abs(searched - from_list) > SEARCH_DISAGREEMENT:
+            notes.append(f"note: the search API counts {searched} issues closed from {start}" + (f" to {end}" if end else "")
+                         + f", the issue list {from_list}; using the list")
+    return counts, notes
+
+
 def closed_issue_count(start: str, end: str | None, repo: str, runner=None) -> tuple[int | None, str | None]:
     """(issues closed from `start` to `end` as ISO dates, note) for the weekly figures (#1394): counted from the issue list, with the search
     API as the fallback when the list cannot be read. When both answer and differ by more than SEARCH_DISAGREEMENT the note says so and the
-    list's number is used. The count is None, with no note, when neither could be read."""
-    runner = runner or run_gh
-    listed = _count_from_list(start, end, repo, runner)
-    searched = _count_from_search(start, end, repo, runner)
-    if listed is None:
-        return searched, None
-    if searched is not None and abs(searched - listed) > SEARCH_DISAGREEMENT:
-        return listed, f"note: the search API counts {searched} issues closed from {start}" + (f" to {end}" if end else "") + f", the issue list {listed}; using the list"
-    return listed, None
+    list's number is used. The count is None, with no note, when neither could be read. One range of `closed_issue_counts`."""
+    counts, notes = closed_issue_counts([(start, end)], repo, runner)
+    return counts[(start, end)], (notes[0] if notes else None)
 
 
 ISSUE_STATE_CHUNK = 50       # issues asked about in one GraphQL query (#1405)

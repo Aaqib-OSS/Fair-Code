@@ -3,7 +3,17 @@ import subprocess
 import importlib
 from pathlib import Path
 
+import pytest
+
 check = importlib.import_module("scripts.check_traction")
+REAL_PREFETCH = check.prefetch_issue_counts
+
+
+@pytest.fixture(autouse=True)
+def no_real_issue_walk(monkeypatch):
+    """main() prefetches two weeks of closed issues from GitHub (#1410); a test that does not care must not ask the real API."""
+    monkeypatch.setattr(check, "prefetch_issue_counts", lambda weeks, repo=check.REPO: None)
+    check.PREFETCHED.clear()
 
 README = """| Metric | Count |
 |--------|------:|
@@ -430,3 +440,18 @@ def test_fetch_issues_closed_uses_the_shared_count_prints_its_note_and_needs_gh(
     assert check.fetch_issues_closed(("2026-11-16", "2026-11-22")) is None
     monkeypatch.setattr(check.shutil, "which", lambda command: None)
     assert check.fetch_issues_closed(("2026-11-16", "2026-11-22")) is None
+
+
+def test_main_counts_this_week_and_the_previous_one_in_one_prefetch(tmp_path, monkeypatch, capsys):
+    # #1410
+    live = _live_site(tmp_path, monkeypatch)
+    live.write_text("{}", encoding="utf-8")
+    monkeypatch.setattr(check.shutil, "which", lambda command: "/usr/bin/gh")
+    walks = []
+    monkeypatch.setattr(check, "prefetch_issue_counts", REAL_PREFETCH)
+    monkeypatch.setattr(check, "closed_issue_counts", lambda ranges, repo: walks.append(list(ranges)) or ({r: (28 if r[0] == "2026-10-19" else 123) for r in ranges}, []))
+    monkeypatch.setattr(subprocess, "run", lambda command, **kw: __import__("types").SimpleNamespace(returncode=0, stdout=__import__("json").dumps(
+        {"stargazers_count": 51, "forks_count": 63, "subscribers_count": 8} if command[2].endswith("Fair-Code") else [[{"login": f"p{i}"} for i in range(54)]])))
+    assert check.main(["--live"]) == 0
+    assert walks == [[("2026-10-19", "2026-10-25"), ("2026-10-12", "2026-10-18")]]            # both weeks, one walk
+    assert check.PREFETCHED[("2026-10-12", "2026-10-18")] == 123

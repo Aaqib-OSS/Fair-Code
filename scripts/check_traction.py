@@ -38,12 +38,12 @@ from datetime import date, timedelta
 from pathlib import Path
 
 if __package__:                         # imported as scripts.<name> (tests, python -m) or run as a script (scripts/ is sys.path[0])
-    from .ghcall import closed_issue_count, run_gh
+    from .ghcall import closed_issue_count, closed_issue_counts, run_gh
 else:
     import os as _os
     import sys as _sys
     _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
-    from ghcall import closed_issue_count, run_gh
+    from ghcall import closed_issue_count, closed_issue_counts, run_gh
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO = "yakew7/Fair-Code"
@@ -156,11 +156,27 @@ def previous_metrics_row(text: str) -> tuple[str, int] | None:
     return (cells[0], count) if count is not None else None
 
 
+PREFETCHED: dict[tuple[str, str], int | None] = {}     # counts of both weeks fetched in one pass by `prefetch_issue_counts` (#1410)
+
+
+def prefetch_issue_counts(weeks: list[tuple[str, str]], repo: str = REPO) -> None:
+    """Count several weeks' closed issues in one walk of the issue list and keep the answers for `fetch_issues_closed`; the notes go to stderr."""
+    PREFETCHED.clear()
+    if not weeks or shutil.which("gh") is None:
+        return
+    counts, notes = closed_issue_counts(list(weeks), repo)
+    PREFETCHED.update(counts)
+    for note in notes:
+        print(note, file=sys.stderr)
+
+
 def fetch_issues_closed(week_bounds: tuple[str, str], repo: str = REPO) -> int | None:
     """How many issues were closed in the inclusive date range, or None when gh is missing or neither the issue list nor the search can be
     read (#1394: the list is counted first, the search is only a fallback, and a disagreement is noted on stderr)."""
     if shutil.which("gh") is None:
         return None
+    if tuple(week_bounds) in PREFETCHED:
+        return PREFETCHED[tuple(week_bounds)]
     count, note = closed_issue_count(week_bounds[0], week_bounds[1], repo)
     if note:
         print(note, file=sys.stderr)
@@ -297,6 +313,9 @@ def main(argv=None) -> int:
         else:
             if not any(figure == "issues_closed" for figure, _, _ in observations):
                 week_bounds = None
+            else:                       # this week's and the previous row's weeks in one walk of the issue list (#1410)
+                earlier = previous_metrics_row(texts["METRICS.md"])
+                prefetch_issue_counts([bounds for bounds in (week_bounds, iso_week_bounds(earlier[0]) if earlier else None) if bounds])
             live = fetch_live(week_bounds=week_bounds)
         if live is None:
             print("error: --live could not fetch GitHub figures; check that gh is installed, signed in and online, and that search results are complete", file=sys.stderr)

@@ -147,3 +147,30 @@ def test_the_numbers_are_asked_in_chunks_and_a_failure_is_none(monkeypatch):
     assert ghcall.issue_states([1], "o/r", lambda command: subprocess.CompletedProcess(command, 1, "", "boom")) is None
     assert ghcall.issue_states([1], "o/r", lambda command: subprocess.CompletedProcess(command, 0, json.dumps({"data": None}), "")) is None
     assert ghcall.issue_states([], "o/r", lambda command: pytest.fail("nothing to ask")) == {}
+
+
+def test_two_weeks_come_from_one_walk_of_the_list_and_each_search_is_still_a_comparison():
+    # #1410: the first pages of the closed issues were fetched once per week
+    first = page_with_titles(*[(100 + i, f"n{i}", "2026-12-08") for i in range(4)] + [(90 + i, f"m{i}", "2026-11-25") for i in range(3)])
+    runner = Runner([first], searched=search(4))
+    counts, notes = ghcall.closed_issue_counts([("2026-12-07", "2026-12-13"), ("2026-11-23", "2026-11-29")], "o/r", runner)
+    assert counts == {("2026-12-07", "2026-12-13"): 4, ("2026-11-23", "2026-11-29"): 3} and notes == []
+    assert len([c for c in runner.commands if "graphql" in c]) == 1                         # one walk, not two
+
+
+def test_the_walk_goes_down_to_the_earliest_start_and_a_disagreeing_range_gets_its_own_note():
+    pages = [page_with_titles((5, "a", "2026-12-08")), ]
+    pages[0] = json.dumps({"data": {"repository": {"issues": {"nodes": [{"number": 5, "title": "a", "closedAt": "2026-12-08T10:00:00Z",
+                                                                          "updatedAt": "2026-12-08T10:00:00Z"}],
+                                                              "pageInfo": {"hasNextPage": True, "endCursor": "A"}}}}})
+    older = page_with_titles(*[(i, f"t{i}", "2026-11-24") for i in range(20)])
+    runner = Runner([pages[0], older], searched=search(1))
+    counts, notes = ghcall.closed_issue_counts([("2026-12-07", "2026-12-13"), ("2026-11-23", "2026-11-29")], "o/r", runner)
+    assert counts[("2026-12-07", "2026-12-13")] == 1 and counts[("2026-11-23", "2026-11-29")] == 20
+    assert len(notes) == 1 and "from 2026-11-23 to 2026-11-29, the issue list 20" in notes[0]
+
+
+def test_a_failed_list_falls_back_to_each_ranges_search_and_no_ranges_ask_nothing():
+    counts, notes = ghcall.closed_issue_counts([("2026-12-07", "2026-12-13")], "o/r", Runner([None], searched=search(9)))
+    assert counts == {("2026-12-07", "2026-12-13"): 9} and notes == []
+    assert ghcall.closed_issue_counts([], "o/r", lambda command: pytest.fail("no ranges")) == ({}, [])
