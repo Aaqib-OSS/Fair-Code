@@ -79,8 +79,8 @@ if __package__:                         # imported as scripts.<name> (tests, pyt
         TRAILER, add_details, fetch_commit_data, fetch_pr_details, fetch_prs, git_authors, run_pending, snapshot_time, fetch_pr_files, account_exists)
     from .contributors_mark import mark_deleted, remaining_links, run_mark_deleted, save, unlink_pull_requests  # noqa: F401
     from .contributors_write import (  # noqa: F401
-        AREA_RULES, DEFAULT_AREA, add_identity_rows, area_candidates, SNAPSHOT_LINE, SUMMARY_HEADING, add_stub, area_names, area_rule_problems,
-        choose_areas, exception_suggestions, explain_area, fix_document, run_explain, foreign_commit_authors, load_area_rules, load_default_ok,
+        AREA_RULES, DEFAULT_AREA, TIE_LAST, add_identity_rows, area_candidates, SNAPSHOT_LINE, SUMMARY_HEADING, add_stub, area_names, area_rule_problems,
+        choose_areas, exception_suggestions, explain_area, fix_document, run_explain, foreign_commit_authors, load_area_rules, load_default_ok, load_tie_last,
         move_snapshot, stub_entry, suggest_area, summary_line)
 else:
     import os as _os
@@ -95,8 +95,8 @@ else:
         TRAILER, add_details, fetch_commit_data, fetch_pr_details, fetch_prs, git_authors, run_pending, snapshot_time, fetch_pr_files, account_exists)
     from contributors_mark import mark_deleted, remaining_links, run_mark_deleted, save, unlink_pull_requests  # noqa: F401
     from contributors_write import (  # noqa: F401
-        AREA_RULES, DEFAULT_AREA, add_identity_rows, area_candidates, SNAPSHOT_LINE, SUMMARY_HEADING, add_stub, area_names, area_rule_problems,
-        choose_areas, exception_suggestions, explain_area, fix_document, run_explain, foreign_commit_authors, load_area_rules, load_default_ok,
+        AREA_RULES, DEFAULT_AREA, TIE_LAST, add_identity_rows, area_candidates, SNAPSHOT_LINE, SUMMARY_HEADING, add_stub, area_names, area_rule_problems,
+        choose_areas, exception_suggestions, explain_area, fix_document, run_explain, foreign_commit_authors, load_area_rules, load_default_ok, load_tie_last,
         move_snapshot, stub_entry, suggest_area, summary_line)
 
 ROOT = Path(__file__).resolve().parent.parent

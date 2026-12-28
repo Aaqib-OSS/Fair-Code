@@ -124,6 +124,17 @@ def load_default_ok(path: Path = AREAS_FILE) -> list[str]:
     return listed
 
 
+def load_tie_last(path: Path = AREAS_FILE) -> list[str]:
+    """The area rows that lose a tie (`tie_last` in the JSON file, #1408), in the file's order. A missing file or key is no rows; a value that
+    is not a list of names is an error. The names are checked against the table by `area_rule_problems`."""
+    if not Path(path).is_file():
+        return []
+    listed = json.loads(Path(path).read_text(encoding="utf-8")).get("tie_last", [])
+    if not isinstance(listed, list) or not all(isinstance(item, str) and item.strip() for item in listed):
+        raise ValueError(f"{path}: tie_last must be a list of area row names")
+    return [item.strip() for item in listed]
+
+
 def load_area_rules(path: Path = AREAS_FILE) -> list[tuple[str, str]]:
     """[(match, Contributions by area row)] in priority order from the JSON data file (#1335): the first rule whose `match` a
     changed path starts or ends with decides its area. A missing file is no rules; an entry without a non-empty `match` and
@@ -142,25 +153,30 @@ def load_area_rules(path: Path = AREAS_FILE) -> list[tuple[str, str]]:
 
 
 AREA_RULES = load_area_rules()
+TIE_LAST = load_tie_last()
 
 
-def area_rule_problems(text: str, rules: list[tuple[str, str]] | None = None) -> list[str]:
-    """The rules that name an area row the Contributions by area table does not have (#1335); empty when the table is absent."""
+def area_rule_problems(text: str, rules: list[tuple[str, str]] | None = None, tie_last: list[str] | None = None) -> list[str]:
+    """The rules, and the `tie_last` names (#1408), that name an area row the Contributions by area table does not have (#1335); empty when
+    the table is absent."""
     names = {name.lower() for name in area_names(text)}
     if not names:
         return []
-    return [f"contributors-areas.json: the rule for {match!r} names the area {area!r}, which is not a row of the Contributions by area table"
-            for match, area in (AREA_RULES if rules is None else rules) if area.lower() not in names]
+    problems = [f"contributors-areas.json: the rule for {match!r} names the area {area!r}, which is not a row of the Contributions by area table"
+                for match, area in (AREA_RULES if rules is None else rules) if area.lower() not in names]
+    return problems + [f"contributors-areas.json: tie_last names the area {area!r}, which is not a row of the Contributions by area table"
+                       for area in (TIE_LAST if tie_last is None else tie_last) if area.lower() not in names]
 
 
-AREA_TIE_LAST = ("Tests",)       # a test file goes with almost every change, so on a tie these rows lose to the row of the change itself (#1400)
 
 
-def area_candidates(login: str, prs: list[dict], names: list[str], rules: list[tuple[str, str]] | None = None) -> list[tuple[str, int]]:
+def area_candidates(login: str, prs: list[dict], names: list[str], rules: list[tuple[str, str]] | None = None,
+                    tie_last: list[str] | None = None) -> list[tuple[str, int]]:
     """Every Contributions by area row that holds files `login`'s PRs changed, as (row, file count), best first: most files, then rows not in
-    AREA_TIE_LAST, then the row that comes first in the rules (contributors-areas.json; `rules` overrides them). Empty when the data has
+    `tie_last` (the JSON file's list; a test file goes with almost every change, so on a tie Tests loses to the row of the change itself, #1400, #1408), then the row that comes first in the rules (contributors-areas.json; `rules` overrides them). Empty when the data has
     no files or nothing matches a row of the table (#1333, #1400)."""
     rules = AREA_RULES if rules is None else rules
+    tie_last = TIE_LAST if tie_last is None else tie_last
     counts: dict[str, int] = {}
     for pr in prs:
         if ((pr.get("author") or {}).get("login") or "").lower() != login.lower():
@@ -172,13 +188,13 @@ def area_candidates(login: str, prs: list[dict], names: list[str], rules: list[t
     first_rule: dict[str, int] = {}
     for index, (_, area) in enumerate(rules):
         first_rule.setdefault(area, index)
-    return sorted(counts.items(), key=lambda item: (-item[1], item[0] in AREA_TIE_LAST, first_rule[item[0]]))
+    return sorted(counts.items(), key=lambda item: (-item[1], item[0] in tie_last, first_rule[item[0]]))
 
 
 def suggest_area(login: str, prs: list[dict], names: list[str], rules: list[tuple[str, str]] | None = None) -> tuple[str, int] | None:
     """The Contributions by area row that holds most of the files `login`'s PRs changed, and how many files matched it, from the
     `files` the PR data carries (#1333); None when the data has no files or nothing matches a row of the table. A tie goes to a row that
-    is not in AREA_TIE_LAST, then to the row that comes first in the rules (#1400)."""
+    is not in `tie_last`, then to the row that comes first in the rules (#1400)."""
     found = area_candidates(login, prs, names, rules)
     return found[0] if found else None
 
