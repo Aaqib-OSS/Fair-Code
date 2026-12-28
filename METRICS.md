@@ -54,6 +54,7 @@ Weekly snapshot of project health. Updated every Friday.
 | 2026-W46 | 73 | 77 | 8 | 64 | 30K+ total | 20 | 8 | 7 total |
 | 2026-W47 | 75 | 82 | 8 | 65 | 30K+ total | 20 | 33 | 7 total |
 | 2026-W48 | 75 | 81 | 8 | 65 | 30K+ total | 20 | 30 | 7 total |
+| 2026-W49 | 75* | 81* | 8* | 65* | 30K+ total | 20 | 0 | 7 total |
 | 2026-W50 | 70 | 80 | 6 | 64 | 30K+ total | 20 | 11 | 7 total |
 | 2026-W51 | 69 | 80 | 6 | 64 | 30K+ total | 20 | 11 | 7 total |
 > **2026-W27 - v1.2.0 shipped:** Open Dataset Profiler (CLI + client-side web tool) released; 23 explainers total.
@@ -197,6 +198,7 @@ Weekly snapshot of project health. Updated every Friday.
 - Contributors = external contributors only (excluding Yash), via GitHub's contributors API
 - Watching = GitHub repo watchers/subscribers, via GitHub's repo API
 - Issues closed = issues merged or resolved that week, not total open; a week runs Monday to Sunday and its days are UTC dates (`--tz ZONE` or `FAIRCODE_METRICS_TZ` on `draft_metrics_row.py` and `check_traction.py` change that, #1413)
+- A figure marked `*` is carried over from the previous row: GitHub cannot give past stars, forks, watching or contributors (#1414)
 - Code audits = cumulative total published in repo
 - Explainers = cumulative total in `explainers/`
 
