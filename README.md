@@ -1526,7 +1526,7 @@ The full public roadmap - with phases, completion status, and content schedule -
 
 | Metric | Count |
 |--------|------:|
-| GitHub Stars | 69 |
+| GitHub Stars | 68 |
 | External Contributors | 63 |
 | Forks | 80 |
 | Watching | 6 |

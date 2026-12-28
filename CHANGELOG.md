@@ -21,6 +21,9 @@ All notable changes to Fair Code are documented here, newest first.
 
 ### Added
 
+- The sweep note and the Issues Closed count come from one issue list (`ghcall.closed_issues`, #1404), the pending closes from one GraphQL query (#1405) and two weeks from one walk (#1410); the weekly days are UTC unless `--tz` says otherwise (#1413).
+- `check_contributors.py --dry-run` for `--stub` and `--mark-deleted` (#1407); the area tie-break rows are in `contributors-areas.json` (#1408); `check_traction.py` checks that the weekly rows are in order and notes a gap (#1411).
+- The link report retries a host-wide failure after a pause (#1406); `make doctor` warns when `gh` is missing or signed out (#1412); `--fill-gap` rows mark the figures they carry over with `*` (#1414).
 - **Website redesign ("The Case File").** The single long `index.html` is now a multi-page site: `index.html` (hero with a live COMPAS audit, a ledger of the seven audits, a strategy ladder built from `results/summary.csv`, the explainer list, the tools), `audits.html` and `audits/<slug>.html` (one page per audit, generated from the new `assets/audits-data.json`), `explainers.html` (searchable, filterable, sortable library with `?tag=` and `?q=` links), `method.html` and `about.html` (pipeline, metrics, roadmap, FAQ). New shared stylesheet and script (`assets/site.css`, `assets/site.js`), self-hosted Bricolage Grotesque, Literata and JetBrains Mono (`assets/fonts/`), a light and a dark theme, and scroll, count-up and redaction animations that respect `prefers-reduced-motion`. `profiler.html` and `benchmark.html` keep their markup, ids and scripts and are re-skinned through `assets/tools.css`.
 - Adding an explainer is still one Markdown file plus one entry in `assets/explainers-data.json`. `make build-explainers` now also runs `scripts/build_site.py`, so the new page, its tag counts, the library, the homepage list, the previous page's "next" link, related reading, the sitemap and the counts all update with no hand edits to any HTML. Explainer pages gain an "On this page" list, reading progress, reading time, previous and next links, related explainers and copy buttons on code. `scripts/site_layout.py` is the one source of the nav, footer and head; `check_generated_files_current.py`, the pre-commit hook and `build-explainers.yml` check the generated pages.
 - `PRODUCT.md` records the product facts the redesign was built from.
@@ -63,6 +66,7 @@ All notable changes to Fair Code are documented here, newest first.
 
 ### Changed
 
+- The name-resolution test of the link checker is injected instead of asking the resolver (#1409); `.html` pages, `PRODUCT.md` and `.impeccable` have an area rule or a default entry; METRICS has rows for W49 and W52 (marked as carried over) and W53.
 - `StudentSuite3` is marked as a deleted account and its pull request, like those of `bfs2021` and `nivedmahendran`, is no longer linked (#1390); `RawssemMoussaoui-rtx` joined CONTRIBUTORS.md (PR #1388); the traction figures follow GitHub again (#1389).
 - `nivedmahendran` and `bfs2021` are marked as deleted accounts in CONTRIBUTORS.md, which also gained `aashnayadav` and `feliperm17` (PRs #1378, #1379).
 - `nitishchauhan002`'s commit is a documented commit exception and `nivedmahendran`'s entry is marked as a deleted account (#1365).

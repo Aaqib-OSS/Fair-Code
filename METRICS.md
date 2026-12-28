@@ -2,7 +2,7 @@
 
 # Fair Code - Metrics Tracker
 
-![Stars](https://img.shields.io/badge/Stars-69-brightgreen?style=flat-square&logo=github)
+![Stars](https://img.shields.io/badge/Stars-68-brightgreen?style=flat-square&logo=github)
 ![Contributors](https://img.shields.io/badge/Contributors-64-blue?style=flat-square)
 ![Forks](https://img.shields.io/badge/Forks-80-orange?style=flat-square)
 ![Watching](https://img.shields.io/badge/Watching-6-yellow?style=flat-square)
@@ -57,6 +57,8 @@ Weekly snapshot of project health. Updated every Friday.
 | 2026-W49 | 75* | 81* | 8* | 65* | 30K+ total | 20 | 0 | 7 total |
 | 2026-W50 | 70 | 80 | 6 | 64 | 30K+ total | 20 | 11 | 7 total |
 | 2026-W51 | 69 | 80 | 6 | 64 | 30K+ total | 20 | 11 | 7 total |
+| 2026-W52 | 69* | 80* | 6* | 64* | 30K+ total | 20 | 0 | 7 total |
+| 2026-W53 | 68 | 80 | 6 | 64 | 30K+ total | 20 | 11 | 7 total |
 > **2026-W27 - v1.2.0 shipped:** Open Dataset Profiler (CLI + client-side web tool) released; 23 explainers total.
 >
 > **2026-W30 - v1.3.0-v1.3.2 shipped since last snapshot:** Tenant Screening audit (#07) and intersectional bias analysis (v1.3.0), Unsupervised Learning + Model Drift explainers (v1.3.1), Selection Bias explainer (v1.3.2), plus author attribution/schema, `llms.txt`, and a canonical-URL/sitemap fix for AI-crawler and Google Search Console indexing. Watching tracked for the first time this week. **Gap notice:** no snapshot was logged for three weeks (W28-W29) - issues-closed reflects the trailing 7 days, not the full gap.
@@ -173,19 +175,22 @@ Weekly snapshot of project health. Updated every Friday.
 >
 > **2026-W51 (Friday) - the twenty-seventh sweep: eleven tooling issues fixed:** `--stub` finds an area row whose name has a suffix (#1393), no longer suggests Tests for a change that comes with its test (#1400) and adds the Git identity map row (#1399); `--mark-deleted` unlinks the pull request pages a deleted account takes with it (#1395); the weekly Issues Closed figures are counted from the issue list instead of the search API, which had answered 2 for a week of 33 (#1394); `draft_metrics_row.py` names a skipped week and `--fill-gap` fills it (#1401); the weekly full contributors check compares commit counts (#1402); the known-nonconvergence check runs in `make lint` (#1397); the README convergence example shows the name a run prints (#1403); a host-wide link failure is unknown instead of hundreds of broken links (#1396); and the default test timeout is 120 s (#1398). `RawssemMoussaoui-rtx` was added to the contributors last time (PR #1388); nobody new has merged. GitHub's figures: 69 stars, 80 forks, 6 watching, 64 contributors. There is still no row for W49: no sweep ran that week. Eleven new issues were opened (#1404 to #1414), with #1404, #1409 and #1413 pinned. #1320 and #1283 stay open for the reasons on the issues. No audit or result file was touched.
 
+>
+> **2026-W53 (Monday) - the twenty-eighth sweep: eleven tooling issues fixed:** the sweep note, the Issues Closed count and the pending closes all come from the issue list through GraphQL (#1404, #1405), two weeks in one walk (#1410), with the timezone of the weekly days written down and settable (#1413); the link checker asks a host-wide failure again after a pause (#1406) and its name-resolution test no longer waits on a resolver (#1409); `--dry-run` for `--stub` and `--mark-deleted` (#1407) and the tie-break rows in the JSON (#1408); `check_traction.py` checks the weekly rows are in order and notes a gap (#1411), `make doctor` warns about `gh` (#1412), and rows added with `--fill-gap` mark the figures they carry over (#1414), which is how the missing W49 and W52 rows were added. The website update broke the area-rule test, so `.html` pages got a rule. Nobody new has merged since #1392. GitHub's figures: 68 stars, 80 forks, 6 watching, 64 contributors. Eleven new issues were opened (#1415 to #1425), with #1417, #1421 and #1424 pinned. #1320 and #1283 stay open for the reasons on the issues. No audit or result file was touched.
+
 ---
 
 ## Targets
 
 | Metric | Current | Target | Timeline |
 |--------|--------:|-------:|----------|
-| Stars | 69 | 50+ | End of 2026 |
+| Stars | 68 | 50+ | End of 2026 |
 | Forks | 80 | 75+ | End of 2026 |
 | Watching | 6 | 12+ | End of 2026 |
 | Contributors | 64 | 20+ | End of 2026 |
 | Social reach | 30K+ | 40K+ | End of 2026 |
 | Countries reached | 20 | 20+ | End of 2026 |
-| Issues closed | 11 (this week, since 2026-12-14) | Track weekly | Ongoing |
+| Issues closed | 11 (this week, since 2026-12-28) | Track weekly | Ongoing |
 | Code audits | 7 | 8+ | End of 2026 |
 | Explainers | 114 | 120+ | End of 2026 |
 
