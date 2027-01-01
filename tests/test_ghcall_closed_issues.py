@@ -9,6 +9,18 @@ import pytest
 ghcall = importlib.import_module("scripts.ghcall")
 
 
+def _has_zone_database():
+    import zoneinfo
+    try:
+        zoneinfo.ZoneInfo("Asia/Kolkata")
+        return True
+    except Exception:       # noqa: BLE001 - any failure means the test cannot use real zones
+        return False
+
+
+needs_zones = pytest.mark.skipif(not _has_zone_database(), reason="no IANA time zone database here: pip install tzdata (#1423)")
+
+
 def page(*closed_days, has_next=False, cursor="c1", updated=None):
     nodes = [{"closedAt": f"{day}T10:00:00Z", "updatedAt": f"{(updated or day)}T10:00:00Z"} for day in closed_days]
     return json.dumps({"data": {"repository": {"issues": {"nodes": nodes, "pageInfo": {"hasNextPage": has_next, "endCursor": cursor}}}}})
@@ -193,6 +205,7 @@ def test_the_default_zone_is_utc_and_an_issue_closed_at_midnight_edges_lands_by_
     assert ghcall.closed_issue_count("2026-11-23", "2026-11-29", "o/r", Runner([stamped("2026-11-22T23:59:59Z", "2026-11-23T00:00:00Z")], searched=search(1)))[0] == 1
 
 
+@needs_zones
 def test_a_local_zone_moves_the_edge_so_the_late_sunday_close_stays_in_its_week(monkeypatch):
     monkeypatch.setattr(ghcall, "METRICS_TZ", "UTC")
     assert ghcall.local_day("2026-11-22T20:30:00Z") == "2026-11-22"
@@ -207,6 +220,7 @@ def test_a_local_zone_moves_the_edge_so_the_late_sunday_close_stays_in_its_week(
         ghcall.METRICS_TZ = "UTC"
 
 
+@needs_zones
 def test_an_unknown_zone_is_refused_and_leaves_the_setting_alone(monkeypatch):
     monkeypatch.setattr(ghcall, "METRICS_TZ", "UTC")
     with pytest.raises(ValueError, match="unknown timezone 'Mars/Olympus'"):
@@ -214,6 +228,7 @@ def test_an_unknown_zone_is_refused_and_leaves_the_setting_alone(monkeypatch):
     assert ghcall.METRICS_TZ == "UTC" and ghcall.local_day("") == ""
 
 
+@needs_zones
 def test_the_walk_does_not_stop_early_for_a_zone_ahead_of_utc(monkeypatch):
     # an issue updated Sunday 23:00 UTC is already Monday in India: the page ending there must still be followed for a week starting Monday
     monkeypatch.setattr(ghcall, "METRICS_TZ", "UTC")
@@ -229,6 +244,7 @@ def test_the_walk_does_not_stop_early_for_a_zone_ahead_of_utc(monkeypatch):
         ghcall.METRICS_TZ = "UTC"
 
 
+@needs_zones
 def test_the_two_commands_take_a_tz_option_and_reject_an_unknown_zone(monkeypatch, capsys):
     metrics = importlib.import_module("scripts.draft_metrics_row")
     traction = importlib.import_module("scripts.check_traction")
@@ -237,3 +253,29 @@ def test_the_two_commands_take_a_tz_option_and_reject_an_unknown_zone(monkeypatc
         with pytest.raises(SystemExit) as stopped:
             module.main(["--tz", "Nowhere/Land"])
         assert stopped.value.code == 2 and "unknown timezone 'Nowhere/Land'" in capsys.readouterr().err
+
+
+def test_a_missing_database_is_named_in_the_error_with_the_fix(monkeypatch):
+    # #1423: on Windows `--tz` failed with a plain "unknown timezone" though the name was fine
+    import zoneinfo
+    monkeypatch.setattr(ghcall, "METRICS_TZ", "UTC")
+    monkeypatch.setattr(zoneinfo, "available_timezones", lambda: set())
+    monkeypatch.setattr(zoneinfo, "ZoneInfo", lambda name: (_ for _ in ()).throw(zoneinfo.ZoneInfoNotFoundError(name)))
+    with pytest.raises(ValueError, match=r"no time zone database; run `python3 -m pip install tzdata`"):
+        ghcall.set_metrics_timezone("Asia/Kolkata")
+    assert ghcall.METRICS_TZ == "UTC"
+
+
+def test_the_test_extra_lists_tzdata_for_windows():
+    from pathlib import Path
+    text = (Path(__file__).resolve().parents[1] / "pyproject.toml").read_text(encoding="utf-8")
+    assert "tzdata>=2023.3; sys_platform == 'win32'" in text.split("\ntest = ", 1)[1].split("\n", 1)[0]
+
+
+def test_utc_needs_no_database_so_the_default_works_on_a_machine_without_one(monkeypatch):
+    import zoneinfo
+    monkeypatch.setattr(ghcall, "METRICS_TZ", "UTC")
+    monkeypatch.setattr(zoneinfo, "ZoneInfo", lambda name: (_ for _ in ()).throw(zoneinfo.ZoneInfoNotFoundError(name)))
+    assert ghcall.local_day("2026-11-22T23:59:59Z") == "2026-11-22" and ghcall.local_day("2026-11-23T00:00:00Z") == "2026-11-23"
+    ghcall.set_metrics_timezone("utc")                                         # also accepted without a lookup
+    assert ghcall.METRICS_TZ == "UTC"

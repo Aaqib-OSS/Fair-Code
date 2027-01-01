@@ -55,10 +55,15 @@ METRICS_TZ = os.getenv("FAIRCODE_METRICS_TZ") or "UTC"     # the timezone whose 
 def set_metrics_timezone(name: str) -> None:
     """Use `name` (an IANA zone such as Asia/Kolkata) for the days of the weekly counts; ValueError for an unknown zone."""
     global METRICS_TZ
-    from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+    import zoneinfo
+    if name.upper() == "UTC":
+        METRICS_TZ = "UTC"
+        return
     try:
-        ZoneInfo(name)
-    except (ZoneInfoNotFoundError, ValueError, OSError):
+        zoneinfo.ZoneInfo(name)
+    except (zoneinfo.ZoneInfoNotFoundError, ValueError, OSError):
+        if not zoneinfo.available_timezones():       # Windows and minimal containers have no database unless tzdata is installed (#1423)
+            raise ValueError(f"cannot use timezone {name!r}: this Python has no time zone database; run `python3 -m pip install tzdata`") from None
         raise ValueError(f"unknown timezone {name!r} (use an IANA name such as UTC or Asia/Kolkata)") from None
     METRICS_TZ = name
 
@@ -68,8 +73,10 @@ def local_day(timestamp: str) -> str:
     Sunday's, not Monday's in UTC (#1413). An empty timestamp gives an empty string."""
     if not timestamp:
         return ""
-    from zoneinfo import ZoneInfo
     moment = _datetime.datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
+    if METRICS_TZ.upper() == "UTC":                  # the default needs no time zone database (none on Windows without tzdata, #1423)
+        return moment.astimezone(_datetime.timezone.utc).date().isoformat()
+    from zoneinfo import ZoneInfo
     return moment.astimezone(ZoneInfo(METRICS_TZ)).date().isoformat()
 
 
