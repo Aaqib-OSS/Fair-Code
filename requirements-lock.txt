@@ -16,6 +16,7 @@
 #   pytest-cov - only used by the optional coverage/test tooling
 #   pytest-timeout - only used to fail a hung test after its time limit instead of stalling the job
 #   pytest-xdist - only used to run the test suite in parallel (make test-fast, make coverage)
+#   tzdata - only used on Windows, which has no IANA time zone database, by the zoneinfo tests of the weekly counts
 
 appnope==0.1.4
 asttokens==3.0.2
