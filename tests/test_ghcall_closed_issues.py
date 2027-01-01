@@ -279,3 +279,25 @@ def test_utc_needs_no_database_so_the_default_works_on_a_machine_without_one(mon
     assert ghcall.local_day("2026-11-22T23:59:59Z") == "2026-11-22" and ghcall.local_day("2026-11-23T00:00:00Z") == "2026-11-23"
     ghcall.set_metrics_timezone("utc")                                         # also accepted without a lookup
     assert ghcall.METRICS_TZ == "UTC"
+
+
+def test_a_walk_cut_short_by_the_page_limit_is_none_with_a_note_not_a_partial_count(monkeypatch, capsys):
+    # #1424: a very old start could run out of pages and silently count too few issues
+    monkeypatch.setattr(ghcall, "MAX_ISSUE_PAGES", 2)
+    endless = Runner([page("2026-11-17", has_next=True, cursor=str(i), updated="2026-11-17") for i in range(5)])
+    assert ghcall.closed_issues("2026-01-01", None, "o/r", endless) is None
+    assert len([c for c in endless.commands if "graphql" in c]) == 2
+    assert "could not be walked back to 2026-01-01 within 2 pages" in capsys.readouterr().err
+    # the count then has no list answer and falls back to the search, which is said to be the only source left
+    again = Runner([page("2026-11-17", has_next=True, cursor=str(i), updated="2026-11-17") for i in range(5)], searched=search(7))
+    assert ghcall.closed_issue_count("2026-01-01", None, "o/r", again) == (7, None)
+
+
+def test_a_walk_that_ends_exactly_at_the_limit_with_no_next_page_still_counts(monkeypatch, capsys):
+    monkeypatch.setattr(ghcall, "MAX_ISSUE_PAGES", 2)
+    first = page("2026-11-20", has_next=True, cursor="A", updated="2026-11-20")
+    last = page("2026-11-18", has_next=False)
+    assert len(ghcall.closed_issues("2026-11-16", None, "o/r", Runner([first, last]))) == 2
+    assert capsys.readouterr().err == ""
+    reached = page("2026-11-20", has_next=True, cursor="A", updated="2026-11-01")              # a page that ends before the start also stops
+    assert len(ghcall.closed_issues("2026-11-16", None, "o/r", Runner([reached]))) == 1

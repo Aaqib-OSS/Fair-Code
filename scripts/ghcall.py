@@ -98,7 +98,7 @@ def closed_issues(start: str, end: str | None, repo: str, runner=None) -> list[d
     """The issues (not pull requests) whose `closedAt` day is in [start, end] (no upper bound with end None) as `{number, title, closedAt}`,
     oldest number first, from the closed issues ordered by update time through GraphQL: complete and immediate, where the REST issue list
     answered nothing and the search is stale (#1394). It stops at the first page that ends before `start`, since an issue is never updated
-    before it is closed. None when a call fails. The weekly counts and the sweep note both use it, so they cannot disagree (#1404)."""
+    before it is closed. None when a call fails or when the walk hits MAX_ISSUE_PAGES before it reaches `start` (with a note on stderr, #1424). The weekly counts and the sweep note both use it, so they cannot disagree (#1404)."""
     import json
     runner = runner or run_gh
     owner, _, name = repo.partition("/")
@@ -120,6 +120,9 @@ def closed_issues(start: str, end: str | None, repo: str, runner=None) -> list[d
         if not page["pageInfo"]["hasNextPage"] or not page["nodes"] or _before(page["nodes"][-1]["updatedAt"], start):
             break
         after = page["pageInfo"]["endCursor"]
+    else:                   # the page limit ran out with more pages still to read: a partial list would give a count that is too low (#1424)
+        print(f"note: the closed issues could not be walked back to {start} within {MAX_ISSUE_PAGES} pages; that count is unknown", file=sys.stderr)
+        return None
     chosen = [{"number": n.get("number"), "title": n.get("title"), "closedAt": n["closedAt"]} for n in nodes
               if local_day(n["closedAt"]) >= start and (end is None or local_day(n["closedAt"]) <= end)]
     return sorted(chosen, key=lambda item: item["number"] or 0)
