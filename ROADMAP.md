@@ -27,7 +27,7 @@ Fair Code is an open-source responsible AI platform explaining algorithmic bias,
 
 | Stars | Contributors | Forks | Watching | Social Reach | Countries | Audits | Explainers | CI |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| 68 | 64 | 80 | 6 | 30K+ | 20 | 7 | 114 | ✅ every push/PR |
+| 68 | 64 | 79 | 6 | 30K+ | 20 | 7 | 114 | ✅ every push/PR |
 
 > The earlier paper freeze has lifted - the real paper, with fresh results, is now planned for next
 > year. `paper/results-frozen/` (tag `v1.0-paper`, commit `bbef2ba`) is kept as a reference snapshot.
@@ -272,7 +272,8 @@ Go deeper on measurement - fairness dashboards, interactive notebooks, and stati
 - [x] Tooling follow-ups, round thirteen, fixed in this sweep: the failure flags in the dependency-bump workflow, `--mark-deleted`, the fix command in the traction issue, the deleted-account explanation for `--commits`, a fast check of `known-nonconvergence.json`, `--row --only-issues-closed`, generating the known list from `PROVENANCE.json` and a full contributors check in the weekly workflow (#1380, #1381, #1382, #1383, #1384, #1385, #1386, #1387)
 - [x] Tooling follow-ups, round fourteen, fixed in this sweep: `--stub --area` for rows with a suffix, issue counts from the issue list instead of the search API, unlinking a deleted account's pull requests, a host-wide failure in the link report, the known-nonconvergence check in `make lint`, a tighter test timeout, the identity row in `--stub`, the Tests tie-break, a skipped METRICS week, commit counts in the weekly check and the README convergence example (#1393, #1394, #1395, #1396, #1397, #1398, #1399, #1400, #1401, #1402, #1403)
 - [x] Tooling follow-ups, round fifteen, fixed in this sweep: closed issues for the sweep note from the issue list, one GraphQL call for the pending closes, retrying host-wide link failures, `--dry-run` for `--mark-deleted` and `--stub`, the tie-break rows in the JSON, a mocked name-resolution test, one query for two weeks, consecutive METRICS rows, `gh` in `make doctor`, the week-boundary timezone and marking carried-over rows (#1404, #1405, #1406, #1407, #1408, #1409, #1410, #1411, #1412, #1413, #1414)
-- [ ] Tooling follow-ups, round sixteen: the area-rule check in `make lint`, a row for the audit pages, renamed accounts told from deleted ones, leftover links in every markdown file, a short timeout for the doctor's gh call, METRICS notes in the weekly issue, a time budget for host-wide retries, the search comparison off by default, tzdata in the test extra, a walk that reports a cut-short count and `--dry-run` that writes nothing (#1415, #1416, #1417, #1418, #1419, #1420, #1421, #1422, #1423, #1424, #1425)
+- [x] Tooling follow-ups, round sixteen, fixed in this sweep: the area-rule check in `make lint`, a row for the audit pages, renamed accounts told from deleted ones, leftover links in every markdown file, a short timeout for the doctor's gh call, METRICS notes in the weekly issue, a time budget for host-wide retries, the search comparison off by default, tzdata in the test extra, a walk that reports a cut-short count and `--dry-run` that writes nothing (#1415, #1416, #1417, #1418, #1419, #1420, #1421, #1422, #1423, #1424, #1425)
+- [ ] Tooling follow-ups, round seventeen: one copy of the area checks, splitting `check_external_links.py`, `--rename` for a renamed contributor, the prefetch cache of `check_traction.py`, the legend check for `*` marks, the renamed case in the weekly issue, plain `#N` mentions after `--mark-deleted`, `--row WEEK --add`, the repository check in `make doctor`, shared test documents and concurrent host-wide retries (#1427, #1428, #1429, #1430, #1431, #1432, #1433, #1434, #1435, #1436, #1437)
 
 ---
 

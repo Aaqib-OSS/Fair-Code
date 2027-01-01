@@ -21,6 +21,9 @@ All notable changes to Fair Code are documented here, newest first.
 
 ### Added
 
+- `scripts/check_area_rules.py` runs the area-rule checks in `make lint` and a pre-commit hook (#1415); the audit pages have their own rules (#1416); a renamed GitHub account is told from a deleted one (#1417) and `--mark-deleted` searches every markdown file for leftover links (#1418).
+- The doctor's gh call has a five second timeout (#1419); the weekly traction issue shows the run's notes (#1420); the host-wide retries have a time budget (#1421); the search API is asked only as a fallback or with `--compare-search` (#1422).
+- `tzdata` in the test extra and a named missing time zone database (#1423); the issue walk returns None when it hits its page limit (#1424); `--stub --dry-run` does not write the `--save-commits` file (#1425).
 - The sweep note and the Issues Closed count come from one issue list (`ghcall.closed_issues`, #1404), the pending closes from one GraphQL query (#1405) and two weeks from one walk (#1410); the weekly days are UTC unless `--tz` says otherwise (#1413).
 - `check_contributors.py --dry-run` for `--stub` and `--mark-deleted` (#1407); the area tie-break rows are in `contributors-areas.json` (#1408); `check_traction.py` checks that the weekly rows are in order and notes a gap (#1411).
 - The link report retries a host-wide failure after a pause (#1406); `make doctor` warns when `gh` is missing or signed out (#1412); `--fill-gap` rows mark the figures they carry over with `*` (#1414).

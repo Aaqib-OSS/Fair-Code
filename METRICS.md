@@ -4,7 +4,7 @@
 
 ![Stars](https://img.shields.io/badge/Stars-68-brightgreen?style=flat-square&logo=github)
 ![Contributors](https://img.shields.io/badge/Contributors-64-blue?style=flat-square)
-![Forks](https://img.shields.io/badge/Forks-80-orange?style=flat-square)
+![Forks](https://img.shields.io/badge/Forks-79-orange?style=flat-square)
 ![Watching](https://img.shields.io/badge/Watching-6-yellow?style=flat-square)
 ![Explainers](https://img.shields.io/badge/Explainers-114-blueviolet?style=flat-square)
 ![Countries](https://img.shields.io/badge/Countries-20-informational?style=flat-square)
@@ -58,7 +58,7 @@ Weekly snapshot of project health. Updated every Friday.
 | 2026-W50 | 70 | 80 | 6 | 64 | 30K+ total | 20 | 11 | 7 total |
 | 2026-W51 | 69 | 80 | 6 | 64 | 30K+ total | 20 | 11 | 7 total |
 | 2026-W52 | 69* | 80* | 6* | 64* | 30K+ total | 20 | 0 | 7 total |
-| 2026-W53 | 68 | 80 | 6 | 64 | 30K+ total | 20 | 11 | 7 total |
+| 2026-W53 | 68 | 79 | 6 | 64 | 30K+ total | 20 | 22 | 7 total |
 > **2026-W27 - v1.2.0 shipped:** Open Dataset Profiler (CLI + client-side web tool) released; 23 explainers total.
 >
 > **2026-W30 - v1.3.0-v1.3.2 shipped since last snapshot:** Tenant Screening audit (#07) and intersectional bias analysis (v1.3.0), Unsupervised Learning + Model Drift explainers (v1.3.1), Selection Bias explainer (v1.3.2), plus author attribution/schema, `llms.txt`, and a canonical-URL/sitemap fix for AI-crawler and Google Search Console indexing. Watching tracked for the first time this week. **Gap notice:** no snapshot was logged for three weeks (W28-W29) - issues-closed reflects the trailing 7 days, not the full gap.
@@ -178,6 +178,9 @@ Weekly snapshot of project health. Updated every Friday.
 >
 > **2026-W53 (Monday) - the twenty-eighth sweep: eleven tooling issues fixed:** the sweep note, the Issues Closed count and the pending closes all come from the issue list through GraphQL (#1404, #1405), two weeks in one walk (#1410), with the timezone of the weekly days written down and settable (#1413); the link checker asks a host-wide failure again after a pause (#1406) and its name-resolution test no longer waits on a resolver (#1409); `--dry-run` for `--stub` and `--mark-deleted` (#1407) and the tie-break rows in the JSON (#1408); `check_traction.py` checks the weekly rows are in order and notes a gap (#1411), `make doctor` warns about `gh` (#1412), and rows added with `--fill-gap` mark the figures they carry over (#1414), which is how the missing W49 and W52 rows were added. The website update broke the area-rule test, so `.html` pages got a rule. Nobody new has merged since #1392. GitHub's figures: 68 stars, 80 forks, 6 watching, 64 contributors. Eleven new issues were opened (#1415 to #1425), with #1417, #1421 and #1424 pinned. #1320 and #1283 stay open for the reasons on the issues. No audit or result file was touched.
 
+>
+> **2026-W53 (Friday) - the twenty-ninth sweep: eleven tooling issues fixed:** the area-rule checks moved from the full suite into `make lint` and a hook (#1415, with the audit pages getting their own rule, #1416); a renamed GitHub account is no longer called deleted (#1417) and `--mark-deleted` looks in every markdown file (#1418); the doctor's `gh` call times out after five seconds (#1419); the weekly traction issue shows the METRICS notes (#1420); the host-wide link retries stop after a time budget (#1421); the search API is only a fallback (#1422); `tzdata` is in the test extra (#1423); an issue walk that hits its page limit says so instead of undercounting (#1424); and `--stub --dry-run` writes nothing (#1425). `gh` on this machine had switched to another account partway through the session and could not see the repository; it was switched back to `yakew7` before anything was changed. Nobody new has merged since #1392 (PR #1426 is a site change by the maintainer). Eleven new issues were opened (#1427 to #1437), with #1429, #1433 and #1435 pinned. #1320 and #1283 stay open for the reasons on the issues. No audit or result file was touched.
+
 ---
 
 ## Targets
@@ -185,12 +188,12 @@ Weekly snapshot of project health. Updated every Friday.
 | Metric | Current | Target | Timeline |
 |--------|--------:|-------:|----------|
 | Stars | 68 | 50+ | End of 2026 |
-| Forks | 80 | 75+ | End of 2026 |
+| Forks | 79 | 75+ | End of 2026 |
 | Watching | 6 | 12+ | End of 2026 |
 | Contributors | 64 | 20+ | End of 2026 |
 | Social reach | 30K+ | 40K+ | End of 2026 |
 | Countries reached | 20 | 20+ | End of 2026 |
-| Issues closed | 11 (this week, since 2026-12-28) | Track weekly | Ongoing |
+| Issues closed | 22 (this week, since 2026-12-28) | Track weekly | Ongoing |
 | Code audits | 7 | 8+ | End of 2026 |
 | Explainers | 114 | 120+ | End of 2026 |
 

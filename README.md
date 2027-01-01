@@ -1528,7 +1528,7 @@ The full public roadmap - with phases, completion status, and content schedule -
 |--------|------:|
 | GitHub Stars | 68 |
 | External Contributors | 63 |
-| Forks | 80 |
+| Forks | 79 |
 | Watching | 6 |
 | Combined Social Reach (Instagram + LinkedIn) | 30K+ |
 | Countries Reached (Website Visitors) | 20 |
