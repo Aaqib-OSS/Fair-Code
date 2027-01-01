@@ -136,3 +136,37 @@ def test_remaining_links_matches_whole_names_and_numbers_only(tmp_path):
     (tmp_path / "README.md").write_text("https://github.com/bob\nhttps://github.com/bobby\nhttps://github.com/bob-x\n/pull/11\n/pull/111\n", encoding="utf-8")
     assert script.remaining_links(tmp_path, "bob", [11], names=("README.md", "missing.md")) == ["README.md:1", "README.md:4"]
     assert script.remaining_links(tmp_path, "nobody", []) == []
+
+
+def test_a_link_in_an_explainer_or_any_markdown_file_is_found_and_contributors_itself_is_skipped(tmp_path):
+    # #1418: the weekly link check reads every markdown file, and only four record files were scanned
+    (tmp_path / "explainers").mkdir()
+    (tmp_path / "explainers" / "topic.md").write_text("intro\nsee https://github.com/bob for more\n", encoding="utf-8")
+    (tmp_path / "SECURITY.md").write_text("fine\n[#11](https://github.com/o/r/pull/11)\n", encoding="utf-8")
+    (tmp_path / "CONTRIBUTORS.md").write_text("### [@bob](https://github.com/bob)\n", encoding="utf-8")
+    (tmp_path / ".hidden").mkdir()
+    (tmp_path / ".hidden" / "notes.md").write_text("https://github.com/bob\n", encoding="utf-8")
+    (tmp_path / "node_modules").mkdir()
+    (tmp_path / "node_modules" / "pkg.md").write_text("https://github.com/bob\n", encoding="utf-8")
+    assert script.remaining_links(tmp_path, "bob", [11]) == ["SECURITY.md:2", "explainers/topic.md:2"]
+    assert script.remaining_links(tmp_path, "bob", [11], names=("SECURITY.md",)) == ["SECURITY.md:2"]          # names still limits the search
+    assert script.remaining_links(tmp_path, "nobody", []) == []
+
+
+def test_in_a_git_checkout_the_tracked_markdown_files_are_the_ones_read(tmp_path):
+    import subprocess
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    (tmp_path / "tracked.md").write_text("https://github.com/bob\n", encoding="utf-8")
+    (tmp_path / "untracked.md").write_text("https://github.com/bob\n", encoding="utf-8")
+    subprocess.run(["git", "-C", str(tmp_path), "add", "tracked.md"], check=True)
+    assert [p.name for p in script.markdown_files(tmp_path)] == ["tracked.md"]
+    assert script.remaining_links(tmp_path, "bob", []) == ["tracked.md:1"]
+
+
+def test_the_command_reports_a_leftover_link_in_an_explainer(tmp_path, capsys, monkeypatch):
+    (tmp_path / "CONTRIBUTORS.md").write_text(MARK_DOC, encoding="utf-8")
+    (tmp_path / "explainers").mkdir()
+    (tmp_path / "explainers" / "x.md").write_text("cited [@carol](https://github.com/carol)\n", encoding="utf-8")
+    monkeypatch.setattr(script, "account_exists", lambda login: False)
+    assert script.main(["--file", str(tmp_path / "CONTRIBUTORS.md"), "--mark-deleted", "carol"]) == 0
+    assert "still linking carol or its pull requests (edit by hand): explainers/x.md:1" in capsys.readouterr().out

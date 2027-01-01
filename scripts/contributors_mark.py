@@ -77,15 +77,33 @@ def unlink_pull_requests(text: str, login: str) -> tuple[str, list[int]]:
     return text[:header.end()] + body + text[end:], numbers
 
 
-def remaining_links(root, login: str, numbers: list[int], names=("CHANGELOG.md", "METRICS.md", "README.md", "ROADMAP.md")) -> list[str]:
-    """`file:line` of every line of the other record files that still links the deleted `login` or one of `numbers` as a pull request, so the
-    next weekly link check does not find them first (#1395). Only reported, never edited: those lines are prose."""
+def markdown_files(root) -> list[Path]:
+    """Every markdown file under `root`: the tracked ones from `git ls-files` (the files the weekly link check reads), or, outside a git
+    checkout, every `*.md` except under dot folders and node_modules (#1418)."""
+    import subprocess
+    root = Path(root)
+    try:
+        done = subprocess.run(["git", "-C", str(root), "ls-files", "*.md"], capture_output=True, text=True, timeout=30)
+        if done.returncode == 0 and done.stdout.strip():
+            return sorted(root / name for name in done.stdout.splitlines() if (root / name).is_file())
+    except (OSError, subprocess.SubprocessError):
+        pass
+    return sorted(path for path in root.rglob("*.md")
+                  if not any(part.startswith(".") or part == "node_modules" for part in path.relative_to(root).parts))
+
+
+def remaining_links(root, login: str, numbers: list[int], names=None, skip=("CONTRIBUTORS.md",)) -> list[str]:
+    """`file:line` of every line of the other markdown files that still links the deleted `login` or one of `numbers` as a pull request, so the
+    next weekly link check does not find them first (#1395). All markdown files are read, as the weekly link check does (#1418), except those
+    named in `skip` (CONTRIBUTORS.md, which was just rewritten); `names` limits the search to those files. Only reported, never edited."""
     found = []
     pattern = re.compile(r"github\.com/" + re.escape(login) + r"(?![\w-])|/pull/(?:" + "|".join(str(n) for n in numbers or [0]) + r")(?!\d)", re.IGNORECASE)
-    for name in names:
-        path = Path(root) / name
-        if path.is_file():
-            found += [f"{name}:{number}" for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1) if pattern.search(line)]
+    root = Path(root)
+    paths = [root / name for name in names] if names is not None else markdown_files(root)
+    for path in paths:
+        if path.is_file() and path.name not in skip:
+            shown = path.relative_to(root).as_posix()
+            found += [f"{shown}:{number}" for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1) if pattern.search(line)]
     return found
 
 
