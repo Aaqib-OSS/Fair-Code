@@ -59,8 +59,12 @@ def traction_issue_body(stderr: str) -> str:
         "The weekly `check_traction.py --live` run found figures that differ from GitHub or from each other:",
         "",
     ]
-    for line in stderr.splitlines()[1:]:
+    notes = [line for line in stderr.splitlines() if line.startswith("note:")]        # a skipped week, an uncounted row (#1420)
+    findings = [line for line in stderr.splitlines() if not line.startswith("note:") and not line.startswith("Traction figures are out of step")]
+    for line in findings:
         lines.append(f"- {line[4:]}" if line.startswith("  - ") else line)
+    if notes:
+        lines += ["", "Notes from the run (they do not open an issue by themselves):", ""] + [f"- {note[len('note:'):].strip()}" for note in notes]
     lines += ["", "Update the figures in README.md, ROADMAP.md and METRICS.md together, then run `python3 scripts/check_traction.py --live`. "
                   "The commands that do it (#1382):", ""]
     lines.append("- the newest row, the badges and the tables: `python3 scripts/draft_metrics_row.py --update --apply` "

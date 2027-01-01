@@ -442,3 +442,41 @@ def test_the_workflow_compares_commits_and_falls_back_without_them_with_a_note_w
     assert 'grep -q "error: --commits needs"' in step and 'check_contributors.py --require > "$RUNNER_TEMP/check-out.txt"' in step
     assert "commit counts were not compared" in step and "exit 0" in step
     assert step.index("--require --commits") < step.index("error: --commits needs") < step.index("could not fetch merged pull requests")
+
+
+def test_the_note_lines_of_the_run_appear_under_their_own_heading_and_the_failures_stay_bullets():
+    # #1420: a skipped METRICS week was visible to whoever ran make lint and to nobody reading the weekly issue
+    stderr = ("note: METRICS.md: no weekly row for 2026-W49 (between 2026-W48 and 2026-W50); add a row for it\n"
+              "Traction figures are out of step:\n"
+              "  - forks: README.md (Forks) says 81, GitHub says 82\n"
+              "note: could not count the issues closed in 2026-W48; its row was not compared\n")
+    body = script.traction_issue_body(stderr)
+    assert "- forks: README.md (Forks) says 81, GitHub says 82" in body
+    failures, notes = body.split("Notes from the run (they do not open an issue by themselves):")
+    assert "W49" not in failures and "- forks" in failures
+    assert "- METRICS.md: no weekly row for 2026-W49 (between 2026-W48 and 2026-W50); add a row for it" in notes
+    assert "- could not count the issues closed in 2026-W48; its row was not compared" in notes and "note:" not in body
+
+
+def test_a_failure_without_notes_has_no_notes_heading_and_the_header_line_is_found_wherever_it_is():
+    body = script.traction_issue_body("Traction figures are out of step:\n  - stars: README.md says 1, GitHub says 2\n")
+    assert "Notes from the run" not in body and "- stars: README.md says 1, GitHub says 2" in body
+    assert "Traction figures are out of step" not in body.split("found figures", 1)[1]
+
+
+def test_a_run_with_only_notes_is_status_0_so_no_issue_is_opened(tmp_path, monkeypatch):
+    calls = []
+    monkeypatch.setenv("GITHUB_REPOSITORY", "owner/repo")
+    monkeypatch.setattr(script, "update_issue", lambda repo, kind, state, body="": calls.append((kind, state, body)) or "x")
+    status, err = tmp_path / "status", tmp_path / "err.txt"
+    status.write_text("0\n")
+    err.write_text("note: METRICS.md: no weekly row for 2026-W49 (between 2026-W48 and 2026-W50); add a row for it\n", encoding="utf-8")
+    assert script.main(["traction", str(status), str(err)]) == 0
+    assert calls == [("traction", False, "")]                                       # the issue is closed or stays absent; the note alone opens nothing
+    status.write_text("1\n")
+    assert script.main(["traction", str(status), str(err)]) == 0 and calls[-1][1] is True and "W49" in calls[-1][2]
+
+
+def test_the_traction_workflow_passes_the_stderr_with_the_notes_to_the_issue_script():
+    text = (WORKFLOWS / "traction-live.yml").read_text(encoding="utf-8")
+    assert '2> "$RUNNER_TEMP/err.txt"' in text and 'update_weekly_issue.py traction "$RUNNER_TEMP/status" "$RUNNER_TEMP/err.txt"' in text
