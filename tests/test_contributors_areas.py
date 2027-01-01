@@ -263,3 +263,21 @@ def test_the_stale_rule_check_fails_on_a_copy_of_the_committed_rules_with_an_inv
         pytest.skip("no git checkout")
     rules = [*script.load_area_rules(), ("faircode/no-such-module", "Benchmark harness & paper freeze")]
     assert len(checks.stale_area_rules(files, rules)) == 1
+
+
+def test_the_audit_pages_belong_to_audits_and_the_other_pages_to_the_website_row():
+    # #1416: the catch-all .html rule filed the nine audit write-ups under Website & explainer build
+    text = (script.ROOT / "CONTRIBUTORS.md").read_text(encoding="utf-8")
+    names = script.area_names(text)
+    row = lambda path: script.explain_area(path, names).split(": ", 1)[1].split(" (", 1)[0]
+    for path in ("audits/compas.html", "audits/german-credit.html", "audits.html"):
+        assert row(path) == "Audits", path
+    for path in ("about.html", "explainers.html", "method.html", "index.html", "explainer.html"):
+        assert row(path) == "Website & explainer build", path
+    assert row("profiler.html") == "Profiler - web" and row("benchmark.html") == "Benchmark harness & paper freeze"        # the older html rules still win
+
+
+def test_the_audit_page_rules_come_before_the_catch_all_so_order_decides():
+    matches = [match for match, _ in script.load_area_rules()]
+    assert matches.index("audits/") < matches.index(".html") and matches.index("audits.html") < matches.index(".html")
+    assert matches[-1] == ".html"

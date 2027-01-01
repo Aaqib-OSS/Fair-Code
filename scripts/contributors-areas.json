@@ -1,5 +1,5 @@
 {
-  "_comment": "Which Contributions by area row a changed path belongs to, for check_contributors.py --stub (#1333, #1335). The first rule whose `match` the path starts or ends with decides; every `area` must be a row of CONTRIBUTORS.md's Contributions by area table (the plain check reports one that is not). `default_ok` lists the top-level files that deliberately use the default row (Contributor tooling & docs): a tracked file that matches no rule and is not under one of them fails the test (#1336). `keep` lists the rules that are allowed to match no tracked file yet, each with a reason; a rule that matches nothing and is not in `keep` fails the stale-rule test (#1375). `tie_last` lists the rows that lose a tie in the --stub area suggestion, because a test file goes with almost every change (#1408).",
+  "_comment": "Which Contributions by area row a changed path belongs to, for check_contributors.py --stub (#1333, #1335). The first rule whose `match` the path starts or ends with decides; every `area` must be a row of CONTRIBUTORS.md's Contributions by area table (the plain check reports one that is not). `default_ok` lists the top-level files that deliberately use the default row (Contributor tooling & docs): a tracked file that matches no rule and is not under one of them fails the test (#1336). `keep` lists the rules that are allowed to match no tracked file yet, each with a reason; a rule that matches nothing and is not in `keep` fails the stale-rule test (#1375). `tie_last` lists the rows that lose a tie in the --stub area suggestion, because a test file goes with almost every change (#1408). The audit write-up pages (audits/ and audits.html) belong to Audits, the row of the audit folders' contributors, and come before the catch-all .html rule of the website (#1416).",
   "rules": [
     {
       "match": "assets/profiler-",
@@ -140,6 +140,14 @@
     {
       "match": "Makefile",
       "area": "Contributor tooling & docs"
+    },
+    {
+      "match": "audits/",
+      "area": "Audits"
+    },
+    {
+      "match": "audits.html",
+      "area": "Audits"
     },
     {
       "match": ".html",
