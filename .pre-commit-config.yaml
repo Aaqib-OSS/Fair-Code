@@ -97,6 +97,13 @@ repos:
         pass_filenames: false
         files: '^(results/PROVENANCE\.json|tests/known-nonconvergence\.json|scripts/known_nonconvergence\.py)$'
 
+      - id: check-area-rules
+        name: check the contributor area rules match the tracked files (a new top-level file needs a rule or a default_ok entry)
+        entry: python3 scripts/check_area_rules.py
+        language: system
+        pass_filenames: false
+        files: '.*'
+
       - id: pytest
         name: pytest (fast suite, skips slow benchmark tests)
         entry: python3 -m pytest tests/ -q -m "not slow" --ignore=tests/browser
