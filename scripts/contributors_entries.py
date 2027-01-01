@@ -104,11 +104,34 @@ GONE = re.compile(r"^(?P<login>\S+): (?:listed with \d+ merged PRs but GitHub sh
                   r"|not in the contributors API and not in COMMIT_EXCEPTIONS, so its \d+ commit\(s\) cannot be checked)$")
 
 
-def explain_gone_accounts(problems: list[str], exists) -> list[str]:
+def entry_pr_numbers(text: str, login: str) -> list[int]:
+    """The `#N` numbers cited in `login`'s entry (linked as `[#N](.../pull/N)` or plain `#N`), in order, without repeats (#1417)."""
+    header = re.search(r"^### [^\n]*" + re.escape(login) + r"[^\n]*$", text, re.MULTILINE | re.IGNORECASE)
+    if header is None:
+        return []
+    nxt = re.search(r"\n(?:### |## |---\n)", text[header.end():])
+    body = text[header.end():header.end() + (nxt.start() if nxt else len(text))]
+    return list(dict.fromkeys(int(n) for n in re.findall(r"#(\d{1,6})\b", body)))
+
+
+def renamed_login(login: str, text: str, prs: list[dict]) -> tuple[str, int] | None:
+    """`(new login, PR number)` when a pull request cited in `login`'s entry is still on GitHub under a different, real login (#1417): the account
+    was renamed, not deleted. A deleted account takes its pull requests with it or leaves the ghost placeholder (an empty login or `app/...`),
+    and then this is None."""
+    by_number = {pr["number"]: ((pr.get("author") or {}).get("login") or "") for pr in prs}
+    for number in entry_pr_numbers(text, login):
+        author = by_number.get(number, "")
+        if author and not author.startswith("app/") and author.lower() != login.lower():
+            return author, number
+    return None
+
+
+def explain_gone_accounts(problems: list[str], exists, renamed=None) -> list[str]:
     """Replace the problems a deleted account causes by the actual cause (#1367, #1383): `LOGIN: listed with N merged PRs but GitHub
     shows none` and, under --commits, `LOGIN: not in the contributors API and not in COMMIT_EXCEPTIONS ...` (which would suggest a
     commit exception, the wrong fix). `exists(login)` is True, False or None (unknown, for example gh failed) and only False
-    changes a message. It is asked once per login, and the one message a login gets is not repeated."""
+    changes a message. It is asked once per login, and the one message a login gets is not repeated. `renamed(login)` returns
+    `(new login, PR number)` for an account that was renamed and not deleted (#1417), and then the message says so and what to edit."""
     asked: dict[str, bool | None] = {}
     out: list[str] = []
     for problem in problems:
@@ -116,7 +139,11 @@ def explain_gone_accounts(problems: list[str], exists) -> list[str]:
         login = found.group("login") if found else None
         if login is not None and login not in asked:
             asked[login] = exists(login)
-        if login is not None and asked[login] is False:
+        if login is not None and asked[login] is False and renamed and renamed(login):
+            new, number = renamed(login)
+            problem = (f"{login}: the account was renamed to {new} (pull request #{number} of its entry now shows {new}), so it is not deleted; "
+                       f"change the handle in the entry header, the area rows and the identity map instead of marking it (account deleted)")
+        elif login is not None and asked[login] is False:
             problem = (f"{login}: no longer exists on GitHub (404), which is why it has no merged pull requests or commits in the "
                        f"contributors graph; mark its entry and its area rows as (account deleted), as TanishGoyal-Dev's are "
                        f"(check_contributors.py --mark-deleted {login})")

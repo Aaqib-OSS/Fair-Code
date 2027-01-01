@@ -4,6 +4,12 @@ import pytest
 from contributors_helpers import script
 
 
+@pytest.fixture(autouse=True)
+def no_real_pull_request_fetch(monkeypatch):
+    """--mark-deleted reads the merged pull requests to tell a renamed account from a deleted one (#1417); these tests must not ask GitHub."""
+    monkeypatch.setattr(script, "fetch_prs", lambda: [])
+
+
 MARK_DOC = """# Contributors
 
 **Snapshot:** 2026-10-24, covering everything merged through **PR #100**.

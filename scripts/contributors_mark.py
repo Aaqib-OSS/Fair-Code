@@ -11,9 +11,9 @@ import re
 from pathlib import Path
 
 if __package__:
-    from .contributors_entries import parse
+    from .contributors_entries import parse, renamed_login
 else:
-    from contributors_entries import parse
+    from contributors_entries import parse, renamed_login
 
 
 def save(args, before: str, after: str) -> bool:
@@ -107,7 +107,7 @@ def remaining_links(root, login: str, numbers: list[int], names=None, skip=("CON
     return found
 
 
-def run_mark_deleted(args, text: str, exists) -> int:
+def run_mark_deleted(args, text: str, exists, prs: list[dict] | None = None) -> int:
     """`--mark-deleted LOGIN ...`: validate every login first (an unknown or already marked one, or an account that still answers
     unless `--force`) so nothing is written when one is refused, then write the file once. `exists(login)` is
     contributors_github.account_exists."""
@@ -116,6 +116,11 @@ def run_mark_deleted(args, text: str, exists) -> int:
     for login in logins:
         if exists(login) is True and not args.force:
             print(f"error: {login} still exists on GitHub (gh api users/{login} answers); nothing marked (--force to mark it anyway)")
+            return 1
+        renamed = renamed_login(login, text, prs or []) if exists(login) is False else None
+        if renamed and not args.force:          # a renamed account answers 404 for its old login too (#1417)
+            print(f"error: {login} was renamed to {renamed[0]} (pull request #{renamed[1]} of its entry now shows that login), not deleted; "
+                  "change the handle instead, nothing marked (--force to mark it anyway)")
             return 1
     done, unlinked = [], {}
     try:

@@ -72,7 +72,7 @@ from pathlib import Path
 if __package__:                         # imported as scripts.<name> (tests, python -m) or run as a script (scripts/ is sys.path[0])
     from .contributors_entries import (  # noqa: F401
         ENTRY, HANDLE, IDENTITY_ROW, MAINTAINER, SECTIONS, SNAPSHOT, area_table_problems, check, identity_map,
-        merged_by_author, parse, pending, pending_json, todo_problems, explain_gone_accounts)
+        merged_by_author, parse, pending, pending_json, todo_problems, explain_gone_accounts, entry_pr_numbers, renamed_login)
     from .contributors_entries import commit_problems as _commit_problems
     from .contributors_entries import unmapped_authors as _unmapped_authors
     from .contributors_github import (  # noqa: F401
@@ -88,7 +88,7 @@ else:
     _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
     from contributors_entries import (  # noqa: F401
         ENTRY, HANDLE, IDENTITY_ROW, MAINTAINER, SECTIONS, SNAPSHOT, area_table_problems, check, identity_map,
-        merged_by_author, parse, pending, pending_json, todo_problems, explain_gone_accounts)
+        merged_by_author, parse, pending, pending_json, todo_problems, explain_gone_accounts, entry_pr_numbers, renamed_login)
     from contributors_entries import commit_problems as _commit_problems
     from contributors_entries import unmapped_authors as _unmapped_authors
     from contributors_github import (  # noqa: F401
@@ -274,7 +274,7 @@ def run_check(args, text: str, entries: list[dict], prs: list[dict], through: in
         problems += more_problems
         skipped += more_skipped
     if not args.prs:                    # saved data (--prs FILE) means an offline run: no account lookups (#1367, #1383)
-        problems = explain_gone_accounts(problems, account_exists)
+        problems = explain_gone_accounts(problems, account_exists, lambda login: renamed_login(login, text, prs))
     for note in skipped:
         print(f"skipped: {note}")
     if problems:
@@ -329,8 +329,8 @@ def main(argv=None) -> int:
     if not entries:
         print(f"error: no contributor entries found in {args.file}")
         return 1
-    if args.mark_deleted:
-        return run_mark_deleted(args, text, account_exists)
+    if args.mark_deleted:       # the merged pull requests tell a renamed account from a deleted one (#1417)
+        return run_mark_deleted(args, text, account_exists, json.loads(Path(args.prs).read_text(encoding="utf-8")) if args.prs else (fetch_prs() or []))
     if args.explain_area is not None:
         saved = json.loads(Path(args.prs).read_text(encoding="utf-8")) if args.prs else None
         return run_explain(args.explain_area, args.pr, text, saved, fetch_pr_files)

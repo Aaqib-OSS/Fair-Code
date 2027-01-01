@@ -7,6 +7,12 @@ from contributors_helpers import PRS, STUB_DOC, pr, script
 from test_contributors_mark import MARK_DOC  # noqa: F401 - the same document the mark tests use
 
 
+@pytest.fixture(autouse=True)
+def no_real_pull_request_fetch(monkeypatch):
+    """--mark-deleted reads the merged pull requests to tell a renamed account from a deleted one (#1417); these tests must not ask GitHub."""
+    monkeypatch.setattr(script, "fetch_prs", lambda: [])
+
+
 def _stub_files(tmp_path):
     prs = PRS + [dict(pr(110, "dave", "2026-10-30"), title="fix: a")]
     (tmp_path / "CONTRIBUTORS.md").write_text(STUB_DOC, encoding="utf-8")
