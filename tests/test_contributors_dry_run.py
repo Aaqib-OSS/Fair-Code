@@ -56,3 +56,22 @@ def test_dry_run_needs_stub_or_mark_deleted(tmp_path, capsys):
     with pytest.raises(SystemExit) as stopped:
         script.main(["--file", str(tmp_path / "CONTRIBUTORS.md"), "--pending", "--dry-run"])
     assert stopped.value.code == 2 and "--dry-run only goes with --stub or --mark-deleted" in capsys.readouterr().err
+
+
+def test_a_stub_dry_run_does_not_write_the_save_commits_file_but_a_real_run_does(tmp_path, capsys, monkeypatch):
+    # #1425: --dry-run promised to change nothing, but --save-commits still wrote its file
+    base = _stub_files(tmp_path)
+    data = {"live": {"alice": 6, "Bob": 5, "carol": 3, "dave": 1}, "after_snapshot": {}}
+    monkeypatch.setattr(script, "fetch_commit_data", lambda entries, since: dict(data))
+    monkeypatch.setattr(script, "snapshot_time", lambda prs, through: "2026-10-24T00:00:00Z")
+    script._COMMIT_DATA.clear()
+    saved = tmp_path / "commits.json"
+    assert script.main(base + ["--stub", "dave", "--commits", "--save-commits", str(saved), "--dry-run"]) == 0
+    out = capsys.readouterr().out
+    assert not saved.exists() and f"dry run: {saved} was not written" in out
+    assert "+### [@dave](https://github.com/dave)" in out and "**1 merged PR · 1 commit" in out      # the counts still feed the diff
+    assert (tmp_path / "CONTRIBUTORS.md").read_text(encoding="utf-8") == STUB_DOC
+    script._COMMIT_DATA.clear()
+    assert script.main(base + ["--stub", "dave", "--commits", "--save-commits", str(saved)]) == 0
+    assert json.loads(saved.read_text(encoding="utf-8"))["live"]["dave"] == 1
+    script._COMMIT_DATA.clear()

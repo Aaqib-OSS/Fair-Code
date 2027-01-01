@@ -154,7 +154,10 @@ def get_commit_data(args, entries: list[dict], since: str) -> dict | None:
             return None
         _COMMIT_DATA[since] = data
         if getattr(args, "save_commits", None):
-            Path(args.save_commits).write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+            if getattr(args, "dry_run", False):       # a dry run changes nothing on disk, this file included (#1425)
+                print(f"dry run: {args.save_commits} was not written")
+            else:
+                Path(args.save_commits).write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return _COMMIT_DATA[since]
 
 
