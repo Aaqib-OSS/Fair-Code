@@ -966,7 +966,7 @@ def test_a_host_where_most_links_fail_the_same_way_is_unknown_not_hundreds_of_br
     report = _host_run(monkeypatch, answers)
     assert [i["url"] for i in report["broken"]] == ["https://other.example/dead"]                 # a one-link host stays a real finding
     assert len(report["unknown"]) == 9 and all(i["detail"] == "host-wide failure (9 of 12 links), likely rate limiting (404)" for i in report["unknown"])
-    assert report["host_wide"] == [{"host": "github.com", "failed": 9, "total": 12, "detail": "404", "retried": 9, "recovered": 0}]
+    assert report["host_wide"] == [{"host": "github.com", "failed": 9, "total": 12, "detail": "404", "retried": 9, "recovered": 0, "untried": 0}]
     assert script.report_needs_issue(report) is True                                              # only because of the real dead link
 
 
@@ -1040,3 +1040,57 @@ def test_the_pause_can_be_set_on_the_command_line_and_is_zero_safe(tmp_path, mon
     assert script.main([str(doc), "--host-wide-pause", "2.5", "--ignore-file", str(tmp_path / "none.txt")]) == 0
     assert script.main([str(doc), "--ignore-file", str(tmp_path / "none.txt")]) == 0
     assert seen == [2.5, script.HOST_WIDE_PAUSE]
+
+
+def _budget_run(monkeypatch, budget, clock_step=1.0, links=12):
+    """Twelve links of one host fail alike; the fake clock advances `clock_step` seconds each time it is read."""
+    answers = {f"https://slow.example/p{i}": ("broken", "404") for i in range(links)}
+    calls, ticks = [], [0.0]
+
+    def clock():
+        ticks[0] += clock_step
+        return ticks[0]
+
+    monkeypatch.setattr(script, "check_url", lambda url, timeout, **kw: calls.append(url) or answers[url])
+    monkeypatch.setattr(script.time, "monotonic", clock)
+    monkeypatch.setattr(script.time, "sleep", lambda seconds: None)
+    report = script.run({url: ["a.md"] for url in answers}, today=TODAY, host_wide_pause=1, host_wide_budget=budget)
+    return report, calls
+
+
+def test_the_retries_stop_when_the_time_budget_runs_out_and_count_the_links_not_asked(monkeypatch):
+    # #1421: a run like the 278-link one would have taken an hour against a ten minute workflow
+    report, calls = _budget_run(monkeypatch, budget=6.0)
+    record = report["host_wide"][0]
+    assert len(calls) == 12 + record["retried"] and 0 < record["retried"] < 12            # the first pass, then only what fit in the budget
+    assert record["retried"] + record["untried"] == 12 and record["recovered"] == 0
+    assert len(report["unknown"]) == 12 and all(i["detail"].startswith("host-wide failure") for i in report["unknown"])
+    assert f"{record['untried']} not asked again: the 120 s budget ran out" in script.render(report)
+    assert f"{record['untried']} not retried for lack of time" in script.render_issue_body(report)
+
+
+def test_a_budget_of_zero_retries_nothing_and_a_large_one_retries_everything(monkeypatch):
+    report, calls = _budget_run(monkeypatch, budget=0)
+    assert len(calls) == 12 and report["host_wide"][0]["retried"] == 0 and report["host_wide"][0]["untried"] == 12
+    report, calls = _budget_run(monkeypatch, budget=10_000)
+    assert len(calls) == 24 and report["host_wide"][0]["untried"] == 0 and "not asked again" not in script.render(report)
+
+
+def test_the_budget_is_shared_by_all_hosts_and_can_be_set_on_the_command_line(monkeypatch, tmp_path):
+    answers = {f"https://{host}.example/p{i}": ("broken", "404") for host in ("a", "b") for i in range(10)}
+    ticks = [0.0]
+    monkeypatch.setattr(script, "check_url", lambda url, timeout, **kw: answers[url])
+    monkeypatch.setattr(script.time, "monotonic", lambda: ticks.__setitem__(0, ticks[0] + 1) or ticks[0])
+    monkeypatch.setattr(script.time, "sleep", lambda seconds: None)
+    report = script.run({url: ["a.md"] for url in answers}, today=TODAY, host_wide_pause=1, host_wide_budget=14.0)
+    first, second = report["host_wide"]
+    assert first["host"] == "a.example" and first["untried"] == 0 and second["untried"] > 0              # the first host used most of it
+    seen = []
+    monkeypatch.setattr(script, "run", lambda urls, *a, **kw: seen.append(kw.get("host_wide_budget")) or {
+        "checked": 0, "ok": [], "moved": [], "broken": [], "unknown": [], "checked_by_hand": [], "ignored": [], "stale_ignored": [],
+        "expired_ignored": [], "host_wide": []})
+    doc = tmp_path / "doc.md"
+    doc.write_text("no links\n", encoding="utf-8")
+    assert script.main([str(doc), "--host-wide-budget", "30", "--ignore-file", str(tmp_path / "none.txt")]) == 0
+    assert script.main([str(doc), "--ignore-file", str(tmp_path / "none.txt")]) == 0
+    assert seen == [30.0, script.HOST_WIDE_BUDGET]
