@@ -57,11 +57,11 @@ def test_an_open_ended_range_counts_everything_from_the_start():
 def test_a_search_that_disagrees_by_more_than_three_is_named_and_the_list_wins():
     # the search answered 2 for a week the list counts as 33
     days = ["2026-11-17"] * 33
-    count, note = ghcall.closed_issue_count("2026-11-16", "2026-11-22", "o/r", Runner([page(*days)], searched=search(2)))
+    count, note = ghcall.closed_issue_count("2026-11-16", "2026-11-22", "o/r", Runner([page(*days)], searched=search(2)), compare_search=True)
     assert count == 33 and note == "note: the search API counts 2 issues closed from 2026-11-16 to 2026-11-22, the issue list 33; using the list"
-    count, note = ghcall.closed_issue_count("2026-11-16", "2026-11-22", "o/r", Runner([page(*days)], searched=search(30)))
+    count, note = ghcall.closed_issue_count("2026-11-16", "2026-11-22", "o/r", Runner([page(*days)], searched=search(30)), compare_search=True)
     assert (count, note) == (33, None)                                                              # within three: no note
-    assert ghcall.closed_issue_count("2026-11-16", None, "o/r", Runner([page(*days)], searched=search(2)))[1].endswith("2026-11-16, the issue list 33; using the list")
+    assert ghcall.closed_issue_count("2026-11-16", None, "o/r", Runner([page(*days)], searched=search(2)), compare_search=True)[1].endswith("2026-11-16, the issue list 33; using the list")
 
 
 def test_the_pages_are_followed_until_one_ends_before_the_start():
@@ -177,7 +177,7 @@ def test_the_walk_goes_down_to_the_earliest_start_and_a_disagreeing_range_gets_i
                                                               "pageInfo": {"hasNextPage": True, "endCursor": "A"}}}}})
     older = page_with_titles(*[(i, f"t{i}", "2026-11-24") for i in range(20)])
     runner = Runner([pages[0], older], searched=search(1))
-    counts, notes = ghcall.closed_issue_counts([("2026-12-07", "2026-12-13"), ("2026-11-23", "2026-11-29")], "o/r", runner)
+    counts, notes = ghcall.closed_issue_counts([("2026-12-07", "2026-12-13"), ("2026-11-23", "2026-11-29")], "o/r", runner, compare_search=True)
     assert counts[("2026-12-07", "2026-12-13")] == 1 and counts[("2026-11-23", "2026-11-29")] == 20
     assert len(notes) == 1 and "from 2026-11-23 to 2026-11-29, the issue list 20" in notes[0]
 
@@ -301,3 +301,39 @@ def test_a_walk_that_ends_exactly_at_the_limit_with_no_next_page_still_counts(mo
     assert capsys.readouterr().err == ""
     reached = page("2026-11-20", has_next=True, cursor="A", updated="2026-11-01")              # a page that ends before the start also stops
     assert len(ghcall.closed_issues("2026-11-16", None, "o/r", Runner([reached]))) == 1
+
+
+def test_the_search_is_not_asked_by_default_and_prints_no_note_when_the_list_answers(monkeypatch):
+    # #1422: two more requests per run to an index that was shown to be wrong
+    monkeypatch.setattr(ghcall, "COMPARE_SEARCH", False)
+    days = ["2026-11-17"] * 33
+    runner = Runner([page(*days)], searched=search(2))
+    assert ghcall.closed_issue_count("2026-11-16", "2026-11-22", "o/r", runner) == (33, None)
+    assert [c for c in runner.commands if "search/issues" in c] == []
+
+
+def test_the_search_is_the_fallback_when_the_list_fails_and_the_comparison_with_the_flag_or_the_global(monkeypatch):
+    monkeypatch.setattr(ghcall, "COMPARE_SEARCH", False)
+    fallback = Runner([None], searched=search(9))
+    assert ghcall.closed_issue_count("2026-11-16", "2026-11-22", "o/r", fallback) == (9, None)
+    assert len([c for c in fallback.commands if "search/issues" in c]) == 1
+    days = ["2026-11-17"] * 33
+    runner = Runner([page(*days)], searched=search(2))
+    assert ghcall.closed_issue_count("2026-11-16", "2026-11-22", "o/r", runner, compare_search=True)[1].startswith("note: the search API counts 2")
+    ghcall.set_compare_search(True)
+    try:
+        assert ghcall.closed_issue_count("2026-11-16", "2026-11-22", "o/r", Runner([page(*days)], searched=search(2)))[1] is not None
+        assert ghcall.closed_issue_count("2026-11-16", "2026-11-22", "o/r", Runner([page(*days)], searched=search(2)), compare_search=False)[1] is None
+    finally:
+        ghcall.set_compare_search(False)
+
+
+def test_the_two_commands_take_compare_search_and_switch_it_off_again_on_the_next_run(monkeypatch):
+    metrics = importlib.import_module("scripts.draft_metrics_row")
+    traction = importlib.import_module("scripts.check_traction")
+    monkeypatch.setattr(ghcall, "COMPARE_SEARCH", False)
+    for module in (metrics, traction):
+        module.main(["--compare-search", "--row", "2026-W01", "--update"] if module is metrics else ["--compare-search"])
+        assert ghcall.COMPARE_SEARCH is True
+        module.main(["--row", "2026-W01", "--update"] if module is metrics else [])
+        assert ghcall.COMPARE_SEARCH is False

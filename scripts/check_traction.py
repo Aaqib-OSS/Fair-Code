@@ -38,12 +38,12 @@ from datetime import date, timedelta
 from pathlib import Path
 
 if __package__:                         # imported as scripts.<name> (tests, python -m) or run as a script (scripts/ is sys.path[0])
-    from .ghcall import set_metrics_timezone, closed_issue_count, closed_issue_counts, run_gh
+    from .ghcall import set_compare_search, set_metrics_timezone, closed_issue_count, closed_issue_counts, run_gh
 else:
     import os as _os
     import sys as _sys
     _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
-    from ghcall import set_metrics_timezone, closed_issue_count, closed_issue_counts, run_gh
+    from ghcall import set_compare_search, set_metrics_timezone, closed_issue_count, closed_issue_counts, run_gh
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO = "yakew7/Fair-Code"
@@ -323,11 +323,13 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--live", action="store_true", help="also compare live figures, including Issues Closed for the latest METRICS week (needs gh)")
     parser.add_argument("--live-data", metavar="FILE", help="GitHub's figures, including issues_closed, as JSON instead of asking gh (implies --live)")
+    parser.add_argument("--compare-search", action="store_true", help="also ask the search API for each week's closed issues and note a disagreement with the issue list (off by default, #1422)")
     parser.add_argument("--tz", metavar="ZONE", help="timezone whose midnights separate the days of the weekly issue counts (default UTC, or FAIRCODE_METRICS_TZ; #1413)")
     parser.add_argument("--skip-figure", action="append", default=[], choices=sorted(LIVE_FIGURES), metavar="NAME",
                         help="leave a figure out of the live comparison (repeatable): issues_closed on a push run, where the "
                              "issues the pushed commits close have not been closed yet")
     args = parser.parse_args(argv or [])
+    set_compare_search(args.compare_search)
     if args.tz:
         try:
             set_metrics_timezone(args.tz)

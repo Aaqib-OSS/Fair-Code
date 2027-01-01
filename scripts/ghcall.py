@@ -148,12 +148,24 @@ def _count_from_search(start: str, end: str | None, repo: str, runner) -> int | 
     return found["total_count"]
 
 
-def closed_issue_counts(ranges: list[tuple[str, str | None]], repo: str, runner=None) -> tuple[dict[tuple, int | None], list[str]]:
+COMPARE_SEARCH = False      # also ask the search API for each range and note a disagreement (`--compare-search`, #1422)
+
+
+def set_compare_search(value: bool = True) -> None:
+    global COMPARE_SEARCH
+    COMPARE_SEARCH = bool(value)
+
+
+def closed_issue_counts(ranges: list[tuple[str, str | None]], repo: str, runner=None,
+                        compare_search: bool | None = None) -> tuple[dict[tuple, int | None], list[str]]:
     """`({range: count}, notes)` for several (start, end) ISO date ranges from ONE walk of the closed issues, down to the earliest start (#1410):
     the weekly check needs this week and the previous one, and two walks fetched the same first pages twice. Each count is as in
-    `closed_issue_count`; a range the list cannot answer falls back to the search, and a disagreement of more than SEARCH_DISAGREEMENT between
-    the two is a note. A count is None when neither could be read."""
+    `closed_issue_count`; a range the list cannot answer falls back to the search. The search is asked otherwise only with `compare_search`
+    (default COMPARE_SEARCH, off): it is the index that answered 2 for a week of 33, so by default it costs no request and prints no
+    confusing note (#1422); with it, a disagreement of more than SEARCH_DISAGREEMENT between the two is a note. A count is None when
+    neither could be read."""
     runner = runner or run_gh
+    compare = COMPARE_SEARCH if compare_search is None else compare_search
     if not ranges:
         return {}, []
     listed = closed_issues(min(start for start, _ in ranges), None, repo, runner)
@@ -161,7 +173,7 @@ def closed_issue_counts(ranges: list[tuple[str, str | None]], repo: str, runner=
     notes: list[str] = []
     for start, end in ranges:
         from_list = None if listed is None else sum(1 for item in listed if local_day(item["closedAt"]) >= start and (end is None or local_day(item["closedAt"]) <= end))
-        searched = _count_from_search(start, end, repo, runner)
+        searched = _count_from_search(start, end, repo, runner) if (from_list is None or compare) else None
         if from_list is None:
             counts[(start, end)] = searched
             continue
@@ -172,11 +184,12 @@ def closed_issue_counts(ranges: list[tuple[str, str | None]], repo: str, runner=
     return counts, notes
 
 
-def closed_issue_count(start: str, end: str | None, repo: str, runner=None) -> tuple[int | None, str | None]:
+def closed_issue_count(start: str, end: str | None, repo: str, runner=None,
+                       compare_search: bool | None = None) -> tuple[int | None, str | None]:
     """(issues closed from `start` to `end` as ISO dates, note) for the weekly figures (#1394): counted from the issue list, with the search
     API as the fallback when the list cannot be read. When both answer and differ by more than SEARCH_DISAGREEMENT the note says so and the
     list's number is used. The count is None, with no note, when neither could be read. One range of `closed_issue_counts`."""
-    counts, notes = closed_issue_counts([(start, end)], repo, runner)
+    counts, notes = closed_issue_counts([(start, end)], repo, runner, compare_search)
     return counts[(start, end)], (notes[0] if notes else None)
 
 
