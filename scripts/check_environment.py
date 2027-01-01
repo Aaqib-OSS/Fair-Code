@@ -165,6 +165,10 @@ GH_SKIPPED_CHECKS = ("check_issue_refs.py (issue numbers in the docs)", "check_c
                      "check_traction.py --live (the figures against GitHub)")
 
 
+GH_DOCTOR_TIMEOUT = 5.0      # seconds `gh auth status` may take here; ghcall's default of 60 made an offline `make check` wait a minute (#1419)
+TIMED_OUT = 124              # ghcall's return code for a call that did not answer in time
+
+
 def gh_problem(which=None, run=None) -> str | None:
     """Why the GitHub CLI cannot be used, or None when it can (#1412): `gh` is not on PATH, or `gh auth status` fails. Several `make lint`
     checks skip with a note in that case, so a green lint may not have run them. The call has the ghcall timeout."""
@@ -175,7 +179,9 @@ def gh_problem(which=None, run=None) -> str | None:
             from .ghcall import run_gh as run
         else:
             from ghcall import run_gh as run
-    done = run(["gh", "auth", "status"])
+    done = run(["gh", "auth", "status"], timeout=GH_DOCTOR_TIMEOUT)
+    if done.returncode == TIMED_OUT:
+        return f"gh did not answer within {GH_DOCTOR_TIMEOUT:g} s (`gh auth status` timed out; offline?)"
     return None if done.returncode == 0 else "gh is not signed in (`gh auth status` failed)"
 
 

@@ -227,9 +227,9 @@ def test_gh_problem_tells_missing_signed_out_and_fine_apart():
     # #1412: a green lint may not have run the gh-backed checks
     assert REAL_GH_PROBLEM(which=lambda name: None) == "gh is not installed (not on PATH)"
     seen = []
-    assert REAL_GH_PROBLEM(which=lambda name: "/usr/bin/gh", run=lambda cmd: seen.append(cmd) or _done(1)) == "gh is not signed in (`gh auth status` failed)"
-    assert seen == [["gh", "auth", "status"]]
-    assert REAL_GH_PROBLEM(which=lambda name: "/usr/bin/gh", run=lambda cmd: _done(0)) is None
+    assert REAL_GH_PROBLEM(which=lambda name: "/usr/bin/gh", run=lambda cmd, **kw: seen.append((cmd, kw)) or _done(1)) == "gh is not signed in (`gh auth status` failed)"
+    assert seen == [(["gh", "auth", "status"], {"timeout": 5.0})]
+    assert REAL_GH_PROBLEM(which=lambda name: "/usr/bin/gh", run=lambda cmd, **kw: _done(0)) is None
 
 
 def test_main_names_the_skipped_checks_and_the_fix_and_keeps_the_exit_code(tmp_path, monkeypatch, capsys):
@@ -248,6 +248,26 @@ def test_the_gh_call_goes_through_ghcall_so_it_has_a_timeout(monkeypatch):
     import importlib
     ghcall = importlib.import_module("scripts.ghcall")
     seen = []
-    monkeypatch.setattr(ghcall, "run_gh", lambda command, **kw: seen.append(command) or _done(0))
+    monkeypatch.setattr(ghcall, "run_gh", lambda command, **kw: seen.append((command, kw)) or _done(0))
     monkeypatch.setattr(script.shutil, "which", lambda name: "/usr/bin/gh")
-    assert REAL_GH_PROBLEM() is None and seen == [["gh", "auth", "status"]]
+    assert REAL_GH_PROBLEM() is None and seen == [(["gh", "auth", "status"], {"timeout": script.GH_DOCTOR_TIMEOUT})]
+
+
+def test_a_gh_call_that_times_out_is_its_own_warning_naming_the_short_timeout():
+    # #1419: the call used ghcall's 60 s default, so an offline `make check` waited a minute before anything else ran
+    message = REAL_GH_PROBLEM(which=lambda name: "/usr/bin/gh", run=lambda cmd, **kw: _done(124))
+    assert message == "gh did not answer within 5 s (`gh auth status` timed out; offline?)"
+    assert script.GH_DOCTOR_TIMEOUT == 5.0 and script.GH_DOCTOR_TIMEOUT < 10
+
+
+def test_the_real_run_gh_timeout_is_honoured_end_to_end(monkeypatch):
+    import subprocess
+    seen = {}
+
+    def stalled(command, **kwargs):
+        seen.update(kwargs)
+        raise subprocess.TimeoutExpired(command, kwargs["timeout"])
+
+    monkeypatch.setattr(subprocess, "run", stalled)
+    monkeypatch.setattr(script.shutil, "which", lambda name: "/usr/bin/gh")
+    assert REAL_GH_PROBLEM().startswith("gh did not answer within 5 s") and seen["timeout"] == 5.0
